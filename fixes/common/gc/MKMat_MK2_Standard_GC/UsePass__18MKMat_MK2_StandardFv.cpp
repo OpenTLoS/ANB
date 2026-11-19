@@ -2,8 +2,8 @@ void MKMat_MK2_Standard::UsePass() {
     void EnableLights(bool arg0);
     void MPGStateChanges(Texture *arg0);
     extern s32 stricmp(const char *, const char *);
-    Matrix spD0;
-    Matrix sp90;
+    Matrix spD0 __attribute__((aligned(16)));
+    Matrix sp90 __attribute__((aligned(16)));
     f32 sp88;
     f32 sp78;
     f32 sp74;

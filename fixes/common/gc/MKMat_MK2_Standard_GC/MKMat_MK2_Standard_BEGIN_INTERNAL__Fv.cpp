@@ -24,10 +24,8 @@ s32 MKMat_MK2_Standard_BEGIN_INTERNAL() {
         }
         return 1;
     }
-loop_14:
-    if (((MKMaterial *) pOverlay_536 != NULL) && (MKMaterial_GetParameter(pOverlay_536, (MKMaterialParameter) 6) != 0)) {
+    while (((MKMaterial *) pOverlay_536 != NULL) && (MKMaterial_GetParameter(pOverlay_536, (MKMaterialParameter) 6) != 0)) {
         pOverlay_536 = pOverlay_536->unk3C;
-        goto loop_14;
     }
     if ((MKMaterial *) pOverlay_536 != NULL) {
         gpPreviousMaterial = (MKMat_MK2_Standard *) pOverlay_536;

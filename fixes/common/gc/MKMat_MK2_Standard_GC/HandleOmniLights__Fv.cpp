@@ -4,8 +4,8 @@ void HandleOmniLights() {
     MKVector3 vecB;
     MKVector3 vecC;
     OmniLight *sp48[4];
-    u8 *temp_r4_2667;
     u8 *temp_r3_2668;
+    u8 *temp_r4_2667;
     u8 *temp_r3_2680;
     MKVector4 *temp_r4_2741;
     s32 temp_r29_2735;
@@ -28,7 +28,7 @@ void HandleOmniLights() {
             vecC = vecB;
         }
         var_r30_2734 = 0;
-        temp_r29_2735 = OmniLight_FindNearestGroup(vecC, M2C_FIELD(temp_r3_2668, f32 *, 0xC), sp48, 4);
+        temp_r29_2735 = OmniLight_FindNearestGroup(vecC,M2C_FIELD(temp_r3_2668, f32 *, 0xC), sp48, 4);
         MKLight_LightMask = 0;
         var_r28_2738 = 0;
 loop_5:

@@ -915,8 +915,8 @@ void MKMat_MK2_Standard::UsePass() {
     void EnableLights(bool arg0);
     void MPGStateChanges(Texture *arg0);
     extern s32 stricmp(const char *, const char *);
-    Matrix spD0;
-    Matrix sp90;
+    Matrix spD0 __attribute__((aligned(16)));
+    Matrix sp90 __attribute__((aligned(16)));
     f32 sp88;
     f32 sp78;
     f32 sp74;
@@ -1154,10 +1154,8 @@ s32 MKMat_MK2_Standard_BEGIN_INTERNAL() {
         }
         return 1;
     }
-loop_14:
-    if (((MKMaterial *) pOverlay_536 != NULL) && (MKMaterial_GetParameter(pOverlay_536, (MKMaterialParameter) 6) != 0)) {
+    while (((MKMaterial *) pOverlay_536 != NULL) && (MKMaterial_GetParameter(pOverlay_536, (MKMaterialParameter) 6) != 0)) {
         pOverlay_536 = pOverlay_536->unk3C;
-        goto loop_14;
     }
     if ((MKMaterial *) pOverlay_536 != NULL) {
         gpPreviousMaterial = (MKMat_MK2_Standard *) pOverlay_536;
@@ -1264,8 +1262,8 @@ void HandleOmniLights() {
     MKVector3 vecB;
     MKVector3 vecC;
     OmniLight *sp48[4];
-    u8 *temp_r4_2667;
     u8 *temp_r3_2668;
+    u8 *temp_r4_2667;
     u8 *temp_r3_2680;
     MKVector4 *temp_r4_2741;
     s32 temp_r29_2735;
@@ -1288,7 +1286,7 @@ void HandleOmniLights() {
             vecC = vecB;
         }
         var_r30_2734 = 0;
-        temp_r29_2735 = OmniLight_FindNearestGroup(vecC, M2C_FIELD(temp_r3_2668, f32 *, 0xC), sp48, 4);
+        temp_r29_2735 = OmniLight_FindNearestGroup(vecC,M2C_FIELD(temp_r3_2668, f32 *, 0xC), sp48, 4);
         MKLight_LightMask = 0;
         var_r28_2738 = 0;
 loop_5:
@@ -1326,8 +1324,11 @@ void EnableLights(bool arg0) {
 }
 
 void SetLight(const MKVector3 &arg0, const MKVector4 &arg1, float arg2, int arg3) {
+    struct SetLightMtx {
+        f32 m[16];
+    };
     GXLightObj spA0;
-    f32 spMtx[16];
+    f32 spMtx[16] __attribute__((aligned(32)));
     f32 sp30;
     f32 sp2C;
     f32 sp28;
@@ -1343,7 +1344,7 @@ void SetLight(const MKVector3 &arg0, const MKVector4 &arg1, float arg2, int arg3
     f32 var_f0_2930;
     u8 temp_r0_2944;
 
-    M2C_STRUCT_COPY(spMtx, MKView_GetWorldToViewMatrix(), 0x40);
+    *(SetLightMtx *) spMtx = *(SetLightMtx *) MKView_GetWorldToViewMatrix();
     temp_f9_2850 = spMtx[6] * -1.0f;
     temp_f6_2851 = arg0.unk4;
     temp_f10_2853 = spMtx[2] * -1.0f;
