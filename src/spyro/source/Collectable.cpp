@@ -388,74 +388,70 @@ void CollectableSpawner::Init() {
     this->unk5C = 0x32;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 CollectableSpawnerDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_706;
 
     var_r31_706 = 0;
-    if ((MKPropDescriptor::LoadLine(arg0) != 0) || (arg0->LoadString("propName", &this->unk60, 0) != 0)) {
+    if (((u8) MKPropDescriptor::LoadLine(arg0) != 0) || ((u8) arg0->LoadString("propName", (const char **) &this->unk60, 0) != 0)) {
         var_r31_706 = 1;
     }
     return var_r31_706;
 }
-#endif
 
 void CollectableSpawnerDescriptor::Init() {
     MKPropDescriptor::Init();
     this->unk60 = (signed char *) ("Opal");
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void Collectable::PlatformDetach() {
-    s32 sp18;
-    s8 sp14;
-    u8 *sp10;
-    s32 spC;
-    s32 sp8;
+    struct {
+        s32 unk0;
+        s32 unk4;
+        u8 *unk8;
+        s8 unkC;
+        s32 unk10;
+    } msg;
     MKProp *temp_r3_757;
 
     temp_r3_757 = this->unkC4;
     if (temp_r3_757 != NULL) {
-        spC = 0;
-        sp8 = 0x24;
-        sp10 = &this->unkB0;
-        sp14 = 0;
-        sp18 = 0;
-        M2C_FIELD(temp_r3_757->__vptr, M2C_UNK (**)(s32 *, M2C_UNK, M2C_UNK), 0x2C)(&sp8, 0x24, 0);
+        msg.unk4 = 0;
+        msg.unk0 = 0x24;
+        msg.unk8 = &this->unkB0;
+        msg.unkC = 0;
+        msg.unk10 = 0;
+        M2C_FIELD(M2C_FIELD(temp_r3_757, void **, 0x44), void (**)(void *, void *, s32, s32), 0x2C)(temp_r3_757, &msg, 0x24, 0);
         this->unkC4 = NULL;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void Collectable::PlatformAttach(MKProp *arg0) {
-    s32 sp18;
-    s8 sp14;
-    u8 *sp10;
-    s32 spC;
-    s32 sp8;
+    struct {
+        s32 unk0;
+        s32 unk4;
+        u8 *unk8;
+        s8 unkC;
+        s32 unk10;
+    } msg;
 
     this->unkC4 = arg0;
-    spC = 0;
-    sp8 = 0x23;
-    sp10 = &this->unkB0;
-    sp14 = 0;
-    sp18 = 0;
-    arg0->Message(&sp8, 0x23, 0);
+    msg.unk4 = 0;
+    msg.unk0 = 0x23;
+    msg.unk8 = &this->unkB0;
+    msg.unkC = 0;
+    msg.unk10 = 0;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), void (**)(void *, void *, s32, s32), 0x2C)(arg0, &msg, 0x23, 0);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unkBC'
 s32 Collectable::PlayCollectSound() {
     s32 temp_r3_817;
 
-    temp_r3_817 = this->unk124->unkBC;
+    temp_r3_817 = M2C_FIELD(this->unk124, s32 *, 0xBC);
     if (temp_r3_817 != 0) {
         return KDSound_Play(temp_r3_817, 0U, -1);
     }
     return 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void Collectable::RotateCameraFacing() {
@@ -566,7 +562,6 @@ void Collectable::SetState(CollectableState arg0) {
     this->unkD4 = (s32) arg0;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'int' to 'CollectableState'
 void Collectable::CollectedState() {
     Matrix sp10;
     M2C_UNK spC;
@@ -581,7 +576,7 @@ void Collectable::CollectedState() {
         }
         this->unkE0 = var_f0_1114;
         this->unkE8 = var_f0_1114;
-        M2C_STRUCT_COPY((s32) &spC + 4, MKModel_GetWorldMatrix(this->unk4) - 4 + 4, 0x40);
+        M2C_STRUCT_COPY(&sp10, (Matrix *) MKModel_GetWorldMatrix(this->unk4), 0x40);
         Tools_SetMatrixScale(&sp10, this->unkE0);
         MKModel_SetWorldMatrix(this->unk4, sp10);
         if (this->unkE0 >= 1.0f) {
@@ -589,11 +584,10 @@ void Collectable::CollectedState() {
             if ((u8) M2C_FIELD(this->unk124, u8 *, 0x67) != 0) {
                 CalcShadowPos();
             }
-            SetState(6);
+            SetState((CollectableState) 6);
         }
     }
 }
-#endif
 
 void Collectable::PresentingState() {
     MKHeap *temp_r4_1197;
@@ -617,7 +611,6 @@ void Collectable::PresentingState() {
     }
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'int' to 'CollectableState'
 void Collectable::CollectingState() {
     Matrix sp10;
     M2C_UNK spC;
@@ -631,31 +624,28 @@ void Collectable::CollectingState() {
     if ((this->unkE8 <= 0.0f) || (this->unkE0 <= 0.0f) || ((s32) this->unk124->unk9C & 0x400)) {
         this->unkE8 = 0.0f;
         this->unkE0 = 0.0f;
-        SetState(0xA);
+        SetState((CollectableState) 0xA);
     }
-    M2C_STRUCT_COPY((s32) &spC + 4, MKModel_GetWorldMatrix(this->unk4) - 4 + 4, 0x40);
+    M2C_STRUCT_COPY(&sp10, (Matrix *) MKModel_GetWorldMatrix(this->unk4), 0x40);
     Tools_SetMatrixScale(&sp10, this->unkE0);
     MKModel_SetWorldMatrix(this->unk4, sp10);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unkBC'
 void Collectable::CollectingStateInit() {
     MKHeap *temp_r5_1292;
     s32 temp_r3_1309;
 
     temp_r5_1292 = this->unk124;
-    if (((s32) temp_r5_1292->unkBC > -1) && (M2C_FIELD(&gb, f32 *, 0x30C) >= temp_r5_1292->unkA0)) {
+    if (((s32) M2C_FIELD(temp_r5_1292, s32 *, 0xBC) > -1) && (M2C_FIELD(&gb, f32 *, 0x30C) >= temp_r5_1292->unkA0)) {
         temp_r5_1292->unkA0 = M2C_FIELD(&gb, f32 *, 0x30C) + 0.05f;
         temp_r3_1309 = PlayCollectSound();
-        if (((s32) this->unk124->unk9C & 0x80) && (temp_r3_1309 > 0)) {
+        if ((M2C_FIELD(this->unk124, s32 *, 0x9C) & 0x80) && (temp_r3_1309 > 0)) {
             Sound_MusicDuckVolume(0U, temp_r3_1309, 0xF);
         }
     }
     this->unk121 = 0;
     CollectEffects();
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'int' to 'CollectableState'
 void Collectable::MagnetisedState() {
@@ -2295,7 +2285,6 @@ void Collectable::ClearData() {
     this->unk144 &= ~0x80;
 }
 
-#if 0 // DRAFT: function call 'MKModel_Create(MKHeap *, int, int, int)' does not match 'MKModel_Create(const char *, const char *, int, MKModelSLW *)'
 s32 Collectable::LoadDone() {
     this->unk50 = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x40);
     this->unk58 = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x48);
@@ -2304,7 +2293,7 @@ s32 Collectable::LoadDone() {
     this->unkE0 = M2C_FIELD(&MKProp::loadInfo, f32 *, 0x60);
     MKProp::LoadDone();
     if (!((s32) this->unk124->unk9C & 8)) {
-        this->unk4 = MKModel_Create(MKModel_GetName(M2C_FIELD(this->unk0, MKModel **, 0x2C)), NULL, 2, NULL);
+        this->unk4 = MKModel_Create((const char *) MKModel_GetName(M2C_FIELD(this->unk0, MKModel **, 0x2C)), NULL, 2, NULL);
         MKModel_SetPosition(this->unk4, *((MKVector3 *) &this->unk50));
         this->unk8 = (void *) (MKModel_GetWorldMatrix(this->unk4));
     } else {
@@ -2316,7 +2305,6 @@ s32 Collectable::LoadDone() {
         CalcShadowPos();
     }
 }
-#endif
 
 s32 Collectable::LoadLine(MKIniLine *arg0) {
     s32 var_r31_4614;
@@ -2429,17 +2417,26 @@ void CollectableDescriptor::LoadDone() {
     MKModel_SetColor(this->unk2C, *((MKVector4 *) &sp18));
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 CollectableDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_4856;
 
     var_r31_4856 = 0;
-    if ((MKPropDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("respawnTime", &this->unk7C, 0) != 0) || (arg0->LoadBool("bChangeModelColor", (u8 *) &this->unk66, 0) != 0) || (arg0->LoadBool("bMagnetic", (u8 *) &this->unk68, 0) != 0) || (arg0->LoadBool("bShadow", this + 0x67, 0) != 0) || (arg0->LoadFloat("timeout", &this->unk80, 0) != 0) || (arg0->LoadFloat("spawnSpeedMultiplier", &this->unk84, 0) != 0) || (arg0->LoadFloat("magRange", &this->unkA4, 0) != 0) || (arg0->LoadFloat("sndBounceVolDropOff", &this->unkC4, 0) != 0) || (arg0->LoadVector4("color", (MKVector4 *) &this->unkA8, 0) != 0) || (KDSound_LoadLine(arg0, "sndCollect", (int *) &this->unkBC) != 0) || (KDSound_LoadLine(arg0, "sndBounce", (int *) &this->unkC0) != 0)) {
+    if (((u8) MKPropDescriptor::LoadLine(arg0) != 0) ||
+        ((u8) arg0->LoadFloat("respawnTime", &this->unk7C, 0) != 0) ||
+        ((u8) arg0->LoadBool("bChangeModelColor", (bool *) &this->unk66, 0) != 0) ||
+        ((u8) arg0->LoadBool("bMagnetic", (bool *) &this->unk68, 0) != 0) ||
+        ((u8) arg0->LoadBool("bShadow", (bool *) ((u8 *) this + 0x67), 0) != 0) ||
+        ((u8) arg0->LoadFloat("timeout", &this->unk80, 0) != 0) ||
+        ((u8) arg0->LoadFloat("spawnSpeedMultiplier", &this->unk84, 0) != 0) ||
+        ((u8) arg0->LoadFloat("magRange", &this->unkA4, 0) != 0) ||
+        ((u8) arg0->LoadFloat("sndBounceVolDropOff", &this->unkC4, 0) != 0) ||
+        ((u8) arg0->LoadVector4("color", (MKVector4 *) &this->unkA8, 0) != 0) ||
+        ((u8) KDSound_LoadLine(arg0, "sndCollect", (int *) &this->unkBC) != 0) ||
+        ((u8) KDSound_LoadLine(arg0, "sndBounce", (int *) &this->unkC0) != 0)) {
         var_r31_4856 = 1;
     }
     return var_r31_4856;
 }
-#endif
 
 void CollectableDescriptor::Init() {
     f64 sp20;
