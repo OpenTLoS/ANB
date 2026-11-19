@@ -911,8 +911,10 @@ void MKMat_MK2_Standard_REGISTER(void *arg0) {
 
 }
 
-#if 0 // DRAFT: illegal operand
 void MKMat_MK2_Standard::UsePass() {
+    void EnableLights(bool arg0);
+    void MPGStateChanges(Texture *arg0);
+    extern s32 stricmp(const char *, const char *);
     Matrix spD0;
     Matrix sp90;
     f32 sp88;
@@ -921,6 +923,7 @@ void MKMat_MK2_Standard::UsePass() {
     f32 sp70;
     f32 sp68;
     f32 sp64;
+    f32 sp5C;
     f32 sp58;
     f32 sp50;
     M2C_UNK sp4C;
@@ -969,7 +972,7 @@ void MKMat_MK2_Standard::UsePass() {
     M2C_FIELD(&gCurrentMaterialColorGC, f64 *, 0) = (f64) M2C_FIELD(temp_r4_1712, f64 *, 0x30);
     M2C_FIELD(&gCurrentMaterialColorGC, f64 *, 8) = (f64) M2C_FIELD(temp_r4_1712, f64 *, 0x38);
     MKMaterial_NumTevStages = 1;
-    MKMaterial_NumTexGens = 1;
+    *(u8 *) MKMaterial_NumTexGens = 1;
     temp_r0_1724 = M2C_FIELD(M2C_FIELD(this, void **, 0x24), s32 *, 0x24);
     if ((temp_r0_1724 == 1) || (temp_r0_1724 == 2)) {
         if ((u8) MKMaterial_bFogEnabled != 0) {
@@ -979,32 +982,32 @@ void MKMat_MK2_Standard::UsePass() {
             M2C_FIELD(&oldFog_571, u8 *, 3) = (u8) M2C_FIELD(&MKMaterial_fogColor, u8 *, 3);
             MKView_GetProjection(NULL, &sp24, &sp20);
             sp14 = sp28;
-            GXSetFog(GX_FOG_LIN, MKMaterial_fogNear, MKMaterial_fogFar, sp24, sp20, (GXColor) &sp14);
+            GXSetFog(GX_FOG_LIN, MKMaterial_fogNear, MKMaterial_fogFar, sp24, sp20, *(GXColor *) &sp14);
             fogSetToBlack_568 = 1;
         }
     } else if (((u8) fogSetToBlack_568 != 0) && ((u8) MKMaterial_bFogEnabled != 0)) {
         fogSetToBlack_568 = 0;
         MKView_GetProjection(NULL, &sp1C, &sp18);
         sp10 = M2C_FIELD(&MKMaterial_fogColor, s32 *, 0);
-        GXSetFog(GX_FOG_LIN, MKMaterial_fogNear, MKMaterial_fogFar, sp1C, sp18, (GXColor) &sp10);
+        GXSetFog(GX_FOG_LIN, MKMaterial_fogNear, MKMaterial_fogFar, sp1C, sp18, *(GXColor *) &sp10);
     }
     temp_r4_1782 = M2C_FIELD(this, void **, 0x24);
     temp_r31_1783 = M2C_FIELD(this, Texture **, 0x38);
-    temp_r30_1786 = (_GXTexObj *) (temp_r31_1783 + 0x60);
-    GXInitTexObjWrapMode(temp_r30_1786, (s8) M2C_FIELD(temp_r4_1782, u8 *, 0xE2) == 0, (s8) M2C_FIELD(temp_r4_1782, u8 *, 0xE3) == 0);
+    temp_r30_1786 = (_GXTexObj *) ((u8 *) temp_r31_1783 + 0x60);
+    GXInitTexObjWrapMode(temp_r30_1786, ((s8) M2C_FIELD(temp_r4_1782, u8 *, 0xE2) == 0) ? GX_CLAMP : GX_REPEAT, ((s8) M2C_FIELD(temp_r4_1782, u8 *, 0xE3) == 0) ? GX_CLAMP : GX_REPEAT);
     GXInitTexObjFilter(temp_r30_1786, GX_LIN_MIP_LIN, GX_LINEAR);
-    if ((u8) temp_r31_1783->unk30 != 0) {
+    if ((u8) M2C_FIELD(temp_r31_1783, u8 *, 0x30) != 0) {
         GXPixModeSync();
     }
     temp_r0_1805 = M2C_FIELD(M2C_FIELD(this, void **, 0x24), u8 *, 0xE0);
-    switch ((s8) temp_r0_1805) {                    /* switch 1; irregular */
-    case 0:                                         /* switch 1 */
+    switch ((s8) temp_r0_1805) {
+    case 0:
         GXSetCullMode(GX_CULL_NONE);
         break;
-    case 1:                                         /* switch 1 */
+    case 1:
         GXSetCullMode(GX_CULL_BACK);
         break;
-    case 2:                                         /* switch 1 */
+    case 2:
         GXSetCullMode(GX_CULL_FRONT);
         break;
     }
@@ -1018,7 +1021,7 @@ void MKMat_MK2_Standard::UsePass() {
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
     GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_RASC, GX_CC_ZERO);
     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_2, 1U, GX_TEVPREV);
-    if (stricmp(M2C_FIELD(this, Texture **, 0x38), "capture") != 0) {
+    if (stricmp((const char *) M2C_FIELD(this, void **, 0x38), "capture") != 0) {
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
     } else {
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_RASA);
@@ -1034,13 +1037,13 @@ void MKMat_MK2_Standard::UsePass() {
     if ((u8) temp_r31_1783->unk32 != 0) {
         MPGStateChanges(temp_r31_1783);
     } else {
-        M2C_STRUCT_COPY((s32) &sp90.unk3C + 4, (s32) (&lit_599 - 4) + 4, 0x40);
+        M2C_STRUCT_COPY(&sp90, &lit_599, 0x40);
         temp_r5_1935 = M2C_FIELD(this, void **, 0x24);
         temp_r0_1936 = M2C_FIELD(temp_r5_1935, s32 *, 0x28);
-        switch (temp_r0_1936) {                     /* switch 2; irregular */
-        case 5:                                     /* switch 2 */
-        case 2:                                     /* switch 2 */
-            sp90.Multiply(&spD0, ((u8 *) temp_r5_1935) + 0x40);
+        switch (temp_r0_1936) {
+        case 5:
+        case 2:
+            sp90.Multiply(&spD0, (const Matrix *) ((u8 *) temp_r5_1935 + 0x40));
             sp90.Transpose(&sp90);
             GXLoadTexMtxImm((f32 (*)[4]) &sp90, 0x40U, GX_MTX3x4);
             if ((s32) M2C_FIELD(M2C_FIELD(this, void **, 0x24), s32 *, 0x28) == 5) {
@@ -1050,25 +1053,25 @@ void MKMat_MK2_Standard::UsePass() {
             }
             temp_r31_1783->Use();
             break;
-        case 4:                                     /* switch 2 */
-            M2C_STRUCT_COPY((s32) &sp4C + 4, MKView_GetProjectionMatrix() - 4 + 4, 0x40);
+        case 4:
+            M2C_STRUCT_COPY(&sp4C, MKView_GetProjectionMatrix(), 0x40);
             sp50 *= -0.5f;
             sp64 *= 0.5f;
             sp70 = 0.5f;
             sp74 = 0.5f;
             sp58 = sp5C;
-            sp68 = sp6C;
-            sp78 = sp7C;
-            sp88 = sp8C;
+            sp68 = sp64;
+            sp78 = sp74;
+            sp88 = sp5C;
             ((Matrix *) &sp50)->Transpose((Matrix *) &sp50);
             GXLoadTexMtxImm((f32 (*)[4]) &sp50, 0x40U, GX_MTX3x4);
             GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, 0U, 0U, 0x40U);
             temp_r31_1783->Use();
             break;
-        default:                                    /* switch 2 */
+        default:
             temp_r30_2031 = ((u8 *) temp_r5_1935) + 0x40;
             if (memcmp(temp_r30_2031, &Matrix::identity, 0x40U) != 0) {
-                M2C_STRUCT_COPY((s32) &sp28 + 4, (s32) (&lit_610 - 4) + 4, 0x20);
+                M2C_STRUCT_COPY(&sp28, &lit_610, 0x20);
                 sp2C = M2C_FIELD(temp_r5_1935, f32 *, 0x40);
                 sp30 = M2C_FIELD(temp_r30_2031, f32 *, 0x10);
                 sp34 = M2C_FIELD(temp_r30_2031, f32 *, 0x20);
@@ -1087,18 +1090,18 @@ void MKMat_MK2_Standard::UsePass() {
         }
         temp_r3_2090 = M2C_FIELD(this, void **, 0x24);
         temp_r0_2091 = M2C_FIELD(temp_r3_2090, s32 *, 0x24);
-        switch (temp_r0_2091) {                     /* switch 3; irregular */
-        case 1:                                     /* switch 3 */
+        switch (temp_r0_2091) {
+        case 1:
             var_r4_2101 = GX_BL_SRCALPHA;
             if ((s8) M2C_FIELD(temp_r3_2090, u8 *, 0x1DC) != 0) {
                 var_r4_2101 = GX_BL_ONE;
             }
             GXSetBlendMode(GX_BM_BLEND, var_r4_2101, GX_BL_ONE, GX_LO_NOOP);
             break;
-        case 2:                                     /* switch 3 */
+        case 2:
             GXSetBlendMode(GX_BM_SUBTRACT, GX_BL_ZERO, GX_BL_ZERO, GX_LO_NOOP);
             break;
-        default:                                    /* switch 3 */
+        default:
             GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
             break;
         }
@@ -1121,13 +1124,12 @@ void MKMat_MK2_Standard::UsePass() {
         SetZCompLoc(var_r3_2148 == 0);
         GXSetAlphaCompare(GX_GREATER, (u8) (s32) (255.0f * (M2C_FIELD(M2C_FIELD(this, void **, 0x24), f32 *, 0x2C) * M2C_FIELD(&MKMaterial_GeometryColor, f32 *, 0xC))), GX_AOP_AND, GX_ALWAYS, 0xFFU);
     }
-    GXSetNumTexGens(MKMaterial_NumTexGens);
+    GXSetNumTexGens(*(u8 *) MKMaterial_NumTexGens);
     GXSetNumTevStages(MKMaterial_NumTevStages);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'HandleOmniLights'
 s32 MKMat_MK2_Standard_BEGIN_INTERNAL() {
+    void HandleOmniLights(void);
     MKMat_MK2_Standard *temp_r31_2199;
 
     temp_r31_2199 = (MKMat_MK2_Standard *) (gpCurrentMaterial);
@@ -1167,7 +1169,6 @@ loop_14:
     currentInternalPass = 0;
     return 0;
 }
-#endif
 
 s32 MKMat_MK2_Standard_BEGIN(MKMaterial *arg0) {
     if ((s32) currentPass == 0) {
@@ -1178,7 +1179,6 @@ s32 MKMat_MK2_Standard_BEGIN(MKMaterial *arg0) {
     return 0;
 }
 
-#if 0 // DRAFT: illegal operand
 void MPGStateChanges(Texture *arg0) {
     _GXTexObj sp60;
     _GXTexObj sp40;
@@ -1191,7 +1191,7 @@ void MPGStateChanges(Texture *arg0) {
     s32 sp8;
 
     if (((void *) arg0->unk3C == NULL) || ((void *) arg0->unk40 == NULL) || ((void *) arg0->unk44 == NULL)) {
-        MKMaterial_NumTexGens = 0;
+        *(u8 *) MKMaterial_NumTexGens = 0;
         MKMaterial_NumTevStages = 1;
         GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
@@ -1200,9 +1200,9 @@ void MPGStateChanges(Texture *arg0) {
         GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1U, GX_TEVPREV);
         GXSetTevKAlphaSel(GX_TEVSTAGE0, GX_TEV_KASEL_K0_A);
         sp14 = lit_503;
-        GXSetTevKColor(GX_KCOLOR0, (GXColor) &sp14);
+        GXSetTevKColor(GX_KCOLOR0, *(GXColor *) &sp14);
     } else {
-        MKMaterial_NumTexGens = 2;
+        *(u8 *) MKMaterial_NumTexGens = 2;
         MKMaterial_NumTevStages = 4;
         GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 0x3CU, 0U, 0x7DU);
         GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, 0x3CU, 0U, 0x7DU);
@@ -1237,13 +1237,13 @@ void MPGStateChanges(Texture *arg0) {
         GXSetTevKColorSel(GX_TEVSTAGE3, GX_TEV_KCSEL_K2);
         sp18 = M2C_FIELD(&lit_507, s32 *, 0);
         sp1C = M2C_FIELD(&lit_507, s32 *, 4);
-        GXSetTevColorS10(GX_TEVREG0, (GXColorS10) &sp18);
+        GXSetTevColorS10(GX_TEVREG0, *(GXColorS10 *) &sp18);
         sp10 = lit_510;
-        GXSetTevKColor(GX_KCOLOR0, (GXColor) &sp10);
+        GXSetTevKColor(GX_KCOLOR0, *(GXColor *) &sp10);
         spC = lit_513;
-        GXSetTevKColor(GX_KCOLOR1, (GXColor) &spC);
+        GXSetTevKColor(GX_KCOLOR1, *(GXColor *) &spC);
         sp8 = lit_516;
-        GXSetTevKColor(GX_KCOLOR2, (GXColor) &sp8);
+        GXSetTevKColor(GX_KCOLOR2, *(GXColor *) &sp8);
         GXInitTexObj(&sp60, arg0->unk3C, (u16) arg0->unk24, (u16) arg0->unk28, GX_TF_I8, GX_CLAMP, GX_CLAMP, 0U);
         GXInitTexObjLOD(&sp60, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, 0U, 0U, GX_ANISO_1);
         GXLoadTexObj(&sp60, GX_TEXMAP0);
@@ -1257,50 +1257,38 @@ void MPGStateChanges(Texture *arg0) {
     GXSetBlendMode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_CLEAR);
     GXSetAlphaCompare(GX_ALWAYS, 0U, GX_AOP_OR, GX_ALWAYS, 0xFFU);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'SetLight'
 void HandleOmniLights() {
-    OmniLight *sp48;
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
+    void SetLight(const MKVector3 &, const MKVector4 &, float, int);
+    MKVector3 vecA;
+    MKVector3 vecB;
+    MKVector3 vecC;
+    OmniLight *sp48[4];
+    u8 *temp_r4_2667;
+    u8 *temp_r3_2668;
+    u8 *temp_r3_2680;
     MKVector4 *temp_r4_2741;
     s32 temp_r29_2735;
     s32 var_r0_2749;
     s32 var_r28_2738;
     s32 var_r30_2734;
-    void *temp_r3_2668;
-    void *temp_r3_2680;
-    void *temp_r4_2667;
 
-    temp_r4_2667 = &MKMaterial_LocalityArray + (MKMaterial_CurrentLocalityIndex * 8);
-    temp_r3_2668 = M2C_FIELD(temp_r4_2667, void **, 4);
+    temp_r4_2667 = (u8 *) MKMaterial_LocalityArray + (MKMaterial_CurrentLocalityIndex * 8);
+    temp_r3_2668 = M2C_FIELD(temp_r4_2667, u8 **, 4);
     if (temp_r3_2668 != NULL) {
-        temp_r3_2680 = M2C_FIELD(temp_r4_2667, void **, 0);
-        sp18 = (0.5f * M2C_FIELD(temp_r3_2668, f32 *, 0x10)) + M2C_FIELD(temp_r3_2668, f32 *, 0);
-        sp1C = (0.5f * M2C_FIELD(temp_r3_2668, f32 *, 0x14)) + M2C_FIELD(temp_r3_2668, f32 *, 4);
-        sp20 = (0.5f * M2C_FIELD(temp_r3_2668, f32 *, 0x18)) + M2C_FIELD(temp_r3_2668, f32 *, 8);
-        sp38 = (f64) sp18;
-        sp40 = (f64) sp20;
+        temp_r3_2680 = M2C_FIELD(temp_r4_2667, u8 **, 0);
+        vecA.unk0 = (0.5f * M2C_FIELD(temp_r3_2668, f32 *, 0x10)) + M2C_FIELD(temp_r3_2668, f32 *, 0);
+        vecA.unk4 = (0.5f * M2C_FIELD(temp_r3_2668, f32 *, 0x14)) + M2C_FIELD(temp_r3_2668, f32 *, 4);
+        vecA.unk8 = (0.5f * M2C_FIELD(temp_r3_2668, f32 *, 0x18)) + M2C_FIELD(temp_r3_2668, f32 *, 8);
+        vecC = vecA;
         if (temp_r3_2680 != NULL) {
-            sp8 = M2C_FIELD(temp_r3_2680, f32 *, 0x30) + (((f32) sp40 * M2C_FIELD(temp_r3_2680, f32 *, 0x20)) + (((f32) sp38 * M2C_FIELD(temp_r3_2680, f32 *, 0)) + ((*(f32 *) ((u8 *) &sp38 + 0x4)) * M2C_FIELD(temp_r3_2680, f32 *, 0x10))));
-            spC = M2C_FIELD(temp_r3_2680, f32 *, 0x34) + (((f32) sp40 * M2C_FIELD(temp_r3_2680, f32 *, 0x24)) + (((f32) sp38 * M2C_FIELD(temp_r3_2680, f32 *, 4)) + ((*(f32 *) ((u8 *) &sp38 + 0x4)) * M2C_FIELD(temp_r3_2680, f32 *, 0x14))));
-            sp10 = M2C_FIELD(temp_r3_2680, f32 *, 0x38) + (((f32) sp40 * M2C_FIELD(temp_r3_2680, f32 *, 0x28)) + (((f32) sp38 * M2C_FIELD(temp_r3_2680, f32 *, 8)) + ((*(f32 *) ((u8 *) &sp38 + 0x4)) * M2C_FIELD(temp_r3_2680, f32 *, 0x18))));
-            sp28 = (f64) sp8;
-            sp30 = (f64) sp10;
-            sp38 = (f64) sp8;
-            sp40 = (f64) sp10;
+            vecB.unk0 = M2C_FIELD(temp_r3_2680, f32 *, 0x30) + ((vecA.unk8 * M2C_FIELD(temp_r3_2680, f32 *, 0x20)) + ((vecA.unk0 * M2C_FIELD(temp_r3_2680, f32 *, 0)) + (vecA.unk4 * M2C_FIELD(temp_r3_2680, f32 *, 0x10))));
+            vecB.unk4 = M2C_FIELD(temp_r3_2680, f32 *, 0x34) + ((vecA.unk8 * M2C_FIELD(temp_r3_2680, f32 *, 0x24)) + ((vecA.unk0 * M2C_FIELD(temp_r3_2680, f32 *, 4)) + (vecA.unk4 * M2C_FIELD(temp_r3_2680, f32 *, 0x14))));
+            vecB.unk8 = M2C_FIELD(temp_r3_2680, f32 *, 0x38) + ((vecA.unk8 * M2C_FIELD(temp_r3_2680, f32 *, 0x28)) + ((vecA.unk0 * M2C_FIELD(temp_r3_2680, f32 *, 8)) + (vecA.unk4 * M2C_FIELD(temp_r3_2680, f32 *, 0x18))));
+            vecC = vecB;
         }
         var_r30_2734 = 0;
-        temp_r29_2735 = OmniLight_FindNearestGroup(*((MKVector3 *) &sp38), M2C_FIELD(M2C_FIELD(temp_r4_2667, void **, 4), f32 *, 0xC), &sp48, 4);
+        temp_r29_2735 = OmniLight_FindNearestGroup(vecC, M2C_FIELD(temp_r3_2668, f32 *, 0xC), sp48, 4);
         MKLight_LightMask = 0;
         var_r28_2738 = 0;
 loop_5:
@@ -1309,15 +1297,14 @@ loop_5:
             var_r0_2749 = temp_r29_2735;
         }
         if (var_r28_2738 < var_r0_2749) {
-            temp_r4_2741 = (MKVector4 *) (*(&sp48 + var_r30_2734));
-            SetLight(*(temp_r4_2741 + 0x10), *temp_r4_2741, M2C_FIELD(temp_r4_2741, f32 *, 0x20), var_r28_2738);
+            temp_r4_2741 = (MKVector4 *) (*(OmniLight **) ((u8 *) sp48 + var_r30_2734));
+            SetLight(*(MKVector3 *) ((u8 *) temp_r4_2741 + 0x10), *temp_r4_2741, M2C_FIELD(temp_r4_2741, f32 *, 0x20), var_r28_2738);
             var_r28_2738 += 1;
             var_r30_2734 += 4;
             goto loop_5;
         }
     }
 }
-#endif
 
 void EnableLights(bool arg0) {
     s32 temp_r0_2798;
@@ -1338,20 +1325,13 @@ void EnableLights(bool arg0) {
     }
 }
 
-#if 0 // DRAFT: undefined identifier 'sp80'
 void SetLight(const MKVector3 &arg0, const MKVector4 &arg1, float arg2, int arg3) {
     GXLightObj spA0;
-    f32 sp88;
-    f32 sp78;
-    f32 sp68;
-    f32 sp58;
-    M2C_UNK sp4C;
-    f64 sp40;
-    f64 sp38;
+    f32 spMtx[16];
     f32 sp30;
     f32 sp2C;
     f32 sp28;
-    s32 sp24;                                       /* compiler-managed */
+    s32 sp24;
     s32 sp20;
     f32 temp_f10_2853;
     f32 temp_f11_2857;
@@ -1363,30 +1343,28 @@ void SetLight(const MKVector3 &arg0, const MKVector4 &arg1, float arg2, int arg3
     f32 var_f0_2930;
     u8 temp_r0_2944;
 
-    M2C_STRUCT_COPY((s32) &sp4C + 4, MKView_GetWorldToViewMatrix() - 4 + 4, 0x40);
-    temp_f9_2850 = sp68 * -1.0f;
+    M2C_STRUCT_COPY(spMtx, MKView_GetWorldToViewMatrix(), 0x40);
+    temp_f9_2850 = spMtx[6] * -1.0f;
     temp_f6_2851 = arg0.unk4;
-    temp_f10_2853 = sp58 * -1.0f;
+    temp_f10_2853 = spMtx[2] * -1.0f;
     temp_f11_2857 = arg0.unk0;
-    temp_f8_2860 = sp78 * -1.0f;
-    temp_f7_2862 = sp88 * -1.0f;
+    temp_f8_2860 = spMtx[10] * -1.0f;
+    temp_f7_2862 = spMtx[14] * -1.0f;
     temp_f12_2865 = arg0.unk8;
-    sp58 = temp_f10_2853;
-    sp68 = temp_f9_2850;
-    sp78 = temp_f8_2860;
+    spMtx[2] = temp_f10_2853;
+    spMtx[6] = temp_f9_2850;
+    spMtx[10] = temp_f8_2860;
     sp30 = temp_f7_2862 + ((temp_f12_2865 * temp_f8_2860) + ((temp_f11_2857 * temp_f10_2853) + (temp_f6_2851 * temp_f9_2850)));
-    sp28 = sp80 + ((temp_f12_2865 * sp70) + ((temp_f11_2857 * sp50) + (temp_f6_2851 * sp60)));
-    sp2C = sp84 + ((temp_f12_2865 * sp74) + ((temp_f11_2857 * sp54) + (temp_f6_2851 * sp64)));
-    sp40 = (f64) sp30;
-    sp38 = (f64) sp28;
-    sp88 = temp_f7_2862;
-    GXInitLightPos(&spA0, (f32) sp38, (*(f32 *) ((u8 *) &sp38 + 0x4)), (f32) sp40);
+    sp28 = spMtx[12] + ((temp_f12_2865 * spMtx[8]) + ((temp_f11_2857 * spMtx[0]) + (temp_f6_2851 * spMtx[4])));
+    sp2C = spMtx[13] + ((temp_f12_2865 * spMtx[9]) + ((temp_f11_2857 * spMtx[1]) + (temp_f6_2851 * spMtx[5])));
+    spMtx[14] = temp_f7_2862;
+    GXInitLightPos(&spA0, sp28, sp2C, sp30);
     sp24 = lit_457;
     sp24 = (s8) (255.0f * arg1.unk0);
     (*(u8 *) ((u8 *) &sp20 + 0x5)) = (s8) (255.0f * arg1.unk4);
     (*(u8 *) ((u8 *) &sp20 + 0x6)) = (s8) (255.0f * arg1.unk8);
     sp20 = (s32) sp24;
-    GXInitLightColor(&spA0, (GXColor) &sp20);
+    GXInitLightColor(&spA0, *(GXColor *) &sp20);
     GXInitLightDir(&spA0, 0.0f, -1.0f, 0.0f);
     GXInitLightAttnA(&spA0, 1.0f, 0.0f, 0.0f);
     var_f0_2930 = 0.01f;
@@ -1399,7 +1377,6 @@ void SetLight(const MKVector3 &arg0, const MKVector4 &arg1, float arg2, int arg3
     GXLoadLightObjImm(&spA0, (enum _GXLightID) temp_r0_2944);
     GXFlush();
 }
-#endif
 
 void MKMat_MK2_Standard_GC_cpp::__sinit() {
     M2C_FIELD(&oldColor, f64 *, 0) = (f64) M2C_FIELD(&MKVector4::zero, f64 *, 0);
