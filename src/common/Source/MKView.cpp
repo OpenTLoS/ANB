@@ -295,69 +295,74 @@ Frustum *MKView_GetWorldFrustum() {
     return &worldFrustum_333;
 }
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class 'BoundingVolume'
 s32 MKView_VisibilityTest(const BoundingVolume &arg0, const Matrix &arg1) {
     Matrix sp30;
-    f32 sp28;
-    f32 sp24;
-    f32 sp20;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 temp_f5_720;
-    f32 temp_f6_718;
-    f32 temp_f7_716;
-    s32 temp_r5_795;
-    s32 var_ctr_749;
-    s32 var_r30_708;
-    s32 var_r31_707;
-    s32 var_r3_805;
+    f32 corners[8];
+    s32 outAll;
+    s32 outAny;
+    s32 i;
+    s32 flags;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 clipW;
+    f32 clipX;
+    f32 clipY;
+    f32 farLimit;
 
-    var_r31_707 = 0x3F;
-    var_r30_708 = 0;
     sp30.Multiply4x4(&arg1, MKView_GetWorldToScreenMatrix());
-    temp_f7_716 = arg0.unk0;
-    temp_f6_718 = arg0.unk4;
-    temp_f5_720 = arg0.unk8;
-    sp10 = temp_f7_716;
-    sp14 = temp_f6_718;
-    sp18 = temp_f5_720;
-    sp20 = temp_f7_716 + arg0.unk10;
-    sp24 = temp_f6_718 + arg0.unk14;
-    sp28 = temp_f5_720 + arg0.unk18;
-    var_ctr_749 = 8;
-    do {
-        temp_r5_795 = (((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1DU) & 2 & ~1) | ((u32) M2C_ERROR(/* unknown instruction: mfcr $r3 */) >> 0x1FU) | (((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1DU) & 4) | (((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1CU) & 8) | (((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1AU) & 0x10) | (((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x19U) & 0x20);
-        var_r30_708 |= temp_r5_795;
-        var_r31_707 &= temp_r5_795;
-        var_ctr_749 -= 1;
-    } while (var_ctr_749 != 0);
-    if (var_r31_707 != 0) {
+    corners[0] = M2C_FIELD(&arg0, f32 *, 0x0);
+    corners[1] = M2C_FIELD(&arg0, f32 *, 0x4);
+    corners[2] = M2C_FIELD(&arg0, f32 *, 0x8);
+    corners[4] = corners[0] + M2C_FIELD(&arg0, f32 *, 0x10);
+    corners[5] = corners[1] + M2C_FIELD(&arg0, f32 *, 0x14);
+    corners[6] = corners[2] + M2C_FIELD(&arg0, f32 *, 0x18);
+    farLimit = pStack[1].unk1C - pStack[1].unk18;
+
+    outAll = 0x3F;
+    outAny = 0;
+    for (i = 0; i < 8; i++) {
+        x = corners[(i & 1) * 4];
+        y = corners[1 + ((i >> 1) & 1) * 4];
+        z = corners[2 + ((i >> 2) & 1) * 4];
+        clipW = sp30.unk3C + x * sp30.unkC + y * sp30.unk1C + z * sp30.unk2C;
+        clipX = sp30.unk30 + x * sp30.unk0 + y * sp30.unk10 + z * sp30.unk20;
+        clipY = sp30.unk34 + x * sp30.unk4 + y * sp30.unk14 + z * sp30.unk24;
+        flags = 0;
+        if (clipW < 0.0f) {
+            flags |= 1;
+        }
+        if (clipW > farLimit) {
+            flags |= 2;
+        }
+        if (clipX < -clipW) {
+            flags |= 4;
+        }
+        if (clipY < -clipW) {
+            flags |= 8;
+        }
+        if (clipX > clipW) {
+            flags |= 0x10;
+        }
+        if (clipY > clipW) {
+            flags |= 0x20;
+        }
+        outAll &= flags;
+        outAny |= flags;
+    }
+
+    if (outAll != 0) {
         return 0;
     }
-    var_r3_805 = 1;
-    if (var_r30_708 != 0) {
-        var_r3_805 = -1;
+    if (outAny == 0) {
+        return 1;
     }
-    return var_r3_805;
+    return -1;
 }
-#endif
 
-#if 0 // DRAFT: function call 'tan(Matrix *, float)' does not match 'tan(Matrix *, float, float)'
+extern "C" f64 tan(f64);
 void MKView_TransformPoint2Dto3D(float arg0, float arg1, float arg2, MKVector3 *arg3) {
-    f64 sp70;
-    f64 sp68;
     MKVector3 sp58;
-    f64 sp50;
-    f64 sp48;
-    f64 sp40;
-    f64 sp38;
-    f32 sp30;
-    f64 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
     Matrix *temp_r31_855;
     f32 temp_f26_870;
     f32 temp_f27_871;
@@ -365,39 +370,31 @@ void MKView_TransformPoint2Dto3D(float arg0, float arg1, float arg2, MKVector3 *
     f32 temp_f29_863;
     f32 temp_f2_893;
     f32 temp_f2_919;
-    f64 temp_f0_896;
-    f64 temp_f0_922;
+    f32 sp30;
+    f32 sp20;
+    f32 sp10;
 
     temp_r31_855 = pStack;
-    temp_f29_863 = arg2 * (f32) tan(pStack, 0.5f * pStack[1].unk14);
+    temp_f29_863 = arg2 * (f32) tan(0.5f * pStack[1].unk14);
     temp_f28_869 = temp_f29_863 * temp_r31_855[1].unk20;
     temp_f26_870 = arg0 - ((0.5f * temp_r31_855[1].unk2C) + temp_r31_855[1].unk24);
     temp_f27_871 = arg1 - ((0.5f * temp_r31_855[1].unk30) + temp_r31_855[1].unk28);
     sp58 = ((MKVector3 *) &temp_r31_855->unk20)->operator*(arg2);
-    sp28 = M2C_FIELD(temp_r31_855, f64 *, 0x30) + M2C_BITWISE(f64, sp58);
-    M2C_FIELD(arg3, f64 *, 0) = sp28;
+    arg3->unk0 = temp_r31_855->unk30 + sp58.unk0;
+    arg3->unk4 = temp_r31_855->unk34 + sp58.unk4;
     sp30 = temp_r31_855->unk38 + sp58.unk8;
-    sp68 = sp28;
-    M2C_FIELD(arg3, f64 *, 8) = (f64) sp30;
-    sp70 = (f64) sp30;
+    arg3->unk8 = sp30;
     temp_f2_893 = temp_f28_869 * (temp_f26_870 / (0.5f * pStack[1].unk2C));
-    temp_f0_896 = M2C_FIELD(temp_r31_855, f64 *, 0) * (f64) temp_f2_893;
-    sp18 = temp_f0_896;
-    sp48 = temp_f0_896;
     sp20 = temp_r31_855->unk8 * temp_f2_893;
-    sp50 = (f64) sp20;
-    M2C_FIELD(arg3, f64 *, 0) = (f64) (M2C_FIELD(arg3, f64 *, 0) + temp_f0_896);
-    arg3->unk8 += (f32) sp50;
+    arg3->unk0 += temp_r31_855->unk0 * temp_f2_893;
+    arg3->unk4 += temp_r31_855->unk4 * temp_f2_893;
+    arg3->unk8 += sp20;
     temp_f2_919 = temp_f29_863 * (-temp_f27_871 / (0.5f * pStack[1].unk30));
-    temp_f0_922 = M2C_FIELD(temp_r31_855, f64 *, 0x10) * (f64) temp_f2_919;
-    sp8 = temp_f0_922;
-    sp38 = temp_f0_922;
     sp10 = temp_r31_855->unk18 * temp_f2_919;
-    sp40 = (f64) sp10;
-    M2C_FIELD(arg3, f64 *, 0) = (f64) (M2C_FIELD(arg3, f64 *, 0) + temp_f0_922);
-    arg3->unk8 += (f32) sp40;
+    arg3->unk0 += temp_r31_855->unk10 * temp_f2_919;
+    arg3->unk4 += temp_r31_855->unk14 * temp_f2_919;
+    arg3->unk8 += sp10;
 }
-#endif
 
 f32 MKView_TransformPoint3Dto2D(MKVector3 *arg0, const MKVector3 &arg1) {
     f64 sp60;
