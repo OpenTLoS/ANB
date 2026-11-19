@@ -21,7 +21,7 @@ void WaterTrickleEmitter::Update() {
         this->unk88 = 0.0f;
         var_r30 = NULL;
         if (this->unk94 != 0) {
-            var_r30 = &this->unk4C;
+            var_r30 = (KDPathSegment *) ((s8 *) this + 0x4C);
         }
         sp60.unk0 = 0.0f;
         sp60.unk4 = 0.0f;

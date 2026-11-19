@@ -52,7 +52,7 @@ void WaterTrickleEmitter::Update() {
         this->unk88 = 0.0f;
         var_r30 = NULL;
         if (this->unk94 != 0) {
-            var_r30 = &this->unk4C;
+            var_r30 = (KDPathSegment *) ((s8 *) this + 0x4C);
         }
         sp60.unk0 = 0.0f;
         sp60.unk4 = 0.0f;
@@ -109,25 +109,24 @@ void WaterTrickleEmitter::LoadDone() {
 
 extern "C" s32 stricmp(s8 *, const char *);
 s32 WaterTrickleEmitter::LoadLine(MKIniLine *arg0) {
-    if (MKProp::LoadLine(arg0) != 0 ||
-        arg0->LoadFloat("MinEmitRate", &M2C_FIELD(&this->unk4C, f32 *, 0x30), 0) != 0 ||
-        arg0->LoadFloat("MaxEmitRate", &this->unk4C.unk34, 0) != 0 ||
-        arg0->LoadInt("NumPerEmit", (int *) &this->unk84, 0) != 0 ||
-        arg0->LoadFloat("MinEmitVel", &this->unk8C, 0) != 0 ||
-        arg0->LoadFloat("MaxEmitVel", &this->unk90, 0) != 0 ||
-        arg0->LoadFloat("Angle", &this->unkE0, 0) != 0) {
+    if ((u8) MKProp::LoadLine(arg0) != 0 ||
+        (u8) arg0->LoadFloat("MinEmitRate", &M2C_FIELD(this, f32 *, 0x7C), 0) != 0 ||
+        (u8) arg0->LoadFloat("MaxEmitRate", &M2C_FIELD(this, f32 *, 0x80), 0) != 0 ||
+        (u8) arg0->LoadInt("NumPerEmit", &M2C_FIELD(this, int *, 0x84), 0) != 0 ||
+        (u8) arg0->LoadFloat("MinEmitVel", &M2C_FIELD(this, f32 *, 0x8C), 0) != 0 ||
+        (u8) arg0->LoadFloat("MaxEmitVel", &M2C_FIELD(this, f32 *, 0x90), 0) != 0 ||
+        (u8) arg0->LoadFloat("Angle", &M2C_FIELD(this, f32 *, 0xE0), 0) != 0) {
         return 1;
     }
     if (arg0->GetFieldName() != NULL) {
-        arg0->GetFieldName();
         if (stricmp(arg0->GetFieldName(), "Waypoints") == 0) {
             if (arg0->GetNmbrOfSubLines() == 0) {
-                this->unk94 = 0;
+                M2C_FIELD(this, u8 *, 0x94) = 0;
             } else {
-                this->unk94 = 1;
+                M2C_FIELD(this, u8 *, 0x94) = 1;
             }
-            this->unk4C.Init();
-            this->unk4C.LoadLine(arg0);
+            ((KDPathSegment *) ((s8 *) this + 0x4C))->Init();
+            ((KDPathSegment *) ((s8 *) this + 0x4C))->LoadLine(arg0);
         }
     }
     return 0;
@@ -135,16 +134,16 @@ s32 WaterTrickleEmitter::LoadLine(MKIniLine *arg0) {
 
 void WaterTrickleEmitter::Init() {
     MKProp::Init();
-    this->unk94 = 0;
-    M2C_FIELD(&this->unk4C, f32 *, 0x30) = 0.0f;
-    this->unk4C.unk34 = 0.0f;
-    this->unk88 = 0.0f;
-    this->unk84 = 0;
-    this->unk8 = &this->unkA0;
-    this->unkA0.SetIdentity();
-    this->unk8C = 0.0f;
-    this->unk90 = 200.0f;
-    this->unkE0 = 0.0f;
+    M2C_FIELD(this, u8 *, 0x94) = 0;
+    M2C_FIELD(this, f32 *, 0x7C) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x80) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x88) = 0.0f;
+    M2C_FIELD(this, s32 *, 0x84) = 0;
+    this->unk8 = (s8 *) this + 0xA0;
+    ((Matrix *) ((s8 *) this + 0xA0))->SetIdentity();
+    M2C_FIELD(this, f32 *, 0x8C) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x90) = 200.0f;
+    M2C_FIELD(this, f32 *, 0xE0) = 0.0f;
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
