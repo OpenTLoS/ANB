@@ -87,10 +87,9 @@ loop_9:
     }
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'void' to 'long'
 void VideoDecoderForOnMemory(void *arg0) {
     s32 spC;
-    void *sp8;
+    u8 *sp8;
     s32 temp_r3_185;
     s32 temp_r4_209;
     s32 temp_r4_247;
@@ -98,7 +97,7 @@ void VideoDecoderForOnMemory(void *arg0) {
     s32 var_r30_178;
 
     var_r29_176 = 0;
-    sp8 = arg0;
+    sp8 = (u8 *) arg0;
     var_r30_178 = M2C_FIELD(&ActivePlayer, s32 *, 0xBC);
 loop_1:
     if ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA7) != 0) {
@@ -109,12 +108,12 @@ loop_8:
             OSRestoreInterrupts(temp_r3_185);
             if ((u32) ((var_r29_176 + M2C_FIELD(&ActivePlayer, s32 *, 0xC0)) % M2C_FIELD(&ActivePlayer, u32 *, 0x50)) == (u32) (M2C_FIELD(&ActivePlayer, u32 *, 0x50) - 1)) {
                 if (M2C_FIELD(&ActivePlayer, u8 *, 0xA6) & 1) {
-                    var_r30_178 = *sp8;
-                    sp8 = M2C_FIELD(&ActivePlayer, void **, 0xB4);
+                    var_r30_178 = *(s32 *) sp8;
+                    sp8 = M2C_FIELD(&ActivePlayer, u8 **, 0xB4);
                     goto block_7;
                 }
             } else {
-                temp_r4_209 = *sp8;
+                temp_r4_209 = *(s32 *) sp8;
                 sp8 += var_r30_178;
                 var_r30_178 = temp_r4_209;
 block_7:
@@ -127,20 +126,19 @@ block_7:
     VideoDecode((THPReadBuffer *) &sp8);
     if ((u32) ((var_r29_176 + M2C_FIELD(&ActivePlayer, s32 *, 0xC0)) % M2C_FIELD(&ActivePlayer, u32 *, 0x50)) == (u32) (M2C_FIELD(&ActivePlayer, u32 *, 0x50) - 1)) {
         if (M2C_FIELD(&ActivePlayer, u8 *, 0xA6) & 1) {
-            var_r30_178 = *sp8;
-            sp8 = M2C_FIELD(&ActivePlayer, void **, 0xB4);
+            var_r30_178 = *(s32 *) sp8;
+            sp8 = M2C_FIELD(&ActivePlayer, u8 **, 0xB4);
         } else {
             OSSuspendThread(&VideoDecodeThread);
         }
     } else {
-        temp_r4_247 = *sp8;
+        temp_r4_247 = *(s32 *) sp8;
         sp8 += var_r30_178;
         var_r30_178 = temp_r4_247;
     }
     var_r29_176 += 1;
     goto loop_1;
 }
-#endif
 
 void VideoDecoder(void *arg0) {
     THPReadBuffer *temp_r3_271;
@@ -185,22 +183,23 @@ void VideoDecodeThreadStart() {
     }
 }
 
-#if 0 // DRAFT: function call 'OSInitMessageQueue(OSThread *, OSThread *, int)' does not match 'OSInitMessageQueue(OSMessageQueue *, void *, long)'
 s32 CreateVideoDecodeThread(long arg0, unsigned char *arg1) {
+    void VideoDecoderForOnMemory(void *);
+    unsigned char *base = (unsigned char *) &VideoDecodeThread;
+
     if (arg1 != NULL) {
-        if (OSCreateThread(&VideoDecodeThread, (void *(*)(void *)) VideoDecoderForOnMemory, arg1, &VideoDecodeThread + 0x318 + 0x1000, 0x1000U, arg0, 1U) == 0) {
+        if (OSCreateThread(&VideoDecodeThread, (void *(*)(void *)) VideoDecoderForOnMemory, arg1, base + 0x318 + 0x1000, 0x1000, arg0, 1) == 0) {
             return 0;
         }
         goto block_5;
     }
-    if (OSCreateThread(&VideoDecodeThread, (void *(*)(void *)) VideoDecoder, NULL, &VideoDecodeThread + 0x318 + 0x1000, 0x1000U, arg0, 1U) == 0) {
+    if (OSCreateThread(&VideoDecodeThread, (void *(*)(void *)) VideoDecoder, NULL, base + 0x318 + 0x1000, 0x1000, arg0, 1) == 0) {
         return 0;
     }
 block_5:
-    OSInitMessageQueue(&VideoDecodeThread + 0x1318, &VideoDecodeThread + 0x1358, 3);
-    OSInitMessageQueue(&VideoDecodeThread + 0x1338, &VideoDecodeThread + 0x1364, 3);
+    OSInitMessageQueue((OSMessageQueue *) (base + 0x1318), base + 0x1358, 3);
+    OSInitMessageQueue((OSMessageQueue *) (base + 0x1338), base + 0x1364, 3);
     VideoDecodeThreadCreated = 1;
     First = 1;
     return 1;
 }
-#endif
