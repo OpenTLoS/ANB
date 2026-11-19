@@ -906,7 +906,6 @@ void TrainChaseSpyro::Hurt(float arg0) {
     }
 }
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 u8 TrainChaseSpyro::DealDamage(float arg0) {
     if ((((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->GetState() == 3) || (M2C_FIELD(GameData::gameData, f32 *, 0x70) <= 0.0f)) {
         return 0U;
@@ -914,10 +913,9 @@ u8 TrainChaseSpyro::DealDamage(float arg0) {
     if ((u8) M2C_FIELD(&gb, u8 *, 0x3B4) == 0) {
         ((Stat *) &GameData::gameData[0x70])->Add(arg0, 1U);
     }
-    this->unk730 = gb.unk30C;
+    this->unk730 = M2C_FIELD(&gb, f32 *, 0x30C);
     return 1U;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'TrainTrack' to 'double'
 void TrainChaseSpyro::RepositionLightProp() {
@@ -1205,31 +1203,25 @@ void TrainChaseSpyro::RepositionLightProp() {
 }
 #endif
 
-#if 0 // DRAFT: function call 'MKModel_CalculateRefPointWorldPosition(MKModel *, TrainChaseSpyro, MKVector3 *)' does not match 'MKModel_CalculateRefPointWorldPosition(const MKM
 void TrainChaseSpyro::EmitBrakingEffects() {
     MKVector3 sp8;
-    s32 temp_r30_2028;
-    s32 var_r28_2035;
-    s32 var_r29_2021;
-    s32 var_r31_2022;
+    s32 count;
+    s32 i;
+    s32 j;
+    s32 off;
+    s32 idx;
 
-    var_r29_2021 = 0;
-    var_r31_2022 = 0;
-    temp_r30_2028 = (s32) (5.0f * (this->unkD4 / 6555.0005f));
-    do {
-        MKModel_CalculateRefPointWorldPosition(this->unk4, *(this + (var_r31_2022 + 0x278)), &sp8);
-        var_r28_2035 = 0;
-loop_3:
-        if (var_r28_2035 < temp_r30_2028) {
-            EmitSparks(sp8);
-            var_r28_2035 += 1;
-            goto loop_3;
+    count = (s32) (5.0f * (this->unkD4 / 6555.0005f));
+    off = 0;
+    for (i = 0; i < 3; i++) {
+        idx = off + 0x278;
+        MKModel_CalculateRefPointWorldPosition(this->unk4, *(s32 *) ((s8 *) this + idx), &sp8);
+        for (j = 0; j < count; j++) {
+            this->EmitSparks(sp8);
         }
-        var_r29_2021 += 1;
-        var_r31_2022 += 4;
-    } while (var_r29_2021 < 3);
+        off += 4;
+    }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 void TrainChaseSpyro::UpdateCameraInfo() {
@@ -1622,31 +1614,20 @@ void TrainChaseSpyro::UpdateAnimEvents() {
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'float' to 'signed char *'
 void TrainChaseSpyro::UpdateWheelBone(MKDynamicBone *arg0, void *arg1) {
-    Matrix sp30;
-    M2C_UNK sp2C;
-    f64 sp28;
-    f64 sp20;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    s16 temp_r31_2814;
-
+    Matrix sp30; M2C_UNK sp2C; f64 sp28; f64 sp20; f32 sp18; f32 sp14; f32 sp10; s16 temp_r31_2814; void *temp_r4;
     M2C_STRUCT_COPY((s32) &sp2C + 4, (s32) (&Matrix::identity - 4) + 4, 0x40);
-    sp10 = -arg0->unk0;
-    sp14 = -arg0->unk4;
-    sp18 = -arg0->unk8;
-    sp20 = (f64) sp10;
-    sp28 = (f64) sp18;
+    sp10 = -arg0->unk0; sp14 = -arg0->unk4; sp18 = -arg0->unk8;
+    *(f64 *) &sp20 = *(f64 *) &sp10;
+    *(f64 *) &sp28 = *(f64 *) &sp18;
     sp30.Translate(&sp30, *((MKVector3 *) &sp20));
     sp30.RotatePitch(&sp30, arg0->unk10);
     sp30.RotateRoll(&sp30, arg0->unk14);
     sp30.Translate(&sp30, *((MKVector3 *) arg0));
-    temp_r31_2814 = M2C_FIELD(this->unk20, s16 *, 0x70);
-    ((Animation *) (MKModel_GetAnimation(M2C_BITWISE(MKModel *, this->unk24))))->SetCustomMatrix((s32) temp_r31_2814, &sp30, (AnimationMatrixPosition) 4, 0U);
+    temp_r4 = M2C_FIELD(this, void **, 0x20);
+    temp_r31_2814 = M2C_FIELD(temp_r4, s16 *, 0x70);
+    ((Animation *) (MKModel_GetAnimation(M2C_FIELD(this, MKModel **, 0x24))))->SetCustomMatrix((s32) temp_r31_2814, &sp30, (AnimationMatrixPosition) 4, 0U);
 }
-#endif
 
 #if 0 // DRAFT: function call 'GetInput(HeroInterface *, int)' does not match 'HeroInterface::GetInput()'
 void TrainChaseSpyro::UpdateControls() {
@@ -2003,34 +1984,22 @@ u8 TrainChaseSpyro::LeaningLeft() {
     return var_r6_3451;
 }
 
-#if 0 // DRAFT: identifier 'TrainChaseSpyro::GetEffectsVelocity()' redeclared was declared as: 'MKVector3 ()' now declared as: 'void ()'
-void TrainChaseSpyro::GetEffectsVelocity() {
+MKVector3 TrainChaseSpyro::GetEffectsVelocity() {
     MKVector3 result;
-    MKVector3 *sret = &result;
-    f64 sp30;
-    f64 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
-    f64 temp_f0_3512;
-    f64 temp_f0_3524;
-    void *temp_r5_3508;
+    void *temp_r5;
+    f32 dx;
+    f32 dy;
+    f32 dz;
 
-    temp_r5_3508 = ((u8 *) this->unk8) + 0x30;
-    temp_f0_3512 = M2C_FIELD(temp_r5_3508, f64 *, 0) - this->unk1E8;
-    sp8 = temp_f0_3512;
-    sp28 = temp_f0_3512;
-    sp10 = M2C_FIELD(temp_r5_3508, f32 *, 8) - M2C_FIELD(this, f32 *, 0x1F0);
-    sp30 = (f64) sp10;
-    temp_f0_3524 = temp_f0_3512 * 5.481131706e-315;
-    sp18 = temp_f0_3524;
-    M2C_FIELD(sret, f64 *, 0) = temp_f0_3524;
-    sp20 = (f32) sp30 * 40.0f;
-    M2C_FIELD(sret, f64 *, 8) = (f64) sp20;
+    temp_r5 = (u8 *) M2C_FIELD(this, void **, 0x8) + 0x30;
+    dx = M2C_FIELD(temp_r5, f32 *, 0) - M2C_FIELD(this, f32 *, 0x1E8);
+    dy = M2C_FIELD(temp_r5, f32 *, 4) - M2C_FIELD(this, f32 *, 0x1EC);
+    dz = M2C_FIELD(temp_r5, f32 *, 8) - M2C_FIELD(this, f32 *, 0x1F0);
+    M2C_FIELD(&result, f32 *, 0) = dx * 40.0f;
+    M2C_FIELD(&result, f32 *, 4) = dy * 40.0f;
+    M2C_FIELD(&result, f32 *, 8) = dz * 40.0f;
     return result;
 }
-#endif
 
 void *TrainChaseSpyro::GetCamera() {
     return M2C_FIELD(&gb, void **, 0x3B8);
@@ -2381,7 +2350,6 @@ loop_91:
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void TrainChaseSpyro::UpdateCartPosition() {
     f64 sp20;
     f64 sp18;
@@ -2392,24 +2360,18 @@ void TrainChaseSpyro::UpdateCartPosition() {
     temp_r3_4083 = checked_cast<TrainTrack *, MKProp>(MKSceneManager::PropResolver_Resolve((s32) this->unk1F8));
     if (temp_r3_4083 != NULL) {
         sp8 = temp_r3_4083->GetTrackZAxis(0, this->unkE0);
-        sp18 = M2C_BITWISE(f64, sp8);
-        var_f1_4095 = (*(f32 *) ((u8 *) &sp18 + 0x4));
-        sp20 = (f64) sp8.unk8;
-        if (var_f1_4095 < 1.0f) {
-
-        } else {
+        *(f64 *) &sp18 = *(f64 *) &sp8;
+        var_f1_4095 = *(f32 *) ((u8 *) &sp18 + 0x4);
+        *(f64 *) &sp20 = *(f64 *) &sp8.unk8;
+        if (var_f1_4095 >= 1.0f) {
             var_f1_4095 = 1.0f;
-        }
-        if (var_f1_4095 > -1.0f) {
-
-        } else {
+        } else if (var_f1_4095 <= -1.0f) {
             var_f1_4095 = -1.0f;
         }
         this->unkE0 += gUpdateTimeDelta * (this->unkD4 * ((0.5f * ((f32) asin(var_f1_4095) / 1.5707964f)) + 1.0f));
         this->unkE0 -= this->unk744;
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void TrainChaseSpyro::UpdateCartOrientation() {
@@ -2514,7 +2476,6 @@ void TrainChaseSpyro::UpdateCartOrientation() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void TrainChaseSpyro::StateDeathUpdate() {
     f64 sp38;
     f64 sp30;
@@ -2545,18 +2506,17 @@ void TrainChaseSpyro::StateDeathUpdate() {
         sp38 = temp_f0_4319;
         sp2C = this;
         sp20 = temp_f0_4319;
-        Message(&sp28, temp_r5_4317, temp_f1_4318);
+        Message((MKMessage *) &sp28);
         sp14 = 0;
         sp10 = 0xB4;
-        Message(&sp10);
+        Message((MKMessage *) &sp10);
         spC = 0;
         sp8 = 0xB5;
-        Message(&sp8);
-        this->unk164 = PhrasePlayer_PlayEvent"WhenSpyroRespawns";
+        Message((MKMessage *) &sp8);
+        this->unk164 = PhrasePlayer_PlayEvent("WhenSpyroRespawns");
         this->unk738 = 0;
     }
 }
-#endif
 
 void TrainChaseSpyro::StateDeathEnter() {
     this->unkE4 &= ~0x80;
@@ -2834,7 +2794,6 @@ void TrainChaseSpyro::UpdateSpyro() {
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void *TrainChaseSpyro::Update() {
     f64 sp18;
     f64 sp10;
@@ -2849,9 +2808,9 @@ void *TrainChaseSpyro::Update() {
 
     GameProp::Update();
     sp8 = 1;
-    ((KDSoundFader *) &this->unkE8)->Update(GS_CartSparksLP, 1U, ((u8) this->unkE4 >> 7U) & 1, (MKProp *) this, NULL, 0U, -1, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
+    ((KDSoundFader *) &this->unkE8)->Update(GS_CartSparksLP, 1U, ((u8) this->unkE4 >> 7U) & 1, (MKProp *) this, NULL, 0U, -1, sp8);
     sp8 = 1;
-    ((KDSoundFader *) &this->unk138)->Update(GS_SpyroCartExtra4, 1U, ((u8) this->unkE4 >> 5U) & 1, (MKProp *) this, NULL, 0U, -1, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
+    ((KDSoundFader *) &this->unk138)->Update(GS_SpyroCartExtra4, 1U, ((u8) this->unkE4 >> 5U) & 1, (MKProp *) this, NULL, 0U, -1, sp8);
     temp_f2_4969 = this->unkD4;
     if (temp_f2_4969 <= 1800.0f) {
         KDSound_SetPitch(this->unk110, 0.9f);
@@ -2863,17 +2822,17 @@ void *TrainChaseSpyro::Update() {
     if ((((u8) this->unkE4 >> 6U) & 1) && (this->unkD4 > 0.0f)) {
         var_r6_4989 = 1;
     }
-    ((KDSoundFader *) &this->unk110)->Update(GS_Train1LP, 1U, var_r6_4989, (MKProp *) this, NULL, 0U, -1, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
+    ((KDSoundFader *) &this->unk110)->Update(GS_Train1LP, 1U, var_r6_4989, (MKProp *) this, NULL, 0U, -1, sp8);
     ((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->Update(this, 0);
     UpdateAnimEvents();
     var_r3_5014 = 0;
     var_ctr_5019 = 3;
     do {
         temp_r0_5021 = var_r3_5014 + 0x180;
-        *(this + temp_r0_5021) = (gUpdateTimeDelta * (40.0f * (this->unkD4 / 6555.0005f))) + *(this + temp_r0_5021);
-        temp_f0_5026 = *(this + temp_r0_5021);
+        M2C_FIELD(this, f32 *, temp_r0_5021) = (gUpdateTimeDelta * (40.0f * (this->unkD4 / 6555.0005f))) + M2C_FIELD(this, f32 *, temp_r0_5021);
+        temp_f0_5026 = M2C_FIELD(this, f32 *, temp_r0_5021);
         if (temp_f0_5026 >= 6.2831855f) {
-            *(this + temp_r0_5021) = temp_f0_5026 - 6.2831855f;
+            M2C_FIELD(this, f32 *, temp_r0_5021) = temp_f0_5026 - 6.2831855f;
         }
         var_r3_5014 += 0x18;
         var_ctr_5019 -= 1;
@@ -2884,7 +2843,6 @@ void *TrainChaseSpyro::Update() {
     this->unk1B8.unk28 = (*(f32 *) ((u8 *) &sp10 + 0x4));
     UpdateSpyro();
 }
-#endif
 
 void TrainChaseSpyro::Reset() {
     s32 spC;
@@ -2925,56 +2883,54 @@ void TrainChaseSpyro::Reset() {
     }
 }
 
-#if 0 // DRAFT: undefined identifier 'unk2C4'
 f32 TrainChaseSpyro::Resolve() {
     KDPropEx::Resolve();
-    this->unk29C->Init(gb.unk2C4, (MKProp *) this, &this->unk2A8);
+    this->unk29C->Init((SpyroFXData *) M2C_FIELD(&gb, void **, 0x2C4), (MKProp *) this, &this->unk2A8);
 }
-#endif
 
-#if 0 // DRAFT: illegal type
+extern "C" char __vt__12SpyroEffects[];
 s32 TrainChaseSpyro::LoadDone() {
     MKVector3 sp28;
     MKVector3 sp18;
     MKVector3 sp8;
-    f32 var_f1_5201;
     s32 var_r25_5207;
     s32 var_r29_5208;
     u16 temp_r25_5291;
     u16 temp_r26_5314;
     u16 temp_r26_5337;
     u16 temp_ret_5201;
+    void *temp_r3;
     void *temp_r26_5217;
-    void *temp_r27_5206;
+    s8 *temp_r27_5206;
     void *temp_ret_5216;
     void *temp_ret_5225;
+    void (TrainChaseSpyro::*wheelCb)(MKDynamicBone *, void *);
 
     GameProp::LoadDone();
     this->unk2A8.Init();
     this->unk724 = MKAnimScript::Create("A001_Spyro_CART", 0);
     this->unk720 = this->unk724->unk8;
     temp_ret_5201 = Tools_GetMatchingNodeIndex(this->unk720, "Head");
-    var_f1_5201 = M2C_BITWISE(f32, temp_ret_5201);
     this->unk728 = (s32) temp_ret_5201;
-    temp_r27_5206 = &lit_747 + 0xD8;
+    temp_r27_5206 = (s8 *) &lit_747 + 0xD8;
     var_r25_5207 = 0;
     var_r29_5208 = 0;
     do {
-        temp_ret_5216 = this->unk724->GetAnim(Str_Printf("cart_%s", *(temp_r27_5206 + var_r29_5208), var_f1_5201));
-        temp_r26_5217 = this + var_r29_5208;
+        temp_ret_5216 = this->unk724->GetAnim((const char *) Str_Printf("cart_%s", *(const char **) (temp_r27_5206 + var_r29_5208)));
+        temp_r26_5217 = (s8 *) this + var_r29_5208;
         M2C_FIELD(temp_r26_5217, void **, 0x208) = temp_ret_5216;
-        temp_ret_5225 = this->unk80->GetAnim(Str_Printf("cart_%s", *(temp_r27_5206 + var_r29_5208), M2C_BITWISE(f32, temp_ret_5216)));
-        var_f1_5201 = M2C_BITWISE(f32, temp_ret_5225);
+        temp_ret_5225 = this->unk80->GetAnim((const char *) Str_Printf("cart_%s", *(const char **) (temp_r27_5206 + var_r29_5208)));
         var_r25_5207 += 1;
         M2C_FIELD(temp_r26_5217, void **, 0x234) = temp_ret_5225;
         var_r29_5208 += 4;
     } while (var_r25_5207 < 0xB);
     operator new(0x18U, NULL, 0);
-    if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-        *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
-        *M2C_ERROR(/* Read from unset register $r3 */) = &lit_747 + 0x130;
+    temp_r3 = (void *) M2C_ERROR(/* Read from unset register $r3 */);
+    if (temp_r3 != NULL) {
+        M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__12SpyroEffects;
+        M2C_FIELD(temp_r3, void **, 0) = (void *) ((s8 *) &lit_747 + 0x130);
     }
-    this->unk29C = M2C_ERROR(/* Read from unset register $r3 */);
+    this->unk29C = (SpyroEffects *) temp_r3;
     this->unk734.Init(0xF);
     ((Animation *) (MKModel_GetAnimation(this->unk4)))->EnableCustomMatrices(1U);
     this->unk274 = (s32) Tools_GetMatchingRefPointIndex(this->unk4, "spyro");
@@ -2985,24 +2941,27 @@ s32 TrainChaseSpyro::LoadDone() {
     temp_r25_5291 = Tools_GetMatchingNodeIndex(this->unk4, "rearwheel_L");
     sp28 = ((Animation *) (MKModel_GetAnimation(this->unk4)))->GetNodeOrigin((s32) temp_r25_5291);
     *(MKVector3 *) &this->unk170 = sp28;
-    MKDynamicBone_SetUpdater(MKDynamicBone_AddDynamicBone(this->unk4, (s32) temp_r25_5291), (void (*)(MKDynamicBone *, void *)) &TrainChaseSpyro::UpdateWheelBone, &this->unk170);
+    wheelCb = &TrainChaseSpyro::UpdateWheelBone;
+    MKDynamicBone_SetUpdater((MKDynamicBone *) MKDynamicBone_AddDynamicBone(this->unk4, (s32) temp_r25_5291), *(void (**)(MKDynamicBone *, void *)) &wheelCb, (void *) &this->unk170);
     temp_r26_5314 = Tools_GetMatchingNodeIndex(this->unk4, "rearwheel_R");
     sp18 = ((Animation *) (MKModel_GetAnimation(this->unk4)))->GetNodeOrigin((s32) temp_r26_5314);
     *(MKVector3 *) &this->unk188 = sp18;
-    MKDynamicBone_SetUpdater(MKDynamicBone_AddDynamicBone(this->unk4, (s32) temp_r26_5314), (void (*)(MKDynamicBone *, void *)) &TrainChaseSpyro::UpdateWheelBone, &this->unk188);
+    wheelCb = &TrainChaseSpyro::UpdateWheelBone;
+    MKDynamicBone_SetUpdater((MKDynamicBone *) MKDynamicBone_AddDynamicBone(this->unk4, (s32) temp_r26_5314), *(void (**)(MKDynamicBone *, void *)) &wheelCb, (void *) &this->unk188);
     temp_r26_5337 = Tools_GetMatchingNodeIndex(this->unk4, "frontwheel");
     sp8 = ((Animation *) (MKModel_GetAnimation(this->unk4)))->GetNodeOrigin((s32) temp_r26_5337);
     *(MKVector3 *) &this->unk1A0 = sp8;
-    MKDynamicBone_SetUpdater(MKDynamicBone_AddDynamicBone(this->unk4, (s32) temp_r26_5337), (void (*)(MKDynamicBone *, void *)) &TrainChaseSpyro::UpdateWheelBone, &this->unk1A0);
-    this->unk80->InitEvents(&lit_747 + 0x104);
-    this->unk288 = checked_cast<LightProp *, MKProp>(((MKSceneManager *) gMK)->CreateProp("TrainTrackLight"));
+    wheelCb = &TrainChaseSpyro::UpdateWheelBone;
+    MKDynamicBone_SetUpdater((MKDynamicBone *) MKDynamicBone_AddDynamicBone(this->unk4, (s32) temp_r26_5337), *(void (**)(MKDynamicBone *, void *)) &wheelCb, (void *) &this->unk1A0);
+    this->unk80->InitEvents((const char **) ((s8 *) &lit_747 + 0x104));
+    this->unk288 = (LightProp *) ((MKSceneManager *) gMK)->CreateProp("TrainTrackLight");
     this->unk1B8.Init(this->unk4, (MKProp *) this, 2000.0f, NULL, 1500.0f);
     this->unk1B8.Show(1U);
-    ((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->Init(&lit_747 + 0x48, NULL);
+    ((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->Init((KDStateMachine<TrainChaseSpyro>::State *) ((s8 *) &lit_747 + 0x48), NULL);
     ((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->SetState(this, 0, 0U);
     Disable();
+    return 0;
 }
-#endif
 
 s32 TrainChaseSpyro::LoadLine(MKIniLine *arg0) {
     s32 var_r31_5405;
@@ -3014,7 +2973,6 @@ s32 TrainChaseSpyro::LoadLine(MKIniLine *arg0) {
     return var_r31_5405;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void TrainChaseSpyro::Deinit() {
     s32 spC;
     s32 sp8;
@@ -3022,7 +2980,7 @@ void TrainChaseSpyro::Deinit() {
 
     spC = 0;
     sp8 = 0xB4;
-    Message(&sp8);
+    Message((MKMessage *) &sp8);
     this->unkE4 &= ~0x80;
     this->unkE4 &= ~0x40;
     this->unkE4 &= ~0x20;
@@ -3045,21 +3003,23 @@ void TrainChaseSpyro::Deinit() {
     this->unk724->Destroy();
     GameProp::Deinit();
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
+extern "C" char __vt__13HeroInterface[];
+extern "C" char __vt__28TrainChaseSpyroHeroInterface[];
 void TrainChaseSpyro::Init() {
+    void *temp_r3;
     s32 temp_r0_5569;
     s32 var_ctr_5567;
     s32 var_r3_5547;
 
     GameProp::Init();
     operator new(8U, NULL, 0);
-    if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-        *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
-        *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
+    temp_r3 = (void *) M2C_ERROR(/* Read from unset register $r3 */);
+    if (temp_r3 != NULL) {
+        M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__13HeroInterface;
+        M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__28TrainChaseSpyroHeroInterface;
     }
-    this->unk294 = M2C_ERROR(/* Read from unset register $r3 */);
+    this->unk294 = (HeroInterface *) temp_r3;
     var_r3_5547 = 0;
     M2C_FIELD(this->unk294, TrainChaseSpyro **, 4) = this;
     this->unk298 = NULL;
@@ -3078,14 +3038,15 @@ void TrainChaseSpyro::Init() {
     do {
         temp_r0_5569 = var_r3_5547 + 0x180;
         var_r3_5547 += 0x18;
-        *(this + temp_r0_5569) = 0.0f;
+        M2C_FIELD(this, f32 *, temp_r0_5569) = 0.0f;
         var_ctr_5567 -= 1;
     } while (var_ctr_5567 != 0);
     this->unk184 = -0.43633232f;
     this->unk19C = 0.43633232f;
     this->unk1B4 = 0.0f;
     operator new(0x7FCU, NULL, 0);
-    this->unk290 = M2C_ERROR(/* Read from unset register $r3 */);
+    temp_r3 = (void *) M2C_ERROR(/* Read from unset register $r3 */);
+    this->unk290 = (Tools_SendMessageHelper *) temp_r3;
     this->unk290->ClearData();
     this->unk1F8 = NULL;
     this->unk1FC = NULL;
@@ -3106,7 +3067,6 @@ void TrainChaseSpyro::Init() {
     this->unk744 = 0.0f;
     this->unk748 = 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__ptmf_null' Too many errors printed, aborting program
 void TrainChaseSpyro_cpp::__sinit() {
