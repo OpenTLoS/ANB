@@ -18,7 +18,8 @@ s32 UIObject::Load(const char *arg0, const char *arg1) {
             var_r31_264 = var_r31_264->unkC->GetNextLine(var_r31_264);
         }
         sp8.Deinit();
-        return 1;
+    } else {
+        return 0;
     }
-    return 0;
+    return 1;
 }

@@ -17,7 +17,7 @@ UIContainer *UIObject::Find(const char *arg0) {
     if (temp_r3_83 != NULL) {
         var_r31_55 = temp_r3_83->FindChild(arg0);
     }
-    if ((var_r31_55 == NULL) && (IsContainer() != 0)) {
+    if ((var_r31_55 == NULL) && ((u8) IsContainer() != 0)) {
         var_r31_55 = ((UIContainer *) this)->FindChild(arg0);
     }
     if ((var_r31_55 == NULL) && (GetRoot() != NULL)) {

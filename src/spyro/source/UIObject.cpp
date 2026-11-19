@@ -61,7 +61,7 @@ UIContainer *UIObject::Find(const char *arg0) {
     if (temp_r3_83 != NULL) {
         var_r31_55 = temp_r3_83->FindChild(arg0);
     }
-    if ((var_r31_55 == NULL) && (IsContainer() != 0)) {
+    if ((var_r31_55 == NULL) && ((u8) IsContainer() != 0)) {
         var_r31_55 = ((UIContainer *) this)->FindChild(arg0);
     }
     if ((var_r31_55 == NULL) && (GetRoot() != NULL)) {
@@ -135,9 +135,10 @@ s32 UIObject::Load(const char *arg0, const char *arg1) {
             var_r31_264 = var_r31_264->unkC->GetNextLine(var_r31_264);
         }
         sp8.Deinit();
-        return 1;
+    } else {
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
 #if 0 // DRAFT: function call 'UIStringTable_Remove(signed char *)' does not match 'UIStringTable_Remove(const char *)'
