@@ -1,5 +1,5 @@
 void IceBoss::DestroyShield() {
-    u32 temp_r5_715;
+    u16 temp_r5_715;
 
     this->unkEC8 = 1;
     this->unkECA = 1;

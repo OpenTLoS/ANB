@@ -1,7 +1,7 @@
 void IceBossDescriptor::Init() {
-    s32 var_r28_4929;
-    s32 var_r31_4930;
     void *temp_r29_4932;
+    s32 var_r31_4930;
+    s32 var_r28_4929;
 
     EnemyDescriptor::Init();
     this->unk1D4 = 0;
