@@ -538,23 +538,26 @@ void MineCart::Init() {
     MKVector3 sp18;
     s32 var_ctr_890;
     s32 var_r3_885;
+    f64 zeroY;
+    f64 zeroX;
     s32 temp_r0_892;
     MineCartDescriptor *temp_r31_911;
     MineCartDescriptor *temp_r3_913;
 
     GameProp::Init();
     var_r3_885 = 0;
-    this->unkC8 = M2C_FIELD(&MKVector3::zero, f64 *, 0);
-    M2C_FIELD(this, f64 *, 0xD0) = M2C_FIELD(&MKVector3::zero, f64 *, 8);
-    this->unkD8 = M2C_FIELD(&MKVector3::zero, f64 *, 0);
-    M2C_FIELD(this, f64 *, 0xE0) = M2C_FIELD(&MKVector3::zero, f64 *, 8);
-    var_ctr_890 = 3;
-    do {
+    zeroX = M2C_FIELD(&MKVector3::zero, f64 *, 0);
+    zeroY = M2C_FIELD(&MKVector3::zero, f64 *, 8);
+    this->unkC8 = zeroX;
+    M2C_FIELD(this, f64 *, 0xD0) = zeroY;
+    this->unkD8 = zeroX;
+    M2C_FIELD(this, f64 *, 0xE0) = zeroY;
+    var_r3_885 = 0;
+    for (var_ctr_890 = 0; var_ctr_890 < 3; var_ctr_890++) {
         temp_r0_892 = var_r3_885 + 0x130;
         var_r3_885 += 0x18;
         M2C_FIELD(this, f32 *, temp_r0_892) = 0.0f;
-        var_ctr_890 -= 1;
-    } while (var_ctr_890 != 0);
+    }
     sp8.unk0 = 0.0f;
     sp8.unk4 = 0.0f;
     sp8.unk8 = 0.0f;
@@ -572,7 +575,7 @@ s32 MineCartDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_934;
 
     var_r31_934 = 0;
-    if ((GamePropDescriptor::LoadLine(arg0) != 0) || (KDSound_LoadLine(arg0, "travelSound", (int *) &M2C_FIELD(this, s32 *, 0xE4)) != 0) || (arg0->LoadFloat("soundfadeIn", &this->unkE8, 0) != 0) || (arg0->LoadFloat("soundfadeOut", &this->unkEC, 0) != 0)) {
+    if (((u8) GamePropDescriptor::LoadLine(arg0) != 0) || ((u8) KDSound_LoadLine(arg0, "travelSound", (int *) &M2C_FIELD(this, s32 *, 0xE4)) != 0) || ((u8) arg0->LoadFloat("soundfadeIn", &M2C_FIELD(this, f32 *, 0xE8), 0) != 0) || ((u8) arg0->LoadFloat("soundfadeOut", &M2C_FIELD(this, f32 *, 0xEC), 0) != 0)) {
         var_r31_934 = 1;
     }
     return var_r31_934;
@@ -581,6 +584,6 @@ s32 MineCartDescriptor::LoadLine(MKIniLine *arg0) {
 void MineCartDescriptor::Init() {
     GamePropDescriptor::Init();
     M2C_FIELD(this, s32 *, 0xE4) = 0;
-    this->unkE8 = 0.25f;
-    this->unkEC = 0.25f;
+    M2C_FIELD(this, f32 *, 0xE8) = 0.25f;
+    M2C_FIELD(this, f32 *, 0xEC) = 0.25f;
 }
