@@ -1,5 +1,5 @@
 void MKCollisionManager::AddModel(MKModel *arg0, int arg1, MKCollisionMode arg2, MKCollisionInfo *arg3, unsigned int arg4) {
-    Matrix sp10;
+    Matrix sp10 __attribute__((aligned(16)));
     MKCollisionManager *sp8;
     MKCollisionModelItem *temp_r30_2914;
     MKHeap *temp_r29_2896;

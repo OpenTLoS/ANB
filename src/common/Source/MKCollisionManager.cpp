@@ -1780,7 +1780,7 @@ void MKCollisionManager::AddSphere(MKVector3 *arg0, float arg1, float arg2, cons
 }
 
 void MKCollisionManager::AddModel(MKModel *arg0, int arg1, MKCollisionMode arg2, MKCollisionInfo *arg3, unsigned int arg4) {
-    Matrix sp10;
+    Matrix sp10 __attribute__((aligned(16)));
     MKCollisionManager *sp8;
     MKCollisionModelItem *temp_r30_2914;
     MKHeap *temp_r29_2896;
@@ -1837,8 +1837,8 @@ u8 MKCollisionManager::Enable(bool arg0) {
 }
 
 void MKCollisionManager::Deinit() {
-    s32 var_r28_3012;
     s32 var_r31_3013;
+    s32 var_r28_3012;
     void *var_r29_3017;
     void *temp_r30_3020;
     void **temp_r3_3022;
@@ -2044,7 +2044,7 @@ s32 MKCollisionManager::UpdateSphereResults(MKCollisionModel *arg0, int arg1, MK
     return arg1;
 }
 
-u8 UpdateBestResult(MKCollisionModel *arg0, bool arg1, const MKCollisionResult &arg2, MKCollisionResult *arg3, MKCollisionModel *&arg4, int arg5, MKCollisionMode arg6, int arg7) {
+bool UpdateBestResult(MKCollisionModel *arg0, bool arg1, const MKCollisionResult &arg2, MKCollisionResult *arg3, MKCollisionModel *&arg4, int arg5, MKCollisionMode arg6, int arg7) {
     f32 temp_f2_3358;
     void StoreItemInfo(MKCollisionResult *, int, MKCollisionMode, int);
 
@@ -2082,11 +2082,11 @@ void StoreItemInfo(MKCollisionResult *arg0, int arg1, MKCollisionMode arg2, int 
 }
 
 MKVector3 GetInterpolatedColorFromPoly(const MKVector3 &arg1, const MKVector3 *arg2) {
-    MKVector4 sp8;
+    MKVector4 sp8[3];
     MKVector3 InterpolateVertexColor(const MKVector3 &, const MKVector3 *, const MKVector4 *);
 
-    MKCollision_GetVertexColorFromPoly(arg2, &sp8);
-    return InterpolateVertexColor(arg1, arg2, &sp8);
+    MKCollision_GetVertexColorFromPoly(arg2, sp8);
+    return InterpolateVertexColor(arg1, arg2, sp8);
 }
 
 #if 0 // DRAFT: pointer/array required

@@ -1,6 +1,6 @@
 void MKCollisionManager::Deinit() {
-    s32 var_r28_3012;
     s32 var_r31_3013;
+    s32 var_r28_3012;
     void *var_r29_3017;
     void *temp_r30_3020;
     void **temp_r3_3022;
