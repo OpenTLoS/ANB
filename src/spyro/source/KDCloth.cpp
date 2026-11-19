@@ -39,7 +39,7 @@ s32 KDClothProperty::LoadLine(MKIniLine *arg0) {
     u8 var_r31_103;
 
     var_r31_103 = 0;
-    if ((this->unk14.LoadLine(arg0) != 0) || (arg0->LoadString("model", (const char **) &this->unk10, 0) != 0)) {
+    if (((u8) this->unk14.LoadLine(arg0) != 0) || ((u8) arg0->LoadString("model", (const char **) &this->unk10, 0) != 0)) {
         var_r31_103 = 1;
     }
     return var_r31_103;
@@ -134,7 +134,7 @@ u8 KDClothDescriptor::LoadLine(MKIniLine *arg0) {
     u8 var_r31_305;
 
     var_r31_305 = 0;
-    if ((arg0->LoadInt("lit", (int *) &this->unk10, 0) != 0) || (arg0->LoadFloat("gravity", &this->unk0, 0) != 0) || (arg0->LoadFloat("friction", &this->unk4, 0) != 0) || (arg0->LoadFloat("windMultiplier", &this->unk8, 0) != 0) || (arg0->LoadInt("iterations", (int *) &this->unkC, 0) != 0) || (arg0->LoadString("clothSubObject", (const char **) &this->unk14, 0) != 0)) {
+    if (((u8) arg0->LoadInt("lit", (int *) &this->unk10, 0) != 0) || ((u8) arg0->LoadFloat("gravity", &this->unk0, 0) != 0) || ((u8) arg0->LoadFloat("friction", &this->unk4, 0) != 0) || ((u8) arg0->LoadFloat("windMultiplier", &this->unk8, 0) != 0) || ((u8) arg0->LoadInt("iterations", (int *) &this->unkC, 0) != 0) || ((u8) arg0->LoadString("clothSubObject", (const char **) &this->unk14, 0) != 0)) {
         var_r31_305 = 1;
     }
     return var_r31_305;
