@@ -406,11 +406,12 @@ void Sparx::StateAction_SpyroHintEnter() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void Sparx::StateAction_SpyroFallUpdate() {
-    UpdateLerpToLocalOffset(M2C_FIELD(checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x94));
+    SparxDescriptor *desc;
+
+    desc = checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    UpdateLerpToLocalOffset(desc->unk94);
 }
-#endif
 
 void Sparx::StateAction_SpyroFallExit() {
 
@@ -422,11 +423,12 @@ void Sparx::StateAction_SpyroFallEnter() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void Sparx::StateAction_SpyroJumpUpdate() {
-    UpdateLerpToLocalOffset(0.9f * M2C_FIELD(checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x94));
+    SparxDescriptor *desc;
+
+    desc = checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    UpdateLerpToLocalOffset(0.9f * desc->unk94);
 }
-#endif
 
 void Sparx::StateAction_SpyroJumpExit() {
 
@@ -508,13 +510,14 @@ void Sparx::StateAction_SpyroAirCombatExit() {
 
 }
 
-#if 0 // DRAFT: ')' expected
 void Sparx::StateAction_SpyroAirCombatEnter() {
+    SparxDescriptor *desc;
+
     this->unk288 = 0.0f;
     this->unk28C = 0.0f;
-    this->unk28C = 2.0f * M2C_FIELD(checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x80);
+    desc = checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    this->unk28C = 2.0f * desc->unk80;
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 void Sparx::StateAction_SpyroGroundCombatUpdate() {
@@ -531,13 +534,14 @@ void Sparx::StateAction_SpyroGroundCombatExit() {
 
 }
 
-#if 0 // DRAFT: ')' expected
 void Sparx::StateAction_SpyroGroundCombatEnter() {
+    SparxDescriptor *desc;
+
     this->unk288 = 0.0f;
     this->unk28C = 0.0f;
-    this->unk28C = 2.0f * M2C_FIELD(checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x80);
+    desc = checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    this->unk28C = 2.0f * desc->unk80;
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 void Sparx::CalculateAttackPosition(bool arg0) {
@@ -607,11 +611,12 @@ void Sparx::CalculateAttackPosition(bool arg0) {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void Sparx::StateAction_SpyroChargeUpdate() {
-    UpdateLerpToLocalOffset(0.5f * M2C_FIELD(checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x94));
+    SparxDescriptor *desc;
+
+    desc = checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    UpdateLerpToLocalOffset(0.5f * desc->unk94);
 }
-#endif
 
 void Sparx::StateAction_SpyroChargeExit() {
 
@@ -623,11 +628,12 @@ void Sparx::StateAction_SpyroChargeEnter() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void Sparx::StateAction_SpyroWalkRunUpdate() {
-    UpdateLerpToLocalOffset(M2C_FIELD(checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x94));
+    SparxDescriptor *desc;
+
+    desc = checked_cast<SparxDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    UpdateLerpToLocalOffset(desc->unk94);
 }
-#endif
 
 void Sparx::StateAction_SpyroWalkRunExit() {
 
