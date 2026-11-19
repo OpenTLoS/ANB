@@ -392,17 +392,16 @@ void GameGlobals::Fade::FadeIn(const MKVector4 *arg1) {
     }
 }
 
-#if 0 // DRAFT: pointer/array required
 void GameGlobals::Fade::Draw() {
     if (((s32) M2C_FIELD(this, s32 *, 0x20) > 0) || (M2C_FIELD(this, f32 *, 0x1C) > 0.0f)) {
-        MKMaterial_SetMaterial((MKMaterial *) gb[0xCA]);
+        MKMaterial_SetMaterial((MKMaterial *) M2C_FIELD(&gb, void **, 0x328));
         MKSetBaseColorV(MKVector4::one);
         MKPrimitive(0xC, 3);
         MKBegin(4);
         if (M2C_FIELD(this, f32 *, 0x1C) > 0.0f) {
-            MKSetColorV(*(MKVector4 *) (this + 0x10));
+            MKSetColorV(*(MKVector4 *) ((s8 *) this + 0x10));
         } else {
-            MKSetColorV(*((MKVector4 *) this));
+            MKSetColorV(*(MKVector4 *) this);
         }
         MKSetPositionF(-108.0f, 0.0f, 0.0f);
         MKSetPositionF(748.0f, 0.0f, 0.0f);
@@ -412,7 +411,6 @@ void GameGlobals::Fade::Draw() {
         MKEndPrimitive();
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'long (const char *)' to 'long'
 void GameGlobals::Fade::Update() {
@@ -528,7 +526,6 @@ void GameGlobals::Capture::Init(char *arg1, int arg2) {
     M2C_FIELD(this, MKResource **, 0) = MKMaterial_Create(arg1);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'const float *' to 'float'
 void GameGlobals::EmitFairyDandruf(const MKVector3 &arg0, const MKVector3 &arg1, const float &arg2, const MKVector4 &arg3) {
     void *temp_r3_575;
     void *temp_r3_579;
@@ -545,14 +542,12 @@ void GameGlobals::EmitFairyDandruf(const MKVector3 &arg0, const MKVector3 &arg1,
         M2C_FIELD(temp_r3_579, f64 *, 0x18) = (f64) M2C_FIELD(&arg3, f64 *, 8);
         M2C_FIELD(temp_r4_582, f64 *, 0) = (f64) M2C_FIELD(&arg1, f64 *, 0);
         M2C_FIELD(temp_r4_582, f64 *, 8) = (f64) M2C_FIELD(&arg1, f64 *, 8);
-        M2C_FIELD(temp_r4_582, f32 *, 0x18) = (f32) &arg2;
+        M2C_FIELD(temp_r4_582, f32 *, 0x18) = arg2;
         M2C_FIELD(temp_r4_582, f32 *, 0x10) = 0.0f;
         M2C_FIELD(temp_r4_582, f32 *, 0x14) = (f32) M2C_FIELD(this->unk78, f32 *, 0xF4);
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'const float *' to 'float'
 void GameGlobals::EmitSnowCrud(const MKVector3 &arg0, const MKVector3 &arg1, const float &arg2) {
     void *temp_r31_629;
     void *temp_r3_622;
@@ -568,14 +563,12 @@ void GameGlobals::EmitSnowCrud(const MKVector3 &arg0, const MKVector3 &arg1, con
         M2C_FIELD(temp_r3_626, f32 *, 0x28) = 0.0f;
         M2C_FIELD(temp_r31_629, f64 *, 0) = (f64) M2C_FIELD(&arg1, f64 *, 0);
         M2C_FIELD(temp_r31_629, f64 *, 8) = (f64) M2C_FIELD(&arg1, f64 *, 8);
-        M2C_FIELD(temp_r31_629, f32 *, 0x18) = (f32) &arg2;
+        M2C_FIELD(temp_r31_629, f32 *, 0x18) = arg2;
         M2C_FIELD(temp_r31_629, f32 *, 0x10) = MKRand_Float((int *) &gViewSeed, -3.1415927f, 3.1415927f);
         M2C_FIELD(temp_r31_629, f32 *, 0x14) = (f32) M2C_FIELD(this->unk78, f32 *, 0xF4);
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'const float *' to 'float'
 void GameGlobals::EmitDust(const MKVector3 &arg0, const MKVector3 &arg1, const float &arg2, float arg3) {
     void *temp_r31_680;
     void *temp_r3_670;
@@ -591,14 +584,12 @@ void GameGlobals::EmitDust(const MKVector3 &arg0, const MKVector3 &arg1, const f
         M2C_FIELD(temp_r3_677, f32 *, 0x28) = 0.0f;
         M2C_FIELD(temp_r31_680, f64 *, 0) = (f64) M2C_FIELD(&arg1, f64 *, 0);
         M2C_FIELD(temp_r31_680, f64 *, 8) = (f64) M2C_FIELD(&arg1, f64 *, 8);
-        M2C_FIELD(temp_r31_680, f32 *, 0x18) = (f32) &arg2;
+        M2C_FIELD(temp_r31_680, f32 *, 0x18) = arg2;
         M2C_FIELD(temp_r31_680, f32 *, 0x10) = (f32) (arg3 * MKRand_Float((int *) &gViewSeed, -3.1415927f, 3.1415927f));
         M2C_FIELD(temp_r31_680, f32 *, 0x14) = (f32) M2C_FIELD(this->unk7C, f32 *, 0xF4);
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'const float *' to 'float'
 void GameGlobals::EmitSmallRocks(const MKVector3 &arg0, const MKVector3 &arg1, const float &arg2) {
     void *temp_r31_731;
     void *temp_r3_724;
@@ -614,14 +605,12 @@ void GameGlobals::EmitSmallRocks(const MKVector3 &arg0, const MKVector3 &arg1, c
         M2C_FIELD(temp_r3_728, f32 *, 0x28) = 0.0f;
         M2C_FIELD(temp_r31_731, f64 *, 0) = (f64) M2C_FIELD(&arg1, f64 *, 0);
         M2C_FIELD(temp_r31_731, f64 *, 8) = (f64) M2C_FIELD(&arg1, f64 *, 8);
-        M2C_FIELD(temp_r31_731, f32 *, 0x18) = (f32) &arg2;
+        M2C_FIELD(temp_r31_731, f32 *, 0x18) = arg2;
         M2C_FIELD(temp_r31_731, f32 *, 0x10) = MKRand_Float((int *) &gViewSeed, -6.2831855f, 6.2831855f);
         M2C_FIELD(temp_r31_731, f32 *, 0x14) = (f32) M2C_FIELD(this->unk2B4, f32 *, 0xF4);
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'const float *' to 'float'
 void GameGlobals::EmitCrud(const MKVector3 &arg0, const MKVector3 &arg1, const float &arg2) {
     void *temp_r31_779;
     void *temp_r3_772;
@@ -637,18 +626,15 @@ void GameGlobals::EmitCrud(const MKVector3 &arg0, const MKVector3 &arg1, const f
         M2C_FIELD(temp_r3_776, f32 *, 0x28) = 0.0f;
         M2C_FIELD(temp_r31_779, f64 *, 0) = (f64) M2C_FIELD(&arg1, f64 *, 0);
         M2C_FIELD(temp_r31_779, f64 *, 8) = (f64) M2C_FIELD(&arg1, f64 *, 8);
-        M2C_FIELD(temp_r31_779, f32 *, 0x18) = (f32) &arg2;
+        M2C_FIELD(temp_r31_779, f32 *, 0x18) = arg2;
         M2C_FIELD(temp_r31_779, f32 *, 0x10) = MKRand_Float((int *) &gViewSeed, -6.2831855f, 6.2831855f);
         M2C_FIELD(temp_r31_779, f32 *, 0x14) = (f32) M2C_FIELD(this->unk78, f32 *, 0xF4);
     }
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
-void GameGlobals::GetSpyro() {
-    checked_cast<Spyro *, MKProp>(M2C_FIELD(**gb, MKProp *(**)(s8 **), 0xC)(*gb));
+Spyro *GameGlobals::GetSpyro() {
+    return checked_cast<Spyro *, MKProp>(M2C_FIELD(*(void **) gb.unk0, MKProp *(**)(HeroInterface *), 0xC)(gb.unk0));
 }
-#endif
 
 #if 0 // DRAFT: identifier 'arg3' redeclared
 void GameGlobals::SetGamePaused(bool arg0, bool (*arg3)(void), void (*arg2)(void), unsigned int arg3) {
@@ -718,24 +704,21 @@ void GameGlobals::InfiniteMagicOn() {
     ((Stat *) &GameData::gameData[0xA0])->SetValue(30.0f, 0U);
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 HeroInterface *GameGlobals::SetHero(HeroInterface *arg0) {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     HeroInterface *temp_r3_990;
     void *temp_r3_997;
 
     temp_r3_990 = this->unk0;
     if (temp_r3_990 != NULL) {
-        temp_r3_997 = M2C_FIELD(temp_r3_990->__vptr, void *(**)(), 0xC)();
-        spC = 0;
-        sp8 = 0xA7;
-        M2C_FIELD(M2C_FIELD(temp_r3_997, void **, 0x44), M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+        temp_r3_997 = M2C_FIELD(*(void **) temp_r3_990, void *(**)(HeroInterface *), 0xC)(temp_r3_990);
+        sp8[1] = 0;
+        sp8[0] = 0xA7;
+        M2C_FIELD(M2C_FIELD(temp_r3_997, void **, 0x44), void (**)(void *, s32 *), 0x2C)(temp_r3_997, sp8);
     }
     this->unk0 = arg0;
     return temp_r3_990;
 }
-#endif
 
 void GameGlobals::ResetInGameData() {
     this->unk395 = 0;
@@ -897,17 +880,18 @@ void LoadGlobalResources_Deinit() {
 
 }
 
-#if 0 // DRAFT: pointer/array required
 void LoadGlobalResources_Update() {
+    s8 *g;
+
     MemoryCard_InitModule();
-    if ((s8 **) gb[0xCF] != NULL) {
+    if (M2C_FIELD(&gb, void **, 0x33C) != NULL) {
         ((GameData *) GameData::gameData)->ClearData();
-        ((Level *) gb[0xCB])->SwitchTo((ChunkInfo *) gb[0xCC]);
+        g = (s8 *) &gb;
+        ((Level *) M2C_FIELD(g, void **, 0x32C))->SwitchTo((ChunkInfo *) M2C_FIELD(g, void **, 0x330));
         return;
     }
     gGMState.SwitchState(1, 0, 0U);
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void Game_CheckCommandLineParameters() {
