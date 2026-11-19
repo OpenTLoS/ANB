@@ -23,14 +23,12 @@ void FuryFXEarth2::Init() {
     var_r5_2181 = this->unkC0;
     this->unkC0 = ((u8 *) var_r5_2181) + 0xFA0;
     M2C_FIELD(var_r5_2181, s32 *, 0xFA0) = 0;
-    var_ctr_2185 = 0x32;
-    do {
+    for (var_ctr_2185 = 0; var_ctr_2185 < 0x32; var_ctr_2185++) {
         temp_r3_2187 = this->unkC0;
         this->unkC0 = ((u8 *) temp_r3_2187) + 4;
         M2C_FIELD(temp_r3_2187, void **, 4) = var_r5_2181;
         var_r5_2181 = ((u8 *) var_r5_2181) + 0x50;
-        var_ctr_2185 -= 1;
-    } while (var_ctr_2185 != 0);
+    }
     temp_r3_2193 = this->unkC0;
     this->unkC0 = ((u8 *) temp_r3_2193) + 4;
     M2C_FIELD(temp_r3_2193, void **, 4) = NULL;

@@ -79,15 +79,13 @@ void FuryFXEarth2::ResetFury() {
 
     SetDefaults();
     var_r5_55 = this->unkC0;
-loop_2:
-    if ((var_r5_55 != NULL) && ((u32) *(u32 *) var_r5_55 != 0U)) {
+    while ((var_r5_55 != NULL) && ((u32) *(u32 *) var_r5_55 != 0U)) {
         temp_r3_58 = this->unkC0;
         this->unkC0 = ((u8 *) temp_r3_58) + 4;
         temp_r4_61 = *(u32 *) temp_r3_58;
         *(u32 *) temp_r3_58 = *(u32 *) var_r5_55;
         *(u32 *) var_r5_55 = temp_r4_61;
         var_r5_55 = ((u8 *) var_r5_55) + 4;
-        goto loop_2;
     }
     temp_r4_73 = (ManagedLight *) this->unkCC;
     if (temp_r4_73 != NULL) {
@@ -734,25 +732,17 @@ void FuryFXEarth2::Deinit() {
     var_r4_1219 = this->unkC0;
     var_r31_1220 = (u32) var_r4_1219;
     var_r3_1221 = var_r4_1219;
-loop_3:
-    temp_r0_1229 = *(u32 *) (((u8 *) var_r3_1221) - 4);
-    var_r3_1221 = ((u8 *) var_r3_1221) - 4;
-    if (temp_r0_1229 != 0U) {
+    while (temp_r0_1229 = *(u32 *) (((u8 *) var_r3_1221) - 4), var_r3_1221 = ((u8 *) var_r3_1221) - 4, temp_r0_1229 != 0U) {
         temp_r0_1224 = *(u32 *) var_r3_1221;
         if (temp_r0_1224 < var_r31_1220) {
             var_r31_1220 = temp_r0_1224;
         }
-        goto loop_3;
     }
     if (var_r3_1221 != (void *) &gEmptyPtrListDL) {
-loop_9:
-        temp_r0_1243 = *(u32 *) var_r4_1219;
-        if (temp_r0_1243 != 0U) {
+        for (; (temp_r0_1243 = *(u32 *) var_r4_1219) != 0U; var_r4_1219 = ((u8 *) var_r4_1219) + 4) {
             if (temp_r0_1243 < var_r31_1220) {
                 var_r31_1220 = temp_r0_1243;
             }
-            var_r4_1219 = ((u8 *) var_r4_1219) + 4;
-            goto loop_9;
         }
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free((void *) var_r31_1220, NULL, 0);
@@ -1251,20 +1241,15 @@ void FuryFXEarth2::LoadDone() {
     void *temp_r31_2091;
 
     KDProp::LoadDone();
-loop_2:
-    if ((u32) M2C_FIELD(this->unkC0, u32 *, -4) != 0U) {
+    while ((u32) M2C_FIELD(this->unkC0, u32 *, -4) != 0U) {
         temp_r6_2089 = (void **) (((u8 *) this->unkC0) - 4);
         this->unkC0 = temp_r6_2089;
         temp_r31_2091 = *temp_r6_2089;
         M2C_FIELD(temp_r31_2091, s32 *, 0x40) = MKRand_Int((int *) &gViewSeed, 0, 4);
-        goto loop_2;
     }
-loop_5:
-    if ((u32) M2C_FIELD(this->unkC0, u32 *, 0) != 0U) {
+    while ((u32) M2C_FIELD(this->unkC0, u32 *, 0) != 0U) {
         this->unkC0 = ((u8 *) this->unkC0) + 4;
-        goto loop_5;
     }
-    return;
 }
 
 void FuryFXEarth2::Init() {
@@ -1292,14 +1277,12 @@ void FuryFXEarth2::Init() {
     var_r5_2181 = this->unkC0;
     this->unkC0 = ((u8 *) var_r5_2181) + 0xFA0;
     M2C_FIELD(var_r5_2181, s32 *, 0xFA0) = 0;
-    var_ctr_2185 = 0x32;
-    do {
+    for (var_ctr_2185 = 0; var_ctr_2185 < 0x32; var_ctr_2185++) {
         temp_r3_2187 = this->unkC0;
         this->unkC0 = ((u8 *) temp_r3_2187) + 4;
         M2C_FIELD(temp_r3_2187, void **, 4) = var_r5_2181;
         var_r5_2181 = ((u8 *) var_r5_2181) + 0x50;
-        var_ctr_2185 -= 1;
-    } while (var_ctr_2185 != 0);
+    }
     temp_r3_2193 = this->unkC0;
     this->unkC0 = ((u8 *) temp_r3_2193) + 4;
     M2C_FIELD(temp_r3_2193, void **, 4) = NULL;
