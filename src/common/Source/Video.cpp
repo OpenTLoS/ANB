@@ -243,21 +243,20 @@ s32 Video_Update(Video *arg0) {
     }
 }
 
-#if 0 // DRAFT: function call 'sprintf(signed char *, const char[13], const char *)' does not match 'sprintf(char *, const char *, ...)'
 MKHeap *Video_CreateStreaming(const char *arg0, bool arg1, int arg2, void *arg3, int arg4) {
-    s8 sp8;
+    s8 sp8[0x108];
     MKResource *temp_r29_600;
     s32 temp_r29_527;
-    void *temp_r3_505;
+    s8 *temp_r3_505;
     void *var_r3_544;
 
     Video_SwitchSoundState((sound_state) 1);
-    sprintf(&sp8, "video/%s.thp", arg0);
-    temp_r3_505 = strstr(&sp8, "_50");
-    if ((temp_r3_505 != NULL) && (File_Length(&sp8) == 0)) {
+    sprintf((char *) sp8, "video/%s.thp", arg0);
+    temp_r3_505 = (s8 *) strstr(sp8, (s8 *) "_50");
+    if ((temp_r3_505 != NULL) && (File_Length((const char *) sp8) == 0)) {
         M2C_FIELD(temp_r3_505, s8 *, 1) = 0x36;
     }
-    if (THPPlayerOpen(&sp8, 0) == 0) {
+    if (THPPlayerOpen(sp8, 0) == 0) {
         Video_SwitchSoundState((sound_state) 0);
         return NULL;
     }
@@ -285,6 +284,7 @@ MKHeap *Video_CreateStreaming(const char *arg0, bool arg1, int arg2, void *arg3,
     M2C_FIELD(&currentVideo, s8 **, 0x30) = NULL;
     M2C_FIELD(&currentVideo, s8 *, 0x35) = 1;
     MKHeap::ActivateTempMemOverride();
+    /* asm: r7 (4th int arg) is not set on this path; the draft's M2C_ERROR placeholder evaluates to 0 */
     M2C_FIELD(&currentVideo, s8 **, 0x30) = ((Texture *) arg0)->CreateMpegTarget(NULL, (void *) currentVideo.unk8, currentVideo.unkC, M2C_ERROR(/* Read from unset register $r7 */));
     temp_r29_600 = MKMaterial_Create(arg0);
     ((Texture *) M2C_FIELD(&currentVideo, s8 **, 0x30))->Destroy();
@@ -299,10 +299,9 @@ loop_12:
             goto loop_12;
         }
     }
-    Video_GetYUVData((void **) (M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x3C), (void **) (M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x40), (void **) (M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x44));
+    Video_GetYUVData((void **) ((s8 *) M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x3C), (void **) ((s8 *) M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x40), (void **) ((s8 *) M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x44));
     return &currentVideo;
 }
-#endif
 
 void Video_DeinitModule() {
     s32 temp_r30_660;
