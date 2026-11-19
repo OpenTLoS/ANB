@@ -481,8 +481,8 @@ u8 SpyroSoundPlayer::SoundIsPlaying(int arg0) {
 }
 
 void SpyroSoundPlayer::StopAll() {
-    s32 count;
     s32 offset;
+    s32 count;
 
     count = 0;
     offset = 0;
