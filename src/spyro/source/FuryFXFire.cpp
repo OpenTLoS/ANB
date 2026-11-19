@@ -118,7 +118,12 @@ static u8 lit_910 = 0;
 
 static u8 lit_1163 = 0;
 
-#if 0 // DRAFT: undefined identifier 'unkD0'
+#include "spyro/source/TimeDeltaModifier.h"
+
+#include "spyro/source/TimeDeltaModifier.h"
+
+#include "spyro/source/TimeDeltaModifier.h"
+
 void FuryFXFire::ResetFury() {
     s32 spC;
     s32 sp8;
@@ -135,8 +140,8 @@ void FuryFXFire::ResetFury() {
     if (temp_r4_63 != NULL) {
         ((LightManager *) gb.unk80)->EnableLight(temp_r4_63, 0U);
     }
-    gb.unkD0 = 0;
-    gb.unk2CC.Disable(this->unk2EC);
+    M2C_FIELD(&gb, u8 *, 0xD0) = 0;
+    M2C_FIELD(&gb, TimeDeltaModifier *, 0x2CC).Disable(this->unk2EC);
     this->unk2EC = -1;
     if ((void *) M2C_FIELD(&gb, void **, 0x3B8) != NULL) {
         spC = 0;
@@ -151,8 +156,8 @@ void FuryFXFire::ResetFury() {
         M2C_FIELD(temp_r5_102, u8 *, 0xA0) = (u8) ((M2C_FIELD(temp_r5_102, u8 *, 0xA0) & ~0x80) | ((lit_1163 << 7) & 0x80));
         temp_r4_107 = M2C_FIELD(temp_r28_100, void **, 0x130);
         M2C_FIELD(temp_r4_107, u8 *, 0xA0) = (u8) (M2C_FIELD(temp_r4_107, u8 *, 0xA0) & ~0x40);
-        KDSound_Stop(((u8 *) temp_r28_100) + 0x134);
-        KDSound_Stop(((u8 *) temp_r28_100) + 0x15C);
+        KDSound_Stop((int *) (((u8 *) temp_r28_100) + 0x134));
+        KDSound_Stop((int *) (((u8 *) temp_r28_100) + 0x15C));
         var_r27_97 += 1;
         var_r30_96 += 0x80;
     } while (var_r27_97 < 3);
@@ -161,7 +166,6 @@ void FuryFXFire::ResetFury() {
         temp_r4_118->unk31 &= ~0x40;
     }
 }
-#endif
 
 #include "spyro/source/TimeDeltaModifier.h"
 
