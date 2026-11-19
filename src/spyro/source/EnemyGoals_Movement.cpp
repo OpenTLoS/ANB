@@ -251,7 +251,6 @@ block_32:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk8C0'
 void EnemyGoal_Jump::Activate() {
     MKVector3 sp8;
     Character *temp_r3_328;
@@ -269,15 +268,14 @@ void EnemyGoal_Jump::Activate() {
     temp_r3_336 = this->unkC;
     temp_r3_336->unk6B5 |= 2;
     this->unkC->unk5E4 = 0.0f;
-    this->unkC->unk8C0.Set(*this->unk10, 0U);
+    ((Enemy *) this->unkC)->unk8C0.Set(*this->unk10, 0U);
     temp_r4_346 = this->unkC;
-    temp_r4_346->unk8C0.Update(temp_r4_346->unk588);
-    sp8 = this->unkC->unk8C0.GetDir();
+    ((Enemy *) temp_r4_346)->unk8C0.Update(temp_r4_346->unk588);
+    sp8 = ((Enemy *) this->unkC)->unk8C0.GetDir();
     temp_r4_354 = this->unkC;
     M2C_FIELD(temp_r4_354, MKVector3 *, 0xE0) = sp8;
     temp_r4_354->unk6B5 |= 0x40;
 }
-#endif
 
 void EnemyGoal_Panic::Terminate() {
     MKProp *temp_r3_389;
@@ -299,32 +297,31 @@ void EnemyGoal_Panic::Terminate() {
     this->unk8 = 1;
 }
 
-#if 0 // DRAFT: illegal type
 u8 EnemyGoal_Panic::Update() {
     BreathHitMessage sp10;
     s32 sp8;
     void *temp_r3_435;
+    void **vtbl;
 
     ActivateIfInactive();
     if (M2C_FIELD(&gb, f32 *, 0x30C) >= this->unk24) {
         this->unk8 = 2;
     } else {
         temp_r3_435 = M2C_FIELD(this->unkC, void **, 0xA08);
-        if ((temp_r3_435 != NULL) && ((s32) M2C_FIELD(temp_r3_435, s32 *, 0x20) == 1)) {
+        if ((temp_r3_435 != NULL) && (M2C_FIELD(temp_r3_435, s32 *, 0x20) == 1)) {
             sp10.unk4 = 0;
             sp8 = -1;
-            sp10.Init(this->unkC, 1, 0, 1, 0, 0, 0, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
-            M2C_FIELD(*gMK, M2C_UNK (**)(void **, BreathHitMessage *, M2C_UNK, M2C_UNK, void *, M2C_UNK, f32), 0x94)(gMK, &sp10, 8, 1, this->unkC->unk8 + 0x30, 1, 200.0f);
+            sp10.Init(this->unkC, 1, 0, 1, 0, 0, 0, sp8);
+            vtbl = M2C_FIELD(gMK, void ***, 0);
+            M2C_FIELD(vtbl, void (**)(void **, BreathHitMessage *, s32, s32, void *, s32, f32), 0x94)(gMK, &sp10, 8, 1, (void *) ((u8 *) this->unkC->unk8 + 0x30), 1, 200.0f);
         }
     }
     return this->unk8;
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void EnemyGoal_Panic::Activate() {
-    MKProp *temp_r4_532;
-    MKProp *temp_r5_490;
+    void *temp_r4_532;
+    void *temp_r5_490;
     SB2 *temp_r3_515;
     s32 temp_r3_534;
 
@@ -345,10 +342,9 @@ void EnemyGoal_Panic::Activate() {
     temp_r4_532 = this->unkC;
     temp_r3_534 = M2C_FIELD(M2C_FIELD(temp_r4_532, void **, 0xA38), s32 *, 0x1C8);
     if ((temp_r3_534 != 0) && ((s32) M2C_FIELD(temp_r4_532, s32 *, 0x7C8) == 4)) {
-        KDSound_Play3d(temp_r3_534, temp_r4_532->unk8 + 0x30, 0U, -1, 0.0f, 0U);
+        KDSound_Play3d(temp_r3_534, (MKVector3 *) ((u8 *) M2C_FIELD(temp_r4_532, void **, 0x8) + 0x30), 0U, -1, 0.0f, 0U);
     }
 }
-#endif
 
 void EnemyGoal_MoveAwayFromHero::Terminate() {
     this->unkC->unkA6C = M2C_FIELD(&gb, f32 *, 0x30C) + 2.0f;
@@ -557,13 +553,13 @@ void EnemyGoal_PatrolMode::Activate() {
     M2C_FIELD(temp_r5_973, u8 *, 0x20) = (u8) (M2C_FIELD(temp_r5_973, u8 *, 0x20) & ~0x40);
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EnemyGoal_PatrolMode::Deinit() {
     Goal<Enemy> *temp_r3_1003;
     Goal<Enemy> *temp_r3_1008;
     Goal<Enemy> *temp_r3_1019;
     Goal<Enemy> *temp_r3_998;
     void *temp_r31_1029;
+    void **vtbl;
 
     temp_r3_998 = this->unk24;
     temp_r3_998->Deinit();
@@ -576,7 +572,8 @@ void EnemyGoal_PatrolMode::Deinit() {
     operator delete(this->unk2C);
     temp_r3_1019 = this->unk20;
     if (temp_r3_1019 != NULL) {
-        M2C_FIELD(temp_r3_1019->__vptr, M2C_UNK (**)(), 0xC)();
+        vtbl = M2C_FIELD(temp_r3_1019, void ***, 0);
+        M2C_FIELD(vtbl, void (**)(void *), 0xC)(temp_r3_1019);
         operator delete(this->unk20);
     }
     temp_r31_1029 = this->unk1C;
@@ -595,7 +592,6 @@ void EnemyGoal_PatrolMode::Deinit() {
     this->unkC = NULL;
     this->unk9 = 0;
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void EnemyGoal_PatrolMode::Init(Enemy *arg0) {
@@ -698,7 +694,6 @@ void EnemyGoal_PatrolMode::Init(Enemy *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA38'
 void EnemyGoal_MoveToTarget::Terminate() {
     Character *temp_r3_1264;
     Character *temp_r4_1308;
@@ -708,7 +703,7 @@ void EnemyGoal_MoveToTarget::Terminate() {
 
     this->unk10 = NULL;
     temp_r5_1260 = this->unkC;
-    temp_r5_1260->unk698 = temp_r5_1260->unkA38->unk168;
+    temp_r5_1260->unk698 = ((Enemy *) temp_r5_1260)->unkA38->unk168;
     temp_r3_1264 = this->unkC;
     temp_r3_1264->unk598 = 0.0f;
     temp_r3_1264->unk59C = 0.0f;
@@ -727,13 +722,12 @@ void EnemyGoal_MoveToTarget::Terminate() {
     this->unkC->unk640->ContainmentOff();
     if (((u8) this->unk30 >> 4U) & 1) {
         temp_r4_1308 = this->unkC;
-        temp_r4_1308->unk720 = M2C_FIELD(&MKVector3::zero, f64 *, 0);
-        temp_r4_1308->unk728 = M2C_FIELD(&MKVector3::zero, f64 *, 8);
+        M2C_FIELD(temp_r4_1308, f64 *, 0x720) = M2C_FIELD(&MKVector3::zero, f64 *, 0);
+        M2C_FIELD(temp_r4_1308, f64 *, 0x728) = M2C_FIELD(&MKVector3::zero, f64 *, 8);
     }
-    this->unkC->unk6F8 = 0;
+    M2C_FIELD(this->unkC, u8 *, 0x6F8) = 0;
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA38'
 u8 EnemyGoal_MoveToTarget::Update() {
@@ -1104,18 +1098,15 @@ void EnemyGoal_Wander::Terminate() {
     this->unk8 = 1;
 }
 
-#if 0 // DRAFT: undefined identifier 'unk9E8'
 u8 EnemyGoal_Wander::Update() {
     ActivateIfInactive();
-    this->unkC->unk9E8.Update();
-    if ((this->unk10 > 0.0f) && (M2C_FIELD(&gb, f32 *, 0x30C) >= this->unkC->unkA78)) {
+    ((Enemy *) this->unkC)->unk9E8.Update();
+    if ((this->unk10 > 0.0f) && (M2C_FIELD(&gb, f32 *, 0x30C) >= ((Enemy *) this->unkC)->unkA78)) {
         this->unk8 = 2;
     }
     return this->unk8;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk9E8'
 void EnemyGoal_Wander::Activate() {
     SB2 *temp_r3_2099;
     s32 temp_r6_2116;
@@ -1128,18 +1119,16 @@ void EnemyGoal_Wander::Activate() {
     this->unkC->unk640->WallAvoidanceOn();
     this->unkC->unk640->ContainmentOn();
     temp_r6_2116 = this->unk18;
-    this->unkC->unk9E8.Set(3U, 1, temp_r6_2116, temp_r6_2116);
+    ((Enemy *) this->unkC)->unk9E8.Set(3U, 1, temp_r6_2116, temp_r6_2116);
     this->unkC->SetMovementType((CharacterMoveType) 0);
-    this->unkC->unkA78 = M2C_FIELD(&gb, f32 *, 0x30C) + this->unk10;
+    ((Enemy *) this->unkC)->unkA78 = M2C_FIELD(&gb, f32 *, 0x30C) + this->unk10;
 }
-#endif
 
 void EnemyGoal_Wander::Reset() {
     this->unk8 = 1;
     this->unk10 = 0.0f;
 }
 
-#if 0 // DRAFT: undefined identifier 'unkB09'
 void EnemyGoal_FollowPath::Terminate() {
     Character *temp_r3_2190;
     Character *temp_r3_2195;
@@ -1158,9 +1147,9 @@ void EnemyGoal_FollowPath::Terminate() {
     temp_r3_2179 = this->unkC->unk640;
     temp_r3_2179->unk464 &= ~0x40;
     temp_r4_2183 = this->unkC;
-    temp_r3_2184 = temp_r4_2183->unkB09;
+    temp_r3_2184 = M2C_FIELD(temp_r4_2183, u8 *, 0xB09);
     if ((temp_r3_2184 >> 4U) & 1) {
-        temp_r4_2183->unkB09 = temp_r3_2184 & ~0x10;
+        M2C_FIELD(temp_r4_2183, u8 *, 0xB09) = (u8) (temp_r3_2184 & ~0x10);
         temp_r3_2190 = this->unkC;
         M2C_FIELD(temp_r3_2190, f64 *, 0x5B8) = (f64) M2C_FIELD(temp_r3_2190, f64 *, 0x588);
         M2C_FIELD(temp_r3_2190, f64 *, 0x5C0) = (f64) M2C_FIELD(temp_r3_2190, f64 *, 0x590);
@@ -1169,9 +1158,7 @@ void EnemyGoal_FollowPath::Terminate() {
     }
     this->unk8 = 1;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk9E8'
 u8 EnemyGoal_FollowPath::Update() {
     AnimSequence *temp_r4_2250;
     Character *temp_r27_2244;
@@ -1186,7 +1173,7 @@ u8 EnemyGoal_FollowPath::Update() {
     if ((KDSplinePathSegment *) this->unk10 == NULL) {
         return this->unk8;
     }
-    this->unkC->unk9E8.Update();
+    ((Enemy *) this->unkC)->unk9E8.Update();
     temp_r31_2230 = this->unkC->unk640->PathFollowingHasLooped();
     var_r30_2231 = 0;
     if ((((u8) this->unk24 >> 5U) & 1) && (this->unkC->unk640->PathFollowingHasReachedNextPoint() != 0)) {
@@ -1196,7 +1183,7 @@ u8 EnemyGoal_FollowPath::Update() {
         temp_r27_2244 = this->unkC;
         var_r28_2245 = 0;
         if (temp_r27_2244->HasAnimFinished() != 0) {
-            temp_r4_2250 = temp_r27_2244->unkA50;
+            temp_r4_2250 = ((Enemy *) temp_r27_2244)->unkA50;
             if ((temp_r4_2250 != NULL) && ((u32) temp_r4_2250->unk40 == (u32) M2C_FIELD(temp_r27_2244->unk630, u32 *, 0x20))) {
                 var_r28_2245 = 1;
             }
@@ -1205,10 +1192,10 @@ u8 EnemyGoal_FollowPath::Update() {
             this->unk8 = 2;
         }
     }
-    if (!(((u8) this->unk24 >> 6U) & 1) && (((temp_f1_2268 = this->unk14, ((temp_f1_2268 <= 0.0f) != 0)) && ((u8) temp_r31_2230 != 0)) || ((temp_f1_2268 > 0.0f) && (M2C_FIELD(&gb, f32 *, 0x30C) >= this->unkC->unkA78)) || (var_r30_2231 != 0))) {
+    if (!(((u8) this->unk24 >> 6U) & 1) && (((temp_f1_2268 = this->unk14, ((temp_f1_2268 <= 0.0f) != 0)) && ((u8) temp_r31_2230 != 0)) || ((temp_f1_2268 > 0.0f) && (M2C_FIELD(&gb, f32 *, 0x30C) >= ((Enemy *) this->unkC)->unkA78)) || (var_r30_2231 != 0))) {
         temp_r4_2291 = this->unkC;
-        if ((u32) temp_r4_2291->unkA50->unk40 != 0) {
-            temp_r4_2291->unk9E8.SetExitingAnim();
+        if ((u32) ((Enemy *) temp_r4_2291)->unkA50->unk40 != 0) {
+            ((Enemy *) temp_r4_2291)->unk9E8.SetExitingAnim();
             this->unk24 |= 0x40;
             this->unkC->unk640->PathFollowingOff();
             this->unkC->unk640->ObstacleAvoidanceOff();
@@ -1222,9 +1209,7 @@ u8 EnemyGoal_FollowPath::Update() {
     }
     return this->unk8;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unkA38'
 void EnemyGoal_FollowPath::Activate() {
     Character *temp_r29_2368;
     Character *temp_r5_2357;
@@ -1242,23 +1227,22 @@ void EnemyGoal_FollowPath::Activate() {
     temp_r3_2353 = this->unkC->unk640;
     temp_r3_2353->unk464 |= 0x80;
     temp_r5_2357 = this->unkC;
-    if ((u8) temp_r5_2357->unkA38->unk17E != 0) {
+    if ((u8) ((Enemy *) temp_r5_2357)->unkA38->unk17E != 0) {
         temp_r3_2362 = temp_r5_2357->unk640;
         temp_r3_2362->unk464 |= 0x40;
     }
     temp_r30_2367 = this->unk1C;
     temp_r29_2368 = this->unkC;
-    temp_r4_2371 = temp_r29_2368->unkA38;
-    temp_r29_2368->unk9E8.Set(temp_r4_2371->unk20C | EnemyMovementType_GetMask(this->unk20), temp_r4_2371->unk210, temp_r30_2367, temp_r30_2367);
+    temp_r4_2371 = ((Enemy *) temp_r29_2368)->unkA38;
+    ((Enemy *) temp_r29_2368)->unk9E8.Set(temp_r4_2371->unk20C | EnemyMovementType_GetMask(this->unk20), temp_r4_2371->unk210, temp_r30_2367, temp_r30_2367);
     this->unkC->SetMovementType((CharacterMoveType) 0);
-    this->unkC->unkA78 = M2C_FIELD(&gb, f32 *, 0x30C) + this->unk14;
+    ((Enemy *) this->unkC)->unkA78 = M2C_FIELD(&gb, f32 *, 0x30C) + this->unk14;
     temp_r0_2396 = this->unk24;
-    this->unkC->unk640->PathFollowingOn(this->unk10, ((u32) M2C_ERROR(/* unknown instruction: mfcr $r5 */) >> 0x1EU) & 1, (temp_r0_2396 >> 5U) & 1, (temp_r0_2396 >> 4U) & 1, (temp_r0_2396 >> 3U) & 1, 0.0f);
+    this->unkC->unk640->PathFollowingOn(this->unk10, this->unk14 > 0.0f, (temp_r0_2396 >> 5U) & 1, (temp_r0_2396 >> 4U) & 1, (temp_r0_2396 >> 3U) & 1, 0.0f);
     if (((u8) this->unk24 >> 2U) & 1) {
         this->unkC->unk640->ObstacleAvoidanceOn(NULL);
     }
 }
-#endif
 
 void EnemyGoal_FollowPath::Reset() {
     this->unk8 = 1;
@@ -1432,10 +1416,11 @@ block_10:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EnemyGoal_BackupFromTarget::Activate() {
     AITargetData *temp_r3_2800;
     Enemy *temp_r5_2811;
+    Targetable *temp_r3_2812;
+    void **vtbl;
 
     this->unk8 = 0;
     this->unkC->SetWalkMovementSpeed(1U);
@@ -1444,10 +1429,11 @@ void EnemyGoal_BackupFromTarget::Activate() {
     temp_r3_2800 = this->unk10;
     if ((temp_r3_2800 != NULL) && (temp_r3_2800->unk40.Get() != NULL)) {
         temp_r5_2811 = this->unkC;
-        if (M2C_FIELD(this->unk10->unk40.Get()->__vptr, u8 (**)(MKVector3 *, f64 *), 0x28)(&temp_r5_2811->unk588, &temp_r5_2811->unk700) != 0) {
+        temp_r3_2812 = this->unk10->unk40.Get();
+        vtbl = M2C_FIELD(temp_r3_2812, void ***, 0);
+        if (M2C_FIELD(vtbl, u8 (**)(Targetable *, MKVector3 *, f64 *), 0x28)(temp_r3_2812, &temp_r5_2811->unk588, &temp_r5_2811->unk700) != 0) {
             this->unkC->unk6C0.unk38 = 1;
         }
     }
     this->unk18 = M2C_FIELD(&gb, f32 *, 0x30C) + 2.0f;
 }
-#endif
