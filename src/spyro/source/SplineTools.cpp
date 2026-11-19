@@ -96,15 +96,15 @@ void SplitPath::GetPosition(float arg0) {
 }
 
 void SplitPath::Deinit() {
-    s32 i;
-    s32 off;
     void *buf;
+    s32 off;
+    s32 i;
 
+    i = 0;
     off = 0;
-    for (i = 0; i < this->unk4; i++) {
+    for (; i < this->unk4; i++, off += 0x14) {
         ((KDUniformSpline *) M2C_FIELD(this->unk0, void **, off))->Deinit();
         operator delete(M2C_FIELD(this->unk0, void **, off));
-        off += 0x14;
     }
     buf = this->unk0;
     if (MKHeap::Current() != NULL) {
@@ -207,11 +207,14 @@ loop_16:
 f32 SplineTools_GetNodeTime(const KDUniformSpline &arg0, int arg1) {
     f32 sum = 0.0f;
     s32 i;
-    u8 *node = (u8 *) arg0.unkC;
+    s32 off;
+    u8 *node;
 
+    off = 0;
+    node = (u8 *) arg0.unkC;
     for (i = 0; i < arg1; i++) {
-        sum += M2C_FIELD(node, f32 *, 0x1C);
-        node += 0x20;
+        sum += *(f32 *) (node + off + 0x1C);
+        off += 0x20;
     }
     return sum / arg0.unk8;
 }
