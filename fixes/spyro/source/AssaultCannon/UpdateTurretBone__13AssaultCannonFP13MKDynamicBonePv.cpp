@@ -1,5 +1,5 @@
 void AssaultCannon::UpdateTurretBone(MKDynamicBone *arg0, void *arg1) {
-    Matrix sp30;
+    Matrix sp30 __attribute__((aligned(16)));
     M2C_UNK sp2C;
     MKVector3 sp20;
     MKVector3 sp10;

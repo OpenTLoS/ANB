@@ -1,6 +1,6 @@
 void AssaultCannonDescriptor::LoadDone() {
-    s32 var_r28;
     s32 var_r30;
+    s32 var_r28;
     u16 temp_r3_idx;
     void *temp_r3;
     EnergyBeam *beam;

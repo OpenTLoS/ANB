@@ -489,7 +489,7 @@ void AssaultCannon::EmitShootingFX() {
 #endif
 
 void AssaultCannon::UpdateTurretBone(MKDynamicBone *arg0, void *arg1) {
-    Matrix sp30;
+    Matrix sp30 __attribute__((aligned(16)));
     M2C_UNK sp2C;
     MKVector3 sp20;
     MKVector3 sp10;
@@ -3764,8 +3764,8 @@ void AssaultCannonDescriptor::Deinit() {
 
 extern "C" void *malloc(long);
 void AssaultCannonDescriptor::LoadDone() {
-    s32 var_r28;
     s32 var_r30;
+    s32 var_r28;
     u16 temp_r3_idx;
     void *temp_r3;
     EnergyBeam *beam;
@@ -3802,7 +3802,7 @@ s32 AssaultCannonDescriptor::LoadLine(MKIniLine *arg0) {
     if ((((u8) ShatterableDescriptor::LoadLine(arg0)) != 0) || (((u8) arg0->LoadString("turretSubObject", (const char **) ((s8 *) this + 0x16C), 0)) != 0) || (((u8) arg0->LoadInt("GemsOnDeath", (int *) ((s8 *) this + 0x1A8), 0)) != 0) || (((u8) arg0->LoadFloat("spitFadeIn", (float *) ((s8 *) this + 0x198), 0)) != 0) || (((u8) arg0->LoadFloat("spitFadeOut", (float *) ((s8 *) this + 0x19C), 0)) != 0) || (((u8) arg0->LoadFloat("splatFadeIn", (float *) ((s8 *) this + 0x1A0), 0)) != 0) || (((u8) arg0->LoadFloat("splatFadeOut", (float *) ((s8 *) this + 0x1A4), 0)) != 0) || (((u8) KDSound_LoadLine(arg0, "spitSound", (int *) ((s8 *) this + 0x190))) != 0) || (((u8) KDSound_LoadLine(arg0, "splatSound", (int *) ((s8 *) this + 0x194))) != 0)) {
         return 1;
     }
-    if (arg0->IsField("TurretType") != 0) {
+    if (((u8) arg0->IsField("TurretType")) != 0) {
         arg0->AsString(0, &sp8);
         if (stricmp(sp8, "Fire") == 0) {
             M2C_FIELD(this, s32 *, 0x174) = 0;
