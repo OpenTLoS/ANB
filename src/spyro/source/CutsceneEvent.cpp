@@ -200,17 +200,15 @@ s32 LavaBubbleCE::LoadLine() {
     return var_r31_208;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 u8 ImageCE::LoadVector2(const char *arg0, MKVector2 *arg1) {
     u8 var_r31_248;
 
     var_r31_248 = 0;
-    if ((((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->IsField(arg0) != 0) && (((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->AsFloat(0, &arg1->unk0) != 0) && (((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->AsFloat(1, &arg1->unk4) != 0)) {
+    if (((u8) (M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0))->IsField(arg0) != 0) && ((u8) (M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0))->AsFloat(0, &arg1->unk0) != 0) && ((u8) (M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0))->AsFloat(1, &arg1->unk4) != 0)) {
         var_r31_248 = 1;
     }
     return var_r31_248;
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 void ImageCE::Draw() {
@@ -262,30 +260,24 @@ void ImageCE::Draw() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void ImageCE::Update() {
-    this->unk40 = M2C_BITWISE(f32, KDSynkerPlayerEvent::updateData.__vptr);
+    this->unk40 = M2C_FIELD(&KDSynkerPlayerEvent::updateData, f32 *, 0);
     this->unk44 = (M2C_FIELD(&KDSynkerPlayerEvent::updateData, f32 *, 4) - (f32) M2C_FIELD(&KDSynkerPlayerEvent::updateData, s32 *, 8)) / (f32) M2C_FIELD(&KDSynkerPlayerEvent::updateData, s32 *, 0xC);
 }
-#endif
 
-#if 0 // DRAFT: function call 'MKMaterial_Create(signed char *)' does not match 'MKMaterial_Create(const char *)'
 void ImageCE::LoadDone() {
-    this->unk3C = MKMaterial_Create(&this->unk1C);
+    this->unk3C = (MKMaterial *) MKMaterial_Create((const char *) &this->unk1C);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'char *'
 s32 ImageCE::LoadLine() {
     s32 var_r31_434;
 
     var_r31_434 = 0;
-    if ((LoadString("filename", &this->unk1C) != 0) || (LoadVector2("from", (MKVector2 *) &this->unk4) != 0) || (LoadVector2("to", (MKVector2 *) &this->unkC) != 0) || (LoadVector2("size", (MKVector2 *) &this->unk14) != 0)) {
+    if (((u8) LoadString("filename", (char *) &this->unk1C) != 0) || (LoadVector2("from", (MKVector2 *) &this->unk4) != 0) || (LoadVector2("to", (MKVector2 *) &this->unkC) != 0) || (LoadVector2("size", (MKVector2 *) &this->unk14) != 0)) {
         var_r31_434 = 1;
     }
     return var_r31_434;
 }
-#endif
 
 void ImageCE::Deinit() {
     MKMaterial_Destroy(this->unk3C);
@@ -323,17 +315,17 @@ s32 SpawnGemsCE::LoadLine() {
     return var_r31_540;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void DisableShadowCE::Exit() {
-    ((Shadow *) (M2C_FIELD(KDSynkerPlayerEvent::pSynker.__vptr, s32 *, 0x104) + (this->unk4 * 0x138)))->Show(1U);
-}
-#endif
+    s8 *synker = (s8 *) M2C_FIELD(&KDSynkerPlayerEvent::pSynker, s32 *, 0);
 
-#if 0 // DRAFT: undefined identifier '__vptr'
-void DisableShadowCE::Enter() {
-    ((Shadow *) (M2C_FIELD(KDSynkerPlayerEvent::pSynker.__vptr, s32 *, 0x104) + (this->unk4 * 0x138)))->Show(0U);
+    ((Shadow *) (M2C_FIELD(synker, s32 *, 0x104) + (this->unk4 * 0x138)))->Show(1U);
 }
-#endif
+
+void DisableShadowCE::Enter() {
+    s8 *synker = (s8 *) M2C_FIELD(&KDSynkerPlayerEvent::pSynker, s32 *, 0);
+
+    ((Shadow *) (M2C_FIELD(synker, s32 *, 0x104) + (this->unk4 * 0x138)))->Show(0U);
+}
 
 s32 DisableShadowCE::LoadLine() {
     LoadActorID("actor", (int *) &this->unk4);
@@ -465,12 +457,10 @@ void PlaySecondaryAnimCE::Enter() {
     this->unk28.SetAnim(this->unk88, 1.0f, 0.1f, 0x10, this->unk8C);
 }
 
-#if 0 // DRAFT: function call 'GetAnim(signed char *)' does not match 'MKAnimScript::GetAnim(int)' 'MKAnimScript::GetAnim(const char *)'
 void PlaySecondaryAnimCE::LoadDone() {
     this->unk28.Init(this->unk80, this->unk84);
-    this->unk88 = this->unk28.GetAnim(&this->unk4);
+    this->unk88 = (MKAnim *) this->unk28.GetAnim((const char *) &this->unk4);
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'char *'
 s32 PlaySecondaryAnimCE::LoadLine() {
@@ -498,13 +488,16 @@ void FadeCE::Exit() {
     M2C_FIELD(&gb, f64 *, 0x48) = (f64) M2C_FIELD(&MKVector4::zero, f64 *, 8);
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void FadeCE::Update() {
-    this->unk14 = M2C_BITWISE(f32, KDSynkerPlayerEvent::updateData.__vptr);
-    M2C_FIELD(&gb, f64 *, 0x40) = (f64) this->unk8;
-    M2C_FIELD(&gb, f64 *, 0x48) = (f64) M2C_FIELD(this, f64 *, 0x10);
+    f64 sp10;
+    f64 sp8;
+
+    this->unk14 = M2C_FIELD(&KDSynkerPlayerEvent::updateData, f32 *, 0);
+    sp8 = this->unk8;
+    sp10 = M2C_FIELD(this, f64 *, 0x10);
+    M2C_FIELD(&gb, f64 *, 0x40) = sp8;
+    M2C_FIELD(&gb, f64 *, 0x48) = sp10;
 }
-#endif
 
 s32 FadeCE::LoadLine() {
     LoadVector3("color", (MKVector3 *) &this->unk8);
@@ -529,23 +522,19 @@ void PlayMusicCE::Exit() {
     }
 }
 
-#if 0 // DRAFT: function call 'Music_Play(signed char *, bool)' does not match 'Music_Play(const char *, bool)'
 void PlayMusicCE::Enter() {
-    Music_Play(&this->unk4, this->unk24 == 0);
+    Music_Play((const char *) &this->unk4, this->unk24 == 0);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 PlayMusicCE::LoadLine() {
     s32 var_r31_1237;
 
     var_r31_1237 = 0;
-    if ((LoadBool("bPlayGameMusicAfterCutscene", &this->unk24) != 0) || (LoadString("musicName", &this->unk4) != 0)) {
+    if (((u8) LoadBool("bPlayGameMusicAfterCutscene", (bool *) &this->unk24) != 0) || ((u8) LoadString("musicName", (char *) &this->unk4) != 0)) {
         var_r31_1237 = 1;
     }
     return var_r31_1237;
 }
-#endif
 
 void PlayMusicCE::Init() {
     this->unk4 = 0;
@@ -735,16 +724,14 @@ void TeleportCE::Init() {
     this->unk8 = NULL;
 }
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 void ScriptCE::Enter() {
     s8 *temp_r3_1752;
 
     temp_r3_1752 = this->unk4;
     if (temp_r3_1752 != NULL) {
-        Console_Execute(temp_r3_1752);
+        Console_Execute((const char *) temp_r3_1752);
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 s32 ScriptCE::LoadLine() {
@@ -761,16 +748,15 @@ s32 ScriptCE::LoadLine() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'P16GameSynkerPlayer'
+class GameSynkerPlayer;
 void ScriptCE::Deinit() {
     s8 *temp_r31_1806;
 
     temp_r31_1806 = this->unk4;
     if (temp_r31_1806 != NULL) {
-        ((UIStringTable *) (checked_cast<P16GameSynkerPlayer))->Remove(15KDSynkerPlayer3>__FP15KDSynkerPlayer3((KDSynkerPlayer3 *) KDSynkerPlayerEvent::pSynker.__vptr) + 0x260, temp_r31_1806);
+        ((UIStringTable *) ((s8 *) checked_cast<GameSynkerPlayer *, KDSynkerPlayer3>(M2C_FIELD(&KDSynkerPlayerEvent::pSynker, KDSynkerPlayer3 **, 0)) + 0x260))->Remove((const char *) temp_r31_1806);
     }
 }
-#endif
 
 void ExplosionNodeCE::Update() {
     Matrix sp70;
