@@ -69,238 +69,102 @@ loop_4:
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void GrubbleCritter::FindNewWalkParameters(Grubble *arg0) {
-    s8 sp1E0;
-    s32 sp1DC;
-    s32 sp1D8;
-    s32 sp1D4;
-    f32 sp1D0;
-    s32 sp1CC;
-    s8 sp1CB;
-    s8 sp1CA;
-    s16 sp1C8;
-    f32 sp1C4;
-    f32 sp1C0;
-    f32 sp1BC;
-    f32 sp1B8;
-    f32 sp1B4;
-    f32 sp1B0;
-    f32 sp1A8;
-    f32 sp1A4;
-    f32 sp1A0;
-    f32 sp198;
-    f32 sp194;
-    f32 sp190;
-    f64 sp188;
-    f64 sp180;
-    f64 sp178;
-    f64 sp170;
-    f64 sp168;
-    f64 sp160;
-    f64 sp158;                                      /* compiler-managed */
-    f64 sp150;                                      /* compiler-managed */
-    f64 sp148;
-    f64 sp140;
-    f64 sp138;
-    f64 sp130;
-    f64 sp128;
-    f64 sp120;
-    f64 sp118;
-    f64 sp110;
-    f64 sp108;
-    f64 sp100;
-    MKVector3 spF0;
-    f64 spE8;
-    f64 spE0;
-    f64 spD8;
-    f64 spD0;
-    f64 spC8;
-    f64 spC0;
-    f64 spB8;
-    f64 spB0;
-    f32 spA8;
-    f32 spA4;
-    f32 spA0;
-    f32 sp98;
-    f32 sp94;
-    f32 sp90;
-    f32 sp88;
-    f64 sp80;
-    f32 sp78;
-    f32 sp74;
-    f32 sp70;
-    f32 sp68;
-    f64 sp60;
-    f32 sp58;
-    f32 sp54;
-    f32 sp50;
-    f32 sp48;
-    f64 sp40;
-    f32 sp38;
-    f32 sp34;
-    f32 sp30;
-    f32 sp28;
-    f64 sp20;
-    f32 sp18;
-    f64 sp10;
-    f32 sp8;
-    f32 temp_f3_314;
-    f32 var_f31_327;
-    f32 var_f3_394;
-    f64 temp_f0_220;
-    f64 temp_f0_283;
-    f64 temp_f0_308;
-    f64 temp_f1_333;
-    f64 temp_f1_339;
-    f64 temp_f1_343;
-    s32 temp_r29_405;
-    s32 temp_r3_362;
-    s32 var_r0_372;
+    MKCollisionResult res;
+    MKVector3 pos;
+    MKVector3 top;
+    MKVector3 bottom;
+    MKVector3 rnd;
+    MKVector3 up;
+    MKVector3 fwd;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 len;
+    f32 inv;
+    f64 y;
+    s32 bits;
+    s32 temp_r29;
+    s8 *temp_r3;
 
-    spA8 = 0.0f;
-    sp78 = 0.0f;
-    spA0 = 0.0f;
-    spA4 = 1.0f;
-    sp70 = 0.0f;
-    sp74 = -500.0f;
-    sp180 = arg0->unk30;
-    sp188 = arg0->unk38;
-    sp170 = (f64) spA0;
-    sp178 = (f64) spA8;
-    sp190 = 0.0f;
-    sp194 = 0.0f;
-    sp198 = 0.0f;
-    sp1A0 = 0.0f;
-    sp1A4 = 0.0f;
-    sp1A8 = 0.0f;
-    sp1B0 = 0.0f;
-    sp1B4 = 0.0f;
-    sp1B8 = 0.0f;
-    sp1BC = 1.0f;
-    sp1C0 = 0.0f;
-    sp1C4 = 0.0f;
-    sp1C8 = 0;
-    sp1CA = 0;
-    sp1CB = 0;
-    sp1CC = 0;
-    sp1D0 = 3.4028235e38f;
-    sp1D4 = 0;
-    sp1D8 = 0;
-    sp1DC = -1;
-    sp1E0 = 0;
-    sp100 = (f64) sp70;
-    sp108 = (f64) sp78;
-    sp60 = sp180 + sp100;
-    sp98 = 0.0f;
-    sp90 = 0.0f;
-    sp94 = 200.0f;
-    sp68 = (f32) sp188 + (f32) sp108;
-    sp120 = (f64) sp90;
-    sp110 = sp60;
-    sp118 = (f64) sp68;
-    sp128 = (f64) sp98;
-    temp_f0_220 = sp180 + sp120;
-    sp80 = temp_f0_220;
-    sp130 = temp_f0_220;
-    sp88 = (f32) sp188 + (f32) sp128;
-    sp138 = (f64) sp88;
-    if (MKCollision_RayCollide(*((MKVector3 *) &sp130), *((MKVector3 *) &sp110), (MKCollisionResult *) &sp190, (MKCollisionMode) 4, 0x0C000000) != 0) {
-        sp180 = (f64) sp190;
-        sp188 = (f64) sp198;
-        sp170 = (f64) sp1A0;
-        sp178 = (f64) sp1A8;
+    res.Init();
+    up.unk0 = 0.0f;
+    up.unk4 = 1.0f;
+    up.unk8 = 0.0f;
+    pos.unk0 = M2C_FIELD(arg0, f32 *, 0x30);
+    pos.unk4 = M2C_FIELD(arg0, f32 *, 0x34);
+    pos.unk8 = M2C_FIELD(arg0, f32 *, 0x38);
+
+    top.unk0 = pos.unk0 + 0.0f;
+    top.unk4 = pos.unk4 + 200.0f;
+    top.unk8 = pos.unk8 + 0.0f;
+    bottom.unk0 = pos.unk0 + 0.0f;
+    bottom.unk4 = pos.unk4 + -500.0f;
+    bottom.unk8 = pos.unk8 + 0.0f;
+    if (MKCollision_RayCollide(top, bottom, &res, (MKCollisionMode) 4, 0x0C000000) != 0) {
+        pos.unk0 = res.unk0;
+        pos.unk4 = res.unk4;
+        pos.unk8 = res.unk8;
+        up.unk0 = res.unk10;
+        up.unk4 = res.unk14;
+        up.unk8 = res.unk18;
     }
-    spF0 = this->unkE0.GetRandPos();
-    sp30 = 0.0f;
-    sp34 = -500.0f;
-    sp38 = 0.0f;
-    sp160 = M2C_BITWISE(f64, spF0);
-    spB0 = (f64) sp30;
-    sp168 = (f64) spF0.unk8;
-    spB8 = (f64) sp38;
-    sp20 = sp160 + spB0;
-    sp58 = 0.0f;
-    sp50 = 0.0f;
-    sp54 = 200.0f;
-    sp28 = (f32) sp168 + (f32) spB8;
-    spD0 = (f64) sp50;
-    spC0 = sp20;
-    spC8 = (f64) sp28;
-    spD8 = (f64) sp58;
-    temp_f0_283 = sp160 + spD0;
-    sp40 = temp_f0_283;
-    spE0 = temp_f0_283;
-    sp48 = (f32) sp168 + (f32) spD8;
-    spE8 = (f64) sp48;
-    if (MKCollision_RayCollide(*((MKVector3 *) &spE0), *((MKVector3 *) &spC0), (MKCollisionResult *) &sp190, (MKCollisionMode) 4, 0x0C000000) != 0) {
-        sp160 = (f64) sp190;
-        sp168 = (f64) sp198;
+
+    rnd = this->unkE0.GetRandPos();
+    top.unk0 = rnd.unk0 + 0.0f;
+    top.unk4 = rnd.unk4 + 200.0f;
+    top.unk8 = rnd.unk8 + 0.0f;
+    bottom.unk0 = rnd.unk0 + 0.0f;
+    bottom.unk4 = rnd.unk4 + -500.0f;
+    bottom.unk8 = rnd.unk8 + 0.0f;
+    if (MKCollision_RayCollide(top, bottom, &res, (MKCollisionMode) 4, 0x0C000000) != 0) {
+        rnd.unk0 = res.unk0;
+        rnd.unk4 = res.unk4;
+        rnd.unk8 = res.unk8;
     }
-    temp_f0_308 = sp160 - arg0->unk30;
-    sp10 = temp_f0_308;
-    temp_f3_314 = arg0->unk4;
-    sp150 = temp_f0_308;
-    sp18 = (f32) sp168 - (f32) M2C_FIELD(arg0, f64 *, 0x38);
-    (*(f32 *) ((u8 *) &sp148 + 0xc)) = temp_f3_314;
-    sp158 = (f64) sp18;
-    var_f31_327 = ((f32) sp158 * (f32) sp158) + (((f32) sp150 * (f32) sp150) + (temp_f3_314 * temp_f3_314));
-    if (var_f31_327 > 0.000001f) {
-        if (var_f31_327 > 0.0f) {
-            temp_f1_333 = __frsqrte(var_f31_327);
-            temp_f1_339 = 0.5 * temp_f1_333 * -(((f64) var_f31_327 * (temp_f1_333 * temp_f1_333)) - 3.0);
-            temp_f1_343 = 0.5 * temp_f1_339 * -(((f64) var_f31_327 * (temp_f1_339 * temp_f1_339)) - 3.0);
-            var_f31_327 = (f32) ((f64) var_f31_327 * (0.5 * temp_f1_343 * -(((f64) var_f31_327 * (temp_f1_343 * temp_f1_343)) - 3.0)));
-        } else if (var_f31_327 < M2C_BITWISE(f32, 0.0)) {
-            var_f31_327 = __float_nan;
+
+    dx = rnd.unk0 - M2C_FIELD(arg0, f32 *, 0x30);
+    dy = arg0->unk4;
+    dz = rnd.unk8 - M2C_FIELD(arg0, f32 *, 0x38);
+    len = (dz * dz) + ((dx * dx) + (dy * dy));
+    if (len > 0.000001f) {
+        if (len > 0.0f) {
+            y = __frsqrte(len);
+            y = 0.5 * y * -(((f64) len * (y * y)) - 3.0);
+            y = 0.5 * y * -(((f64) len * (y * y)) - 3.0);
+            y = 0.5 * y * -(((f64) len * (y * y)) - 3.0);
+            len = (f32) ((f64) len * y);
+        } else if (len < 0.0f) {
+            len = __float_nan;
         } else {
-            sp8 = var_f31_327;
-            temp_r3_362 = M2C_BITWISE(s32, sp8) & 0x7F800000;
-            switch (temp_r3_362) {                  /* irregular */
-            case 0x7F800000:
-                if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
-                    var_r0_372 = 1;
-                } else {
-                    var_r0_372 = 2;
-                }
-                break;
-            case 0x0:
-                if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
-                    var_r0_372 = 5;
-                } else {
-                    var_r0_372 = 3;
-                }
-                break;
-            default:
-                var_r0_372 = 4;
-                break;
-            }
-            if (var_r0_372 == 1) {
-                var_f31_327 = __float_nan;
+            bits = *(s32 *) &len;
+            if (((bits & 0x7F800000) == 0x7F800000) && ((bits & 0x7FFFFF) != 0)) {
+                len = __float_nan;
             }
         }
-        var_f3_394 = 1.0f / var_f31_327;
+        inv = 1.0f / len;
     } else {
-        var_f3_394 = 0.0f;
-        var_f31_327 = 0.0f;
+        inv = 0.0f;
+        len = 0.0f;
     }
-    temp_r29_405 = arg0->unk60;
-    sp150 = (f32) sp150 * var_f3_394;
-    (*(f32 *) ((u8 *) &sp148 + 0xc)) *= var_f3_394;
-    sp158 = (f32) sp158 * var_f3_394;
-    arg0->unk50 = M2C_FIELD((checked_cast<GrubbleCritterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + (temp_r29_405 * 4)), void **, 0x70);
+
+    fwd.unk0 = dx * inv;
+    fwd.unk4 = dy * inv;
+    fwd.unk8 = dz * inv;
+
+    temp_r29 = arg0->unk60;
+    temp_r3 = (s8 *) checked_cast<GrubbleCritterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    arg0->unk50 = M2C_FIELD(temp_r3 + (temp_r29 << 2), void **, 0x70);
     arg0->unk58 = 30.0f / (30.0f * ((f32) M2C_FIELD(arg0->unk50, s16 *, 4) / 30.0f));
     arg0->unk54 = 0.0f;
-    arg0->unk64 = var_f31_327 / 200.0f;
-    sp140 = (f64) sp150;
-    sp148 = (f64) sp158;
-    KDMath_BuildMatrixFromUp((Matrix *) arg0, *((MKVector3 *) &sp170), *((MKVector3 *) &sp140));
-    M2C_FIELD(arg0, f64 *, 0x30) = (f32) sp180;
-    M2C_FIELD(arg0, f32 *, 0x34) = (*(f32 *) ((u8 *) &sp180 + 0x4));
-    M2C_FIELD(arg0, f64 *, 0x38) = (f32) sp188;
+    arg0->unk64 = len / 200.0f;
+
+    KDMath_BuildMatrixFromUp((Matrix *) arg0, up, fwd);
+    M2C_FIELD(arg0, f32 *, 0x30) = pos.unk0;
+    M2C_FIELD(arg0, f32 *, 0x34) = pos.unk4;
+    M2C_FIELD(arg0, f32 *, 0x38) = pos.unk8;
     M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
 }
-#endif
 
 void GrubbleCritter::SetHideState(Grubble *arg0) {
     s8 spD8;
