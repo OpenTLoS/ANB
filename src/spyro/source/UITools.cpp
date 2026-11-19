@@ -347,36 +347,30 @@ void LanguageButtonGroup::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 void ScriptVideoScreen::DoExit() {
-    Console_Execute(this->unk128);
+    Console_Execute((const char *) this->unk128);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 s32 ScriptVideoScreen::LoadLine(UIDataLine *arg0) {
     s32 temp_r31_494;
 
     if (((MKIniLine *) arg0)->IsField("onExit") != 0) {
         temp_r31_494 = ((MKIniLine *) arg0)->GetString(0);
-        this->unk128 = (const char *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add((s8 *) temp_r31_494));
+        this->unk128 = (s8 *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add((const char *) temp_r31_494));
         return 1;
     }
     return UIVideoScreen::LoadLine(arg0);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void ScriptVideoScreen::Deinit() {
     s8 *temp_r31_523;
 
     temp_r31_523 = this->unk128;
     if (temp_r31_523 != NULL) {
-        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove(temp_r31_523);
+        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove((const char *) temp_r31_523);
     }
     UIVideoScreen::Deinit();
 }
-#endif
 
 void ScriptVideoScreen::Init() {
     UIVideoScreen::Init();
@@ -720,13 +714,11 @@ s32 RadialButtonGroup::Message(UIMessage *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'UIContainer *' to 'void **' Too many errors printed, aborting program
 void RadialButtonGroup::Resolve() {
     UIButtonGroup::Resolve();
     SetPositions();
-    this->unkF8 = ui_cast<UIContainer *, UIObject *>(this->unkC->FindChild("Labels"));
+    this->unkF8 = (void **) ui_cast<UIContainer *, UIObject *>(this->unkC->FindChild("Labels"));
 }
-#endif
 
 void RadialButtonGroup::SetPositions() {
     f32 spC;
@@ -1200,30 +1192,26 @@ void ScriptButtonGroup::Update() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 s32 ScriptButtonGroup::LoadLine(UIDataLine *arg0) {
     s32 temp_r31_2454;
 
     if (((MKIniLine *) arg0)->IsField("onReset") != 0) {
         temp_r31_2454 = ((MKIniLine *) arg0)->GetString(0);
-        this->unk80 = (const char *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add((s8 *) temp_r31_2454));
+        this->unk80 = (s8 *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add((const char *) temp_r31_2454));
         return 1;
     }
     return UIButtonGroup::LoadLine(arg0);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void ScriptButtonGroup::Deinit() {
     s8 *temp_r31_2483;
 
     temp_r31_2483 = this->unk80;
     if (temp_r31_2483 != NULL) {
-        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove(temp_r31_2483);
+        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove((const char *) temp_r31_2483);
     }
     UIContainer::Deinit();
 }
-#endif
 
 void ScriptButtonGroup::Init() {
     NoisyButtonGroup::Init();
@@ -1505,41 +1493,35 @@ void ProgressBar::Init() {
     this->unk78 = 0;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void ScriptButton::SetOnDeselect(const char *arg0) {
     s8 *temp_r31_3190;
 
     temp_r31_3190 = this->unk98;
     if (temp_r31_3190 != NULL) {
-        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove(temp_r31_3190);
+        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove((const char *) temp_r31_3190);
     }
-    this->unk98 = (signed char *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add(arg0));
+    this->unk98 = (s8 *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add(arg0));
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void ScriptButton::SetOnSelect(const char *arg0) {
     s8 *temp_r31_3217;
 
     temp_r31_3217 = this->unk94;
     if (temp_r31_3217 != NULL) {
-        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove(temp_r31_3217);
+        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove((const char *) temp_r31_3217);
     }
-    this->unk94 = (signed char *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add(arg0));
+    this->unk94 = (s8 *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add(arg0));
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void ScriptButton::SetOnActivate(const char *arg0) {
     s8 *temp_r31_3244;
 
     temp_r31_3244 = this->unk90;
     if (temp_r31_3244 != NULL) {
-        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove(temp_r31_3244);
+        ((UIStringTable *) (UIStringTable_GetCurrent()))->Remove((const char *) temp_r31_3244);
     }
-    this->unk90 = (signed char *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add(arg0));
+    this->unk90 = (s8 *) (((UIStringTable *) (UIStringTable_GetCurrent()))->Add(arg0));
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'IsParentScreenActive'
 void ScriptButton::OnDeselection() {
