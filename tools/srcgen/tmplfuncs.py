@@ -26,6 +26,13 @@ from cxxtypes import class_names, parse, render  # noqa: E402
 FN = re.compile(r'^\.fn "([A-Za-z_]\w*<[^"]*>__F[^"]*)", (?:weak|local)$', re.M)
 DEF = re.compile(r"^(?:static )?(?P<ret>[^\s/#(][^(]*?)\s*\b(?P<name>[A-Za-z_]\w*<[^>(]*>__F\w*)\(", re.M)
 
+# Families whose body the asm fixes. Each `checked_cast` instance is a weak
+# out-of-line copy: a bare `blr` (size 0x4), or a null-checked base adjustment
+# (size 0x10) where the cast crosses a non-primary base. Its single parameter
+# is named here, because MWCC keeps the parameter names of the first
+# declaration it sees.
+BODIES = {"checked_cast": "{ return (T0) p; }"}
+
 SPELL = {"f32": "float", "f64": "double", "s32": "long", "u32": "unsigned long"}  # m2c spelling -> render()'s
 
 
@@ -74,6 +81,9 @@ def main() -> int:
         ret = next((r for (a, r), _ in fam["ret"].most_common() if a == arity), "void")
         # Integer template arguments (`<0>`) are non-type parameters; their exact type is not mangled.
         tparams = ", ".join(f"{'int' if fam['nontype'] else 'class'} T{i}" for i in range(arity))
+        if name in BODIES and arity == 2 and params == "T1 *":
+            lines.append(f"template <{tparams}> {ret} {name}(T1 *p) {BODIES[name]}")
+            continue
         lines.append(f"template <{tparams}> {ret} {name}({params});")
     lines += ["", "#endif  // UNPLACED_TEMPLATES_H", ""]
     out.write_text("\n".join(lines))

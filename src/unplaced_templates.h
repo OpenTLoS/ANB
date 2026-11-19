@@ -65,7 +65,7 @@ template <class T0> void KDMath_Dampen(const T0 &, float, float);
 template <class T0> void KDMath_Smooth(const T0 &, const T0 &, float, float);
 template <class T0> T0 Min(const T0 &, const T0 &);
 template <int T0> void Model_RenderChunkGC(MeshChunkGC *, float *, unsigned long, const Matrix *);
-template <class T0, class T1> T0 checked_cast(T1 *);
+template <class T0, class T1> T0 checked_cast(T1 *p) { return (T0) p; }
 template <class T0, class T1> T0 property_cast(T1);
 template <class T0, class T1> void property_cast_ptr(T0 *&, T1 *);
 template <class T0> void safe_delete(T0 *&);
