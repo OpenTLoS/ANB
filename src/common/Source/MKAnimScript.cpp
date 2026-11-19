@@ -152,28 +152,28 @@ block_12:
     return var_r3_160;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
+extern "C" s32 stricmp(const char *, const char *);
 u8 MKAnimScriptedEvent::ParseAliasMaterialEvent(MKIniLine *arg0, char *arg1) {
-    s8 *spC;
-    s8 *sp8;
+    const char *spC;
+    const char *sp8;
     s32 var_r31_227;
 
     spC = NULL;
     sp8 = NULL;
-    var_r31_227 = (const char **) (arg0->AsString(2, &spC));
+    MKAnim *AddToStringTable(char *, const char *);
+    var_r31_227 = arg0->AsString(2, &spC);
     this->unk0 = AddToStringTable(arg1, spC);
     if ((u8) var_r31_227 != 0) {
-        var_r31_227 = (const char **) (arg0->AsString(3, &sp8));
+        var_r31_227 = arg0->AsString(3, &sp8);
     }
     if ((u8) var_r31_227 != 0) {
         var_r31_227 = ParseFrameNo(arg0);
     }
-    if (((u8) var_r31_227 != 0) && (stricmp(this->unk0, sp8) == 0)) {
+    if ((u8) var_r31_227 != 0 && stricmp((const char *) this->unk0, sp8) == 0) {
         this->unkC = 0;
     }
-    return (u8) var_r31_227;
+    return var_r31_227;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 u8 MKAnimScriptedEvent::ParseSubObjectEvent(MKIniLine *arg0, char *arg1) {
@@ -203,15 +203,15 @@ u8 MKAnimScriptedEvent::ParseSubObjectEvent(MKIniLine *arg0, char *arg1) {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 u8 MKAnimScriptedEvent::ParseSoundEvent(MKIniLine *arg0, char *arg1) {
-    s8 *sp8;
+    MKAnim *AddToStringTable(char *, const char *);
+    const char *sp8;
     u8 temp_r3_332;
     u8 temp_r5_340;
     u8 var_r31_334;
 
     sp8 = NULL;
-    temp_r3_332 = (const char **) (arg0->AsString(2, &sp8));
+    temp_r3_332 = arg0->AsString(2, &sp8);
     var_r31_334 = temp_r3_332;
     if (temp_r3_332 != 0) {
         temp_r5_340 = ParseFrameNo(arg0);
@@ -222,7 +222,6 @@ u8 MKAnimScriptedEvent::ParseSoundEvent(MKIniLine *arg0, char *arg1) {
     }
     return var_r31_334;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 u8 MKAnimScriptedEvent::ParseCodeEvent(MKIniLine *arg0, char *arg1) {
@@ -288,27 +287,28 @@ block_17:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
+extern "C" s32 sscanf(const char *, const char *, ...);
+extern "C" s32 stricmp(const char *, const char *);
 u8 MKAnimScriptedEvent::ParseFrameNo(MKIniLine *arg0) {
+    s16 GetFrameOrProportion(MKIniLine *, int, MKAnim *);
     f32 spC;
-    s8 *sp8;
+    const char *sp8;
     s32 temp_r31_527;
 
     sp8 = NULL;
-    temp_r31_527 = (const char **) (arg0->AsString(1, &sp8));
+    temp_r31_527 = arg0->AsString(1, &sp8);
     sscanf(sp8, "%s", &spC);
-    if (stricmp(*MKAnimScriptedEvent::pOnExitKeyWord, (s8 *) &spC) == 0) {
+    if (stricmp(*(const char **) MKAnimScriptedEvent::pOnExitKeyWord, (const char *) &spC) == 0) {
         this->unk6 = -1;
         return (u8) temp_r31_527;
     }
-    if (stricmp(*MKAnimScriptedEvent::pOnEnterKeyWord, (s8 *) &spC) == 0) {
+    if (stricmp(*(const char **) MKAnimScriptedEvent::pOnEnterKeyWord, (const char *) &spC) == 0) {
         this->unk6 = -2;
         return (u8) temp_r31_527;
     }
-    this->unk6 = GetFrameOrProportion(arg0, 1, *MKAnimScriptedEvent::pSrcAnim);
+    this->unk6 = GetFrameOrProportion(arg0, 1, *(MKAnim **) MKAnimScriptedEvent::pSrcAnim);
     return (u8) temp_r31_527;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 u8 MKAnimScriptedEvent::ParseEventType(MKIniLine *arg0) {
@@ -436,26 +436,20 @@ void MKAnimScript::Destroy() {
     ((MKHeap *) this)->FreeFromAnyHeap(NULL, NULL, M2C_ERROR(/* Read from unset register $r6 */));
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKAnimScript' to 'MKAnimScript *'
 MKAnimScript *MKAnimScript::Create(const char *arg0, int arg1) {
     MKAnimScript *var_r30_910;
     s8 *temp_r31_923;
 
-    operator new(0x58U, NULL, 0);
-    var_r30_910 = M2C_ERROR(/* Read from unset register $r3 */);
-    if (var_r30_910 != NULL) {
-        var_r30_910 = ((MKAnimScript *) (M2C_ERROR(/* Read from unset register $r3 */)))->MKAnimScript();
-    }
+    var_r30_910 = new (NULL, 0) MKAnimScript;
     var_r30_910->Init(arg0, NULL);
     var_r30_910->unk0 = 1;
     temp_r31_923 = var_r30_910->GetAnimName();
-    var_r30_910->unk8 = MKModel_Create(var_r30_910->GetMeshName(), temp_r31_923, 2, NULL);
+    var_r30_910->unk8 = MKModel_Create((const char *) var_r30_910->GetMeshName(), (const char *) temp_r31_923, 2, NULL);
     var_r30_910->CalculateSubObjectIndices();
     var_r30_910->SetupAliasMaterials();
     var_r30_910->SetAnimation(MKModel_GetAnimation(var_r30_910->unk8));
     return var_r30_910;
 }
-#endif
 
 void MKAnimScript::Apply(Animation *arg0, int arg1) {
     MKAnim *temp_r3_989;
@@ -1466,7 +1460,7 @@ s8 *MKAnimScript::GetMeshName() {
     return *M2C_FIELD(this->unk4, s8 ***, 0x34);
 }
 
-#if 0 // DRAFT: illegal type Too many errors printed, aborting program
+extern "C" s32 strcmpi(const char *, const char *);
 s32 MKAnimScript::Exists(const char *arg0) {
     s32 var_r30_2700;
     s32 var_r31_2701;
@@ -1479,14 +1473,13 @@ loop_4:
     if (var_r30_2700 >= (s32) M2C_FIELD(temp_r4_2717, u16 *, 8)) {
         return 0;
     }
-    if (strcmpi(arg0, *(temp_r4_2717 + (var_r31_2701 + 0x10))) == 0) {
+    if (strcmpi(arg0, *(const char **) ((u8 *) temp_r4_2717 + (var_r31_2701 + 0x10))) == 0) {
         return 1;
     }
     var_r30_2700 += 1;
     var_r31_2701 += 0x30;
     goto loop_4;
 }
-#endif
 
 void *MKAnimScript::GetAnim(int arg0) {
     void *temp_r5_2734;
@@ -1548,11 +1541,9 @@ void MKAnimScript::Deinit() {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Init(signed char *, MKModel *)' does not match 'MKAnimScript::Init(const char *, MKModel *)' 'MKAnimScript::Init(MKAnimScript *, MKModel *)'
 void MKAnimScript::Init(MKAnimScript *arg0, MKModel *arg1) {
-    Init(&arg0->unk4->unk0, arg1);
+    Init((const char *) &arg0->unk4->unk0, arg1);
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void MKAnimScript::SetupAliasMaterials() {
@@ -1636,12 +1627,10 @@ MKAnimScript::MKAnimScript() {
     this->unk4 = NULL;
 }
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class 'MKAnimScriptedEvent::EventType'
 s16 MKAnim::GetNumberOfEvents(MKAnimScriptedEvent::EventType arg1) {
     if ((s32) arg1 != 1) {
         if ((s32) arg1 < 1) {
             if ((s32) arg1 < 0) {
-                /* Duplicate return node #11. Try simplifying control flow for better match */
                 return 0;
             }
             return this->unkE;
@@ -1656,29 +1645,25 @@ s16 MKAnim::GetNumberOfEvents(MKAnimScriptedEvent::EventType arg1) {
     }
     return this->unk14;
 }
-#endif
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class 'MKAnimScriptedEvent::EventType'
 MKAnimScriptedEvent *MKAnim::GetFirstEvent(MKAnimScriptedEvent::EventType arg1) {
     if ((s32) arg1 != 1) {
         if ((s32) arg1 < 1) {
             if ((s32) arg1 < 0) {
-                /* Duplicate return node #11. Try simplifying control flow for better match */
                 return NULL;
             }
-            return this->unk10;
+            return (MKAnimScriptedEvent *) this->unk10;
         }
         if ((s32) arg1 != 6) {
             if ((s32) arg1 < 6) {
-                return this->unk20;
+                return (MKAnimScriptedEvent *) this->unk20;
             }
             return NULL;
         }
-        return this->unk28;
+        return (MKAnimScriptedEvent *) this->unk28;
     }
-    return this->unk18;
+    return (MKAnimScriptedEvent *) this->unk18;
 }
-#endif
 
 #if 0 // DRAFT: function call 'strlen(signed char *)' does not match 'strlen(const char *)'
 MKResource *ParseBadFile(MKIni *arg0, const char *arg1, MKModel *arg2) {
@@ -1998,51 +1983,48 @@ block_101:
 }
 #endif
 
-#if 0 // DRAFT: function call 'strcpy(signed char *, const char *)' does not match 'strcpy(char *, const char *)'
 MKAnim *AddToStringTable(char *arg0, const char *arg1) {
-    s32 temp_r3_3858;
-    s8 *var_r28_3851;
-    u32 temp_r30_3854;
+    const char *var_r29;
+    char *var_r28;
+    u32 temp_r30;
+    u32 temp_r31;
 
-    var_r28_3851 = (signed char *) (arg0);
-    temp_r30_3854 = strlen(arg1);
-loop_5:
-    if ((s8) (u8) *var_r28_3851 == 0) {
-        strcpy(var_r28_3851, arg1);
-        M2C_FIELD(&var_r28_3851[temp_r30_3854], s8 *, 1) = 0;
-        return (MKAnim *) var_r28_3851;
+    var_r29 = arg1;
+    var_r28 = arg0;
+    temp_r30 = strlen(var_r29);
+    while (*var_r28 != 0) {
+        temp_r31 = strlen(var_r28);
+        if (temp_r31 == temp_r30 && strcmpi(var_r28, var_r29) == 0) {
+            return (MKAnim *) var_r28;
+        }
+        var_r28 = var_r28 + temp_r31 + 1;
     }
-    temp_r3_3858 = strlen(var_r28_3851);
-    if ((temp_r3_3858 == (s32) temp_r30_3854) && (strcmpi(var_r28_3851, arg1) == 0)) {
-        return (MKAnim *) var_r28_3851;
-    }
-    var_r28_3851 = &var_r28_3851[temp_r3_3858] + 1;
-    goto loop_5;
+    strcpy(var_r28, var_r29);
+    var_r28[temp_r30 + 1] = 0;
+    return (MKAnim *) var_r28;
 }
-#endif
 
-#if 0 // DRAFT: type mismatch 'MKResource **' and 'long *'
+extern "C" void free(void *);
 void MKAnimScript_DeinitModule() {
     MKResource **temp_r31_3900;
     MKResource **temp_r3_3899;
 
     do {
         temp_r3_3899 = mkAnimScriptTemplates;
-        temp_r31_3900 = temp_r3_3899 - 4;
+        temp_r31_3900 = (MKResource **) ((u8 *) temp_r3_3899 - 4);
         mkAnimScriptTemplates = temp_r31_3900;
     } while ((u32) M2C_FIELD(temp_r3_3899, u32 *, -4) != 0U);
-    if (temp_r31_3900 != &gEmptyPtrList) {
+    if ((void *) temp_r31_3900 != (void *) &gEmptyPtrList) {
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(temp_r31_3900, NULL, 0);
         } else {
-            free((MKResource *) temp_r31_3900);
+            free((void *) temp_r31_3900);
         }
     }
     mkAnimScriptTemplates = NULL;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
+extern "C" void *malloc(u32);
 void MKAnimScript_InitModule() {
     MKResource *var_r3_3943;
     s32 var_ctr_3955;
@@ -2050,29 +2032,26 @@ void MKAnimScript_InitModule() {
     if (MKHeap::Current() != NULL) {
         var_r3_3943 = (MKResource *) (((MKHeap *) (MKHeap::Current()))->Alloc(0x408, NULL, 0));
     } else {
-        var_r3_3943 = malloc(0x408);
+        var_r3_3943 = (MKResource *) malloc((u32) 0x408);
     }
     mkAnimScriptTemplates = (MKResource **) var_r3_3943;
-    *var_r3_3943 = 0;
+    *(s32 *) var_r3_3943 = 0;
     var_ctr_3955 = 0x100;
     do {
-        mkAnimScriptTemplates += 4;
-        M2C_FIELD(mkAnimScriptTemplates, s32 *, 4) = 0xDEADBEEF;
+        mkAnimScriptTemplates = (MKResource **) ((u8 *) mkAnimScriptTemplates + 4);
+        *(s32 *) mkAnimScriptTemplates = 0xDEADBEEF;
         var_ctr_3955 -= 1;
     } while (var_ctr_3955 != 0);
-    mkAnimScriptTemplates += 4;
-    M2C_FIELD(mkAnimScriptTemplates, s32 *, 4) = 0;
+    mkAnimScriptTemplates = (MKResource **) ((u8 *) mkAnimScriptTemplates + 4);
+    *(s32 *) mkAnimScriptTemplates = 0;
 }
-#endif
 
-#if 0 // DRAFT: function call 'strchr(long, int)' does not match 'strchr(const char *, int)'
 s16 GetFrameOrProportion(MKIniLine *arg0, int arg1, MKAnim *arg2) {
     s16 temp_r31_3993;
 
-    if ((arg0->GetString(arg1) != 0U) && (strchr(arg0->GetString(arg1), 0x2E) != NULL)) {
+    if ((arg0->GetString(arg1) != 0U) && (strchr((const char *) arg0->GetString(arg1), 0x2E) != NULL)) {
         temp_r31_3993 = arg2->unkA;
         return temp_r31_3993 + (s32) (arg0->GetFloat(arg1) * (f32) (arg2->unkC - temp_r31_3993));
     }
     return arg0->GetInt(arg1);
 }
-#endif
