@@ -84,22 +84,19 @@ static struct _struct_FrozenInfo_0x10 FrozenInfo[6] = {
 #endif
 static M2C_UNK fVanguardAngles;                     /* unable to generate initializer: unknown type */
 
-#if 0 // DRAFT: undefined identifier 'unkA4C'
 void EnemyGoal_Summon::Terminate() {
     this->unk14 = 3;
-    this->unkC->unkA4C->unk28 = 3;
+    ((Enemy *) this->unkC)->unkA4C->unk28 = 3;
     this->unk10 = NULL;
     this->unk8 = 1;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unkA4C'
 u8 EnemyGoal_Summon::Update() {
-    Character *temp_r3_38;
+    Enemy *temp_r3_38;
 
     ActivateIfInactive();
     if (((MKAnimScript *) this->unkC->unk630)->CheckEvent(0x14) != 0) {
-        temp_r3_38 = this->unkC;
+        temp_r3_38 = (Enemy *) this->unkC;
         temp_r3_38->unkA4C->TrySpawnItems(temp_r3_38->unkA38->unkF4 - 2, 0U);
     }
     if ((this->unkC->HasAnimFinished() != 0) || ((u8) this->unk18 == 0)) {
@@ -107,7 +104,6 @@ u8 EnemyGoal_Summon::Update() {
     }
     return this->unk8;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk870'
 void EnemyGoal_Summon::Activate() {
@@ -1019,29 +1015,27 @@ u8 EnemyGoal_ReceiveOrders::Update() {
 }
 #endif
 
-#if 0 // DRAFT: expression syntax error Too many errors printed, aborting program
 void EnemyGoal_ReceiveOrders::Activate() {
-    Character *temp_r3_1557;
-    Character *temp_r4_1579;
+    Enemy *temp_r3_1557;
+    Enemy *temp_r4_1579;
     u32 *temp_r5_1559;
     u8 var_r6_1558;
 
     this->unk8 = 0;
     this->unkC->StopMovement(1U);
     ((Enemy *) this->unkC)->SetAnim((AnimSequenceType) 1, 0x38, 0, 0.15f, 0U, 0U);
-    temp_r3_1557 = this->unkC;
+    temp_r3_1557 = (Enemy *) this->unkC;
     var_r6_1558 = 0;
-    temp_r5_1559 = temp_r3_1557->unkA50;
+    temp_r5_1559 = (u32 *) temp_r3_1557->unkA50;
     if ((temp_r5_1559 != NULL) && ((u32) *temp_r5_1559 == (u32) M2C_FIELD(temp_r3_1557->unk630, u32 *, 0x20))) {
         var_r6_1558 = 1;
     }
     if (var_r6_1558 == 0) {
-        ((Enemy *) temp_r3_1557)->SetAnim((AnimSequenceType) 1, 2, 0, 0.15f, 0U, 0U);
+        temp_r3_1557->SetAnim((AnimSequenceType) 1, 2, 0, 0.15f, 0U, 0U);
     }
-    temp_r4_1579 = this->unkC;
+    temp_r4_1579 = (Enemy *) this->unkC;
     temp_r4_1579->unk68C = temp_r4_1579->unkA38->unk154;
 }
-#endif
 
 void EnemyGoal_GiveOrders::Terminate() {
     this->unk8 = 1;
@@ -1268,33 +1262,19 @@ void EnemyGoal_SpawnFromEnemyGenerator::TryCloseDoor() {
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 void EnemyGoal_SpawnFromEnemyGenerator::TryOpenDoor() {
     MKVector3 sp8;
     Enemy *temp_r3_2096;
-    f32 temp_f2_2104;
-    f32 temp_f3_2102;
-    f32 temp_f4_2103;
-    f32 temp_f5_2109;
-    f32 temp_f6_2101;
-    f32 temp_f7_2110;
 
     if (!(((u8) this->unk14 >> 7U) & 1)) {
         sp8 = this->unk10->GetDoorPos();
         temp_r3_2096 = this->unkC;
-        temp_f6_2101 = temp_r3_2096->unk588.unk4 - sp8.unk4;
-        temp_f3_2102 = temp_r3_2096->unk598;
-        temp_f4_2103 = temp_r3_2096->unk588.unk0 - M2C_BITWISE(f32, sp8);
-        temp_f2_2104 = temp_r3_2096->unk59C;
-        temp_f5_2109 = temp_r3_2096->unk588.unk8 - sp8.unk8;
-        temp_f7_2110 = temp_r3_2096->unk5A0;
-        if (((temp_f5_2109 * temp_f5_2109) + ((temp_f4_2103 * temp_f4_2103) + (temp_f6_2101 * temp_f6_2101))) < ((temp_f7_2110 * temp_f7_2110) + ((temp_f3_2102 * temp_f3_2102) + (temp_f2_2104 * temp_f2_2104)))) {
+        if (((((temp_r3_2096->unk588.unk8 - sp8.unk8) * (temp_r3_2096->unk588.unk8 - sp8.unk8)) + (((temp_r3_2096->unk588.unk0 - sp8.unk0) * (temp_r3_2096->unk588.unk0 - sp8.unk0)) + ((temp_r3_2096->unk588.unk4 - sp8.unk4) * (temp_r3_2096->unk588.unk4 - sp8.unk4)))) < ((temp_r3_2096->unk5A0 * temp_r3_2096->unk5A0) + ((temp_r3_2096->unk598 * temp_r3_2096->unk598) + (temp_r3_2096->unk59C * temp_r3_2096->unk59C))))) {
             this->unk10->Open();
             this->unk14 |= 0x80;
         }
     }
 }
-#endif
 
 void EnemyGoal_SpawnFromEnemyGenerator::Terminate() {
     f64 sp10;
@@ -2317,21 +2297,17 @@ void EnemyGoal_OperateLever::Activate() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'P10Targetable'
 void EnemyGoal_OperateLever::SetParams(Lever *arg0) {
-    this->unk24.Set(checked_cast<P10Targetable, 5Lever>__FP5Lever(arg0));
+    this->unk24.Set(checked_cast<Targetable *, Lever>(arg0));
 }
-#endif
 
-#if 0 // DRAFT: ambiguous access to overloaded function 'TargetContext::Set(Targetable *)' 'TargetContext::Set(MKProp *)'
 void EnemyGoal_OperateLever::Reset() {
     this->unk8 = 1;
     RemoveAllSubgoals();
-    this->unk24.Set(NULL);
+    this->unk24.Set((Targetable *) NULL);
     this->unk3C = 0;
     this->unk20 = 0.0f;
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void EnemyGoal_OperateLever::Deinit() {
@@ -2469,14 +2445,14 @@ void EnemyGoal_OperateLever::Init(Enemy *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'P5Lever'
 void EnemyGoal_PullLever::Terminate() {
+    Targetable *target;
     if (this->unk10.Get() != NULL) {
-        ((Lever *) (checked_cast<P5Lever))->Release(6MKProp>__FP6MKProp(M2C_FIELD(this->unk10.Get()->__vptr, MKProp *(**)(), 8)()));
+        target = this->unk10.Get();
+        checked_cast<Lever *, MKProp>(M2C_FIELD(*(s8 **) target, MKProp *(**)(Targetable *), 0x8)(target))->Release();
     }
     this->unk8 = 1;
 }
-#endif
 
 u8 EnemyGoal_PullLever::Update() {
     ActivateIfInactive();
@@ -2486,22 +2462,21 @@ u8 EnemyGoal_PullLever::Update() {
     return this->unk8;
 }
 
-#if 0 // DRAFT: undefined identifier 'P5Lever'
 void EnemyGoal_PullLever::Activate() {
+    Targetable *target;
+
     this->unk8 = 0;
     this->unkC->StopMovement(1U);
     ((Enemy *) this->unkC)->SetAnim((AnimSequenceType) 0x12, 0xC8, 0, 0.15f, 0U, 0U);
     if (this->unk10.Get() != NULL) {
-        ((Lever *) (checked_cast<P5Lever))->Pull(6MKProp>__FP6MKProp(M2C_FIELD(this->unk10.Get()->__vptr, MKProp *(**)(), 8)()));
+        target = this->unk10.Get();
+        checked_cast<Lever *, MKProp>(M2C_FIELD(*(s8 **) target, MKProp *(**)(Targetable *), 0x8)(target))->Pull();
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'P10Targetable'
 void EnemyGoal_PullLever::SetParams(Lever *arg0) {
-    this->unk10.Set(checked_cast<P10Targetable, 5Lever>__FP5Lever(arg0));
+    this->unk10.Set(checked_cast<Targetable *, Lever>(arg0));
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 u8 EnemyGoal_Turn::Update() {
@@ -2663,15 +2638,10 @@ void EnemyGoal_Hide::Activate() {
     ((Enemy *) this->unkC)->SetIdleMovementSpeed(0U);
 }
 
-#if 0 // DRAFT: undefined identifier 'unkB08'
 void EnemyGoal_Alert::Terminate() {
-    Character *temp_r5_4883;
-
-    temp_r5_4883 = this->unkC;
-    temp_r5_4883->unkB08 &= ~0x20;
+    ((Enemy *) this->unkC)->unkB08 &= ~0x20;
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA38'
 u8 EnemyGoal_Alert::Update() {
@@ -2970,14 +2940,12 @@ void EnemyGoal_Sleep::Activate() {
     ((Enemy *) this->unkC)->SetAnim((AnimSequenceType) 1, 0xA6, 0, 0.15f, 0U, 0U);
 }
 
-#if 0 // DRAFT: undefined identifier 'unkAEC'
 void EnemyGoal_Idle::Terminate() {
     this->unkC->StopMovement(1U);
-    this->unkC->unkAEC = 0;
-    this->unkC->unk6F8 = 0;
+    ((Enemy *) this->unkC)->unkAEC = 0;
+    M2C_FIELD(this->unkC, u8 *, 0x6F8) = 0;
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 u8 EnemyGoal_Idle::Update() {
