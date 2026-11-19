@@ -279,8 +279,14 @@ void IceBossGoal_IceBreath::Terminate() {
     IceBossDescriptor *temp_desc;
     ManagedLight *temp_r4_510;
 
+    struct Flags8 {
+        u8 a : 3;
+        u8 b : 1;
+        u8 c : 4;
+    };
+
     temp_r4_482 = this->unkC;
-    M2C_FIELD(temp_r4_482, u8 *, 0xB08) = (M2C_FIELD(temp_r4_482, u8 *, 0xB08) & ~0x10) | ((0 << 4) & 0x10);
+    ((Flags8 *) ((u8 *) temp_r4_482 + 0xB08))->b = 0;
     M2C_FIELD(this->unkC, s8 *, 0xB20) = 1;
     temp_desc = checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unkC->unk0);
     M2C_FIELD(this->unkC, f32 *, 0xFD0) = (f32) (M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(temp_desc, f32 *, 0x2C4));
@@ -743,8 +749,14 @@ void IceBossGoal_IceWave::Terminate() {
     IceBossDescriptor *temp_desc;
     f32 var_f1_1336;
 
+    struct Flags8 {
+        u8 a : 3;
+        u8 b : 1;
+        u8 c : 4;
+    };
+
     temp_r3_1318 = this->unkC;
-    M2C_FIELD(temp_r3_1318, u8 *, 0xB08) = (M2C_FIELD(temp_r3_1318, u8 *, 0xB08) & ~0x10) | ((0 << 4) & 0x10);
+    ((Flags8 *) ((u8 *) temp_r3_1318 + 0xB08))->b = 0;
     temp_desc = checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unkC->unk0);
     M2C_FIELD(this->unkC, f32 *, 0xFD8) = (f32) (M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(temp_desc, f32 *, 0x2C0));
     temp_r3_1332 = this->unkC;
@@ -949,7 +961,7 @@ void IceBossGoal_Stalactite::Activate() {
 
     this->unk8 = 0;
     ((Character *) this->unkC)->StopMovement(1U);
-    if (this->unkC->SelectAttack(0x10, 0x96) != 0) {
+    if ((u8) this->unkC->SelectAttack(0x10, 0x96) != 0) {
         temp_r3_1736 = this->unkC;
         temp_r4_1740 = temp_r3_1736->unkA20->unk0;
         temp_r3_1736->SetAnim(temp_r4_1740, (AnimTransition *) temp_r4_1740, 0.15f, 0U);

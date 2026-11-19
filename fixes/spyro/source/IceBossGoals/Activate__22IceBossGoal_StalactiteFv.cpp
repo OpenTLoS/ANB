@@ -5,7 +5,7 @@ void IceBossGoal_Stalactite::Activate() {
 
     this->unk8 = 0;
     ((Character *) this->unkC)->StopMovement(1U);
-    if (this->unkC->SelectAttack(0x10, 0x96) != 0) {
+    if ((u8) this->unkC->SelectAttack(0x10, 0x96) != 0) {
         temp_r3_1736 = this->unkC;
         temp_r4_1740 = temp_r3_1736->unkA20->unk0;
         temp_r3_1736->SetAnim(temp_r4_1740, (AnimTransition *) temp_r4_1740, 0.15f, 0U);

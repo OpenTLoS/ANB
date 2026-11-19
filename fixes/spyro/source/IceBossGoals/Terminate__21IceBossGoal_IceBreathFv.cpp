@@ -3,8 +3,14 @@ void IceBossGoal_IceBreath::Terminate() {
     IceBossDescriptor *temp_desc;
     ManagedLight *temp_r4_510;
 
+    struct Flags8 {
+        u8 a : 3;
+        u8 b : 1;
+        u8 c : 4;
+    };
+
     temp_r4_482 = this->unkC;
-    M2C_FIELD(temp_r4_482, u8 *, 0xB08) = (M2C_FIELD(temp_r4_482, u8 *, 0xB08) & ~0x10) | ((0 << 4) & 0x10);
+    ((Flags8 *) ((u8 *) temp_r4_482 + 0xB08))->b = 0;
     M2C_FIELD(this->unkC, s8 *, 0xB20) = 1;
     temp_desc = checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unkC->unk0);
     M2C_FIELD(this->unkC, f32 *, 0xFD0) = (f32) (M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(temp_desc, f32 *, 0x2C4));
