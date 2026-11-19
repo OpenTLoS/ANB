@@ -1,6 +1,6 @@
 void MKCollisionModelItem::SweepBoxCollide(const MKSweptBox &arg0, MKBestResult *arg1, MKBestResult *arg2, MKBestResult *arg3, int arg4) {
     MKSweptBox sp70;
-    Matrix sp30;
+    Matrix sp30 __attribute__((aligned(16)));
     MKVector3 sp20;
     f32 sp18;
     f32 sp14;

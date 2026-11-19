@@ -1,21 +1,21 @@
 s32 MKCollisionModelItem::BoxCollide(MKCollisionBox &arg0, MKCollisionResult *arg1, int arg2) {
     M2C_UNK spC;
     MKCollisionBox sp50;
-    Matrix sp10;
+    Matrix sp10 __attribute__((aligned(16)));
+    s32 var_r29_3746;
     MKCollisionResult *temp_r28_3749;
     s32 temp_r3_3742;
     s32 var_r26_3745;
-    s32 var_r29_3746;
 
     if ((MKModel *) this->unk128 == NULL) {
         return 0;
     }
     {
-        s32 i;
-        s32 *src = (s32 *) ((s8 *) &arg0 - 4);
-        s32 *dst = (s32 *) ((s8 *) &sp10 - 4);
-        s32 a;
         s32 b;
+        s32 a;
+        s32 i;
+        s32 *dst = (s32 *) ((s8 *) &sp10 - 4);
+        s32 *src = (s32 *) ((s8 *) &arg0 - 4);
 
         for (i = 0; i < 8; i++) {
             a = src[1];

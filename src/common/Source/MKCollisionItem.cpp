@@ -1897,11 +1897,11 @@ void MKCollisionModelItem::Update() {
         MKModel_CalculateSubObjectLocalToWorldMatrix(temp_r3_3434, (SubObjectType) 0, this->unk12C, (Matrix *) &this->unk60);
         if (memcmp(&this->unk60, &this->unkE0, 0x40U) != 0) {
             {
+                s32 b;
+                s32 a;
                 s32 i;
                 s32 *src = (s32 *) ((s8 *) this + 0x5C);
                 s32 *dst = (s32 *) ((s8 *) this + 0xDC);
-                s32 a;
-                s32 b;
 
                 for (i = 0; i < 8; i++) {
                     a = src[1];
@@ -1989,7 +1989,7 @@ loop_3:
 
 void MKCollisionModelItem::SweepBoxCollide(const MKSweptBox &arg0, MKBestResult *arg1, MKBestResult *arg2, MKBestResult *arg3, int arg4) {
     MKSweptBox sp70;
-    Matrix sp30;
+    Matrix sp30 __attribute__((aligned(16)));
     MKVector3 sp20;
     f32 sp18;
     f32 sp14;
@@ -2051,21 +2051,21 @@ void MKCollisionModelItem::SweepBoxCollide(const MKSweptBox &arg0, MKBestResult 
 s32 MKCollisionModelItem::BoxCollide(MKCollisionBox &arg0, MKCollisionResult *arg1, int arg2) {
     M2C_UNK spC;
     MKCollisionBox sp50;
-    Matrix sp10;
+    Matrix sp10 __attribute__((aligned(16)));
+    s32 var_r29_3746;
     MKCollisionResult *temp_r28_3749;
     s32 temp_r3_3742;
     s32 var_r26_3745;
-    s32 var_r29_3746;
 
     if ((MKModel *) this->unk128 == NULL) {
         return 0;
     }
     {
-        s32 i;
-        s32 *src = (s32 *) ((s8 *) &arg0 - 4);
-        s32 *dst = (s32 *) ((s8 *) &sp10 - 4);
-        s32 a;
         s32 b;
+        s32 a;
+        s32 i;
+        s32 *dst = (s32 *) ((s8 *) &sp10 - 4);
+        s32 *src = (s32 *) ((s8 *) &arg0 - 4);
 
         for (i = 0; i < 8; i++) {
             a = src[1];
@@ -2097,30 +2097,13 @@ s32 MKCollisionModelItem::SphereCollide(MKCollisionRay &arg0, MKCollisionResult 
     M2C_UNK sp4;
     MKCollisionResult *temp_r28_3825;
     s32 temp_r3_3818;
-    s32 var_r26_3821;
     s32 var_r29_3822;
+    s32 var_r26_3821;
 
     if ((MKModel *) this->unk128 == NULL) {
         return 0;
     }
-    MKCollisionRay sp8 = LocaliseRay(arg0);
-    MKCollisionRay sp68;
-    {
-        s32 i;
-        s32 *src = (s32 *) ((s8 *) &sp8 - 4);
-        s32 *dst = (s32 *) ((s8 *) &sp68 - 4);
-        s32 a;
-        s32 b;
-
-        for (i = 0; i < 0xc; i++) {
-            a = src[1];
-            src += 2;
-            b = src[0];
-            dst[1] = a;
-            dst += 2;
-            dst[0] = b;
-        }
-    }
+    MKCollisionRay sp68 = LocaliseRay(arg0);
     this->unk120->unk28 = &this->unk60;
     this->unk120->unk2C = &arg0;
     temp_r3_3818 = this->unk120->SphereTest(sp68, arg1, arg2);
@@ -2387,7 +2370,22 @@ void MKCollisionModelItem::Init(MKCollisionModel *arg0, MKModel *arg1, int arg2,
     this->unk120 = arg0;
     MKModel_CalculateSubObjectLocalToWorldMatrix(this->unk128, (SubObjectType) 0, this->unk12C, (Matrix *) &this->unk60);
     this->unkA0.Inverse((Matrix *) &this->unk60);
-    M2C_STRUCT_COPY((s32) &this->unkA0.unk3C + 4, (s32) &this->unk5C + 4, 0x40);
+    {
+        s32 b;
+        s32 a;
+        s32 i;
+        s32 *src = (s32 *) ((s8 *) this + 0x5C);
+        s32 *dst = (s32 *) ((s8 *) this + 0xDC);
+
+        for (i = 0; i < 8; i++) {
+            a = src[1];
+            src += 2;
+            b = src[0];
+            dst[1] = a;
+            dst += 2;
+            dst[0] = b;
+        }
+    }
     temp_f1_4182 = this->unk80;
     temp_f0_4183 = this->unk84;
     temp_f3_4185 = this->unk88;
@@ -2401,17 +2399,17 @@ void MKCollisionModelItem::Init(MKCollisionModel *arg0, MKModel *arg1, int arg2,
         var_f0_4190 = __float_nan;
     } else {
         sp10 = var_f0_4190;
-        temp_r3_4222 = M2C_BITWISE(s32, sp10) & 0x7F800000;
+        temp_r3_4222 = (*(s32 *) &sp10) & 0x7F800000;
         switch (temp_r3_4222) {                     /* switch 1; irregular */
         case 0x7F800000:                            /* switch 1 */
-            if (M2C_BITWISE(s32, sp10) & 0x7FFFFF) {
+            if ((*(s32 *) &sp10) & 0x7FFFFF) {
                 var_r0_4232 = 1;
             } else {
                 var_r0_4232 = 2;
             }
             break;
         case 0x0:                                   /* switch 1 */
-            if (M2C_BITWISE(s32, sp10) & 0x7FFFFF) {
+            if ((*(s32 *) &sp10) & 0x7FFFFF) {
                 var_r0_4232 = 5;
             } else {
                 var_r0_4232 = 3;
@@ -2438,17 +2436,17 @@ void MKCollisionModelItem::Init(MKCollisionModel *arg0, MKModel *arg1, int arg2,
         var_f1_4261 = __float_nan;
     } else {
         spC = var_f1_4261;
-        temp_r3_4293 = M2C_BITWISE(s32, spC) & 0x7F800000;
+        temp_r3_4293 = (*(s32 *) &spC) & 0x7F800000;
         switch (temp_r3_4293) {                     /* switch 2; irregular */
         case 0x7F800000:                            /* switch 2 */
-            if (M2C_BITWISE(s32, spC) & 0x7FFFFF) {
+            if ((*(s32 *) &spC) & 0x7FFFFF) {
                 var_r0_4303 = 1;
             } else {
                 var_r0_4303 = 2;
             }
             break;
         case 0x0:                                   /* switch 2 */
-            if (M2C_BITWISE(s32, spC) & 0x7FFFFF) {
+            if ((*(s32 *) &spC) & 0x7FFFFF) {
                 var_r0_4303 = 5;
             } else {
                 var_r0_4303 = 3;
@@ -2480,17 +2478,17 @@ void MKCollisionModelItem::Init(MKCollisionModel *arg0, MKModel *arg1, int arg2,
         var_f5_4338 = __float_nan;
     } else {
         sp8 = var_f5_4338;
-        temp_r3_4370 = M2C_BITWISE(s32, sp8) & 0x7F800000;
+        temp_r3_4370 = (*(s32 *) &sp8) & 0x7F800000;
         switch (temp_r3_4370) {                     /* switch 3; irregular */
         case 0x7F800000:                            /* switch 3 */
-            if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
+            if ((*(s32 *) &sp8) & 0x7FFFFF) {
                 var_r0_4380 = 1;
             } else {
                 var_r0_4380 = 2;
             }
             break;
         case 0x0:                                   /* switch 3 */
-            if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
+            if ((*(s32 *) &sp8) & 0x7FFFFF) {
                 var_r0_4380 = 5;
             } else {
                 var_r0_4380 = 3;
