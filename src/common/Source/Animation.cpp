@@ -947,69 +947,48 @@ s32 Animation::GetNodeName(int arg0) {
     return M2C_FIELD((M2C_FIELD(this->unk0, s32 *, 0x28) + (arg0 << 5)), s32 *, 0x30);
 }
 
-#if 0 // DRAFT: identifier 'Animation::GetNodeOrigin(int)' redeclared was declared as: 'MKVector3 (int)' now declared as: 'void (int)'
-void Animation::GetNodeOrigin(int arg2) {
-    MKVector3 result;
-    MKVector3 *sret = &result;
-    void *temp_r4_1700;
+MKVector3 Animation::GetNodeOrigin(int arg2) {
+    s8 *temp_r4_1700;
 
-    temp_r4_1700 = M2C_FIELD((this + (arg2 * 0x48)), void **, 0x60);
-    M2C_FIELD(sret, f64 *, 0) = (f64) M2C_FIELD(temp_r4_1700, f64 *, 0);
-    M2C_FIELD(sret, f64 *, 8) = (f64) M2C_FIELD(temp_r4_1700, f64 *, 8);
-    return result;
+    temp_r4_1700 = (s8 *) this + (arg2 * 0x48);
+    return *(MKVector3 *) M2C_FIELD(temp_r4_1700, void **, 0x60);
 }
-#endif
 
 s8 Animation::GetNodeParentIndex(int arg0) {
     return (s8) M2C_FIELD((M2C_FIELD(this->unk0, s32 *, 0x28) + (arg0 << 5)), u8 *, 0x36);
 }
 
-#if 0 // DRAFT: illegal type
+extern "C" s32 strcmpi(const char *, const char *);
 s8 Animation::GetNodeIndex(const char *arg0) {
     s32 var_r31_1730;
-    s8 var_r30_1729;
-    void *temp_r3_1746;
+    s32 var_r30_1729;
 
     var_r30_1729 = 0;
     var_r31_1730 = 0;
-loop_4:
-    temp_r3_1746 = M2C_FIELD(this->unk0, void **, 0x28);
-    if (var_r30_1729 >= (s8) M2C_FIELD(temp_r3_1746, u8 *, 4)) {
-        return -1;
-    }
-    if (strcmpi(*(temp_r3_1746 + (var_r31_1730 + 0x30)), arg0) == 0) {
-        return var_r30_1729;
-    }
-    var_r30_1729 += 1;
-    var_r31_1730 += 0x20;
-    goto loop_4;
-}
-#endif
-
-#if 0 // DRAFT: illegal type
-u8 Animation::NodeExists(const char *arg0, int *arg1) {
-    s32 var_r30_1770;
-    s32 var_r31_1771;
-    void *temp_r3_1791;
-
-    var_r30_1770 = 0;
-    var_r31_1771 = 0;
-loop_6:
-    temp_r3_1791 = M2C_FIELD(this->unk0, void **, 0x28);
-    if (var_r30_1770 >= (s8) M2C_FIELD(temp_r3_1791, u8 *, 4)) {
-        return 0U;
-    }
-    if (strcmpi(*(temp_r3_1791 + (var_r31_1771 + 0x30)), arg0) == 0) {
-        if (arg1 != NULL) {
-            *arg1 = var_r30_1770;
+    while (var_r30_1729 < (s8) M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), u8 *, 4)) {
+        if (strcmpi(M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), const char **, var_r31_1730 + 0x30), arg0) == 0) {
+            return var_r30_1729;
         }
-        return 1U;
+        var_r30_1729 += 1;
+        var_r31_1730 += 0x20;
     }
-    var_r30_1770 += 1;
-    var_r31_1771 += 0x20;
-    goto loop_6;
+    return -1;
 }
-#endif
+
+u8 Animation::NodeExists(const char *arg0, int *arg1) {
+    s32 var_r31_1771;
+    s32 var_r30_1770;
+
+    for (var_r30_1770 = 0, var_r31_1771 = 0; var_r30_1770 < (s8) M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), u8 *, 4); var_r30_1770++, var_r31_1771 += 0x20) {
+        if (strcmpi(*(const char **) ((s8 *) M2C_FIELD(this->unk0, void **, 0x28) + var_r31_1771 + 0x30), arg0) == 0) {
+            if (arg1 != NULL) {
+                *arg1 = var_r30_1770;
+            }
+            return 1U;
+        }
+    }
+    return 0U;
+}
 
 s8 Animation::GetNmbrOfNodes() {
     return (s8) M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), u8 *, 4);
@@ -1196,34 +1175,39 @@ loop_10:
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void Animation::SetCustomMatrix(int arg0, const Matrix *arg1, AnimationMatrixPosition arg2, bool arg3) {
     MKHeap *temp_r9_2265;
-    s32 temp_r4_2293;
+    u32 *src;
+    u32 *dst;
+    s32 i;
+    s32 temp_r8_2280;
     s32 temp_r5_2281;
     s32 temp_r6_2289;
-    s32 temp_r8_2280;
+    s32 temp_r4_2293;
 
     if (arg1 != NULL) {
         temp_r9_2265 = this->unk14;
         if (temp_r9_2265 != NULL) {
-            M2C_STRUCT_COPY(temp_r9_2265 + (arg0 << 6), arg1, 0x40);
+            src = (u32 *) arg1;
+            dst = (u32 *) ((s8 *) temp_r9_2265 + (arg0 << 6));
+            for (i = 0; i < 8; i++, src += 2, dst += 2) {
+                dst[0] = src[0];
+                dst[1] = src[1];
+            }
             temp_r8_2280 = arg0 * 0x48;
             temp_r5_2281 = temp_r8_2280 + 0x66;
-            *(this + temp_r5_2281) = (*(this + temp_r5_2281) & ~0x40) | ((arg3 << 6) & 0x40);
-            M2C_FIELD((this + temp_r8_2280), s32 *, 0x70) = (s32) arg2;
+            *((s8 *) this + temp_r5_2281) = (u8) ((*((s8 *) this + temp_r5_2281) & ~0x40) | ((arg3 << 6) & 0x40));
+            M2C_FIELD(((s8 *) this + temp_r8_2280), s32 *, 0x70) = (s32) arg2;
             return;
         }
         return;
     }
     temp_r6_2289 = arg0 * 0x48;
-    M2C_FIELD((this + temp_r6_2289), s32 *, 0x70) = 0;
+    M2C_FIELD(((s8 *) this + temp_r6_2289), s32 *, 0x70) = 0;
     temp_r4_2293 = temp_r6_2289 + 0x66;
-    *(this + temp_r4_2293) = *(this + temp_r4_2293) & ~0x40;
+    *((s8 *) this + temp_r4_2293) = (u8) (*((s8 *) this + temp_r4_2293) & ~0x40);
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void Animation::TweenNode(float arg0, float arg1, int arg2, bool arg3, bool arg4) {
     AnimationData::Node *temp_r5_2326;
     Animation::FrameInstance *temp_r25_2323;
@@ -1233,8 +1217,8 @@ void Animation::TweenNode(float arg0, float arg1, int arg2, bool arg3, bool arg4
     void *temp_r3_2363;
 
     temp_r3_2317 = GetTemplate(arg0);
-    temp_r25_2323 = (Animation::FrameInstance *) (this + ((arg2 * 0x48) + 0x30));
-    temp_r5_2326 = M2C_FIELD(temp_r3_2317, void **, 0x28) + ((arg2 << 5) + 0x20);
+    temp_r25_2323 = (Animation::FrameInstance *) ((s8 *) this + ((arg2 * 0x48) + 0x30));
+    temp_r5_2326 = (AnimationData::Node *) ((s8 *) M2C_FIELD(temp_r3_2317, void **, 0x28) + ((arg2 << 5) + 0x20));
     if (!(((u8) M2C_FIELD(temp_r25_2323, u8 *, 0x36) >> 7U) & 1) && (arg1 != 1.0f)) {
         CalculateFrame(temp_r25_2323, temp_r5_2326, arg3, arg4);
     }
@@ -1242,11 +1226,11 @@ void Animation::TweenNode(float arg0, float arg1, int arg2, bool arg3, bool arg4
     var_r26_2339 = 0;
     var_r24_2340 = 0;
     M2C_FIELD(temp_r25_2323, f32 *, 0x3C) = arg1;
-    M2C_FIELD(temp_r25_2323, u8 *, 0x36) = (u8) (M2C_FIELD(temp_r25_2323, u8 *, 0x36) & ~0x80);
+    M2C_FIELD(temp_r25_2323, u8 *, 0x36) = (u8) ((M2C_FIELD(temp_r25_2323, u8 *, 0x36) & ~0x80) | ((var_r26_2339 << 7) & 0x80));
 loop_7:
     temp_r3_2363 = M2C_FIELD(temp_r3_2317, void **, 0x28);
     if (var_r24_2340 < (s8) M2C_FIELD(temp_r3_2363, u8 *, 4)) {
-        if ((s8) *(temp_r3_2363 + (var_r26_2339 + 0x36)) == arg2) {
+        if ((s8) *((s8 *) temp_r3_2363 + (var_r26_2339 + 0x36)) == arg2) {
             TweenNode(arg0, arg1, var_r24_2340, arg3, arg4);
         }
         var_r24_2340 += 1;
@@ -1255,12 +1239,10 @@ loop_7:
     }
     this->unk24 = 1;
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void Animation::Tween(float arg0, float arg1) {
-    AnimationData::Node *var_r29_2419;
     Animation::FrameInstance *var_r30_2418;
+    AnimationData::Node *var_r29_2419;
     f32 var_f31_2406;
     s32 var_r28_2420;
     void *temp_r3_2397;
@@ -1277,118 +1259,86 @@ void Animation::Tween(float arg0, float arg1) {
             var_f31_2406 = arg1;
         }
         if (var_f31_2406 > 0.0f) {
-
         } else {
             var_f31_2406 = 0.0f;
         }
-        var_r30_2418 = (Animation::FrameInstance *) (this + 0x30);
-        var_r29_2419 = (AnimationData::Node *) (((u8 *) temp_r3_2400) + 0x20);
+        var_r30_2418 = (Animation::FrameInstance *) ((s8 *) this + 0x30);
+        var_r29_2419 = (AnimationData::Node *) ((s8 *) temp_r3_2400 + 0x20);
         var_r28_2420 = 0;
-loop_13:
-        if (var_r28_2420 < (s8) M2C_FIELD(M2C_FIELD(temp_r3_2397, void **, 0x28), u8 *, 4)) {
+        while (var_r28_2420 < (s8) M2C_FIELD(M2C_FIELD(temp_r3_2397, void **, 0x28), u8 *, 4)) {
             if (!(((u8) M2C_FIELD(var_r30_2418, u8 *, 0x36) >> 7U) & 1) && (var_f31_2406 != 1.0f)) {
-                CalculateFrame(var_r30_2418, var_r29_2419, 1U, 1U);
+                CalculateFrame(var_r30_2418, var_r29_2419, true, true);
             }
             M2C_FIELD(var_r30_2418, f32 *, 0x38) = arg0;
             var_r28_2420 += 1;
-            var_r29_2419 += 0x20;
+            var_r29_2419 = (AnimationData::Node *) ((s8 *) var_r29_2419 + 0x20);
             M2C_FIELD(var_r30_2418, f32 *, 0x3C) = var_f31_2406;
             M2C_FIELD(var_r30_2418, u8 *, 0x36) = (u8) (M2C_FIELD(var_r30_2418, u8 *, 0x36) & ~0x80);
-            var_r30_2418 += 0x48;
-            goto loop_13;
+            var_r30_2418 = (Animation::FrameInstance *) ((s8 *) var_r30_2418 + 0x48);
         }
         this->unk24 = 1;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'Animation' to 'void *'
 void Animation::ReloadGuts() {
     s32 var_r29_2477;
     s32 var_r31_2478;
     void *temp_r4_2481;
 
-    var_r29_2477 = 0;
-    var_r31_2478 = 0;
-loop_4:
-    if (var_r29_2477 < (s32) this->unk10) {
-        temp_r4_2481 = *(this + var_r31_2478);
+    for (var_r29_2477 = 0, var_r31_2478 = 0; var_r29_2477 < this->unk10; var_r29_2477++, var_r31_2478 += 4) {
+        temp_r4_2481 = *(void **) ((s8 *) this + var_r31_2478);
         if ((u32) M2C_FIELD(M2C_FIELD(temp_r4_2481, void **, 0x28), u32 *, 0x18) == 0U) {
-            M2C_FIELD(M2C_FIELD(*(this + var_r31_2478), void **, 0x28), s8 **, 0x18) = MKArchive_Load(Str_Printf("%s%s", temp_r4_2481, ".ang"), NULL, NULL, -1);
+            M2C_FIELD(M2C_FIELD(*(void **) ((s8 *) this + var_r31_2478), void **, 0x28), s8 **, 0x18) = MKArchive_Load((const char *) Str_Printf("%s%s", temp_r4_2481, ".ang"), (int *) NULL, (void *) NULL, -1);
         }
-        var_r29_2477 += 1;
-        var_r31_2478 += 4;
-        goto loop_4;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'Animation' to 'void *'
 void *Animation::GetTemplate(float arg0) {
-    s32 temp_r5_2518;
-    s32 var_ctr_2519;
     s32 var_r4_2515;
+    s32 var_ctr_2519;
     void *temp_r6_2523;
 
-    var_r4_2515 = 0;
-    temp_r5_2518 = this->unk10;
-    var_ctr_2519 = temp_r5_2518;
-    if (temp_r5_2518 > 0) {
-loop_1:
-        temp_r6_2523 = *(this + var_r4_2515);
+    for (var_r4_2515 = 0, var_ctr_2519 = 0; var_ctr_2519 < this->unk10; var_ctr_2519++, var_r4_2515 += 4) {
+        temp_r6_2523 = *(void **) ((s8 *) this + var_r4_2515);
         if (arg0 < (f32) M2C_FIELD(M2C_FIELD(temp_r6_2523, void **, 0x28), u16 *, 6)) {
             return temp_r6_2523;
         }
-        var_r4_2515 += 4;
-        var_ctr_2519 -= 1;
-        if (var_ctr_2519 == 0) {
-            goto block_4;
-        }
-        goto loop_1;
     }
-block_4:
     return NULL;
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 void Animation::LinkBlendShapeToNode(const char *arg0, const char *arg1) {
-    s16 var_r31_2554;
+    s32 var_r31_2554;
     s32 temp_r5_2584;
     s32 var_r29_2555;
-    void *temp_r3_2568;
     void *temp_r4_2590;
 
     var_r31_2554 = 0;
     var_r29_2555 = 0;
-loop_3:
-    temp_r3_2568 = M2C_FIELD(this->unk0, void **, 0x28);
-    if (var_r31_2554 < (s8) M2C_FIELD(temp_r3_2568, u8 *, 8)) {
-        if (strcmpi(*(M2C_FIELD(temp_r3_2568, s32 *, 0x1C) + var_r29_2555), arg0) != 0) {
-            var_r31_2554 += 1;
-            var_r29_2555 += 0x10;
-            goto loop_3;
+    while (var_r31_2554 < (s8) M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), u8 *, 8)) {
+        if (strcmpi(*(const char **) ((s8 *) M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), void **, 0x1C) + var_r29_2555), arg0) == 0) {
+            break;
         }
+        var_r31_2554 += 1;
+        var_r29_2555 += 0x10;
     }
     if (var_r31_2554 != (s8) M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), u8 *, 8)) {
         temp_r5_2584 = var_r31_2554 * 0x10;
-        M2C_FIELD((M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), s32 *, 0x1C) + temp_r5_2584), s8 *, 8) = GetNodeIndex(arg1);
+        M2C_FIELD(((s8 *) M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), void **, 0x1C) + temp_r5_2584), s8 *, 8) = GetNodeIndex(arg1);
         temp_r4_2590 = M2C_FIELD(this->unk0, void **, 0x28);
-        M2C_FIELD((((u8 *) temp_r4_2590) + (M2C_FIELD((M2C_FIELD(temp_r4_2590, s32 *, 0x1C) + temp_r5_2584), u8 *, 8) << 5)), s16 *, 0x3C) = var_r31_2554;
+        M2C_FIELD(((u8 *) temp_r4_2590) + (M2C_FIELD(((s8 *) M2C_FIELD(temp_r4_2590, void **, 0x1C) + temp_r5_2584), u8 *, 8) << 5), s16 *, 0x3C) = (s16) var_r31_2554;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'float' to 'MKHeap *'
 void Animation::Destroy() {
-    MKHeap *temp_r3_2641;
-    s32 temp_r0_2615;
-    s8 *temp_r4_2626;
-    void *temp_r3_2618;
-    void *temp_r3_2625;
-    void *temp_r3_2632;
     void *temp_r4_2613;
+    s32 temp_r0_2615;
+    void *temp_r3_2618;
     void *temp_r4_2619;
+    void *temp_r3_2625;
+    void *temp_r4_2626;
+    void *temp_r3_2632;
+    void *temp_r3_2641;
 
     temp_r4_2613 = this->unk0;
     temp_r0_2615 = M2C_FIELD(temp_r4_2613, s32 *, 0x24) - 1;
@@ -1397,175 +1347,156 @@ void Animation::Destroy() {
         temp_r3_2618 = this->unk0;
         temp_r4_2619 = M2C_FIELD(temp_r3_2618, void **, 0x30);
         if (temp_r4_2619 != NULL) {
-            M2C_FIELD(temp_r4_2619, s8 **, 0x2C) = (s8 *) M2C_FIELD(temp_r3_2618, s8 **, 0x2C);
+            M2C_FIELD(temp_r4_2619, void **, 0x2C) = M2C_FIELD(temp_r3_2618, void **, 0x2C);
         }
         temp_r3_2625 = this->unk0;
-        temp_r4_2626 = M2C_FIELD(temp_r3_2625, s8 **, 0x2C);
+        temp_r4_2626 = M2C_FIELD(temp_r3_2625, void **, 0x2C);
         if (temp_r4_2626 != NULL) {
-            M2C_FIELD(temp_r4_2626, void **, 0x30) = (void *) M2C_FIELD(temp_r3_2625, void **, 0x30);
+            M2C_FIELD(temp_r4_2626, void **, 0x30) = M2C_FIELD(temp_r3_2625, void **, 0x30);
         }
         temp_r3_2632 = this->unk0;
-        if (temp_r3_2632 == (s8 *) Animation_pTemplates) {
-            Animation_pTemplates = M2C_FIELD(temp_r3_2632, s8 **, 0x2C);
+        if (temp_r3_2632 == (void *) Animation_pTemplates) {
+            Animation_pTemplates = (s8 *) M2C_FIELD(temp_r3_2632, void **, 0x2C);
         }
-        temp_r3_2641 = M2C_FIELD(this->unk0, MKHeap **, 0x28)->unk18;
+        temp_r3_2641 = M2C_FIELD(M2C_FIELD(this->unk0, void **, 0x28), void **, 0x18);
         if (temp_r3_2641 != NULL) {
-            temp_r3_2641->FreeFromAnyHeap(NULL, NULL, M2C_ERROR(/* Read from unset register $r6 */));
+            ((MKHeap *) temp_r3_2641)->FreeFromAnyHeap(NULL, NULL, 0);
         }
-        ((MKHeap *) (M2C_FIELD(this->unk0, MKHeap **, 0x28)))->FreeFromAnyHeap(NULL, NULL, M2C_ERROR(/* Read from unset register $r6 */));
-        ((MKHeap *) this->unk0)->FreeFromAnyHeap(NULL, NULL, M2C_ERROR(/* Read from unset register $r6 */));
+        ((MKHeap *) M2C_FIELD(this->unk0, void **, 0x28))->FreeFromAnyHeap(NULL, NULL, 0);
+        ((MKHeap *) this->unk0)->FreeFromAnyHeap(NULL, NULL, 0);
         this->unk0 = NULL;
         this->unk10 = 0;
     }
-    EnableCustomMatrices(0U);
-    ((MKHeap *) this)->FreeFromAnyHeap(NULL, NULL, M2C_ERROR(/* Read from unset register $r6 */));
+    EnableCustomMatrices(false);
+    ((MKHeap *) this)->FreeFromAnyHeap(NULL, NULL, 0);
 }
-#endif
 
-#if 0 // DRAFT: function call 'strcpy(signed char *, signed char *)' does not match 'strcpy(char *, const char *)'
+extern "C" s32 stricmp(const char *, const char *);
 Animation *Animation::Create(const char *arg0, int arg1) {
-    s8 spC;
-    s32 sp8;
-    MKHeap *temp_r3_2692;
-    MKHeap *temp_r3_2695;
-    MKHeap *temp_r3_2790;
-    MKHeap *temp_r3_2892;
-    MKHeap *temp_r4_2740;
-    MKHeap *temp_r5_2833;
-    MKHeap *var_r27_2766;
-    MKHeap *var_r29_2722;
-    s16 var_r30_2843;
-    s32 temp_r27_2709;
-    s32 temp_r3_2774;
-    s32 var_r27_2705;
-    s32 var_r28_2768;
-    s32 var_r28_2845;
-    s32 var_r30_2696;
-    s32 var_r3_2806;
-    s32 var_r4_2807;
-    s32 var_r7_2804;
-    s8 *temp_r26_2772;
-    s8 *temp_r27_2849;
-    u32 temp_ret_2851;
-    u8 temp_r4_2697;
-    void *temp_r6_2811;
-    void *var_r3_2738;
+    char spC[0x4C];
+    int sp8;
+    MKHeap *tmpl;
+    s8 *data;
+    s8 *obj;
+    Animation *self;
+    s8 *frameBase;
+    s8 *fr;
+    s32 total;
+    s32 nameOff;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 frameOff;
+    s32 nodeOff;
+    s32 len;
+    const char *name;
+    u32 len2;
 
-    strcpy(&spC, (s8 *) this);
-    strtok(&spC, ".");
-    temp_r3_2692 = CreateTemplate(&spC);
-    temp_r3_2695 = temp_r3_2692->unk28;
-    var_r30_2696 = 0;
-    temp_r4_2697 = M2C_FIELD(temp_r3_2695, u8 *, 4);
-    var_r27_2705 = (((s8) temp_r4_2697 - 1) * 0x48) + ((s8) M2C_FIELD(temp_r3_2695, u8 *, 8) * 0x48) + 0x78;
-    if (arg0 != NULL) {
-        temp_r27_2709 = (var_r27_2705 + 0xF) & 0xFFFFFFF0;
-        var_r30_2696 = temp_r27_2709;
-        var_r27_2705 = temp_r27_2709 + (((s8) temp_r4_2697 + 1) << 6);
+    strcpy(spC, arg0);
+    strtok((s8 *) spC, (s8 *) ".");
+    tmpl = CreateTemplate(spC);
+    data = (s8 *) M2C_FIELD(tmpl, void **, 0x28);
+    total = (((s8) M2C_FIELD(data, u8 *, 4) - 1) * 0x48) + ((s8) M2C_FIELD(data, u8 *, 8) * 0x48) + 0x78;
+    nameOff = 0;
+    if (arg1 != 0) {
+        nameOff = (total + 0xF) & 0xFFFFFFF0;
+        total = nameOff + (((s8) M2C_FIELD(data, u8 *, 4) + 1) << 6);
     }
     if (MKHeap::Current() != NULL) {
-        var_r29_2722 = (MKHeap *) (((MKHeap *) (MKHeap::Current()))->Alloc(var_r27_2705, NULL, 0));
+        obj = (s8 *) MKHeap::Current()->Alloc(total, NULL, 0);
     } else {
-        var_r29_2722 = malloc(var_r27_2705);
+        obj = (s8 *) malloc(total);
     }
-    memset(var_r29_2722, 0, (u32) var_r27_2705);
-    var_r29_2722->unk0 = temp_r3_2692;
-    var_r29_2722->unk10 = 1e-45f;
-    ((Animation *) var_r29_2722)->ReloadGuts();
-    var_r3_2738 = NULL;
-    var_r29_2722->unk14 = 0;
-    temp_r4_2740 = temp_r3_2692->unk28;
-    if ((s8) M2C_FIELD(temp_r4_2740, u8 *, 8) != 0) {
-        var_r3_2738 = var_r29_2722 + (((s8) M2C_FIELD(temp_r4_2740, u8 *, 4) * 0x48) + 0x30);
+    memset(obj, 0, (u32) total);
+    self = (Animation *) obj;
+    self->unk0 = tmpl;
+    self->unk10 = 1;
+    self->ReloadGuts();
+    self->unk14 = NULL;
+    data = (s8 *) M2C_FIELD(tmpl, void **, 0x28);
+    frameBase = NULL;
+    if ((s8) M2C_FIELD(data, u8 *, 8) != 0) {
+        frameBase = obj + ((s8) M2C_FIELD(data, u8 *, 4) * 0x48) + 0x30;
     }
-    var_r29_2722->unk1C = var_r3_2738;
-    var_r29_2722->unk20 = (signed char *) (arg0);
+    self->unk1C = frameBase;
+    self->unk20 = (s8 *) arg1;
     if (arg0 != NULL) {
-        var_r29_2722->unk18 = M2C_BITWISE(f32, (var_r29_2722 + var_r30_2696));
+        self->unk18 = (u32) (obj + nameOff);
     } else {
-        var_r29_2722->unk18 = 0.0f;
+        self->unk18 = 0;
     }
-    M2C_FIELD(var_r29_2722, s8 *, 0x24) = 1;
-    var_r27_2766 = NULL;
-    var_r29_2722->unk28 = (MKHeap *)-1;
-    var_r28_2768 = 0;
-loop_15:
-    temp_r3_2790 = var_r29_2722->unk0->unk28;
-    if (var_r27_2766 < (s8) M2C_FIELD(temp_r3_2790, u8 *, 4)) {
-        temp_r26_2772 = *(temp_r3_2790 + (var_r28_2768 + 0x30));
-        temp_r3_2774 = strlen(temp_r26_2772);
-        if ((temp_r3_2774 >= 4) && (stricmp("_lve", &temp_r26_2772[temp_r3_2774] - 4) == 0)) {
-            var_r29_2722->unk28 = var_r27_2766;
-        } else {
-            var_r27_2766 += 1;
-            var_r28_2768 += 0x20;
-            goto loop_15;
+    self->unk24 = 1;
+    self->unk28 = -1;
+    i = 0;
+    j = 0;
+    while (i < (s8) M2C_FIELD(data, u8 *, 4)) {
+        name = *(const char **) (data + j + 0x30);
+        len = strlen(name);
+        if ((len >= 4) && (stricmp("_lve", name + len - 4) == 0)) {
+            self->unk28 = i;
+            break;
         }
+        i += 1;
+        j += 0x20;
     }
-    memset(&var_r29_2722->unk30, 0, (s8) M2C_FIELD(temp_r3_2692->unk28, u8 *, 4) * 0x48);
-    var_r7_2804 = 0;
-    var_r3_2806 = 0;
-    var_r4_2807 = 0;
-loop_18:
-    temp_r5_2833 = temp_r3_2692->unk28;
-    if (var_r7_2804 < (s8) M2C_FIELD(temp_r5_2833, u8 *, 4)) {
-        temp_r6_2811 = var_r29_2722 + var_r3_2806;
-        M2C_FIELD(temp_r6_2811, void **, 0x60) = (void *) (temp_r5_2833 + (var_r4_2807 + 0x20));
-        var_r7_2804 += 1;
-        var_r3_2806 += 0x48;
-        var_r4_2807 += 0x20;
-        M2C_FIELD(temp_r6_2811, f32 *, 0x40) = 0.0f;
-        M2C_FIELD(temp_r6_2811, f32 *, 0x44) = 0.0f;
-        M2C_FIELD(temp_r6_2811, f32 *, 0x48) = 0.0f;
-        M2C_FIELD(temp_r6_2811, f32 *, 0x4C) = 1.0f;
-        M2C_FIELD(temp_r6_2811, s16 *, 0x64) = 0;
-        M2C_FIELD(temp_r6_2811, u8 *, 0x66) = (u8) (M2C_FIELD(temp_r6_2811, u8 *, 0x66) & ~0x80);
-        M2C_FIELD(temp_r6_2811, s32 *, 0x70) = 0;
-        M2C_FIELD(temp_r6_2811, u8 *, 0x66) = (u8) (M2C_FIELD(temp_r6_2811, u8 *, 0x66) & ~0x40);
-        M2C_FIELD(temp_r6_2811, f32 *, 0x68) = 0.0f;
-        M2C_FIELD(temp_r6_2811, f32 *, 0x6C) = 0.0f;
-        goto loop_18;
+    memset(obj + 0x30, 0, (s8) M2C_FIELD(data, u8 *, 4) * 0x48);
+    k = 0;
+    frameOff = 0;
+    nodeOff = 0;
+    i = 0;
+    while (i < (s8) M2C_FIELD(data, u8 *, 4)) {
+        fr = obj + frameOff;
+        M2C_FIELD(fr, void **, 0x60) = (void *) (data + nodeOff + 0x20);
+        i += 1;
+        frameOff += 0x48;
+        nodeOff += 0x20;
+        M2C_FIELD(fr, f32 *, 0x40) = 0.0f;
+        M2C_FIELD(fr, f32 *, 0x44) = 0.0f;
+        M2C_FIELD(fr, f32 *, 0x48) = 0.0f;
+        M2C_FIELD(fr, f32 *, 0x4C) = 1.0f;
+        M2C_FIELD(fr, s16 *, 0x64) = 0;
+        M2C_FIELD(fr, u8 *, 0x66) = (u8) (M2C_FIELD(fr, u8 *, 0x66) & ~0x80);
+        M2C_FIELD(fr, s32 *, 0x70) = 0;
+        M2C_FIELD(fr, u8 *, 0x66) = (u8) (M2C_FIELD(fr, u8 *, 0x66) & ~0x40);
+        M2C_FIELD(fr, f32 *, 0x68) = 0.0f;
+        M2C_FIELD(fr, f32 *, 0x6C) = 0.0f;
     }
-    ((Animation *) var_r29_2722)->Tween(0.0f, 1.0f);
-    var_r30_2843 = 0;
-    var_r28_2845 = 0;
-loop_24:
-    temp_r3_2892 = var_r29_2722->unk0->unk28;
-    if (var_r30_2843 < (s8) M2C_FIELD(temp_r3_2892, u8 *, 8)) {
-        temp_r27_2849 = *(temp_r3_2892->unk1C + var_r28_2845);
-        temp_ret_2851 = strlen(temp_r27_2849);
-        if (((Animation *) var_r29_2722)->NodeExists(Str_Printf("z%.*s", temp_ret_2851 - 4, temp_r27_2849 + 1, M2C_BITWISE(f32, temp_ret_2851)), (int *) &sp8) != 0) {
-            *(var_r29_2722->unk0->unk28->unk1C + (var_r28_2845 + 8)) = (s8) sp8;
-            *(var_r29_2722->unk0->unk28 + ((sp8 << 5) + 0x3C)) = var_r30_2843;
+    self->Tween(0.0f, 1.0f);
+    j = 0;
+    k = 0;
+    while (j < (s8) M2C_FIELD(data, u8 *, 8)) {
+        name = *(const char **) ((s8 *) M2C_FIELD(data, void **, 0x1C) + k);
+        len2 = strlen(name);
+        const char *zname = (const char *) Str_Printf("z%.*s", (s32) len2 - 4, name + 1);
+        if (self->NodeExists(zname, &sp8) != 0) {
+            *((s8 *) M2C_FIELD(data, void **, 0x1C) + k + 8) = (s8) sp8;
+            M2C_FIELD((s8 *) (data + (sp8 << 5)), s16 *, 0x3C) = (s16) j;
         } else {
-            *(var_r29_2722->unk0->unk28->unk1C + (var_r28_2845 + 8)) = 0;
-            M2C_FIELD(var_r29_2722->unk0->unk28, s16 *, 0x3C) = var_r30_2843;
+            *((s8 *) M2C_FIELD(data, void **, 0x1C) + k + 8) = 0;
+            M2C_FIELD(data, s16 *, 0x3C) = (s16) j;
         }
-        var_r30_2843 += 1;
-        var_r28_2845 += 0x10;
-        goto loop_24;
+        j += 1;
+        k += 0x10;
     }
-    ((Animation *) var_r29_2722)->LinkBlendShapeToNode("t_A002_Sparx_mouth_00", "z_A002_Jaw");
-    ((Animation *) var_r29_2722)->LinkBlendShapeToNode("t_blendShape_00", "z_b2");
-    return (Animation *) var_r29_2722;
+    self->LinkBlendShapeToNode("t_A002_Sparx_mouth_00", "z_A002_Jaw");
+    self->LinkBlendShapeToNode("t_blendShape_00", "z_b2");
+    return self;
 }
-#endif
 
-#if 0 // DRAFT: function call 'stricmp(signed char *, const char *)' does not match 'stricmp(signed char *, signed char *)'
 MKHeap *CreateTemplate(const char *arg0) {
-    s32 sp8;
-    s32 temp_r0_3009;
-    s32 var_r4_3001;
-    s32 var_r6_3003;
-    s8 *temp_r3_2955;
-    s8 *temp_r3_2978;
+    int sp8;
     s8 *temp_r5_3014;
+    s32 var_r6_3003;
+    s32 var_r4_3001;
+    s32 temp_r0_3009;
+    const char *name;
+    s8 *temp_r3_2978;
     s8 *var_r31_2925;
 
     var_r31_2925 = Animation_pTemplates;
 loop_4:
     if (var_r31_2925 != NULL) {
-        if ((stricmp(var_r31_2925, arg0) != 0) || (((MKResource *) var_r31_2925)->IsResourceAvailable() == 0)) {
+        if ((stricmp((const char *) var_r31_2925, arg0) != 0) || (((MKResource *) var_r31_2925)->IsResourceAvailable() == 0)) {
             var_r31_2925 = M2C_FIELD(var_r31_2925, s8 **, 0x2C);
             goto loop_4;
         }
@@ -1573,12 +1504,12 @@ loop_4:
     if (var_r31_2925 != NULL) {
         M2C_FIELD(var_r31_2925, s32 *, 0x24) = (s32) (M2C_FIELD(var_r31_2925, s32 *, 0x24) + 1);
     } else {
-        temp_r3_2955 = Str_Printf("%s.anm", arg0);
-        MKArchive_Exists(temp_r3_2955, (int *) &sp8);
+        name = (const char *) Str_Printf("%s.anm", arg0);
+        MKArchive_Exists(name, &sp8);
         if (MKHeap::Current() != NULL) {
-            var_r31_2925 = ((MKHeap *) (MKHeap::Current()))->Alloc(0x34, NULL, 0);
+            var_r31_2925 = (s8 *) ((MKHeap *) (MKHeap::Current()))->Alloc(0x34, NULL, 0);
         } else {
-            var_r31_2925 = malloc(0x34);
+            var_r31_2925 = (s8 *) malloc(0x34);
         }
         memset(var_r31_2925, 0, 0x34U);
         temp_r3_2978 = Animation_pTemplates;
@@ -1588,27 +1519,28 @@ loop_4:
         if (temp_r3_2978 != NULL) {
             M2C_FIELD(temp_r3_2978, s8 **, 0x30) = var_r31_2925;
         }
-        strncpy(var_r31_2925, arg0, 0x1FU);
-        M2C_FIELD(var_r31_2925, s8 **, 0x28) = MKArchive_Load(temp_r3_2955, (int *) &sp8, NULL, -1);
-        ((AnimationData *) M2C_FIELD(var_r31_2925, s8 **, 0x28))->UnpackTemplatePointers(0U);
+        strncpy((char *) var_r31_2925, arg0, 0x1FU);
+        M2C_FIELD(var_r31_2925, s8 **, 0x28) = MKArchive_Load(name, &sp8, NULL, -1);
+        ((AnimationData *) M2C_FIELD(var_r31_2925, s8 **, 0x28))->UnpackTemplatePointers(false);
         var_r4_3001 = 0;
         var_r6_3003 = 0;
         M2C_FIELD(M2C_FIELD(var_r31_2925, s8 **, 0x28), s32 *, 0x18) = 0;
         M2C_FIELD(var_r31_2925, s32 *, 0x24) = 1;
-loop_14:
+        goto loop_check;
+loop_body:
+        temp_r0_3009 = var_r4_3001 + 0x3C;
+        var_r4_3001 += 0x20;
+        *(s16 *) (temp_r5_3014 + temp_r0_3009) = -1;
+        var_r6_3003 += 1;
+loop_check:
         temp_r5_3014 = M2C_FIELD(var_r31_2925, s8 **, 0x28);
         if (var_r6_3003 < (s8) M2C_FIELD(temp_r5_3014, u8 *, 4)) {
-            temp_r0_3009 = var_r4_3001 + 0x3C;
-            var_r4_3001 += 0x20;
-            temp_r5_3014[temp_r0_3009] = -1;
-            var_r6_3003 += 1;
-            goto loop_14;
+            goto loop_body;
         }
         ((MKResource *) var_r31_2925)->InitialiseResource();
     }
     return (MKHeap *) var_r31_2925;
 }
-#endif
 
 void Animation_DeinitModule() {
     s8 *temp_r30_3040;
