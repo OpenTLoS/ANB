@@ -1594,32 +1594,34 @@ f32 SteamTrain::Resolve() {
     this->unk138.Resolve();
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 SteamTrain::LoadDone() {
-    s32 var_r30_2501;
     s32 var_r31_2502;
+    s32 var_r30_2501;
 
     GameProp::LoadDone();
-    this->unk80->InitEvents(&pSteamAnimEvents);
-    this->unk134 = (long) (checked_cast<Explosion3 *, MKProp>(gMK->CreateProp("Explosion3")));
-    ((Animation *) (MKModel_GetAnimation(this->unk4)))->EnableCustomMatrices(1U);
-    this->unk138.Init((Matrix *) this->unk8, this->unk4, this->unk80);
+    this->unk80->InitEvents((const char **) &pSteamAnimEvents);
+    {
+        Explosion3 *temp_r3 = checked_cast<Explosion3 *, MKProp>(gMK->CreateProp("Explosion3"));
+        this->unk134 = (s32) temp_r3;
+    }
+    ((Animation *) (MKModel_GetAnimation(this->unk4)))->EnableCustomMatrices(1);
+    this->unk138.Init((const Matrix *) this->unk8, this->unk4, this->unk80);
     this->unk138.unkC = this;
-    this->unk100 = MKMaterial_Create"steamBrakeGlow";
+    this->unk100 = (MKMaterial *) MKMaterial_Create("steamBrakeGlow");
     this->unkD0.Init(this->unk4, (MKProp *) this, 2000.0f, NULL, 1500.0f);
-    this->unkD0.Show(1U);
-    var_r30_2501 = 0;
+    this->unkD0.Show(1);
     var_r31_2502 = 0;
+    var_r30_2501 = 0;
     do {
-        MKModel_EnableSubObject(this->unk4, (SubObjectType) 0, *(checked_cast<SteamTrainDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + (var_r31_2502 + 0xE8)), 0U, 1U);
+        SteamTrainDescriptor *temp_r5 = checked_cast<SteamTrainDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+        MKModel_EnableSubObject(this->unk4, (SubObjectType) 0, M2C_FIELD(temp_r5, s32 *, var_r31_2502 + 0xE8), 0, 1);
         var_r30_2501 += 1;
         var_r31_2502 += 4;
     } while (var_r30_2501 < 5);
     ((KDStateMachine<SteamTrain> *) &this->unk378)->Init((KDStateMachine<SteamTrain>::State *) SteamTrain::states, NULL);
-    ((KDStateMachine<SteamTrain> *) &this->unk378)->SetState(this, 1, 0U);
+    ((KDStateMachine<SteamTrain> *) &this->unk378)->SetState(this, 1, 0);
     Disable();
 }
-#endif
 
 s32 SteamTrain::LoadLine(MKIniLine *arg0) {
     s32 var_r31_2549;
@@ -1657,17 +1659,15 @@ void SteamTrain::Init() {
     this->unk3E4 = 50.0f;
 }
 
-#if 0 // DRAFT: undefined identifier 'unkE4'
 void SteamTrainDescriptor::LoadDone() {
     GamePropDescriptor::LoadDone();
-    this->unkE4 = ((MKAnimScript *) this->unk34)->GetAnim("idle01");
-    this->unkE8 = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "Engine_damaged");
-    this->unkEC = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "Guard_F_R_damaged");
-    this->unkF0 = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "Pipe_damaged");
-    this->unkF4 = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "Piston_R_damaged");
-    this->unkF8 = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "spike_01_damaged");
+    M2C_FIELD(this, void **, 0xe4) = ((MKAnimScript *) this->unk34)->GetAnim("idle01");
+    M2C_FIELD(this, s32 *, 0xe8) = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "Engine_damaged");
+    M2C_FIELD(this, s32 *, 0xec) = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "Guard_F_R_damaged");
+    M2C_FIELD(this, s32 *, 0xf0) = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "Pipe_damaged");
+    M2C_FIELD(this, s32 *, 0xf4) = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "Piston_R_damaged");
+    M2C_FIELD(this, s32 *, 0xf8) = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "spike_01_damaged");
 }
-#endif
 
 void SteamTrainEffects::UpdateWheelBone(MKDynamicBone *arg0, void *arg1) {
     Matrix sp30;
@@ -1692,18 +1692,17 @@ void SteamTrainEffects::UpdateWheelBone(MKDynamicBone *arg0, void *arg1) {
     ((Animation *) (MKModel_GetAnimation(this->unk24)))->SetCustomMatrix((s32) temp_r31_2757, &sp30, (AnimationMatrixPosition) 4, 0U);
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 void SteamTrainEffects::UpdateAnimEvents() {
     f64 sp50;
     f64 sp48;
     f64 sp40;
     f64 sp38;
     MKVector3 sp28;
+    MKVector3 sp8;
     f32 sp20;
     f32 sp1C;
     f32 sp18;
     f32 sp10;
-    f64 sp8;
     f32 temp_f29_2826;
     f32 temp_f30_2821;
     s32 var_r30_2791;
@@ -1730,10 +1729,12 @@ void SteamTrainEffects::UpdateAnimEvents() {
                 temp_f30_2821 = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
                 temp_f29_2826 = MKRand_Float((int *) &gViewSeed, 0.75f, 1.0f);
                 sp28 = MKVector(MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f), temp_f29_2826, temp_f30_2821);
-                sp8 = sp28 * 5.65986426e-315;
-                M2C_FIELD(temp_r29_2802, f64 *, 0) = sp8;
+                sp8.unk0 = sp28.unk0 * 800.0f;
+                sp8.unk4 = sp28.unk4 * 800.0f;
                 sp10 = sp28.unk8 * 800.0f;
-                sp38 = sp8;
+                sp8.unk8 = sp10;
+                M2C_FIELD(temp_r29_2802, f64 *, 0) = *(f64 *) &sp8;
+                sp38 = *(f64 *) &sp8;
                 sp40 = (f64) sp10;
                 M2C_FIELD(temp_r29_2802, f64 *, 8) = (f64) sp10;
                 M2C_FIELD(temp_r29_2802, f32 *, 0x18) = MKRand_Float((int *) &gViewSeed, 0.5f, 1.0f);
@@ -1744,9 +1745,7 @@ void SteamTrainEffects::UpdateAnimEvents() {
         } while (var_r30_2791 < 5);
     }
 }
-#endif
 
-#if 0 // DRAFT: function call 'MKModel_GetRefPointMatrix(MKModel *, SteamTrainEffects, Matrix *, unsigned int)' does not match 'MKModel_GetRefPointMatrix(const MKModel *, int, 
 void SteamTrainEffects::DrawEffects() {
     Matrix sp10;
     M2C_UNK spC;
@@ -1762,10 +1761,21 @@ void SteamTrainEffects::DrawEffects() {
     var_r29_2891 = 0;
     var_r30_2892 = 0;
     do {
-        MKModel_GetRefPointMatrix(this->unk4, *(this + (var_r30_2892 + 0x1F0)), &sp10, 0U);
+        MKModel_GetRefPointMatrix(this->unk4, M2C_FIELD(this, s32 *, var_r30_2892 + 0x1F0), &sp10, 0);
         sp10.Multiply(&sp10, this->unk0);
         temp_r5_2907 = ((u8 *) this->unk1D8) + 0x5C;
-        M2C_STRUCT_COPY((s32) ((u8 *) temp_r5_2907) + 4, (s32) &spC + 4, 0x40);
+        {
+            u32 *src = (u32 *) &sp10;
+            u32 *dst = (u32 *) (((u8 *) temp_r5_2907) + 4);
+            s32 i = 8;
+            do {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                src += 2;
+                dst += 2;
+                i -= 1;
+            } while (i != 0);
+        }
         temp_r3_2915 = this->unk1D8;
         M2C_FIELD(M2C_FIELD(temp_r3_2915, void **, 0x44), M2C_UNK (**)(void *, void *, void *), 0x28)(temp_r3_2915, &spC + 0x40, ((u8 *) temp_r5_2907) + 0x40);
         var_r29_2891 += 1;
@@ -1774,17 +1784,27 @@ void SteamTrainEffects::DrawEffects() {
     var_r29_2924 = 0;
     var_r30_2925 = 0;
     do {
-        MKModel_GetRefPointMatrix(this->unk4, *(this + (var_r30_2925 + 0x218)), &sp10, 0U);
+        MKModel_GetRefPointMatrix(this->unk4, M2C_FIELD(this, s32 *, var_r30_2925 + 0x218), &sp10, 0);
         sp10.Multiply(&sp10, this->unk0);
         temp_r5_2940 = ((u8 *) this->unk1E4) + 0x5C;
-        M2C_STRUCT_COPY((s32) ((u8 *) temp_r5_2940) + 4, (s32) &spC + 4, 0x40);
+        {
+            u32 *src = (u32 *) &sp10;
+            u32 *dst = (u32 *) (((u8 *) temp_r5_2940) + 4);
+            s32 i = 8;
+            do {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                src += 2;
+                dst += 2;
+                i -= 1;
+            } while (i != 0);
+        }
         temp_r3_2948 = this->unk1E4;
         M2C_FIELD(M2C_FIELD(temp_r3_2948, void **, 0x44), M2C_UNK (**)(void *, void *, void *), 0x28)(temp_r3_2948, &spC + 0x40, ((u8 *) temp_r5_2940) + 0x40);
         var_r29_2924 += 1;
         var_r30_2925 += 4;
     } while (var_r29_2924 < 2);
 }
-#endif
 
 void SteamTrainEffects::Draw() {
     DrawEffects();
@@ -1869,13 +1889,10 @@ void SteamTrainEffects::EmitSparks(const MKVector3 &arg0) {
     ((EmbersPS *) (M2C_FIELD(&gb, EmbersPS **, 0x74)))->Emit(arg0, *((MKVector3 *) &spA0), sp8, *((MKVector4 *) &sp70), -1000.0f);
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 void SteamTrainEffects::EmitSmoke() {
-    f64 sp30;
-    f64 sp28;
     MKVector3 sp18;
+    MKVector3 sp8;
     f32 sp10;
-    f64 sp8;
     MKVector3 *temp_r3_3134;
     void *temp_r30_3137;
     void *temp_r3_3130;
@@ -1888,20 +1905,19 @@ void SteamTrainEffects::EmitSmoke() {
         M2C_FIELD(temp_r3_3134, f32 *, 0x20) = 0.0f;
         M2C_FIELD(temp_r3_3134, f32 *, 0x24) = MKRand_Float((int *) &gViewSeed, -6.2831855f, 6.2831855f);
         sp18 = MKVector(0.0f, MKRand_Float((int *) &gViewSeed, 0.75f, 1.0f), 0.0f);
-        sp8 = sp18 * 5.61841903e-315;
-        M2C_FIELD(temp_r30_3137, f64 *, 0) = sp8;
-        sp10 = sp18.unk8 * 400.0f;
-        sp28 = sp8;
-        sp30 = (f64) sp10;
-        M2C_FIELD(temp_r30_3137, f64 *, 8) = (f64) sp10;
+        sp8.unk0 = sp18.unk0 * 400.0f;
+        sp8.unk4 = sp18.unk4 * 400.0f;
+        sp8.unk8 = sp18.unk8 * 400.0f;
+        M2C_FIELD(temp_r30_3137, f32 *, 0) = sp8.unk0;
+        M2C_FIELD(temp_r30_3137, f32 *, 4) = sp8.unk4;
+        sp10 = sp8.unk8;
+        M2C_FIELD(temp_r30_3137, f32 *, 8) = sp10;
         M2C_FIELD(temp_r30_3137, f32 *, 0x18) = (f32) (this->unk238 * MKRand_Float((int *) &gViewSeed, 0.5f, 1.0f));
         M2C_FIELD(temp_r30_3137, f32 *, 0x10) = MKRand_Float((int *) &gViewSeed, -6.2831855f, 6.2831855f);
         M2C_FIELD(temp_r30_3137, f32 *, 0x14) = (f32) M2C_FIELD(this->unk1DC, f32 *, 0xF4);
     }
 }
-#endif
 
-#if 0 // DRAFT: function call 'MKModel_CalculateRefPointWorldPosition(MKModel *, SteamTrainEffects, MKVector3 *)' does not match 'MKModel_CalculateRefPointWorldPosition(const M
 void SteamTrainEffects::EmitBrakingEffects() {
     MKVector3 sp8;
     f32 temp_f2_3206;
@@ -1916,7 +1932,7 @@ void SteamTrainEffects::EmitBrakingEffects() {
         var_r31_3212 = 0;
         temp_r30_3217 = (s32) (5.0f * (this->unk230 / temp_f2_3206));
         do {
-            MKModel_CalculateRefPointWorldPosition(this->unk4, *(this + (var_r31_3212 + 0x204)), &sp8);
+            MKModel_CalculateRefPointWorldPosition(this->unk4, M2C_FIELD(this, s32 *, var_r31_3212 + 0x204), &sp8);
             var_r28_3224 = 0;
 loop_4:
             if (var_r28_3224 < temp_r30_3217) {
@@ -1930,15 +1946,11 @@ loop_4:
     }
     EmitSmoke();
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 void SteamTrainEffects::EmitSteam() {
-    f64 sp30;
-    f64 sp28;
     MKVector3 sp18;
+    MKVector3 sp8;
     f32 sp10;
-    f64 sp8;
     MKVector3 *temp_r3_3262;
     void *temp_r30_3265;
     void *temp_r3_3258;
@@ -1951,20 +1963,19 @@ void SteamTrainEffects::EmitSteam() {
         M2C_FIELD(temp_r3_3262, f32 *, 0x20) = 0.0f;
         M2C_FIELD(temp_r3_3262, f32 *, 0x24) = MKRand_Float((int *) &gViewSeed, -6.2831855f, 6.2831855f);
         sp18 = MKVector(0.0f, MKRand_Float((int *) &gViewSeed, 0.75f, 1.0f), 0.0f);
-        sp8 = sp18 * 5.61841903e-315;
-        M2C_FIELD(temp_r30_3265, f64 *, 0) = sp8;
-        sp10 = sp18.unk8 * 400.0f;
-        sp28 = sp8;
-        sp30 = (f64) sp10;
-        M2C_FIELD(temp_r30_3265, f64 *, 8) = (f64) sp10;
+        sp8.unk0 = sp18.unk0 * 400.0f;
+        sp8.unk4 = sp18.unk4 * 400.0f;
+        sp8.unk8 = sp18.unk8 * 400.0f;
+        M2C_FIELD(temp_r30_3265, f32 *, 0) = sp8.unk0;
+        M2C_FIELD(temp_r30_3265, f32 *, 4) = sp8.unk4;
+        sp10 = sp8.unk8;
+        M2C_FIELD(temp_r30_3265, f32 *, 8) = sp10;
         M2C_FIELD(temp_r30_3265, f32 *, 0x18) = (f32) (this->unk238 * MKRand_Float((int *) &gViewSeed, 0.5f, 1.0f));
         M2C_FIELD(temp_r30_3265, f32 *, 0x10) = MKRand_Float((int *) &gViewSeed, -6.2831855f, 6.2831855f);
         M2C_FIELD(temp_r30_3265, f32 *, 0x14) = (f32) M2C_FIELD(this->unk1E0, f32 *, 0xF4);
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 void SteamTrainEffects::UpdateEffects() {
     f64 sp60;
     f64 sp58;
@@ -1972,11 +1983,11 @@ void SteamTrainEffects::UpdateEffects() {
     f64 sp48;
     MKVector3 sp38;
     MKVector3 sp28;
+    MKVector3 sp8;
     f32 sp20;
     f32 sp1C;
     f32 sp18;
     f32 sp10;
-    f64 sp8;
     f32 temp_f1_3404;
     f32 temp_f1_3440;
     f32 temp_f1_3443;
@@ -2009,10 +2020,12 @@ void SteamTrainEffects::UpdateEffects() {
         temp_f31_3361 = this->unk224;
         sp28 = MKVector(0.0f, 0.0f, -MKRand_Float((int *) &gViewSeed, 0.75f, 1.0f));
         sp38 = sp28.operator*(1000.0f);
-        sp8 = sp38 * (f64) temp_f31_3361;
-        M2C_FIELD(temp_r30_3344, f64 *, 0) = sp8;
+        sp8.unk0 = sp38.unk0 * temp_f31_3361;
+        sp8.unk4 = sp38.unk4 * temp_f31_3361;
         sp10 = sp38.unk8 * temp_f31_3361;
-        sp48 = sp8;
+        sp8.unk8 = sp10;
+        M2C_FIELD(temp_r30_3344, f64 *, 0) = *(f64 *) &sp8;
+        sp48 = *(f64 *) &sp8;
         sp50 = (f64) sp10;
         M2C_FIELD(temp_r30_3344, f64 *, 8) = (f64) sp10;
         M2C_FIELD(temp_r30_3344, f32 *, 0x18) = (f32) (this->unk224 * MKRand_Float((int *) &gViewSeed, 0.5f, 1.0f));
@@ -2062,9 +2075,7 @@ void SteamTrainEffects::UpdateEffects() {
     temp_f1_3478 = (var_f2_3467 * (7.0f - temp_f1_3475)) + temp_f1_3475;
     this->unk224 = (var_f2_3467 * (7.0f - temp_f1_3478)) + temp_f1_3478;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 void SteamTrainEffects::Update() {
     f32 temp_f0_3514;
     s32 temp_r0_3508;
@@ -2077,16 +2088,15 @@ void SteamTrainEffects::Update() {
     var_ctr_3506 = 5;
     do {
         temp_r0_3508 = var_r3_3505 + 0x28;
-        *(this + temp_r0_3508) = (gUpdateTimeDelta * this->unk10) + *(this + temp_r0_3508);
-        temp_f0_3514 = *(this + temp_r0_3508);
+        M2C_FIELD(this, f32 *, temp_r0_3508) = (gUpdateTimeDelta * this->unk10) + M2C_FIELD(this, f32 *, temp_r0_3508);
+        temp_f0_3514 = M2C_FIELD(this, f32 *, temp_r0_3508);
         if (temp_f0_3514 >= 6.2831855f) {
-            *(this + temp_r0_3508) = temp_f0_3514 - 6.2831855f;
+            M2C_FIELD(this, f32 *, temp_r0_3508) = temp_f0_3514 - 6.2831855f;
         }
         var_r3_3505 += 0x18;
         var_ctr_3506 -= 1;
     } while (var_ctr_3506 != 0);
 }
-#endif
 
 void SteamTrainEffects::Reset() {
     this->unk230 = 0.0f;
@@ -2161,7 +2171,6 @@ void SteamTrainEffects::Resolve() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 void SteamTrainEffects::Init(const Matrix *arg0, MKModel *arg1, MKAnimScript *arg2) {
     f32 var_f0_3740;
     s32 var_ctr_3731;
@@ -2192,7 +2201,7 @@ void SteamTrainEffects::Init(const Matrix *arg0, MKModel *arg1, MKAnimScript *ar
         M2C_FIELD(temp_r5_3736, f32 *, 0x2C) = (f32) (var_f0_3740 * 0.43633232f);
         var_ctr_3731 -= 1;
     } while (var_ctr_3731 != 0);
-    this->unk8->InitEvents(&pSteamAnimEvents);
+    this->unk8->InitEvents((const char **) &pSteamAnimEvents);
     this->unk1D8 = checked_cast<KDEnvParticleSystem *, MKProp>(gMK->CreateProp("SteamTrainFlamePS"));
     this->unk1DC = checked_cast<KDEnvParticleSystem *, MKProp>(gMK->CreateProp("SteamTrainSmokePS"));
     this->unk1E0 = checked_cast<KDEnvParticleSystem *, MKProp>(gMK->CreateProp("SteamTrainSteamPS"));
@@ -2222,7 +2231,6 @@ void SteamTrainEffects::Init(const Matrix *arg0, MKModel *arg1, MKAnimScript *ar
     this->unk238 = 1.0f;
     this->unk90 = 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'Matrix' to 'float'
 void UpdateLookAtBone(MKDynamicBone *arg0, void *arg1) {

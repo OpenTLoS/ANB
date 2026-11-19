@@ -1,0 +1,60 @@
+void SteamTrainEffects::Resolve() {
+    MKVector3 sp28;
+    MKVector3 sp18;
+    MKVector3 sp8;
+    s32 var_r25_3650;
+    s32 var_r26_3557;
+    s32 var_r30_3560;
+    s32 var_r30_3652;
+    u16 temp_r25_3569;
+    void *temp_r27_3577;
+    void *temp_r27_3677;
+
+    var_r26_3557 = 0;
+    var_r30_3560 = 0;
+    do {
+        temp_r25_3569 = Tools_GetMatchingNodeIndex(this->unk4, (const char *) Str_Printf("wheel_%.2d", var_r26_3557));
+        sp28 = ((Animation *) (MKModel_GetAnimation(this->unk4)))->GetNodeOrigin((s32) temp_r25_3569);
+        temp_r27_3577 = this + var_r30_3560;
+        M2C_FIELD(temp_r27_3577, MKVector3 *, 0x18) = sp28;
+        MKDynamicBone_SetUpdater(MKDynamicBone_AddDynamicBone(this->unk4, (s32) temp_r25_3569), (void (*)(MKDynamicBone *, void *)) &SteamTrainEffects::UpdateWheelBone, ((u8 *) temp_r27_3577) + 0x18);
+        var_r26_3557 += 1;
+        var_r30_3560 += 0x18;
+    } while (var_r26_3557 < 5);
+    this->unk98 = (s32) Tools_GetMatchingNodeIndex(this->unk4, "Piston_B_R");
+    this->unkE8 = (s32) Tools_GetMatchingNodeIndex(this->unk4, "Piston_F_R");
+    this->unk138 = (s32) Tools_GetMatchingNodeIndex(this->unk4, "Piston_B_L");
+    this->unk188 = (s32) Tools_GetMatchingNodeIndex(this->unk4, "Piston_F_L");
+    this->unk9C = (s32) Tools_GetMatchingNodeIndex(this->unk4, "wheel_04");
+    this->unkEC = (s32) Tools_GetMatchingNodeIndex(this->unk4, "wheel_02");
+    this->unk13C = (s32) Tools_GetMatchingNodeIndex(this->unk4, "wheel_03");
+    this->unk18C = (s32) Tools_GetMatchingNodeIndex(this->unk4, "wheel_01");
+    var_r25_3650 = 0;
+    var_r30_3652 = 0;
+    this->unkA0 = this->unkE8;
+    this->unkF0 = this->unk98;
+    this->unk140 = this->unk188;
+    this->unk190 = this->unk138;
+    this->unkC8 = -1.0f;
+    this->unkCC = 0.0f;
+    this->unkD0 = 0.0f;
+    this->unk118 = -1.0f;
+    this->unk11C = 0.0f;
+    this->unk120 = 0.0f;
+    this->unk168 = 1.0f;
+    this->unk16C = 0.0f;
+    this->unk170 = 0.0f;
+    this->unk1B8 = 1.0f;
+    this->unk1BC = 0.0f;
+    this->unk1C0 = 0.0f;
+    do {
+        temp_r27_3677 = this + var_r30_3652;
+        sp18 = ((Animation *) (MKModel_GetAnimation(this->unk4)))->GetNodeOrigin(M2C_FIELD(temp_r27_3677, s32 *, 0x98));
+        M2C_FIELD(temp_r27_3677, MKVector3 *, 0xA8) = sp18;
+        sp8 = ((Animation *) (MKModel_GetAnimation(this->unk4)))->GetNodeOrigin(M2C_FIELD(temp_r27_3677, s32 *, 0xA0));
+        M2C_FIELD(temp_r27_3677, MKVector3 *, 0xB8) = sp8;
+        MKDynamicBone_SetUpdater(MKDynamicBone_GetDynamicBone(this->unk4, M2C_FIELD(temp_r27_3677, s32 *, 0x98)), UpdateLookAtBone, ((u8 *) temp_r27_3677) + 0x98);
+        var_r25_3650 += 1;
+        var_r30_3652 += 0x50;
+    } while (var_r25_3650 < 4);
+}
