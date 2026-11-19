@@ -1019,18 +1019,9 @@ void SB2::GraphFollowing_EvadeMidNodeTraversal() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void SB2::GraphFollowing_EvadeNoMoreNodes() {
-    CharacterGraphNode *sp2C;
-    CharacterGraphNode *sp28;
-    s32 sp24;
-    s32 sp20;
-    s32 sp1C;
-    CharacterGraphNode *sp18;
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
+    s32 msgA[5];
+    s32 msgB[5];
     Character *temp_r3_1652;
     Character *temp_r3_1668;
     CharacterGraphNode *temp_r6_1638;
@@ -1040,22 +1031,22 @@ void SB2::GraphFollowing_EvadeNoMoreNodes() {
         this->unk448->SendArriveMessage();
         temp_r6_1638 = this->unk448;
         if (((u8) temp_r6_1638->unk80 >> 7U) & 1) {
-            sp20 = 0;
+            msgA[1] = 0;
             temp_r5_1647 = temp_r6_1638->unk44;
-            sp1C = 0x93;
-            sp24 = temp_r5_1647;
-            sp28 = this->unk44C;
-            sp2C = temp_r6_1638;
+            msgA[0] = 0x93;
+            msgA[2] = temp_r5_1647;
+            msgA[3] = (s32) this->unk44C;
+            msgA[4] = (s32) temp_r6_1638;
             temp_r3_1652 = this->unk0;
-            temp_r3_1652->Message(&sp1C, temp_r5_1647);
+            M2C_FIELD(M2C_FIELD(temp_r3_1652, void **, 0x44), void (**)(Character *, MKMessage *, s32), 0x2c)(temp_r3_1652, (MKMessage *) msgA, temp_r5_1647);
         } else {
-            spC = 0;
-            sp8 = 0x93;
-            sp10 = 1;
-            sp14 = 0;
-            sp18 = temp_r6_1638;
+            msgB[1] = 0;
+            msgB[0] = 0x93;
+            msgB[2] = 1;
+            msgB[3] = 0;
+            msgB[4] = (s32) temp_r6_1638;
             temp_r3_1668 = this->unk0;
-            temp_r3_1668->Message(&sp8, 0);
+            M2C_FIELD(M2C_FIELD(temp_r3_1668, void **, 0x44), void (**)(Character *, MKMessage *, s32), 0x2c)(temp_r3_1668, (MKMessage *) msgB, 0);
         }
         this->unk458 = 1;
     }
@@ -1063,7 +1054,6 @@ void SB2::GraphFollowing_EvadeNoMoreNodes() {
         this->unk0->SetDesiredSpeed(0.0f);
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 s32 SB2::GraphFollowing_EvadeSelectLink() {
@@ -1635,18 +1625,9 @@ void SB2::GraphFollowing_PursuitMidNodeTraversal() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void SB2::GraphFollowing_PursuitNoMoreNodes() {
-    CharacterGraphNode *sp2C;
-    CharacterGraphNode *sp28;
-    s32 sp24;
-    s32 sp20;
-    s32 sp1C;
-    CharacterGraphNode *sp18;
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
+    s32 msgA[5];
+    s32 msgB[5];
     Character *temp_r3_2645;
     Character *temp_r3_2661;
     CharacterGraphNode *temp_r6_2631;
@@ -1656,22 +1637,22 @@ void SB2::GraphFollowing_PursuitNoMoreNodes() {
         this->unk448->SendArriveMessage();
         temp_r6_2631 = this->unk448;
         if (((u8) temp_r6_2631->unk80 >> 7U) & 1) {
-            sp20 = 0;
+            msgA[1] = 0;
             temp_r5_2640 = temp_r6_2631->unk44;
-            sp1C = 0x93;
-            sp24 = temp_r5_2640;
-            sp28 = this->unk44C;
-            sp2C = temp_r6_2631;
+            msgA[0] = 0x93;
+            msgA[2] = temp_r5_2640;
+            msgA[3] = (s32) this->unk44C;
+            msgA[4] = (s32) temp_r6_2631;
             temp_r3_2645 = this->unk0;
-            temp_r3_2645->Message(&sp1C, temp_r5_2640);
+            M2C_FIELD(M2C_FIELD(temp_r3_2645, void **, 0x44), void (**)(Character *, MKMessage *, s32), 0x2c)(temp_r3_2645, (MKMessage *) msgA, temp_r5_2640);
         } else {
-            spC = 0;
-            sp8 = 0x93;
-            sp10 = 1;
-            sp14 = 0;
-            sp18 = temp_r6_2631;
+            msgB[1] = 0;
+            msgB[0] = 0x93;
+            msgB[2] = 1;
+            msgB[3] = 0;
+            msgB[4] = (s32) temp_r6_2631;
             temp_r3_2661 = this->unk0;
-            temp_r3_2661->Message(&sp8, 0);
+            M2C_FIELD(M2C_FIELD(temp_r3_2661, void **, 0x44), void (**)(Character *, MKMessage *, s32), 0x2c)(temp_r3_2661, (MKMessage *) msgB, 0);
         }
         this->unk458 = 1;
     }
@@ -1679,7 +1660,6 @@ void SB2::GraphFollowing_PursuitNoMoreNodes() {
         this->unk0->SetDesiredSpeed(0.0f);
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 s32 SB2::GraphFollowing_PursuitSelectLink() {
@@ -3790,7 +3770,7 @@ void SB2::WanderOn() {
     this->unk408 = 0.0f;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
+extern "C" f64 acos(f64);
 void SB2::RandomPursuit() {
     MKVector3 sp8;
     f32 var_f1_6289;
@@ -3798,8 +3778,8 @@ void SB2::RandomPursuit() {
     void *temp_r3_6312;
 
     sp8 = this->unk18.GetDir();
-    temp_r3_6283 = this + ((this->unk3F8 * 0x98) + 0x100);
-    var_f1_6289 = (M2C_FIELD(temp_r3_6283, f32 *, 8) * sp8.unk8) + ((M2C_FIELD(temp_r3_6283, f32 *, 0) * M2C_BITWISE(f32, sp8)) + (M2C_FIELD(temp_r3_6283, f32 *, 4) * sp8.unk4));
+    temp_r3_6283 = (s8 *) this + ((this->unk3F8 * 0x98) + 0x100);
+    var_f1_6289 = (M2C_FIELD(temp_r3_6283, f32 *, 8) * sp8.unk8) + ((M2C_FIELD(temp_r3_6283, f32 *, 0) * sp8.unk0) + (M2C_FIELD(temp_r3_6283, f32 *, 4) * sp8.unk4));
     if (var_f1_6289 < 1.0f) {
 
     } else {
@@ -3810,12 +3790,10 @@ void SB2::RandomPursuit() {
     } else {
         var_f1_6289 = -1.0f;
     }
-    temp_r3_6312 = this + (this->unk3F8 * 0x98);
+    temp_r3_6312 = (s8 *) this + (this->unk3F8 * 0x98);
     M2C_FIELD(temp_r3_6312, f32 *, 0x110) = (f32) ((fSBInverseWeight[4] * ((f32) acos(var_f1_6289) / 3.1415927f)) + M2C_FIELD(temp_r3_6312, f32 *, 0x110));
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 void SB2::RandomPursuitSetGoal() {
     f64 sp20;
     f64 sp18;
@@ -3839,12 +3817,11 @@ void SB2::RandomPursuitSetGoal() {
     this->unk18.unk34 = temp_r4_6349->unk34;
     this->unk18.unk38 = temp_r4_6349->unk38;
     this->unk18.unk3C = temp_r4_6349->unk3C;
-    this->unk18.unk40.unk0 = temp_r4_6349->unk40.unk0;
+    M2C_FIELD(&this->unk18.unk40, s32 *, 0) = M2C_FIELD(&temp_r4_6349->unk40, s32 *, 0);
     this->unk18.unk40.unk4 = temp_r4_6349->unk40.unk4;
     M2C_FIELD(this, u8 *, 0x60) = (u8) M2C_FIELD(temp_r4_6349, u8 *, 0x48);
     M2C_FIELD(this, u8 *, 0x61) = (u8) M2C_FIELD(temp_r4_6349, u8 *, 0x49);
 }
-#endif
 
 void SB2::RandomPursuitOff() {
     this->unk460 &= 0xFFFFFFEF;
@@ -3857,7 +3834,7 @@ void SB2::RandomPursuitOn(AITargetData *arg0) {
     ResetSteerDirections();
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
+extern "C" f64 acos(f64);
 void SB2::Pursuit() {
     MKVector3 sp8;
     f32 var_f1_6438;
@@ -3865,8 +3842,8 @@ void SB2::Pursuit() {
     void *temp_r3_6461;
 
     sp8 = this->unk18.GetDir();
-    temp_r3_6432 = this + ((this->unk3F8 * 0x98) + 0x100);
-    var_f1_6438 = (M2C_FIELD(temp_r3_6432, f32 *, 8) * sp8.unk8) + ((M2C_FIELD(temp_r3_6432, f32 *, 0) * M2C_BITWISE(f32, sp8)) + (M2C_FIELD(temp_r3_6432, f32 *, 4) * sp8.unk4));
+    temp_r3_6432 = (s8 *) this + ((this->unk3F8 * 0x98) + 0x100);
+    var_f1_6438 = (M2C_FIELD(temp_r3_6432, f32 *, 8) * sp8.unk8) + ((M2C_FIELD(temp_r3_6432, f32 *, 0) * sp8.unk0) + (M2C_FIELD(temp_r3_6432, f32 *, 4) * sp8.unk4));
     if (var_f1_6438 < 1.0f) {
 
     } else {
@@ -3877,10 +3854,9 @@ void SB2::Pursuit() {
     } else {
         var_f1_6438 = -1.0f;
     }
-    temp_r3_6461 = this + (this->unk3F8 * 0x98);
+    temp_r3_6461 = (s8 *) this + (this->unk3F8 * 0x98);
     M2C_FIELD(temp_r3_6461, f32 *, 0x110) = (f32) ((fSBInverseWeight[3] * ((f32) acos(var_f1_6438) / 3.1415927f)) + M2C_FIELD(temp_r3_6461, f32 *, 0x110));
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 u8 SB2::PursuitPredictPos(MKVector3 *arg0) {
@@ -4005,7 +3981,6 @@ u8 SB2::PursuitPredictPos(MKVector3 *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 void SB2::PursuitSetGoal() {
     f64 sp20;
     f64 sp18;
@@ -4029,12 +4004,11 @@ void SB2::PursuitSetGoal() {
     this->unk18.unk34 = temp_r4_6731->unk34;
     this->unk18.unk38 = temp_r4_6731->unk38;
     this->unk18.unk3C = temp_r4_6731->unk3C;
-    this->unk18.unk40.unk0 = temp_r4_6731->unk40.unk0;
+    M2C_FIELD(&this->unk18.unk40, s32 *, 0) = M2C_FIELD(&temp_r4_6731->unk40, s32 *, 0);
     this->unk18.unk40.unk4 = temp_r4_6731->unk40.unk4;
     M2C_FIELD(this, u8 *, 0x60) = (u8) M2C_FIELD(temp_r4_6731, u8 *, 0x48);
     M2C_FIELD(this, u8 *, 0x61) = (u8) M2C_FIELD(temp_r4_6731, u8 *, 0x49);
 }
-#endif
 
 void SB2::PursuitOff() {
     this->unk460 &= 0xFFFFFFF7;
@@ -4047,7 +4021,6 @@ void SB2::PursuitOn(AITargetData *arg0) {
     ResetSteerDirections();
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 void SB2::Arrive() {
     MKVector3 sp8;
     f32 var_f1_6820;
@@ -4055,8 +4028,8 @@ void SB2::Arrive() {
     void *temp_r3_6843;
 
     sp8 = this->unk18.GetDir();
-    temp_r3_6814 = this + ((this->unk3F8 * 0x98) + 0x100);
-    var_f1_6820 = (M2C_FIELD(temp_r3_6814, f32 *, 8) * sp8.unk8) + ((M2C_FIELD(temp_r3_6814, f32 *, 0) * M2C_BITWISE(f32, sp8)) + (M2C_FIELD(temp_r3_6814, f32 *, 4) * sp8.unk4));
+    temp_r3_6814 = (s8 *) this + ((this->unk3F8 * 0x98) + 0x100);
+    var_f1_6820 = (M2C_FIELD(temp_r3_6814, f32 *, 8) * sp8.unk8) + ((M2C_FIELD(temp_r3_6814, f32 *, 0) * sp8.unk0) + (M2C_FIELD(temp_r3_6814, f32 *, 4) * sp8.unk4));
     if (var_f1_6820 < 1.0f) {
 
     } else {
@@ -4067,12 +4040,10 @@ void SB2::Arrive() {
     } else {
         var_f1_6820 = -1.0f;
     }
-    temp_r3_6843 = this + (this->unk3F8 * 0x98);
+    temp_r3_6843 = (s8 *) this + (this->unk3F8 * 0x98);
     M2C_FIELD(temp_r3_6843, f32 *, 0x110) = (f32) ((fSBInverseWeight[2] * ((f32) acos(var_f1_6820) / 3.1415927f)) + M2C_FIELD(temp_r3_6843, f32 *, 0x110));
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 void SB2::ArriveSetGoal() {
     void *temp_r5_6860;
 
@@ -4088,7 +4059,7 @@ void SB2::ArriveSetGoal() {
         this->unk18.unk34 = M2C_FIELD(temp_r5_6860, f32 *, 0x34);
         this->unk18.unk38 = M2C_FIELD(temp_r5_6860, f32 *, 0x38);
         this->unk18.unk3C = M2C_FIELD(temp_r5_6860, f32 *, 0x3C);
-        this->unk18.unk40.unk0 = M2C_FIELD(temp_r5_6860, s32 *, 0x40);
+        M2C_FIELD(&this->unk18.unk40, s32 *, 0) = M2C_FIELD(temp_r5_6860, s32 *, 0x40);
         this->unk18.unk40.unk4 = M2C_FIELD(temp_r5_6860, Targetable **, 0x44);
         M2C_FIELD(this, u8 *, 0x60) = (u8) M2C_FIELD(temp_r5_6860, u8 *, 0x48);
         M2C_FIELD(this, u8 *, 0x61) = (u8) M2C_FIELD(temp_r5_6860, u8 *, 0x49);
@@ -4096,7 +4067,6 @@ void SB2::ArriveSetGoal() {
     }
     this->unk18.SetDefaults();
 }
-#endif
 
 void SB2::ArriveOff() {
     this->unk460 &= 0xFFFFFFFB;
@@ -4109,7 +4079,6 @@ void SB2::ArriveOn(AITargetData *arg0) {
     ResetSteerDirections();
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 void SB2::Seek() {
     MKVector3 sp8;
     f32 var_f1_6954;
@@ -4117,8 +4086,8 @@ void SB2::Seek() {
     void *temp_r3_6976;
 
     sp8 = this->unk18.GetDir();
-    temp_r3_6948 = this + ((this->unk3F8 * 0x98) + 0x100);
-    var_f1_6954 = (M2C_FIELD(temp_r3_6948, f32 *, 8) * sp8.unk8) + ((M2C_FIELD(temp_r3_6948, f32 *, 0) * M2C_BITWISE(f32, sp8)) + (M2C_FIELD(temp_r3_6948, f32 *, 4) * sp8.unk4));
+    temp_r3_6948 = (s8 *) this + ((this->unk3F8 * 0x98) + 0x100);
+    var_f1_6954 = (M2C_FIELD(temp_r3_6948, f32 *, 8) * sp8.unk8) + ((M2C_FIELD(temp_r3_6948, f32 *, 0) * sp8.unk0) + (M2C_FIELD(temp_r3_6948, f32 *, 4) * sp8.unk4));
     if (var_f1_6954 < 1.0f) {
 
     } else {
@@ -4129,12 +4098,10 @@ void SB2::Seek() {
     } else {
         var_f1_6954 = -1.0f;
     }
-    temp_r3_6976 = this + (this->unk3F8 * 0x98);
+    temp_r3_6976 = (s8 *) this + (this->unk3F8 * 0x98);
     M2C_FIELD(temp_r3_6976, f32 *, 0x110) = (f32) ((*fSBInverseWeight * ((f32) acos(var_f1_6954) / 3.1415927f)) + M2C_FIELD(temp_r3_6976, f32 *, 0x110));
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 void SB2::SeekSetGoal() {
     void *temp_r5_6993;
 
@@ -4150,7 +4117,7 @@ void SB2::SeekSetGoal() {
         this->unk18.unk34 = M2C_FIELD(temp_r5_6993, f32 *, 0x34);
         this->unk18.unk38 = M2C_FIELD(temp_r5_6993, f32 *, 0x38);
         this->unk18.unk3C = M2C_FIELD(temp_r5_6993, f32 *, 0x3C);
-        this->unk18.unk40.unk0 = M2C_FIELD(temp_r5_6993, s32 *, 0x40);
+        M2C_FIELD(&this->unk18.unk40, s32 *, 0) = M2C_FIELD(temp_r5_6993, s32 *, 0x40);
         this->unk18.unk40.unk4 = M2C_FIELD(temp_r5_6993, Targetable **, 0x44);
         M2C_FIELD(this, u8 *, 0x60) = (u8) M2C_FIELD(temp_r5_6993, u8 *, 0x48);
         M2C_FIELD(this, u8 *, 0x61) = (u8) M2C_FIELD(temp_r5_6993, u8 *, 0x49);
@@ -4158,7 +4125,6 @@ void SB2::SeekSetGoal() {
     }
     this->unk18.SetDefaults();
 }
-#endif
 
 void SB2::SeekOff() {
     this->unk460 &= 0xFFFFFFFE;
@@ -4208,11 +4174,9 @@ void SB2::SetRegion(EnemyRegion *arg0) {
     this->unk4 = arg0;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SB2::SetVehicle(Targetable *arg0) {
-    this->unk0 = M2C_FIELD(arg0->__vptr, Character *(**)(Targetable *), 0xC)(arg0);
+    this->unk0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), Character *(**)(Targetable *), 0xC)(arg0);
 }
-#endif
 
 void SB2::SetDefaults() {
     this->unk4 = NULL;
