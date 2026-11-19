@@ -528,95 +528,52 @@ loop_28:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 void FlyingBurningBits::Update() {
-    f64 spB8;
-    f64 spB0;
-    f64 spA8;
-    f64 spA0;
-    MKVector3 sp90;
-    f64 sp88;
-    f64 sp80;
-    f64 sp78;
-    f64 sp70;
-    f64 sp68;
-    f64 sp60;
-    f32 sp58;
-    f32 sp54;
-    f32 sp50;
-    f32 sp48;
-    f32 sp44;
-    f32 sp40;
-    f32 sp38;
-    f64 sp30;
-    f32 sp28;
-    f64 sp20;
-    f32 sp18;
-    f64 sp10;
+    MKVector3 **cur;
+    MKVector3 **slot;
+    MKVector3 *p;
+    MKVector3 *tmp;
+    MKVector3 lo;
+    MKVector3 hi;
+    MKVector3 v;
+    MKVector3 pos;
     f32 sp8;
-    MKVector3 **temp_r3_798;
-    MKVector3 **var_r29_724;
-    MKVector3 *temp_r3_833;
-    MKVector3 *temp_r4_801;
-    f64 temp_f0_763;
-    f64 temp_f0_775;
-    f64 temp_f0_811;
-    s32 var_r27_741;
+    s32 i;
 
-    var_r29_724 = this->unk0;
-loop_7:
-    if (var_r29_724 != NULL) {
-        temp_r3_833 = *var_r29_724;
-        if (temp_r3_833 != NULL) {
-            M2C_FIELD(temp_r3_833, f32 *, 0x20) = (f32) (M2C_FIELD(temp_r3_833, f32 *, 0x20) - gUpdateTimeDelta);
-            if (M2C_FIELD(temp_r3_833, f32 *, 0x20) <= 0.0f) {
-                var_r27_741 = 0;
-                do {
-                    sp58 = -1.0f;
-                    sp48 = 1.0f;
-                    sp50 = -1.0f;
-                    sp54 = -1.0f;
-                    sp40 = 1.0f;
-                    sp44 = 1.0f;
-                    sp80 = (f64) sp50;
-                    sp88 = (f64) sp58;
-                    sp70 = (f64) sp40;
-                    sp78 = (f64) sp48;
-                    sp90 = KDRand_Vector(*((MKVector3 *) &sp80), *((MKVector3 *) &sp70));
-                    temp_f0_763 = sp90 * 5.58992544e-315;
-                    sp30 = temp_f0_763;
-                    spA0 = temp_f0_763;
-                    sp38 = sp90.unk8 * 240.00002f;
-                    spA8 = (f64) sp38;
-                    temp_f0_775 = spA0 + M2C_FIELD(temp_r3_833, f64 *, 0x10);
-                    sp20 = temp_f0_775;
-                    spB0 = temp_f0_775;
-                    sp28 = (f32) spA8 + M2C_FIELD(temp_r3_833, f32 *, 0x18);
-                    spB8 = (f64) sp28;
-                    sp8 = MKRand_Float((int *) &gViewSeed, 6.0f, 7.0f);
-                    ((CrashFirePS *) (M2C_FIELD(&gb, CrashFirePS **, 0x68)))->Emit(*temp_r3_833, *((MKVector3 *) &spB0), sp8);
-                    var_r27_741 += 1;
-                } while (var_r27_741 < 4);
-                temp_r3_798 = this->unk0;
-                this->unk0 = temp_r3_798 + 4;
-                temp_r4_801 = *temp_r3_798;
-                *temp_r3_798 = *var_r29_724;
-                *var_r29_724 = temp_r4_801;
-            } else {
-                temp_f0_811 = M2C_FIELD(temp_r3_833, f64 *, 0x10) * (f64) gUpdateTimeDelta;
-                sp10 = temp_f0_811;
-                sp60 = temp_f0_811;
-                sp18 = M2C_FIELD(temp_r3_833, f32 *, 0x18) * gUpdateTimeDelta;
-                sp68 = (f64) sp18;
-                M2C_FIELD(temp_r3_833, f64 *, 0) = (f64) (M2C_FIELD(temp_r3_833, f64 *, 0) + temp_f0_811);
-                temp_r3_833->unk8 += (f32) sp68;
-            }
-            var_r29_724 += 4;
-            goto loop_7;
+    cur = this->unk0;
+    while (cur != NULL && *cur != NULL) {
+        p = *cur;
+        M2C_FIELD(p, f32 *, 0x20) = M2C_FIELD(p, f32 *, 0x20) - gUpdateTimeDelta;
+        if (M2C_FIELD(p, f32 *, 0x20) <= 0.0f) {
+            i = 0;
+            do {
+                lo.unk0 = -1.0f;
+                lo.unk4 = -1.0f;
+                lo.unk8 = -1.0f;
+                hi.unk0 = 1.0f;
+                hi.unk4 = 1.0f;
+                hi.unk8 = 1.0f;
+                v = KDRand_Vector(lo, hi);
+                pos.unk0 = (v.unk0 * 240.00002f) + M2C_FIELD(p, f32 *, 0x10);
+                pos.unk4 = (v.unk4 * 240.00002f) + M2C_FIELD(p, f32 *, 0x14);
+                pos.unk8 = (v.unk8 * 240.00002f) + M2C_FIELD(p, f32 *, 0x18);
+                sp8 = MKRand_Float((int *) &gViewSeed, 6.0f, 7.0f);
+                ((CrashFirePS *) (M2C_FIELD(&gb, CrashFirePS **, 0x68)))->Emit(*p, pos, sp8);
+                i += 1;
+            } while (i < 4);
+            slot = this->unk0;
+            this->unk0 = slot + 1;
+            tmp = *slot;
+            *slot = *cur;
+            *cur = tmp;
+        } else {
+            p->unk0 = p->unk0 + (M2C_FIELD(p, f32 *, 0x10) * gUpdateTimeDelta);
+            p->unk4 = p->unk4 + (M2C_FIELD(p, f32 *, 0x14) * gUpdateTimeDelta);
+            p->unk8 = p->unk8 + (M2C_FIELD(p, f32 *, 0x18) * gUpdateTimeDelta);
         }
+        cur += 1;
     }
 }
-#endif
 
 void FlyingBurningBits::Init() {
     MKVector3 **temp_r3_884;
