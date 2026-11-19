@@ -1,0 +1,62 @@
+void ConveyorBucket::DirtParticles() {
+    MKVector3 spD0;
+    MKVector3 spE0;
+    MKVector3 spF0;
+    MKVector3 sp100;
+    MKVector3 sp110;
+    MKVector3 sp120;
+    MKVector3 sp170;
+    MKVector3 spC0;
+    MKVector3 sp90;
+    MKVector3 *temp_r3_96;
+    MKVector3 *temp_r3_162;
+    f32 temp_f30;
+    f32 sp88;
+    f32 sp84;
+    f32 sp80;
+    f32 sp78;
+    f32 sp70;
+    f32 spC;
+    f32 sp8;
+
+    this->unkE8 += gUpdateTimeDelta * MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
+    if (!(this->unkE8 < 0.1f)) {
+        this->unkE8 = 0.0f;
+        spD0 = ((MKVector3 *) (((u8 *) this->unk8) + 0x10))->operator*(200.0f);
+        spE0 = ((MKVector3 *) (((u8 *) this->unk8) + 0x20))->operator*(350.0f);
+        spF0 = ((MKVector3 *) this->unk8)->operator*(MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f));
+        sp100 = spF0.operator*(140.0f);
+        sp110 = ((MKVector3 *) (((u8 *) this->unk8) + 0x20))->operator*(MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f));
+        sp120 = sp110.operator*(200.0f);
+        temp_r3_96 = (MKVector3 *) (((u8 *) this->unk8) + 0x30);
+        sp170.unk0 = temp_r3_96->unk0 + sp120.unk0;
+        sp170.unk4 = temp_r3_96->unk4 + sp120.unk4;
+        sp170.unk8 = temp_r3_96->unk8 + sp120.unk8;
+        sp170.unk0 = sp170.unk0 + sp100.unk0;
+        sp170.unk4 = sp170.unk4 + sp100.unk4;
+        sp170.unk8 = sp170.unk8 + sp100.unk8;
+        sp170.unk0 = sp170.unk0 + spE0.unk0;
+        sp170.unk4 = sp170.unk4 + spE0.unk4;
+        sp170.unk8 = sp170.unk8 + spE0.unk8;
+        sp170.unk0 = sp170.unk0 + spD0.unk0;
+        sp170.unk4 = sp170.unk4 + spD0.unk4;
+        sp170.unk8 = sp170.unk8 + spD0.unk8;
+        temp_f30 = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
+        sp80 = 0.5f * MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
+        sp84 = 0.0f;
+        sp88 = 0.5f * temp_f30;
+        temp_r3_162 = (MKVector3 *) (((u8 *) this->unk8) + 0x10);
+        sp70 = temp_r3_162->unk0 + sp80;
+        sp78 = temp_r3_162->unk8 + sp88;
+        spC0.unk0 = sp70 * 250.0f;
+        spC0.unk4 = (temp_r3_162->unk4 + sp84) * 250.0f;
+        spC0.unk8 = sp78 * 250.0f;
+        spC = MKRand_Float((int *) &gViewSeed, 0.2f, 0.5f);
+        gb.EmitCrud(sp170, spC0, spC);
+        sp8 = MKRand_Float((int *) &gViewSeed, 2.5f, 3.5f);
+        sp90.unk0 = 0.0f;
+        sp90.unk4 = 0.0f;
+        sp90.unk8 = 0.0f;
+        gb.EmitDust(sp170, sp90, sp8, 0.0f);
+    }
+}
