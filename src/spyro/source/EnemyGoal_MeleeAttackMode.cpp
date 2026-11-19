@@ -70,14 +70,16 @@ extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 extern GameGlobals gb;
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 void EnemyGoal_AttackMagicWall::Terminate() {
     AttackerManager *var_r3_71;
+    AttackerManager *(*vfn)(Targetable *);
     Enemy *temp_r3_17;
     Enemy *temp_r3_21;
     Enemy *temp_r3_37;
     Enemy *temp_r3_52;
-    Enemy *var_r4_78;
+    Targetable *temp_r3_tgt;
+    Targetable *var_r4_78;
+    void **vtbl;
     u8 var_r30_16;
     u8 var_r30_50;
 
@@ -91,7 +93,7 @@ void EnemyGoal_AttackMagicWall::Terminate() {
         }
         if (var_r30_16 != 0) {
             temp_r3_37 = this->unkC;
-            this->unkC->unkA7C = gb.unk30C + temp_r3_37->unkA38->GetEnemyAttackSetting((EnemySettingType) 6, temp_r3_37->unkA20);
+            this->unkC->unkA7C = M2C_FIELD(&gb, f32 *, 0x30C) + temp_r3_37->unkA38->GetEnemyAttackSetting((EnemySettingType) 6, temp_r3_37->unkA20);
         }
     }
     var_r30_50 = 0;
@@ -101,22 +103,24 @@ void EnemyGoal_AttackMagicWall::Terminate() {
         var_r30_50 = 1;
     }
     if (var_r30_50 != 0) {
-        var_r3_71 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        temp_r3_tgt = this->unkC->unk870.unk40.Get();
+        vtbl = *(void ***) temp_r3_tgt;
+        vfn = (AttackerManager *(*)(Targetable *)) vtbl[0x48 / 4];
+        var_r3_71 = vfn(temp_r3_tgt);
     } else {
         var_r3_71 = NULL;
     }
     if (var_r3_71 != NULL) {
-        var_r4_78 = this->unkC;
+        var_r4_78 = (Targetable *) this->unkC;
         if (var_r4_78 != NULL) {
-            var_r4_78 += 0x6B8;
+            var_r4_78 = (Targetable *) ((s8 *) var_r4_78 + 0x6B8);
         }
-        var_r3_71->Remove((Targetable *) var_r4_78, 2);
+        var_r3_71->Remove(var_r4_78, 2);
     }
     this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
     this->unk8 = 1;
 }
-#endif
 
 u8 EnemyGoal_AttackMagicWall::Update() {
     MKCollisionResult sp120;
@@ -274,16 +278,18 @@ u8 EnemyGoal_AttackMagicWall::Update() {
     return this->unk8;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EnemyGoal_AttackMagicWall::Activate() {
     AnimSequence *temp_r4_370;
     AttackSweepData *temp_r3_385;
     AttackerManager *var_r3_410;
+    AttackerManager *(*vfn)(Targetable *);
     Enemy *temp_r3_368;
     Enemy *temp_r3_390;
     Enemy *temp_r3_425;
     Enemy *temp_r4_373;
-    Enemy *var_r4_417;
+    Targetable *temp_r3_tgt;
+    Targetable *var_r4_417;
+    void **vtbl;
     u8 var_r30_391;
 
     this->unk8 = 0;
@@ -296,7 +302,7 @@ void EnemyGoal_AttackMagicWall::Activate() {
     temp_r4_373 = this->unkC;
 loop_2:
     if ((u32) *temp_r4_373->unkA1C != 0) {
-        temp_r4_373->unkA1C += 4;
+        temp_r4_373->unkA1C = (u32 *) ((s8 *) temp_r4_373->unkA1C + 4);
         goto loop_2;
     }
     temp_r3_385 = this->unkC->unkA30;
@@ -309,16 +315,19 @@ loop_2:
         var_r30_391 = 1;
     }
     if (var_r30_391 != 0) {
-        var_r3_410 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        temp_r3_tgt = this->unkC->unk870.unk40.Get();
+        vtbl = *(void ***) temp_r3_tgt;
+        vfn = (AttackerManager *(*)(Targetable *)) vtbl[0x48 / 4];
+        var_r3_410 = vfn(temp_r3_tgt);
     } else {
         var_r3_410 = NULL;
     }
     if (var_r3_410 != NULL) {
-        var_r4_417 = this->unkC;
+        var_r4_417 = (Targetable *) this->unkC;
         if (var_r4_417 != NULL) {
-            var_r4_417 += 0x6B8;
+            var_r4_417 = (Targetable *) ((s8 *) var_r4_417 + 0x6B8);
         }
-        var_r3_410->Add((Targetable *) var_r4_417, 2);
+        var_r3_410->Add(var_r4_417, 2);
     }
     temp_r3_425 = this->unkC;
     if (temp_r3_425->unkA20->unk38 & 0x40000000) {
@@ -326,7 +335,6 @@ loop_2:
         this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
     }
 }
-#endif
 
 void EnemyGoal_LeapAttackRecover::Terminate() {
     this->unk8 = 1;
@@ -349,7 +357,6 @@ void EnemyGoal_LeapAttackRecover::Activate() {
     AddSubgoal((Goal<Enemy> *) this->unk24);
 }
 
-#if 0 // DRAFT: ')' expected
 void EnemyGoal_LeapAttackRecover::Deinit() {
     Goal<Enemy> *temp_r3_519;
     Goal<Enemy> *temp_r3_524;
@@ -360,7 +367,7 @@ void EnemyGoal_LeapAttackRecover::Deinit() {
     temp_r3_524 = this->unk24;
     temp_r3_524->Deinit();
     operator delete(this->unk20);
-    ((EnemyGoal_LeapAttackMiss *) this->unk24)->~EnemyGoal_LeapAttackMiss(1);
+    delete (EnemyGoal_LeapAttackMiss *) this->unk24;
     temp_r31_534 = this->unk1C;
     if (temp_r31_534 != NULL) {
         if (MKHeap::Current() != NULL) {
@@ -377,7 +384,6 @@ void EnemyGoal_LeapAttackRecover::Deinit() {
     this->unkC = NULL;
     this->unk9 = 0;
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void EnemyGoal_LeapAttackRecover::Init(Enemy *arg0) {
@@ -604,24 +610,14 @@ u8 EnemyGoal_LeapAttackMiss::Update() {
 }
 #endif
 
-#if 0 // DRAFT: expression syntax error
 void EnemyGoal_LeapAttackMiss::Activate() {
-    f64 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
-    Enemy *temp_r3_1035;
-    f64 temp_f0_1038;
+    Enemy *temp_r3;
 
     this->unk8 = 0;
-    temp_r3_1035 = this->unkC;
-    temp_f0_1038 = M2C_FIELD(temp_r3_1035, f64 *, 0xC0) * 5.64367472e-315;
-    sp8 = temp_f0_1038;
-    sp18 = temp_f0_1038;
-    sp10 = temp_r3_1035->unkC8 * 600.0f;
-    sp20 = (f64) sp10;
-    M2C_FIELD(temp_r3_1035, f64 *, 0xA0) = (f64) (M2C_FIELD(temp_r3_1035, f64 *, 0xA0) + temp_f0_1038);
-    temp_r3_1035->unkA8 += (f32) sp20;
+    temp_r3 = this->unkC;
+    temp_r3->unkA0 += temp_r3->unkC0 * 600.0f;
+    temp_r3->unkA4 += temp_r3->unkC4 * 600.0f;
+    temp_r3->unkA8 += temp_r3->unkC8 * 600.0f;
     this->unkC->SetAnim((AnimSequenceType) 0x10, 0x83, 1, 0.15f, 0U, 0U);
     ((Character *) this->unkC)->SetMovementType((CharacterMoveType) 0);
     this->unk10 = 0.0f;
@@ -629,18 +625,15 @@ void EnemyGoal_LeapAttackMiss::Activate() {
     this->unk3C &= ~0x80;
     this->unk3C &= ~0x40;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'temp_r4_1090'
 void EnemyGoal_LeapAttackHit::Terminate() {
-    Character *temp_r4_1090;
+    Character *temp_r4;
 
-    temp_r4_1090 = this->unkC;
-    temp_r4_1090->unkA0 = 0.0f;
-    temp_r4_1090->unkA8 = 0.0f;
+    temp_r4 = this->unkC;
+    temp_r4->unkA0 = 0.0f;
+    temp_r4->unkA8 = 0.0f;
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'temp_r29_1138'
 u8 EnemyGoal_LeapAttackHit::Update() {
@@ -736,44 +729,42 @@ void EnemyGoal_LeapAttackHit::Activate() {
     this->unkC->SetMovementType((CharacterMoveType) 0);
 }
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 void EnemyGoal_AttackMeleeLoop::Terminate() {
     AttackerManager *var_r3_1319;
-    EnemyAttack *temp_r5_1284;
-    Targetable *temp_r3_1279;
-    Targetable *temp_r3_1283;
-    Targetable *temp_r3_1300;
+    AttackerManager *(*vfn)(Targetable *);
+    Enemy *enemy;
+    Targetable *temp_r3_tgt;
     Targetable *var_r4_1326;
+    void **vtbl;
     u8 var_r30_1298;
 
-    temp_r3_1279 = this->unkC;
-    M2C_FIELD(temp_r3_1279, u8 *, 0xB08) = (u8) (M2C_FIELD(temp_r3_1279, u8 *, 0xB08) & ~0x10);
-    temp_r3_1283 = this->unkC;
-    temp_r5_1284 = M2C_FIELD(temp_r3_1283, EnemyAttack **, 0xA20);
-    if (temp_r5_1284 != NULL) {
-        M2C_FIELD(this->unkC, f32 *, 0xA7C) = (f32) (gb.unk30C + ((EnemyDescriptor *) (M2C_FIELD(temp_r3_1283, EnemyDescriptor **, 0xA38)))->GetEnemyAttackSetting((EnemySettingType) 6, temp_r5_1284));
+    enemy = (Enemy *) this->unkC;
+    enemy->unkB08 = (u8) (enemy->unkB08 & ~0x10);
+    if (enemy->unkA20 != NULL) {
+        enemy->unkA7C = M2C_FIELD(&gb, f32 *, 0x30C) + enemy->unkA38->GetEnemyAttackSetting((EnemySettingType) 6, enemy->unkA20);
     }
     var_r30_1298 = 0;
-    M2C_FIELD(this->unkC, EnemyAttack **, 0xA20) = NULL;
-    temp_r3_1300 = this->unkC;
-    if (((u8) M2C_FIELD(temp_r3_1300, u8 *, 0x8B8) == 2) || (((TargetContext *) (temp_r3_1300 + 0x8B0))->Get() != NULL)) {
+    enemy->unkA20 = NULL;
+    if (((u8) M2C_FIELD(enemy, u8 *, 0x8B8) == 2) || (enemy->unk870.unk40.Get() != NULL)) {
         var_r30_1298 = 1;
     }
     if (var_r30_1298 != 0) {
-        var_r3_1319 = M2C_FIELD(((TargetContext *) (this->unkC + 0x8B0))->Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        temp_r3_tgt = enemy->unk870.unk40.Get();
+        vtbl = *(void ***) temp_r3_tgt;
+        vfn = (AttackerManager *(*)(Targetable *)) vtbl[0x48 / 4];
+        var_r3_1319 = vfn(temp_r3_tgt);
     } else {
         var_r3_1319 = NULL;
     }
     if (var_r3_1319 != NULL) {
-        var_r4_1326 = this->unkC;
+        var_r4_1326 = (Targetable *) enemy;
         if (var_r4_1326 != NULL) {
-            var_r4_1326 += 0x6B8;
+            var_r4_1326 = (Targetable *) ((s8 *) var_r4_1326 + 0x6B8);
         }
         var_r3_1319->Remove(var_r4_1326, 2);
     }
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: function call 'SetAnim(AnimSequence *, AnimSequence *, float, unsigned int)' does not match 'Enemy::SetAnim(MKAnim *, float, float, float, unsigned int)' 'Enemy
 u8 EnemyGoal_AttackMeleeLoop::Update() {
@@ -1035,108 +1026,107 @@ block_36:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EnemyGoal_AttackMeleeLoop::Activate() {
+    Enemy *enemy;
     MKVector3 sp8;
-    AnimSequence *temp_r4_1789;
-    AttackSweepData *temp_r3_1821;
-    AttackerManager *var_r3_1849;
-    Targetable *temp_r3_1787;
-    Targetable *temp_r3_1829;
-    Targetable *temp_r4_1800;
-    Targetable *temp_r4_1809;
-    Targetable *temp_r5_1792;
-    Targetable *var_r4_1856;
-    u8 var_r30_1830;
+    AnimSequence *temp_r4;
+    AttackSweepData *sweep;
+    Targetable *tgt;
+    Targetable *var_r4;
+    AttackerManager *mgr;
+    AttackerManager *(*vfn)(Targetable *);
+    void **vtbl;
+    u8 var_r30;
 
     this->unk8 = 0;
-    temp_r3_1787 = this->unkC;
-    temp_r4_1789 = *M2C_FIELD(temp_r3_1787, AnimSequence ***, 0xA20);
-    ((Enemy *) temp_r3_1787)->SetAnim(temp_r4_1789, (AnimTransition *) temp_r4_1789, 0.15f, 0U);
-    temp_r5_1792 = this->unkC;
-    M2C_FIELD(temp_r5_1792, f32 *, 0x68C) = (f32) M2C_FIELD(M2C_FIELD(temp_r5_1792, void **, 0xA38), f32 *, 0x15C);
-    sp8 = ((AITargetData *) (this->unkC + 0x870))->GetDir();
-    temp_r4_1800 = this->unkC;
-    M2C_FIELD(temp_r4_1800, MKVector3 *, 0xE0) = sp8;
-    M2C_FIELD(temp_r4_1800, u8 *, 0x6B5) = (u8) (M2C_FIELD(temp_r4_1800, u8 *, 0x6B5) | 0x40);
-    temp_r4_1809 = this->unkC;
+    enemy = (Enemy *) this->unkC;
+    temp_r4 = enemy->unkA20->unk0;
+    enemy->SetAnim(temp_r4, (AnimTransition *) temp_r4, 0.15f, 0U);
+    enemy = (Enemy *) this->unkC;
+    M2C_FIELD(enemy, f32 *, 0x68C) = (f32) M2C_FIELD(M2C_FIELD(enemy, void **, 0xA38), f32 *, 0x15C);
+    sp8 = ((AITargetData *) ((s8 *) enemy + 0x870))->GetDir();
+    enemy = (Enemy *) this->unkC;
+    M2C_FIELD(enemy, MKVector3 *, 0xE0) = sp8;
+    M2C_FIELD(enemy, u8 *, 0x6B5) = (u8) (M2C_FIELD(enemy, u8 *, 0x6B5) | 0x40);
+    enemy = (Enemy *) this->unkC;
 loop_2:
-    if ((u32) *M2C_FIELD(temp_r4_1809, u32 **, 0xA1C) != 0U) {
-        M2C_FIELD(temp_r4_1809, u32 **, 0xA1C) = (u32 *) (M2C_FIELD(temp_r4_1809, u32 **, 0xA1C) + 4);
+    if ((u32) *enemy->unkA1C != 0) {
+        enemy->unkA1C = (u32 *) ((s8 *) enemy->unkA1C + 4);
         goto loop_2;
     }
-    temp_r3_1821 = M2C_FIELD(this->unkC, AttackSweepData **, 0xA30);
-    if (temp_r3_1821 != NULL) {
-        temp_r3_1821->SetDefaults();
+    sweep = M2C_FIELD(enemy, AttackSweepData **, 0xA30);
+    if (sweep != NULL) {
+        sweep->SetDefaults();
     }
-    ((Enemy *) this->unkC)->SetHitTarget(0U);
-    temp_r3_1829 = this->unkC;
-    var_r30_1830 = 0;
-    if (((u8) M2C_FIELD(temp_r3_1829, u8 *, 0x8B8) == 2) || (((TargetContext *) (temp_r3_1829 + 0x8B0))->Get() != NULL)) {
-        var_r30_1830 = 1;
+    enemy->SetHitTarget(0U);
+    var_r30 = 0;
+    if (((u8) M2C_FIELD(enemy, u8 *, 0x8B8) == 2) || (((TargetContext *) ((s8 *) enemy + 0x8B0))->Get() != NULL)) {
+        var_r30 = 1;
     }
-    if (var_r30_1830 != 0) {
-        var_r3_1849 = M2C_FIELD(((TargetContext *) (this->unkC + 0x8B0))->Get()->__vptr, AttackerManager *(**)(), 0x48)();
+    if (var_r30 != 0) {
+        tgt = ((TargetContext *) ((s8 *) enemy + 0x8B0))->Get();
+        vtbl = *(void ***) tgt;
+        vfn = (AttackerManager *(*)(Targetable *)) vtbl[0x48 / 4];
+        mgr = vfn(tgt);
     } else {
-        var_r3_1849 = NULL;
+        mgr = NULL;
     }
-    if (var_r3_1849 != NULL) {
-        var_r4_1856 = this->unkC;
-        if (var_r4_1856 != NULL) {
-            var_r4_1856 += 0x6B8;
+    if (mgr != NULL) {
+        var_r4 = (Targetable *) this->unkC;
+        if (var_r4 != NULL) {
+            var_r4 = (Targetable *) ((s8 *) var_r4 + 0x6B8);
         }
-        var_r3_1849->Add(var_r4_1856, 2);
+        mgr->Add(var_r4, 2);
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 void EnemyGoal_AttackMelee::Terminate() {
     AttackerManager *var_r3_1935;
-    Enemy *temp_r3_1880;
-    Enemy *temp_r3_1901;
-    Enemy *temp_r3_1916;
-    Enemy *var_r4_1942;
+    AttackerManager *(*vfn)(Targetable *);
+    Enemy *enemy;
+    Targetable *temp_r3_tgt;
+    Targetable *var_r4_1942;
+    void **vtbl;
+    void *temp_r3_1888;
     u8 var_r30_1879;
     u8 var_r30_1914;
-    void *temp_r3_1888;
 
     var_r30_1879 = 0;
-    temp_r3_1880 = this->unkC;
-    temp_r3_1880->unkB08 &= ~0x10;
-    if ((EnemyAttack *) this->unkC->unkA20 != NULL) {
+    enemy = (Enemy *) this->unkC;
+    enemy->unkB08 &= ~0x10;
+    if (enemy->unkA20 != NULL) {
         temp_r3_1888 = this->unk10;
         if (((u8) M2C_FIELD(temp_r3_1888, u8 *, 0x48) == 2) || (((TargetContext *) (((u8 *) temp_r3_1888) + 0x40))->Get() != NULL)) {
             var_r30_1879 = 1;
         }
         if (var_r30_1879 != 0) {
-            temp_r3_1901 = this->unkC;
-            this->unkC->unkA7C = gb.unk30C + temp_r3_1901->unkA38->GetEnemyAttackSetting((EnemySettingType) 6, temp_r3_1901->unkA20);
+            enemy->unkA7C = M2C_FIELD(&gb, f32 *, 0x30C) + enemy->unkA38->GetEnemyAttackSetting((EnemySettingType) 6, enemy->unkA20);
         }
     }
     var_r30_1914 = 0;
-    this->unkC->unkA20 = NULL;
-    temp_r3_1916 = this->unkC;
-    if (((u8) M2C_FIELD(temp_r3_1916, u8 *, 0x8B8) == 2) || (temp_r3_1916->unk870.unk40.Get() != NULL)) {
+    enemy->unkA20 = NULL;
+    if (((u8) M2C_FIELD(enemy, u8 *, 0x8B8) == 2) || (enemy->unk870.unk40.Get() != NULL)) {
         var_r30_1914 = 1;
     }
     if (var_r30_1914 != 0) {
-        var_r3_1935 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        temp_r3_tgt = enemy->unk870.unk40.Get();
+        vtbl = *(void ***) temp_r3_tgt;
+        vfn = (AttackerManager *(*)(Targetable *)) vtbl[0x48 / 4];
+        var_r3_1935 = vfn(temp_r3_tgt);
     } else {
         var_r3_1935 = NULL;
     }
     if (var_r3_1935 != NULL) {
-        var_r4_1942 = this->unkC;
+        var_r4_1942 = (Targetable *) enemy;
         if (var_r4_1942 != NULL) {
-            var_r4_1942 += 0x6B8;
+            var_r4_1942 = (Targetable *) ((s8 *) var_r4_1942 + 0x6B8);
         }
-        var_r3_1935->Remove((Targetable *) var_r4_1942, 2);
+        var_r3_1935->Remove(var_r4_1942, 2);
     }
-    this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
-    this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
+    enemy->SetInvulnerableToMeleeAttacks(0U, 1U);
+    enemy->SetInvulnerableToBreathAttacks(0U, 1U);
     this->unk8 = 1;
 }
-#endif
 
 u8 EnemyGoal_AttackMelee::Update() {
     Enemy *temp_r3_1976;
@@ -1238,53 +1228,77 @@ loop_7:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EnemyGoal_MeleeAttackMode::AddGoal_AttackIdleOrStrafe() {
-    Enemy *temp_r3_2192;
-    Enemy *temp_r3_2205;
-    Enemy *temp_r3_2215;
-    Goal<Enemy> *temp_r3_2248;
-    u32 temp_r29_2178;
-    u8 var_r28_2177;
-    u8 var_r29_2190;
-    u8 var_r30_2203;
+    Enemy *enemy;
+    void **vtbl;
+    Goal<Enemy> *sub;
+    u8 (*vfnAttack)(Enemy *, AITargetData *);
+    u8 (*vfnNoArg)(Enemy *);
+    f32 rnd;
+    u8 var_r31;
+    u8 var_r28;
+    u8 var_r29;
+    u8 var_r30;
 
-    if (((u8) this->unkC->unkB08 >> 1U) & 1) {
+    enemy = (Enemy *) this->unkC;
+    if (((u32) enemy->unkB08 >> 1U) & 1) {
         AddGoal_AttackIdle();
     } else {
-        MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
-        var_r28_2177 = 0;
-        temp_r29_2178 = ((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1EU) & 1;
-        if ((temp_r29_2178 != 0) && (M2C_FIELD(this->unkC->__vptr, u8 (**)(AITargetData *), 0x13C)(this->unk20) != 0)) {
-            var_r28_2177 = 1;
+        var_r28 = 0;
+        var_r29 = 0;
+        var_r30 = 0;
+        rnd = MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
+        var_r31 = 0;
+        if (rnd > enemy->unkA38->unk150) {
+            var_r31 = 1;
         }
-        var_r29_2190 = 0;
-        if (temp_r29_2178 != 0) {
-            temp_r3_2192 = this->unkC;
-            if (temp_r3_2192->CanStrafeRight(this->unk20) != 0) {
-                var_r29_2190 = 1;
+        if (var_r31 != 0) {
+            vtbl = *(void ***) ((s8 *) enemy + 0x44);
+            vfnAttack = (u8 (*)(Enemy *, AITargetData *)) vtbl[0x13c / 4];
+            if (vfnAttack(enemy, (AITargetData *) this->unk20) != 0) {
+                var_r28 = 1;
             }
         }
-        var_r30_2203 = 0;
-        if (((var_r28_2177 != 0) && (temp_r3_2205 = this->unkC, ((temp_r3_2205->CanMoveAwayLeft() == 0) == 0))) || ((var_r29_2190 != 0) && (temp_r3_2215 = this->unkC, ((temp_r3_2215->CanMoveAwayRight() == 0) == 0)))) {
-            var_r30_2203 = 1;
+        if (var_r31 != 0) {
+            vtbl = *(void ***) ((s8 *) enemy + 0x44);
+            vfnAttack = (u8 (*)(Enemy *, AITargetData *)) vtbl[0x140 / 4];
+            if (vfnAttack(enemy, (AITargetData *) this->unk20) != 0) {
+                var_r29 = 1;
+            }
         }
-        if (var_r30_2203 == 0) {
+        if (var_r28 != 0) {
+            vtbl = *(void ***) ((s8 *) enemy + 0x44);
+            vfnNoArg = (u8 (*)(Enemy *)) vtbl[0x1b8 / 4];
+            if (vfnNoArg(enemy) != 0) {
+                var_r30 = 1;
+            }
+        }
+        if ((var_r30 == 0) && (var_r29 != 0)) {
+            vtbl = *(void ***) ((s8 *) enemy + 0x44);
+            vfnNoArg = (u8 (*)(Enemy *)) vtbl[0x1bc / 4];
+            if (vfnNoArg(enemy) != 0) {
+                var_r30 = 1;
+            }
+        }
+        if (var_r30 == 0) {
             AddGoal_AttackIdle();
         } else {
-            if ((var_r28_2177 != 0) && (var_r29_2190 != 0)) {
-                MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
-                var_r28_2177 = ((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1EU) & 1;
+            if ((var_r28 != 0) && (var_r29 != 0)) {
+                rnd = MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
+                var_r28 = 0;
+                if (rnd > 0.5f) {
+                    var_r28 = 1;
+                }
             }
             AddSubgoal((Goal<Enemy> *) this->unk2C);
-            temp_r3_2248 = this->unk2C;
-            M2C_FIELD(temp_r3_2248, u8 *, 0x14) = var_r28_2177;
-            M2C_FIELD(temp_r3_2248, AITargetData **, 0x10) = (AITargetData *) this->unk20;
+            sub = (Goal<Enemy> *) this->unk2C;
+            M2C_FIELD(sub, u8 *, 0x14) = var_r28;
+            M2C_FIELD(sub, AITargetData **, 0x10) = (AITargetData *) this->unk20;
         }
     }
-    this->unkC->unkA20 = NULL;
+    enemy = (Enemy *) this->unkC;
+    enemy->unkA20 = NULL;
 }
-#endif
 
 void EnemyGoal_MeleeAttackMode::AddGoal_AttackIdle() {
     Goal<Enemy> *temp_r5_2272;
@@ -1572,38 +1586,42 @@ void EnemyGoal_MeleeAttackMode::AddGoal_Move() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EnemyGoal_MeleeAttackMode::Terminate() {
     AttackerManager *var_r3_2792;
-    Enemy *temp_r3_2773;
-    Enemy *var_r4_2799;
+    AttackerManager *(*vfn)(Targetable *);
+    Enemy *enemy;
+    Targetable *temp_r3_tgt;
+    Targetable *var_r4_2799;
+    void **vtbl;
     u8 var_r31_2768;
 
     var_r31_2768 = 0;
-    this->unkC->unkA20 = NULL;
-    this->unkC->unk6C0.unk38 = 0;
-    temp_r3_2773 = this->unkC;
-    if (((u8) M2C_FIELD(temp_r3_2773, u8 *, 0x8B8) == 2) || (temp_r3_2773->unk870.unk40.Get() != NULL)) {
+    enemy = (Enemy *) this->unkC;
+    enemy->unkA20 = NULL;
+    enemy->unk6C0.unk38 = 0;
+    if (((u8) M2C_FIELD(enemy, u8 *, 0x8B8) == 2) || (enemy->unk870.unk40.Get() != NULL)) {
         var_r31_2768 = 1;
     }
     if (var_r31_2768 != 0) {
-        var_r3_2792 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        temp_r3_tgt = enemy->unk870.unk40.Get();
+        vtbl = *(void ***) temp_r3_tgt;
+        vfn = (AttackerManager *(*)(Targetable *)) vtbl[0x48 / 4];
+        var_r3_2792 = vfn(temp_r3_tgt);
     } else {
         var_r3_2792 = NULL;
     }
     if (var_r3_2792 != NULL) {
-        var_r4_2799 = this->unkC;
+        var_r4_2799 = (Targetable *) enemy;
         if (var_r4_2799 != NULL) {
-            var_r4_2799 += 0x6B8;
+            var_r4_2799 = (Targetable *) ((s8 *) var_r4_2799 + 0x6B8);
         }
-        var_r3_2792->Remove((Targetable *) var_r4_2799, 1);
+        var_r3_2792->Remove(var_r4_2799, 1);
     }
-    this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
-    this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
+    enemy->SetInvulnerableToMeleeAttacks(0U, 1U);
+    enemy->SetInvulnerableToBreathAttacks(0U, 1U);
     this->unk8 = 1;
     RemoveAllSubgoals();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 u8 EnemyGoal_MeleeAttackMode::Update() {
