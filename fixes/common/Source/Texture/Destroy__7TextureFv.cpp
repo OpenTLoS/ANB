@@ -16,16 +16,16 @@ void Texture::Destroy() {
             }
             this->unk48 = NULL;
         }
-        temp_r3_1174 = this->unk84;
+        temp_r3_1174 = M2C_FIELD(this, void **, 0x84);
         if (temp_r3_1174 != NULL) {
-            M2C_FIELD(temp_r3_1174, s8 **, 0x80) = this->unk80;
+            M2C_FIELD(temp_r3_1174, s8 **, 0x80) = M2C_FIELD(this, s8 **, 0x80);
         }
-        temp_r3_1180 = this->unk80;
+        temp_r3_1180 = M2C_FIELD(this, s8 **, 0x80);
         if (temp_r3_1180 != NULL) {
-            M2C_FIELD(temp_r3_1180, void **, 0x84) = this->unk84;
+            M2C_FIELD(temp_r3_1180, void **, 0x84) = M2C_FIELD(this, void **, 0x84);
         }
         if ((s8 *) this == Texture_pTextures) {
-            Texture_pTextures = this->unk80;
+            Texture_pTextures = M2C_FIELD(this, s8 **, 0x80);
         }
         ((MKHeap *) this)->FreeFromAnyHeap(NULL, NULL, 0);
     }

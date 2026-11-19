@@ -16,8 +16,8 @@ s8 *Texture::Create(const char *arg0, float arg1) {
         memset(var_r31_1215, 0, 0xA0U);
         temp_r3_1241 = Texture_pTextures;
         Texture_pTextures = (s8 *) var_r31_1215;
-        var_r31_1215->unk80 = temp_r3_1241;
-        var_r31_1215->unk84 = NULL;
+        M2C_FIELD(var_r31_1215, s8 **, 0x80) = temp_r3_1241;
+        M2C_FIELD(var_r31_1215, void **, 0x84) = NULL;
         if (temp_r3_1241 != NULL) {
             M2C_FIELD(temp_r3_1241, Texture **, 0x84) = var_r31_1215;
         }

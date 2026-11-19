@@ -17,8 +17,8 @@ s8 *Texture::CreateMpegTarget(const char *arg0, void *arg1, int arg2, int arg3) 
         temp_r4_300 = Texture_pTextures;
         var_r31_280 = (Texture *) var_r3_294;
         Texture_pTextures = var_r3_294;
-        var_r31_280->unk80 = temp_r4_300;
-        var_r31_280->unk84 = NULL;
+        M2C_FIELD(var_r31_280, s8 **, 0x80) = temp_r4_300;
+        M2C_FIELD(var_r31_280, void **, 0x84) = NULL;
         if (temp_r4_300 != NULL) {
             M2C_FIELD(temp_r4_300, Texture **, 0x84) = var_r31_280;
         }

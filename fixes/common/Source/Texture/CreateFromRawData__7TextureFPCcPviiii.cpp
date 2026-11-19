@@ -9,8 +9,8 @@ s8 *Texture::CreateFromRawData(const char *arg0, void *arg1, int arg2, int arg3,
     enum _GXTexWrapMode var_r8_903;
     enum _GXTexWrapMode var_r9_894;
 
-    var_r30_800 = (s8 *) arg0;
     var_r31_805 = (Texture *) Texture::Find((const char *) &this->unk0);
+    var_r30_800 = (s8 *) arg0;
     if (var_r31_805 != NULL) {
         var_r31_805->unk2C += 1;
     } else {
@@ -22,8 +22,8 @@ s8 *Texture::CreateFromRawData(const char *arg0, void *arg1, int arg2, int arg3,
         temp_r4_825 = Texture_pTextures;
         var_r31_805 = (Texture *) var_r3_819;
         Texture_pTextures = var_r3_819;
-        var_r31_805->unk80 = temp_r4_825;
-        var_r31_805->unk84 = NULL;
+        M2C_FIELD(var_r31_805, s8 **, 0x80) = temp_r4_825;
+        M2C_FIELD(var_r31_805, void **, 0x84) = NULL;
         if (temp_r4_825 != NULL) {
             M2C_FIELD(temp_r4_825, Texture **, 0x84) = var_r31_805;
         }
