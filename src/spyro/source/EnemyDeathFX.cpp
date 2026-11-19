@@ -195,7 +195,7 @@ void EnemyDeathFX::Draw() {
 
 }
 
-void *EnemyDeathFX::Update() {
+void EnemyDeathFX::Update() {
     Corona *temp_r3_444;
     Corona *temp_r4_452;
     f32 temp_f2_439;

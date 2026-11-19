@@ -53,7 +53,7 @@ static M2C_UNK .L_8035FAA5;                         /* unable to generate initia
 static M2C_UNK .L_8035FAB2;                         /* unable to generate initializer: unknown type; const */
 #endif
 
-void *KDPropEx::Update() {
+void KDPropEx::Update() {
     KDPropEx *sp8;
     KDPropExDescriptor *desc;
     KDProperty *var_r31;
@@ -72,9 +72,9 @@ loop_2_cond:
     if (var_r31 != NULL) {
         goto loop_2;
     }
-    ret = KDProp::Update();
+    KDProp::Update();
     *(KDPropEx **) KDProperty::pInstanceMem = sp8;
-    return ret;
+    return;
 }
 
 #if 0 // DRAFT: ')' expected
@@ -102,7 +102,7 @@ loop_4:
 }
 #endif
 
-f32 KDPropEx::Resolve() {
+void KDPropEx::Resolve() {
     KDPropEx *sp8;
     KDPropExDescriptor *desc;
     KDProperty *var_r31;
@@ -125,7 +125,7 @@ loop_2_cond:
 }
 
 #if 0 // DRAFT: undefined identifier 'P18KDPropExDescriptor'
-s32 KDPropEx::LoadDone() {
+void KDPropEx::LoadDone() {
     KDPropEx *sp8;
     KDPropEx *temp_r3_143;
     s32 temp_r3_161;

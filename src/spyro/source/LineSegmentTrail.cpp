@@ -431,7 +431,7 @@ loop_28:
 }
 #endif
 
-void *LineSegmentTrail::Update() {
+void LineSegmentTrail::Update() {
     s32 i;
     LSTrail **trails;
     LSTrail *trail;

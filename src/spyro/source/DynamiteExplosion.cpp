@@ -2588,7 +2588,7 @@ void DynamiteExplosion::Draw() {
 
 }
 
-void *DynamiteExplosion::Update() {
+void DynamiteExplosion::Update() {
     DynamiteExplosion::Explosion **temp_r3_4251;
     DynamiteExplosion::Explosion **temp_r3_4264;
     DynamiteExplosion::Explosion **temp_r3_4277;
@@ -2651,7 +2651,7 @@ loop_17:
     }
 }
 
-f32 DynamiteExplosion::Resolve() {
+void DynamiteExplosion::Resolve() {
     MKProp::Resolve();
     this->unk4C = checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) ((MKSceneManager *) gMK)->FindDescriptor("IceCube"));
 }

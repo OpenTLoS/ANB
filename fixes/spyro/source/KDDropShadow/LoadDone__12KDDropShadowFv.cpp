@@ -1,4 +1,4 @@
-s32 KDDropShadow::LoadDone() {
+void KDDropShadow::LoadDone() {
     KDDropShadowDescriptor *desc;
     MKHeap *var_r3_185;
     Matrix *temp_r0_194;

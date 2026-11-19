@@ -17,11 +17,11 @@ class LavaSmashProp : public Shatterable {  // base: base ctor call
 public:
     virtual ~LavaSmashProp(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
+    virtual void Resolve(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void PostShatter(void);
     LavaSmashProp(void);

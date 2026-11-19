@@ -152,7 +152,7 @@ void IceBreathSnowFlakes::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 IceBreathSnowFlakes::LoadDone() {
+void IceBreathSnowFlakes::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

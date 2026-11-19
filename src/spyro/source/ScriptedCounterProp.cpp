@@ -47,7 +47,7 @@ void ScriptedCounterProp::Message(MKMessage *arg0) {
     }
 }
 
-f32 ScriptedCounterProp::Resolve() {
+void ScriptedCounterProp::Resolve() {
     MKProp::Resolve();
 }
 

@@ -13,9 +13,9 @@ class ZapArcFX : public GameProp {  // base: vtable prefix
 public:
     virtual ~ZapArcFX(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Draw(void);
     ZapArcFX(void);
     void Trigger(const MKVector3 &, const MKVector3 &, const float &, const bool &, MKVector4);

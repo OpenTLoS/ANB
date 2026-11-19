@@ -136,7 +136,7 @@ void Steam::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 Steam::LoadDone() {
+void Steam::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

@@ -74,7 +74,7 @@ void SnowballTree::Message(MKMessage *arg0) {
     KDProp::Message(arg0);
 }
 
-void *SnowballTree::Update() {
+void SnowballTree::Update() {
     SnowballTreeDescriptor *desc;
     f32 timer;
 
@@ -102,7 +102,7 @@ void *SnowballTree::Update() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-s32 SnowballTree::LoadDone() {
+void SnowballTree::LoadDone() {
     MKVector3 sp48;
     f64 sp40;
     f64 sp38;

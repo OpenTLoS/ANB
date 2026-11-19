@@ -14,7 +14,7 @@ class MoltenMetalPS : public MKParticleSystem {  // base: ctor/dtor vtable store
 public:
     virtual ~MoltenMetalPS(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
     virtual void UpdateParticles(void);
     MoltenMetalPS(void);

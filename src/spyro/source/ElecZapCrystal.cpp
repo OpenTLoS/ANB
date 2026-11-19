@@ -117,7 +117,7 @@ void ElecZapCrystal::Draw() {
     }
 }
 
-void *ElecZapCrystal::Update() {
+void ElecZapCrystal::Update() {
     MKVector3 velRand;
     MKVector3 velMin;
     MKVector3 velMax;
@@ -217,7 +217,7 @@ void *ElecZapCrystal::Update() {
     }
 }
 
-s32 ElecZapCrystal::LoadDone() {
+void ElecZapCrystal::LoadDone() {
     const char *name;
     s32 i;
 

@@ -22,10 +22,10 @@ public:
     virtual ~DropBox(void);
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     DropBox(void);
     void SetAnim(int);

@@ -1,4 +1,4 @@
-void *LavaSmashProp::Update() {
+void LavaSmashProp::Update() {
     f32 sp1C;
     f32 sp18;
     f32 sp14;

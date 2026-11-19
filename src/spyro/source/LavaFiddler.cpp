@@ -612,7 +612,7 @@ void LavaFiddlerCritter::SetHideState(LavaFiddler *arg0) {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *LavaFiddlerCritter::Update() {
+void LavaFiddlerCritter::Update() {
     s8 sp168;
     s32 sp164;
     s32 sp160;
@@ -834,7 +834,7 @@ loop_35:
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-f32 LavaFiddlerCritter::Resolve() {
+void LavaFiddlerCritter::Resolve() {
     s8 sp190;
     s32 sp18C;
     s32 sp188;
@@ -1042,7 +1042,7 @@ loop_24:
 }
 #endif
 
-s32 LavaFiddlerCritter::LoadDone() {
+void LavaFiddlerCritter::LoadDone() {
     s32 temp_r31_1577;
     void *var_r3_1585;
 

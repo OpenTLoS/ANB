@@ -672,7 +672,7 @@ void TeslaTower::Message(MKMessage *arg0) {
     KDProp::Message(arg0);
 }
 
-void *TeslaTower::Update() {
+void TeslaTower::Update() {
     MKVector3 sp58;
     MKVector3 sp48;
     MKVector4 sp38;
@@ -776,7 +776,7 @@ void TeslaTower::UpdateTurretBone(MKDynamicBone *arg0, void *arg1) {
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-s32 TeslaTower::LoadDone() {
+void TeslaTower::LoadDone() {
     Matrix sp1A0;
     f64 sp198;
     f64 sp190;

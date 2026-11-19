@@ -1,4 +1,4 @@
-f32 ConvexTier3::Resolve() {
+void ConvexTier3::Resolve() {
     MKVector3 sp18;
     ModelCloth *cloth;
     s32 i;

@@ -20,11 +20,11 @@ class MagmaSquirt : public Projectile {  // base: base ctor call
 public:
     virtual ~MagmaSquirt(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
+    virtual void Resolve(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Fire(const MKVector3 &, const MKVector3 &, MKProp *, int, int);
     virtual void FireBurst(MKVector3 *, MKVector3 *, int, int);

@@ -25,11 +25,11 @@ void FuryFX::Draw() {
 
 }
 
-void *FuryFX::Update() {
+void FuryFX::Update() {
 
 }
 
-f32 FuryFX::Resolve() {
+void FuryFX::Resolve() {
     MKProp::Resolve();
 }
 

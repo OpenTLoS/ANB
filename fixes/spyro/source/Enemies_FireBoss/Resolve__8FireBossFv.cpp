@@ -1,4 +1,4 @@
-f32 FireBoss::Resolve() {
+void FireBoss::Resolve() {
     void **var_r5;
     void *temp_r3;
     void *temp_r4;

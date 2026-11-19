@@ -3572,7 +3572,7 @@ block_91:
 #endif
 
 #if 0 // DRAFT: ')' expected
-void *AssaultCannon::Update() {
+void AssaultCannon::Update() {
     f64 sp48;
     f64 sp40;
     MKVector3 sp30;
@@ -3620,7 +3620,7 @@ void *AssaultCannon::Update() {
 #endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
-s32 AssaultCannon::LoadDone() {
+void AssaultCannon::LoadDone() {
     MKVector3 sp18;
     f64 sp10;
     f64 sp8;

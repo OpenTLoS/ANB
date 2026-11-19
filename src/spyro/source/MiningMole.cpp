@@ -94,7 +94,7 @@ void Exhumor::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *Exhumor::Update() {
+void Exhumor::Update() {
     MKVector3 sp88;
     f64 sp80;
     f64 sp78;
@@ -155,7 +155,7 @@ block_6:
 }
 #endif
 
-s32 Exhumor::LoadDone() {
+void Exhumor::LoadDone() {
     Enemy::LoadDone();
     this->unkB10 = (s32) Tools_GetMatchingRefPointIndex(this->unk4, "candle");
 }
@@ -202,7 +202,7 @@ void MiningMoleLeader::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *MiningMoleLeader::Update() {
+void MiningMoleLeader::Update() {
     f64 spE0;
     f64 spD8;
     f64 spD0;                                       /* compiler-managed */
@@ -340,7 +340,7 @@ block_26:
 }
 #endif
 
-s32 MiningMoleLeader::LoadDone() {
+void MiningMoleLeader::LoadDone() {
     Enemy::LoadDone();
     this->unkB10 = (s32) Tools_GetMatchingRefPointIndex(this->unk4, "candle");
 }
@@ -540,7 +540,7 @@ s32 MiningMole::Spawn(const Matrix *arg0, SpawnPointRef *arg1) {
 }
 #endif
 
-s32 MiningMole::LoadDone() {
+void MiningMole::LoadDone() {
     MoleTether *temp_r3_972;
 
     Enemy::LoadDone();

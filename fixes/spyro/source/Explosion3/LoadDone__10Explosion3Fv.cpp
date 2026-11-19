@@ -1,4 +1,4 @@
-s32 Explosion3::LoadDone() {
+void Explosion3::LoadDone() {
     Explosion3Descriptor *desc;
 
     MKProp::LoadDone();

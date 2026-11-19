@@ -114,7 +114,7 @@ void CrashFirePS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 CrashFirePS::LoadDone() {
+void CrashFirePS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

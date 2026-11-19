@@ -12,7 +12,7 @@ class WeatherEmbersPS : public MKParticleSystem {  // base: ctor/dtor vtable sto
 public:
     virtual ~WeatherEmbersPS(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
     virtual void UpdateParticles(void);
     WeatherEmbersPS(void);

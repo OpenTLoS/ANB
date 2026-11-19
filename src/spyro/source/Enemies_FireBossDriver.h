@@ -14,9 +14,9 @@ class FireBossDriver : public Enemy {  // base: vtable prefix
 public:
     virtual ~FireBossDriver(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void SetDefaults(void);
     virtual void SetupCollision(void);

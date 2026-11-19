@@ -1,4 +1,4 @@
-f32 ElementalCombatController::Resolve() {
+void ElementalCombatController::Resolve() {
     s32 *slots;
     s32 value;
     s32 i;
@@ -10,5 +10,5 @@ f32 ElementalCombatController::Resolve() {
             slots[i] = (s32) checked_cast<SpawnPoint *, MKProp>(MKSceneManager::PropResolver_Resolve(value));
         }
     }
-    return MKProp::Resolve();
+    MKProp::Resolve();
 }

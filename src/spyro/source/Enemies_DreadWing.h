@@ -18,8 +18,8 @@ class DreadWing : public Enemy {  // base: base ctor call
 public:
     virtual ~DreadWing(void);
     virtual void Init(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void Despawn(bool);
     virtual void CheckAnimEvents(void);

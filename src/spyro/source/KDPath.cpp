@@ -310,7 +310,7 @@ void KDPathIterator::Init() {
     this->unk4 = 0;
 }
 
-s32 KDSplinePathSegmentProp::LoadDone() {
+void KDSplinePathSegmentProp::LoadDone() {
     MKProp::LoadDone();
     ((KDSplinePathSegment *) &this->unk4C)->LoadDone();
     KDPathManager::AddPath((KDPathSegment *) &this->unk4C);
@@ -603,7 +603,7 @@ void KDSplinePathSegment::Init() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKProp *' to 'float'
-f32 KDLocalPathSegmentProp::Resolve() {
+void KDLocalPathSegmentProp::Resolve() {
     Matrix sp30;
     M2C_UNK sp2C;
     f64 sp28;
@@ -658,7 +658,7 @@ f32 KDLocalPathSegmentProp::Resolve() {
 }
 #endif
 
-s32 KDLocalPathSegmentProp::LoadDone() {
+void KDLocalPathSegmentProp::LoadDone() {
     MKProp::LoadDone();
     ((KDPathSegment *) &this->unk4C)->LoadDone();
     KDPathManager::AddPath((KDPathSegment *) &this->unk4C);
@@ -694,7 +694,7 @@ void KDLocalPathSegment::Init(KDLocalPathSegmentProp *arg0) {
     this->unk34 = arg0;
 }
 
-s32 KDPathSegmentProp::LoadDone() {
+void KDPathSegmentProp::LoadDone() {
     MKProp::LoadDone();
     ((KDPathSegment *) &this->unk4C)->LoadDone();
     KDPathManager::AddPath((KDPathSegment *) &this->unk4C);

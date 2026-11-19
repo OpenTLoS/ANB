@@ -30,7 +30,7 @@ public:
     virtual ~ElecTier1(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void Despawn(bool);
     virtual void CheckAnimEvents(void);
@@ -58,9 +58,9 @@ public:
     virtual ~ElecTier2(void);
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void Despawn(bool);
     virtual void UpdateMovementCustom(void);
@@ -107,7 +107,7 @@ public:
     virtual ~ElecTier3(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void SetDefaults(void);
     virtual void UpdateMovementCustom(void);

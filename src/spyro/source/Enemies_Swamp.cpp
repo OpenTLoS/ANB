@@ -198,7 +198,7 @@ s32 SwampTier3::Spawn(const Matrix *arg0, SpawnPointRef *arg1) {
     return 0;
 }
 
-s32 SwampTier3::LoadDone() {
+void SwampTier3::LoadDone() {
     Enemy::LoadDone();
     this->unk6C0.unk4 = -0.9519978f;
     this->unk6C0.unk8 = 0.9519978f;

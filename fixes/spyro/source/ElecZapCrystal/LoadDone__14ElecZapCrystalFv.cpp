@@ -1,4 +1,4 @@
-s32 ElecZapCrystal::LoadDone() {
+void ElecZapCrystal::LoadDone() {
     const char *name;
     s32 i;
 

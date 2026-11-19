@@ -44,7 +44,7 @@ void RefFXEmitter::Message(MKMessage *arg0) {
     KDProp::Message(arg0);
 }
 
-void *RefFXEmitter::Update() {
+void RefFXEmitter::Update() {
     Matrix sp60;
     MKVector3 sp48;
     f32 sp30;
@@ -93,7 +93,7 @@ void *RefFXEmitter::Update() {
     }
 }
 
-s32 RefFXEmitter::LoadDone() {
+void RefFXEmitter::LoadDone() {
     KDProp::LoadDone();
 }
 

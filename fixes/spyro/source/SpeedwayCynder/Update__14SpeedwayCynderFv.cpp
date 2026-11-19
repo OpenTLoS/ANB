@@ -1,4 +1,4 @@
-void *SpeedwayCynder::Update() {
+void SpeedwayCynder::Update() {
     KDProp::Update();
     UpdateLookAtNodes();
     UpdateCameraZTime();

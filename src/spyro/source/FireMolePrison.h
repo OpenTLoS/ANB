@@ -13,7 +13,7 @@ public:
     virtual ~FireMolePrison(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     FireMolePrison(void);
     /* 0x208 */ s32 unk208;

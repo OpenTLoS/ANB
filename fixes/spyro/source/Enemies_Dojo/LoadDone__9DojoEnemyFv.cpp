@@ -1,4 +1,4 @@
-s32 DojoEnemy::LoadDone() {
+void DojoEnemy::LoadDone() {
     CharacterDojoFX *temp_r3_4533;
     s32 temp_r31_4530;
 

@@ -15,9 +15,9 @@ class Torch : public GameProp {  // base: base ctor call
 public:
     virtual ~Torch(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Enable(void);
     virtual void Disable(void);
     Torch(void);

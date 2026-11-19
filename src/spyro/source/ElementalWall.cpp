@@ -2248,7 +2248,7 @@ void ElementalWall::Draw() {
     }
 }
 
-void *ElementalWall::Update() {
+void ElementalWall::Update() {
     u8 var_r30_4297;
     u8 var_r31_4295;
 
@@ -2305,7 +2305,7 @@ void ElementalWall::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-f32 ElementalWall::Resolve() {
+void ElementalWall::Resolve() {
     s32 temp_r0_4423;
 
     ((KDStateMachine<ElementalWall> *) &this->unkE0)->SetState(this, 3, 0U);
@@ -2331,7 +2331,7 @@ f32 ElementalWall::Resolve() {
     }
     this->unk114 = 1.0f / (f32) this->unk104;
     this->unk118 = 1.0f / (f32) this->unk108;
-    return MKProp::Resolve();
+    MKProp::Resolve();
 }
 
 s32 ElementalWall::LoadLine(MKIniLine *arg0) {

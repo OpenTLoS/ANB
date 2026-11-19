@@ -18,7 +18,7 @@ class EarthTier1 : public Enemy {  // base: base ctor call
 public:
     virtual ~EarthTier1(void);
     virtual void Init(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     EarthTier1(void);
     /* 0xb10 */ f32 unkB10;
 };
@@ -34,7 +34,7 @@ class EarthTier2 : public Enemy {  // base: base ctor call
 public:
     virtual ~EarthTier2(void);
     virtual void Init(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     EarthTier2(void);
 };
 
@@ -43,7 +43,7 @@ public:
     virtual ~EarthTier3(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     EarthTier3(void);
     /* 0xb10 */ void** unkB10;
 };

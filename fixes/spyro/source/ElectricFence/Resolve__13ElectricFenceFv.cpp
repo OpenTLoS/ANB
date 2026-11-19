@@ -1,4 +1,4 @@
-f32 ElectricFence::Resolve() {
+void ElectricFence::Resolve() {
     s32 var_ctr_514;
     s32 var_r3_511;
     EnergyBeam::Beam *temp_r5_517;

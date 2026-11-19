@@ -158,7 +158,7 @@ static s32 *cynderTier3NodeBlurChains[5] = {
 static u8 lit_895 = 1;
 static u8 lit_1140 = 1;
 
-s32 EnemyTest::LoadDone() {
+void EnemyTest::LoadDone() {
     Enemy::LoadDone();
 }
 
@@ -673,7 +673,7 @@ void CynderTier3::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: undefined identifier 'unkC'
-void *CynderTier3::Update() {
+void CynderTier3::Update() {
     s32 sp8;
     u8 var_r27_1104;
     u8 var_r28_1102;
@@ -721,7 +721,7 @@ void *CynderTier3::Update() {
 #endif
 
 #if 0 // DRAFT: undefined identifier 'cynderTier3NodeBlurDef'
-s32 CynderTier3::LoadDone() {
+void CynderTier3::LoadDone() {
     Enemy::LoadDone();
     this->unkA10 = checked_cast<BoneBlurFX *, MKProp>(gMK->CreateProp("BoneBlurFX"));
     this->unkA10->InitData(M2C_FIELD(this->unk630, MKModel **, 8), &cynderTier3NodeBlurDef, 0x14, cynderTier3NodeBlurChains, 5, 5, 1U);
@@ -901,14 +901,14 @@ void CynderTier2::Spawn(EnemyGeneratorDoor *arg0) {
     Enemy::Spawn(arg0->unk18);
 }
 
-void *CynderTier2::Update() {
+void CynderTier2::Update() {
     Enemy::Update();
     TestForSpikes();
     TestForTraps();
 }
 
 #if 0 // DRAFT: undefined identifier 'cynderTier2NodeBlurDef'
-s32 CynderTier2::LoadDone() {
+void CynderTier2::LoadDone() {
     Enemy::LoadDone();
     this->unkA10 = checked_cast<BoneBlurFX *, MKProp>(gMK->CreateProp("BoneBlurFX"));
     this->unkA10->InitData(M2C_FIELD(this->unk630, MKModel **, 8), &cynderTier2NodeBlurDef, 0x13, cynderTier2NodeBlurChains, 5, 5, 1U);
@@ -1707,18 +1707,18 @@ void CynderTier1::Spawn(EnemyGeneratorDoor *arg0) {
     Enemy::Spawn(arg0->unk18);
 }
 
-void *CynderTier1::Update() {
+void CynderTier1::Update() {
     Enemy::Update();
     TestForSpikes();
 }
 
-f32 CynderTier1::Resolve() {
+void CynderTier1::Resolve() {
     Enemy::Resolve();
     this->unkB18 = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) gMK->FindDescriptor("CynderTier1Ball"));
 }
 
 #if 0 // DRAFT: undefined identifier 'cynderTier1NodeBlurDef'
-s32 CynderTier1::LoadDone() {
+void CynderTier1::LoadDone() {
     Enemy::LoadDone();
     this->unkA10 = checked_cast<BoneBlurFX *, MKProp>(gMK->CreateProp("BoneBlurFX"));
     this->unkA10->InitData(M2C_FIELD(this->unk630, MKModel **, 8), &cynderTier1NodeBlurDef, 0x13, cynderTier1NodeBlurChains, 5, 5, 1U);

@@ -389,7 +389,7 @@ loop_83:
 }
 #endif
 
-void *FireWall::Update() {
+void FireWall::Update() {
     MKVector3 delta;
     MKVector3 scaled;
     MKVector3 pos;
@@ -1013,7 +1013,7 @@ loop_130:
 }
 #endif
 
-s32 FireWall::LoadDone() {
+void FireWall::LoadDone() {
     MKProp::LoadDone();
 }
 

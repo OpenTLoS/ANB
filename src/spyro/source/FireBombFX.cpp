@@ -816,7 +816,7 @@ void FireBombFX::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *FireBombFX::Update() {
+void FireBombFX::Update() {
     u8 sp5E0;
     s32 sp5DC;
     MKCollisionInfo *sp5D8;
@@ -1518,7 +1518,7 @@ void *FireBombFX::Update() {
 
 static f32 lit_535 = 1000.0f;
 static f32 lit_542 = 2.5f;
-f32 FireBombFX::Resolve() {
+void FireBombFX::Resolve() {
     FireBombFXDescriptor *desc;
     MKVector4 v48;
     MKVector4 v58;

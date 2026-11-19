@@ -94,7 +94,7 @@ void MagicFireball::Deactivate() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *MagicFireball::Update() {
+void MagicFireball::Update() {
     Matrix sp130;
     Matrix spF0;
     f64 spE0;                                       /* compiler-managed */
@@ -624,7 +624,7 @@ void MagicFireball::Fire(const MKVector3 &arg0, const MKVector3 &arg1, MKProp *a
     Projectile::Fire(arg0, arg1, arg2, arg3, arg4);
 }
 
-s32 MagicFireball::LoadDone() {
+void MagicFireball::LoadDone() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

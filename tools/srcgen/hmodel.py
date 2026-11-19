@@ -379,9 +379,12 @@ class Model:
         disagreeing pointers become `void *`; otherwise the most common type.
 
         Each function votes once, however many vtables inherit it. A value
-        beats `void`: m2c types a body that leaves r3 unset as void (an empty
-        base `GetCharacterName`), while every override returning a value
-        (`return gpTranslation_StringArray[...]`) proves the slot's type.
+        usually beats `void`: m2c types a body that leaves r3 unset as void (an
+        empty base `GetCharacterName`), and it also types `return Callee()` as
+        void when the callee's type is unknown (all 15 `GetStateInfo`
+        overrides). `void` still wins when it outvotes the values tenfold and
+        the root's own definition is void: m2c reads a leftover r3 or f1 as a
+        return value, so 2 of 207 `MKProp::LoadDone` bodies vote s32.
         """
         if not hasattr(self, "_slot_rets"):
             fns = defaultdict(set)
@@ -391,9 +394,13 @@ class Model:
                         fns[(self.slot_root(n, i), i)].add(fn)
             # Sorted so that ties break the same way in every process (set order follows the string hash seed).
             groups = {k: Counter(self.rets.get(fn, "void") for fn in sorted(v)) for k, v in fns.items()}
-            for votes in groups.values():
-                if len(votes) > 1:
+            for (root, i), votes in groups.items():
+                values = sum(votes.values()) - votes["void"]
+                if len(votes) > 1 and not (votes["void"] >= 10 * values
+                                           and self.rets.get(self.classes[root]["vtable"][i], "void") == "void"):
                     votes.pop("void", None)
+                elif len(votes) > 1:
+                    groups[(root, i)] = Counter(void=votes["void"])
             self._slot_rets = {}
             for k, votes in groups.items():
                 if len(votes) == 1:

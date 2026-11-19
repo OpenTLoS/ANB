@@ -10,7 +10,7 @@ class Shatterable;
 class PooledShatterProp : public Shatterable {  // base: base ctor call
 public:
     virtual ~PooledShatterProp(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     PooledShatterProp(void);
 };
 

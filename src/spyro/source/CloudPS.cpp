@@ -86,7 +86,7 @@ void CloudPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 CloudPS::LoadDone() {
+void CloudPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

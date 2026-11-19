@@ -72,7 +72,7 @@ loop_1:
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
-void *MineCartTrack::Update() {
+void MineCartTrack::Update() {
     f32 sp33C;
     f32 sp338;
     f32 sp334;
@@ -580,7 +580,7 @@ void *MineCartTrack::Update() {
 }
 #endif
 
-f32 MineCartTrack::Resolve() {
+void MineCartTrack::Resolve() {
     s32 temp_r3_901;
     s32 temp_r3_907;
     s32 var_r29_897;
@@ -605,7 +605,7 @@ f32 MineCartTrack::Resolve() {
     } while (var_r29_897 < 4);
 }
 
-s32 MineCartTrack::LoadDone() {
+void MineCartTrack::LoadDone() {
     s32 var_r29_936;
     s32 var_r31_937;
     void *temp_r30_939;

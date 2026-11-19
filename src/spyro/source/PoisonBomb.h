@@ -22,7 +22,7 @@ public:
     virtual void Init(void);
     virtual void Deinit(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Message(MKMessage *);
     virtual void Disable(void);

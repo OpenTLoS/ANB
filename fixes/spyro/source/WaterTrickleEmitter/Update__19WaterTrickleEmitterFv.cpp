@@ -1,6 +1,6 @@
 extern "C" f64 acos(f64);
 
-void *WaterTrickleEmitter::Update() {
+void WaterTrickleEmitter::Update() {
     MKVector3 sp50;
     MKVector3 sp60;
     f32 sp18;

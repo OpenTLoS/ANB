@@ -814,7 +814,7 @@ void ShatterableBoat::UpdateMove() {
 #endif
 
 #if 0 // DRAFT: ')' expected
-void *ShatterableBoat::Update() {
+void ShatterableBoat::Update() {
     Matrix sp2F0;
     f64 sp2E8;
     f64 sp2E0;
@@ -1192,7 +1192,7 @@ loop_49:
 }
 #endif
 
-f32 ShatterableBoat::Resolve() {
+void ShatterableBoat::Resolve() {
     Shatterable::Resolve();
     InitOars();
     ShatterableBoatDescriptor *desc = checked_cast<ShatterableBoatDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
@@ -1201,7 +1201,7 @@ f32 ShatterableBoat::Resolve() {
     }
 }
 
-s32 ShatterableBoat::LoadDone() {
+void ShatterableBoat::LoadDone() {
     f64 sp10;
     f64 sp8;
     f64 temp_f0_2086;

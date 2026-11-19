@@ -263,7 +263,7 @@ void KDProp::Draw() {
     }
 }
 
-void *KDProp::Update() {
+void KDProp::Update() {
     MKAnimScript *temp_r3_426;
 
     MKProp::Update();
@@ -345,7 +345,7 @@ loop_3:
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
-s32 KDProp::LoadDone() {
+void KDProp::LoadDone() {
     MKAnim *var_r3_627;
     MKAnim *var_r3_647;
     MKAnim *var_r4_633;

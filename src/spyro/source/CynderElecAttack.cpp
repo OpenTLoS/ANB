@@ -122,7 +122,7 @@ void CynderElecAttack::Draw() {
 
 }
 
-void *CynderElecAttack::Update() {
+void CynderElecAttack::Update() {
     MKVector3 *temp_r3_239;
     ManagedLight *temp_r3_264;
     ManagedLight *temp_r4_245;
@@ -158,7 +158,7 @@ void *CynderElecAttack::Update() {
     }
 }
 
-f32 CynderElecAttack::Resolve() {
+void CynderElecAttack::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -201,7 +201,7 @@ f32 CynderElecAttack::Resolve() {
     }
 }
 
-s32 CynderElecAttack::LoadDone() {
+void CynderElecAttack::LoadDone() {
     Projectile::LoadDone();
 }
 

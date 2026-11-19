@@ -15,8 +15,8 @@ class SpeedwayAADescriptor;
 class SpeedwayAA : public Projectile {  // base: base ctor call
 public:
     virtual ~SpeedwayAA(void);
-    virtual s32 LoadDone(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Fire(const MKVector3 &, const MKVector3 &, MKProp *, int, int);
     virtual void FireAtTarget(const MKVector3 &, const MKVector3 &, float, MKProp *, int, int);

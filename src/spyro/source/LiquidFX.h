@@ -28,10 +28,10 @@ class LiquidFX : public GameProp {  // base: vtable prefix
 public:
     virtual ~LiquidFX(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     LiquidFX(void);
     void SpawnGroundCollisionFX(LFX_Blob *);

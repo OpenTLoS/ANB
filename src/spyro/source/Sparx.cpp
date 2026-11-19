@@ -1293,7 +1293,7 @@ void Sparx::Draw() {
 }
 
 #if 0 // DRAFT: ')' expected
-void *Sparx::Update() {
+void Sparx::Update() {
     MKCollisionResult sp130;
     f64 sp128;
     f64 sp120;
@@ -1898,7 +1898,7 @@ void Sparx::Reset() {
 }
 #endif
 
-f32 Sparx::Resolve() {
+void Sparx::Resolve() {
     MKProp::Resolve();
     gb.GetSpyro();
     this->unk94 = M2C_ERROR(/* Read from unset register $r3 */);
@@ -1910,7 +1910,7 @@ void Sparx::SetDefaults() {
 
 }
 
-s32 Sparx::LoadDone() {
+void Sparx::LoadDone() {
     this->unk8 = &this->unk50;
     MKProp::LoadDone();
     M2C_STRUCT_COPY((s32) &this->unk4C + 4, (s32) (&MKProp::loadInfo - 4) + 4, 0x40);

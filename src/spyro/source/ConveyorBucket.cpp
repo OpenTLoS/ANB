@@ -228,7 +228,7 @@ void ConveyorBucket::Message(MKMessage *arg0) {
 }
 #endif
 
-void *ConveyorBucket::Update() {
+void ConveyorBucket::Update() {
     f64 sp20;
     f64 sp18;
     f32 sp10;
@@ -250,11 +250,11 @@ void *ConveyorBucket::Update() {
     DirtParticles();
 }
 
-f32 ConveyorBucket::Resolve() {
+void ConveyorBucket::Resolve() {
     KDPropEx::Resolve();
 }
 
-s32 ConveyorBucket::LoadDone() {
+void ConveyorBucket::LoadDone() {
     GameProp::LoadDone();
 }
 

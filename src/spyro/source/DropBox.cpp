@@ -507,7 +507,7 @@ loop_2:
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *DropBox::Update() {
+void DropBox::Update() {
     s8 sp271;
     s8 sp270;
     s32 sp26C;
@@ -809,7 +809,7 @@ void *DropBox::Update() {
 }
 #endif
 
-f32 DropBox::Resolve() {
+void DropBox::Resolve() {
     f64 sp10;
     f64 sp8;
     MKAnimScript *temp_r31_1439;
@@ -839,7 +839,7 @@ f32 DropBox::Resolve() {
     this->unkD0.Show(0U);
 }
 
-s32 DropBox::LoadDone() {
+void DropBox::LoadDone() {
     Shatterable::LoadDone();
     this->unk1C4 = MKModel_Create("P9022_DropBoxShadow", NULL, 2, NULL);
 }

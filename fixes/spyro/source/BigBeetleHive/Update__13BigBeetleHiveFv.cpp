@@ -1,4 +1,4 @@
-void *BigBeetleHive::Update() {
+void BigBeetleHive::Update() {
     BigBeetleHiveDescriptor *desc;
 
     Shatterable::Update();

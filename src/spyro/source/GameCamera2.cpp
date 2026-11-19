@@ -2454,14 +2454,14 @@ void GameCamera2::ResetCamera() {
     SetDeltaStages(0, 0U);
 }
 
-f32 GameCamera2::Resolve() {
+void GameCamera2::Resolve() {
     KDCamera::Resolve();
     if ((void *) this->unk120 == NULL) {
         this->unk120 = M2C_FIELD(&gb, void **, 0x354);
     }
 }
 
-s32 GameCamera2::LoadDone() {
+void GameCamera2::LoadDone() {
     void *temp_r3;
 
     this->unk14 = 2;

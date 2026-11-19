@@ -1,4 +1,4 @@
-s32 SteamTrain::LoadDone() {
+void SteamTrain::LoadDone() {
     s32 var_r31_2502;
     s32 var_r30_2501;
 

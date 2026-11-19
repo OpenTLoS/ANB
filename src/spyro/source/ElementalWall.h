@@ -19,8 +19,8 @@ public:
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Message(MKMessage *);
     virtual void CalcBounds(void);

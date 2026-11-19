@@ -14,8 +14,8 @@ class BeetleNestSmall : public ShatterWaypointSpawn {  // base: base ctor call
 public:
     virtual ~BeetleNestSmall(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     BeetleNestSmall(void);
     /* 0x208 */ u32 unk208;

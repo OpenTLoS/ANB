@@ -54,17 +54,17 @@ void CynderPortcullis::Message(MKMessage *arg0) {
     GameProp::Message(arg0);
 }
 
-void *CynderPortcullis::Update() {
+void CynderPortcullis::Update() {
     GameProp::Update();
     this->unkC8.Update();
 }
 
-f32 CynderPortcullis::Resolve() {
+void CynderPortcullis::Resolve() {
     KDPropEx::Resolve();
     this->unkC8.Resolve();
 }
 
-s32 CynderPortcullis::LoadDone() {
+void CynderPortcullis::LoadDone() {
     GameProp::LoadDone();
     this->unkC8.LoadDone();
 }

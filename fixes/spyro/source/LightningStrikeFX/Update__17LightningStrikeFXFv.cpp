@@ -1,4 +1,4 @@
-void *LightningStrikeFX::Update() {
+void LightningStrikeFX::Update() {
     MKVector3 *temp_r5_543;
     LightningStrikeFXDescriptor *desc;
     f32 temp_f31_515;

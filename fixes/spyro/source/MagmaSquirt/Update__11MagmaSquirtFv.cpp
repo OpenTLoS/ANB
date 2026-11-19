@@ -1,4 +1,4 @@
-void *MagmaSquirt::Update() {
+void MagmaSquirt::Update() {
     MKVector3 sp128;
     MKVector3 sp138;
     MKVector3 sp118;

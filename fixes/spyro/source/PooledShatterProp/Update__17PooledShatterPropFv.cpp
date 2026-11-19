@@ -1,4 +1,4 @@
-void *PooledShatterProp::Update() {
+void PooledShatterProp::Update() {
     s32 temp_r4_133;
     ShatterableDescriptor *temp_r3_129;
 

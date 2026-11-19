@@ -13,7 +13,7 @@ public:
     virtual ~Kane(void);
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
-    virtual f32 Resolve(void);
+    virtual void Resolve(void);
     Kane(void);
     /* 0xb10 */ s32 unkB10;
     /* 0xb14 */ s32 unkB14;

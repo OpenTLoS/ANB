@@ -1545,7 +1545,7 @@ loop_2:
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'void' to 'KDInput *'
-void *FuryFXConvexity::Update() {
+void FuryFXConvexity::Update() {
     f64 sp8B8;
     Matrix sp870;
     f32 sp86C;
@@ -2495,7 +2495,7 @@ block_159:
 }
 #endif
 
-f32 FuryFXConvexity::Resolve() {
+void FuryFXConvexity::Resolve() {
     f64 sp80;
     f64 sp78;
     f64 sp70;

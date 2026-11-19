@@ -32,7 +32,7 @@
 extern s32 GS_PLACEHOLDER;
 extern MKPropDescriptor *pSolidSlugDescriptor;
 
-void *SolidSlug::Update() {
+void SolidSlug::Update() {
     Matrix sp90;
     Matrix sp50;
     f64 sp40;                                       /* compiler-managed */
@@ -250,7 +250,7 @@ void SolidSlug::Collided(MKCollisionResult &arg0) {
 }
 #endif
 
-s32 SolidSlug::LoadDone() {
+void SolidSlug::LoadDone() {
     Projectile::LoadDone();
 }
 

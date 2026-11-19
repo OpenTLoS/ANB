@@ -1,4 +1,4 @@
-s32 Platform::LoadDone() {
+void Platform::LoadDone() {
     M2C_FIELD(&MKProp::loadInfo, f64 *, 0x60) = (f64) M2C_FIELD(&MKVector3::one, f64 *, 0);
     M2C_FIELD(&MKProp::loadInfo, f64 *, 0x68) = (f64) M2C_FIELD(&MKVector3::one, f64 *, 8);
     GameProp::LoadDone();

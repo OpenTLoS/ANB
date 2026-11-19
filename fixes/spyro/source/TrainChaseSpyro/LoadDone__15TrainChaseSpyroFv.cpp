@@ -1,6 +1,6 @@
 extern "C" char __vt__12SpyroEffects[];
 
-s32 TrainChaseSpyro::LoadDone() {
+void TrainChaseSpyro::LoadDone() {
     MKVector3 sp28;
     MKVector3 sp18;
     MKVector3 sp8;
@@ -71,5 +71,5 @@ s32 TrainChaseSpyro::LoadDone() {
     ((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->Init((KDStateMachine<TrainChaseSpyro>::State *) ((s8 *) &lit_747 + 0x48), NULL);
     ((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->SetState(this, 0, 0U);
     Disable();
-    return 0;
+    return;
 }

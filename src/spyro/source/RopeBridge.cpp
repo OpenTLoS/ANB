@@ -1441,7 +1441,7 @@ loop_2:
     }
 }
 
-void *RopeBridge::Update() {
+void RopeBridge::Update() {
     f64 sp38;
     f64 sp30;
     f64 sp28;
@@ -1548,7 +1548,7 @@ void *RopeBridge::Update() {
 }
 
 #if 0 // DRAFT: illegal type
-f32 RopeBridge::Resolve() {
+void RopeBridge::Resolve() {
     s8 sp2B8;
     s32 sp2B4;
     s32 sp2B0;
@@ -1846,7 +1846,7 @@ loop_6:
         var_r31_2796 += 1;
         goto loop_6;
     }
-    return M2C_BITWISE(f32, temp_r3_2864);
+    M2C_BITWISE(f32, temp_r3_2864);
 }
 #endif
 
@@ -2071,7 +2071,7 @@ void RopeBridge::CalculateTranformationMatrices() {
 }
 
 #if 0 // DRAFT: illegal type
-s32 RopeBridge::LoadDone() {
+void RopeBridge::LoadDone() {
     f64 sp28;
     f64 sp20;
     f32 sp18;

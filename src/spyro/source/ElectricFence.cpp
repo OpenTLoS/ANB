@@ -280,7 +280,7 @@ void ElectricFence::Message(MKMessage *arg0) {
     }
 }
 
-void *ElectricFence::Update() {
+void ElectricFence::Update() {
     f64 sp18;
     f64 sp10;
     MKSceneManager *temp_r3_445;
@@ -327,7 +327,7 @@ void *ElectricFence::Update() {
     }
 }
 
-f32 ElectricFence::Resolve() {
+void ElectricFence::Resolve() {
     s32 var_ctr_514;
     s32 var_r3_511;
     EnergyBeam::Beam *temp_r5_517;
@@ -347,7 +347,7 @@ f32 ElectricFence::Resolve() {
 }
 
 #if 0 // DRAFT: illegal type
-s32 ElectricFence::LoadDone() {
+void ElectricFence::LoadDone() {
     Matrix sp2E0;
     Matrix sp2A0;
     M2C_UNK sp29C;
@@ -715,7 +715,7 @@ loop_30:
     this->unkC0 -= this->unkB0;
     M2C_FIELD(this, f64 *, 0xC8) = (f32) ((f32) M2C_FIELD(this, f64 *, 0xC8) - (f32) M2C_FIELD(this, f64 *, 0xB8));
     this->unkC = (BoundingVolume *) &this->unkB0;
-    return 0xC0;
+    return;
 }
 #endif
 

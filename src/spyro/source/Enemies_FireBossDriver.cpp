@@ -88,16 +88,16 @@ void FireBossDriver::Draw() {
     Enemy::Draw();
 }
 
-void *FireBossDriver::Update() {
+void FireBossDriver::Update() {
     Enemy::Update();
 }
 
-f32 FireBossDriver::Resolve() {
+void FireBossDriver::Resolve() {
     this->unkB09 &= ~0x20;
     Enemy::Resolve();
 }
 
-s32 FireBossDriver::LoadDone() {
+void FireBossDriver::LoadDone() {
     Enemy::LoadDone();
 }
 

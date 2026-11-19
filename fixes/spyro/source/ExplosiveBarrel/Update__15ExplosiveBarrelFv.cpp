@@ -1,4 +1,4 @@
-void *ExplosiveBarrel::Update() {
+void ExplosiveBarrel::Update() {
     f64 volumeLo;
     f64 volumeHi;
     f32 inside;
@@ -25,7 +25,7 @@ void *ExplosiveBarrel::Update() {
             Explode();
             break;
         }
-        return this->unk1AC->Update();
+        this->unk1AC->Update();
     case 2:
         Explode();
         break;
@@ -39,6 +39,6 @@ void *ExplosiveBarrel::Update() {
     case 4:
         break;
     default:
-        return this->unk1AC->Update();
+        this->unk1AC->Update();
     }
 }

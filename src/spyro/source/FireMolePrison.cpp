@@ -86,7 +86,7 @@ void FireMolePrison::Message(MKMessage *arg0) {
     Shatterable::Message(arg0);
 }
 
-void *FireMolePrison::Update() {
+void FireMolePrison::Update() {
     f32 temp_f1_117;
 
     Shatterable::Update();

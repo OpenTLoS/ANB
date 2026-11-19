@@ -14,8 +14,8 @@ class SolidSlugDescriptor;
 class SolidSlug : public Projectile {  // base: base ctor call
 public:
     virtual ~SolidSlug(void);
-    virtual s32 LoadDone(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Update(void);
     virtual void Collided(MKCollisionResult &);
     SolidSlug(void);
     static void * CreateInstance(void);

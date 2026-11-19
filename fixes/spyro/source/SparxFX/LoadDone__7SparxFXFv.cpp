@@ -1,4 +1,4 @@
-s32 SparxFX::LoadDone() {
+void SparxFX::LoadDone() {
     MKAnimScript *var_r3_1491;
     const char *name;
 

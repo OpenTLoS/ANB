@@ -1107,7 +1107,7 @@ void DragonBust::SetState(DragonBust::State arg1) {
 }
 #endif
 
-void *DragonBust::Update() {
+void DragonBust::Update() {
     s32 sp8;
 
     ((KDStateMachine<DragonBust> *) &this->unkC8)->Update(this, 0);
@@ -1126,7 +1126,7 @@ void DragonBust::Reset() {
 }
 #endif
 
-s32 DragonBust::LoadDone() {
+void DragonBust::LoadDone() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

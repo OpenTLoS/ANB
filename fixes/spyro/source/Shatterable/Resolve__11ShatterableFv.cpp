@@ -1,4 +1,4 @@
-f32 Shatterable::Resolve() {
+void Shatterable::Resolve() {
     MKProp *temp_r3_4287;
     MKSceneManager *temp_r3_4283;
 

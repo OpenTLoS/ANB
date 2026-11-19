@@ -1,4 +1,4 @@
-s32 EarthBossArm::LoadDone() {
+void EarthBossArm::LoadDone() {
     MKCollisionInfo *var_r3_5565;
     MKHeap *temp_r31_5547;
 

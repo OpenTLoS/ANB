@@ -362,7 +362,7 @@ void HitFX::Trigger(const MKVector3 &arg0, const MKVector3 &arg1, const MKVector
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'HitFX' to 'void *'
-void *HitFX::Update() {
+void HitFX::Update() {
     f64 spE0;
     f64 spD8;
     f64 spD0;
@@ -567,7 +567,7 @@ void *HitFX::Update() {
 }
 #endif
 
-f32 HitFX::Resolve() {
+void HitFX::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

@@ -1,4 +1,4 @@
-s32 Guardian::LoadDone() {
+void Guardian::LoadDone() {
     MKAnim *var_r3_119;
     MKAnim *var_r3_137;
     MKAnim *var_r3_155;

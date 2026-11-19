@@ -1,4 +1,4 @@
-f32 ElementalWall::Resolve() {
+void ElementalWall::Resolve() {
     s32 temp_r0_4423;
 
     ((KDStateMachine<ElementalWall> *) &this->unkE0)->SetState(this, 3, 0U);
@@ -24,5 +24,5 @@ f32 ElementalWall::Resolve() {
     }
     this->unk114 = 1.0f / (f32) this->unk104;
     this->unk118 = 1.0f / (f32) this->unk108;
-    return MKProp::Resolve();
+    MKProp::Resolve();
 }

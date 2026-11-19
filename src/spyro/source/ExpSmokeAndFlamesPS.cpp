@@ -179,7 +179,7 @@ void ExpSmokeAndFlamesPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 ExpSmokeAndFlamesPS::LoadDone() {
+void ExpSmokeAndFlamesPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

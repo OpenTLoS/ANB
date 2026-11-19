@@ -409,7 +409,7 @@ void BoulderRamp::SetState(BoulderRamp::State arg1) {
 }
 #endif
 
-void *BoulderRamp::Update() {
+void BoulderRamp::Update() {
     ((KDStateMachine<BoulderRamp> *) &this->unkF4.unk18)->Update(this, 0);
     GameProp::Update();
 }
@@ -425,7 +425,7 @@ void BoulderRamp::Reset() {
 }
 
 #if 0 // DRAFT: illegal type
-s32 BoulderRamp::LoadDone() {
+void BoulderRamp::LoadDone() {
     s32 var_ctr_492;
     s32 var_r4_491;
     struct _struct_boulderRampGroups_0x18 *temp_r5_496;

@@ -84,7 +84,7 @@ void TriggerPlaneGroupPropDescriptor::Init() {
 }
 
 #if 0 // DRAFT: ')' expected
-f32 TriggerPlaneProp::Resolve() {
+void TriggerPlaneProp::Resolve() {
     MKProp *var_r3_198;
     TriggerPlaneGroupObject *temp_r31_211;
 
@@ -229,7 +229,7 @@ void TriggerProp::Enable() {
     }
 }
 
-f32 TriggerProp::Resolve() {
+void TriggerProp::Resolve() {
     TriggerObject *temp_r3_572;
 
     MKProp::Resolve();
@@ -350,7 +350,7 @@ void TriggerProp::OnEnter() {
     }
 }
 
-void *TriggerProp::Update() {
+void TriggerProp::Update() {
     TriggerObject *temp_r3_834;
     s32 temp_cr0_eq_1015;
     s32 temp_cr0_eq_933;
@@ -429,7 +429,7 @@ void TriggerProp::Reset() {
     this->unk4C = 0;
 }
 
-s32 TriggerProp::LoadDone() {
+void TriggerProp::LoadDone() {
     TriggerObject *temp_r3_1100;
     TriggerObject *temp_r3_1108;
 

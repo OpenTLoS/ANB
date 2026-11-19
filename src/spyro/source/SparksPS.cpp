@@ -123,7 +123,7 @@ void SparksPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 SparksPS::LoadDone() {
+void SparksPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

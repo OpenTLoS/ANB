@@ -1,4 +1,4 @@
-s32 Explosion4::LoadDone() {
+void Explosion4::LoadDone() {
     Explosion4Descriptor *temp_r3_desc;
 
     MKProp::LoadDone();

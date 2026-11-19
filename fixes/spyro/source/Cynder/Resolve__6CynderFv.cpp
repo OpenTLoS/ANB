@@ -1,4 +1,4 @@
-f32 Cynder::Resolve() {
+void Cynder::Resolve() {
     MKVector3 sp38;
     MKVector4 sp28;
     Corona *temp_r4_5341;

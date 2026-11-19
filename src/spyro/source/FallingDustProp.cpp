@@ -92,7 +92,7 @@ void FallingDustProp::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: function call 'GetInput(HeroInterface *, GameGlobals *)' does not match 'HeroInterface::GetInput()'
-void *FallingDustProp::Update() {
+void FallingDustProp::Update() {
     s8 sp3A0;
     s32 sp39C;
     s32 sp398;
@@ -419,7 +419,7 @@ void *FallingDustProp::Update() {
 }
 #endif
 
-s32 FallingDustProp::LoadDone() {
+void FallingDustProp::LoadDone() {
     KDProp::LoadDone();
     this->unkA8 = Tools_GetMatchingMaterial(this->unk4, "fx_0340");
     this->unk90 = (s32) Tools_GetMatchingRefPointIndex(this->unk4, "Top1");

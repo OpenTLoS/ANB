@@ -1498,7 +1498,7 @@ void SteamTrain::TriggerDamageFX(const MKVector3 &arg0, float arg1) {
 }
 
 #if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
-void *SteamTrain::Update() {
+void SteamTrain::Update() {
     f32 sp2C;
     f32 sp28;
     f32 sp24;
@@ -1589,12 +1589,12 @@ void SteamTrain::Reset() {
     }
 }
 
-f32 SteamTrain::Resolve() {
+void SteamTrain::Resolve() {
     KDPropEx::Resolve();
     this->unk138.Resolve();
 }
 
-s32 SteamTrain::LoadDone() {
+void SteamTrain::LoadDone() {
     s32 var_r31_2502;
     s32 var_r30_2501;
 

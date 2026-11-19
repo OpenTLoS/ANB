@@ -45,7 +45,7 @@ extern s32 gViewSeed;
 extern M2C_UNK gb;
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *SpawnEffectBox::Update() {
+void SpawnEffectBox::Update() {
     f64 sp58;
     f64 sp50;
     f64 sp48;
@@ -119,7 +119,7 @@ void SpawnEffectBox::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-s32 SpawnEffectBox::LoadDone() {
+void SpawnEffectBox::LoadDone() {
     s32 stricmp(s8 *, const char *);
     s32 temp_r30_470;
     s32 var_r29_485;

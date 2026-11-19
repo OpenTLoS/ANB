@@ -19,10 +19,10 @@ class SteamFireBall : public Projectile {  // base: vtable prefix
 public:
     virtual ~SteamFireBall(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void FireAtTarget(const MKVector3 &, const MKVector3 &, float, MKProp *, int, int);
     virtual void Collided(MKCollisionResult &);
     SteamFireBall(void);

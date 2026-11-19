@@ -29,7 +29,7 @@
 
 extern MKPropDescriptor *pIceShardDescriptor;
 
-void *IceShard::Update() {
+void IceShard::Update() {
     Matrix sp90;
     Matrix sp50;
     f64 sp40;                                       /* compiler-managed */
@@ -187,7 +187,7 @@ void IceShard::Collided(MKCollisionResult &arg0) {
 }
 #endif
 
-s32 IceShard::LoadDone() {
+void IceShard::LoadDone() {
     Projectile::LoadDone();
 }
 

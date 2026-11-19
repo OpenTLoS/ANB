@@ -78,7 +78,7 @@ void BlizzardBreathPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 BlizzardBreathPS::LoadDone() {
+void BlizzardBreathPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

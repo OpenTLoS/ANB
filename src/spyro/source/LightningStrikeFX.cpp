@@ -315,7 +315,7 @@ void LightningStrikeFX::Draw() {
     desc->DrawStrikeArcs();
 }
 
-void *LightningStrikeFX::Update() {
+void LightningStrikeFX::Update() {
     MKVector3 *temp_r5_543;
     LightningStrikeFXDescriptor *desc;
     f32 temp_f31_515;
@@ -349,7 +349,7 @@ void *LightningStrikeFX::Update() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-s32 LightningStrikeFX::LoadDone() {
+void LightningStrikeFX::LoadDone() {
     Matrix sp100;
     f64 spF8;
     f64 spF0;
@@ -458,7 +458,7 @@ loop_2:
     this->unk70 -= this->unk60;
     M2C_FIELD(this, f64 *, 0x78) = (f32) ((f32) M2C_FIELD(this, f64 *, 0x78) - (f32) M2C_FIELD(this, f64 *, 0x68));
     this->unkC = (BoundingVolume *) &this->unk60;
-    return 0x70;
+    return;
 }
 #endif
 

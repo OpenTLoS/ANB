@@ -13,8 +13,8 @@ class MKIniLine;
 class ExplosiveBarrelSpawner : public GameProp {  // base: base ctor call
 public:
     virtual ~ExplosiveBarrelSpawner(void);
-    virtual s32 LoadDone(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Update(void);
     ExplosiveBarrelSpawner(void);
     /* 0x0c8 */ void* unkC8;
 };

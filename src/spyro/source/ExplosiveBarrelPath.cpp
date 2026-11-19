@@ -825,7 +825,7 @@ block_13:
 #endif
 
 #if 0 // DRAFT: ')' expected
-void *ExplosiveBarrelPath::Update() {
+void ExplosiveBarrelPath::Update() {
     MKCollisionResult spF0;
     f64 spE8;
     f32 spE4;
@@ -1045,12 +1045,12 @@ loop_18:
 }
 #endif
 
-f32 ExplosiveBarrelPath::Resolve() {
+void ExplosiveBarrelPath::Resolve() {
     MKProp::Resolve();
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
-s32 ExplosiveBarrelPath::LoadDone() {
+void ExplosiveBarrelPath::LoadDone() {
     f64 sp20;
     f64 sp18;
     f32 sp10;

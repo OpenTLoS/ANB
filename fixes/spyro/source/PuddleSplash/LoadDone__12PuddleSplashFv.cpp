@@ -1,4 +1,4 @@
-s32 PuddleSplash::LoadDone() {
+void PuddleSplash::LoadDone() {
     s32 temp_r0_512;
     s32 temp_r3_511;
     s32 var_ctr_508;

@@ -324,7 +324,7 @@ void Elevator::Reset() {
     ((MKCollisionManager *) (M2C_FIELD(*gMK, MKCollisionManager *(**)(void **), 0x84)(gMK)))->ForceUpdate((u32) this->unk70.unkC);
 }
 
-s32 Elevator::LoadDone() {
+void Elevator::LoadDone() {
     f64 sp10;
     f64 sp8;
     f32 temp_f0_637;

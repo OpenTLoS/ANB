@@ -93,7 +93,7 @@ void CharacterGraphNodeProp::Message(MKMessage *arg0) {
 }
 #endif
 
-f32 CharacterGraphNodeProp::Resolve() {
+void CharacterGraphNodeProp::Resolve() {
     KDSplinePathSegmentProp *var_r29_147;
     CharacterGraphNodeProp *temp_r4_164;
     s32 temp_r3_155;
@@ -129,7 +129,7 @@ f32 CharacterGraphNodeProp::Resolve() {
     this->unk50.unk4C = this->unk14;
 }
 
-s32 CharacterGraphNodeProp::LoadDone() {
+void CharacterGraphNodeProp::LoadDone() {
     MKProp::LoadDone();
     this->unk50.SetPos(*(MKVector3 *) ((s8 *) &MKProp::loadInfo + 0x40));
 }

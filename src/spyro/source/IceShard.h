@@ -13,8 +13,8 @@ class ProjectileDescriptor;
 class IceShard : public Projectile {  // base: base ctor call
 public:
     virtual ~IceShard(void);
-    virtual s32 LoadDone(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Update(void);
     virtual void Collided(MKCollisionResult &);
     IceShard(void);
     static void * CreateInstance(void);

@@ -325,7 +325,7 @@ void SwarmProp::Draw() {
 }
 
 #if 0 // DRAFT: illegal operand
-void *SwarmProp::Update() {
+void SwarmProp::Update() {
     f64 sp118;                                      /* compiler-managed */
     f64 sp110;
     f64 sp108;
@@ -523,13 +523,13 @@ void SwarmProp::Reset() {
     KDProp::Reset();
 }
 
-f32 SwarmProp::Resolve() {
+void SwarmProp::Resolve() {
     MKProp::Resolve();
 }
 
 extern "C" void *malloc(u32);
 MKVector3 KDRand_Vector(const MKVector3 &, const MKVector3 &);
-s32 SwarmProp::LoadDone() {
+void SwarmProp::LoadDone() {
     f64 temp_f29;
     f64 temp_f30;
     MKVector3 sp28;

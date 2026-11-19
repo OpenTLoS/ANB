@@ -851,7 +851,7 @@ void StalactiteCharge::StateSCWaitEnter() {
 }
 
 #if 0 // DRAFT: ')' expected
-void *StalactiteCharge::Update() {
+void StalactiteCharge::Update() {
     KDUniformSpline sp18;
     f32 sp10;
     s32 sp8;
@@ -904,7 +904,7 @@ void StalactiteCharge::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-f32 StalactiteCharge::Resolve() {
+void StalactiteCharge::Resolve() {
     MKSceneManager *temp_r3_1606;
 
     this->unk50.SetState(this, 0, 0U);
@@ -916,7 +916,7 @@ f32 StalactiteCharge::Resolve() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'KDUniformSpline' to 'float'
-s32 StalactiteCharge::LoadDone() {
+void StalactiteCharge::LoadDone() {
     KDUniformSpline sp38;
     KDUniformSpline sp18;
     f32 sp10;

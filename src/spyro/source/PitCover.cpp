@@ -189,7 +189,7 @@ block_7:
 }
 #endif
 
-s32 PitCover::LoadDone() {
+void PitCover::LoadDone() {
     s32 temp_r0_286;
     s32 var_r31_276;
     s32 var_r29_274;

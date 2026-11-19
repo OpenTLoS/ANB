@@ -1,4 +1,4 @@
-f32 KDPropEx::Resolve() {
+void KDPropEx::Resolve() {
     KDPropEx *sp8;
     KDPropExDescriptor *desc;
     KDProperty *var_r31;

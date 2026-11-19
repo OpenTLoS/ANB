@@ -48,7 +48,7 @@ void Arrow::Fire(const Matrix &arg0, float arg1, float arg2) {
 }
 
 #if 0 // DRAFT: function call 'GetProp(HeroInterface *, void *, double)' does not match 'HeroInterface::GetProp()'
-void *Arrow::Update() {
+void Arrow::Update() {
     s8 sp119;
     s8 sp118;
     s32 sp114;

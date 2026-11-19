@@ -32,10 +32,10 @@ class CynderTier1 : public Enemy {  // base: base ctor call
 public:
     virtual ~CynderTier1(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void CheckAnimEvents(void);
     virtual s32 Spawn(SpawnPointObject *);
@@ -64,9 +64,9 @@ class CynderTier2 : public Enemy {  // base: base ctor call
 public:
     virtual ~CynderTier2(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Spawn(EnemyGeneratorDoor *);
     CynderTier2(void);
     /* 0xb10 */ Goal<Enemy>* unkB10;
@@ -99,9 +99,9 @@ class CynderTier3 : public Enemy {  // base: base ctor call
 public:
     virtual ~CynderTier3(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void Spawn(EnemyGeneratorDoor *);
     CynderTier3(void);
@@ -134,7 +134,7 @@ class EnemyTest : public Enemy {  // base: base ctor call
 public:
     virtual ~EnemyTest(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
     EnemyTest(void);
 };

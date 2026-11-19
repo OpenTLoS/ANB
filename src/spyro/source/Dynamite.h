@@ -19,10 +19,10 @@ class Dynamite : public Projectile {  // base: base ctor call
 public:
     virtual ~Dynamite(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void Disable(void);
     virtual void Activate(void);

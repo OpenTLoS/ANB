@@ -19,9 +19,9 @@ class MoleTether : public Shatterable {  // base: base ctor call
 public:
     virtual ~MoleTether(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void Shatter(bool, MKVector3 *, int, MKVector3 *, bool);
     MoleTether(void);

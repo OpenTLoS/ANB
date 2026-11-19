@@ -20,10 +20,10 @@ public:
     virtual ~Lever(void);
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void pure_slot16() = 0;  // name unknown: no descendant fills this slot
     virtual void pure_slot17() = 0;  // name unknown: no descendant fills this slot

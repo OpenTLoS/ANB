@@ -225,7 +225,7 @@ void DartTrap::Message(MKMessage *arg0) {
     KDProp::Message(arg0);
 }
 
-void *DartTrap::Update() {
+void DartTrap::Update() {
     s32 temp_r0_401;
 
     KDProp::Update();
@@ -273,7 +273,7 @@ void *DartTrap::Update() {
     KDSound_Play3d(this->unk80, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, 0.0f, false);
 }
 
-s32 DartTrap::LoadDone() {
+void DartTrap::LoadDone() {
     KDProp::LoadDone();
     this->unk98 = Tools_GetMatchingRefPointIndex(this->unk4, "r_ref");
     this->unk80->InitEvents((const char **) &pDartTrapAnimEvents);

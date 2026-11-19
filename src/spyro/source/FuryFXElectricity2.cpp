@@ -678,7 +678,7 @@ void FuryFXElectricity2::Draw() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *FuryFXElectricity2::Update() {
+void FuryFXElectricity2::Update() {
     f64 sp268;
     f64 sp260;
     f64 sp258;
@@ -1092,7 +1092,7 @@ void *FuryFXElectricity2::Update() {
 }
 #endif
 
-f32 FuryFXElectricity2::Resolve() {
+void FuryFXElectricity2::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

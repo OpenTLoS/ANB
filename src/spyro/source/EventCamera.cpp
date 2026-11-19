@@ -958,7 +958,7 @@ void EventCamera::GetTargetStart() {
 #endif
 
 #if 0 // DRAFT: pointer/array required
-void *EventCamera::Update() {
+void EventCamera::Update() {
     s32 sp814;
     KDS_Message_SetCameraSimple sp810;
     Matrix sp7D0;
@@ -1921,7 +1921,7 @@ void EventCamera::Reset() {
 }
 #endif
 
-f32 EventCamera::Resolve() {
+void EventCamera::Resolve() {
     EventCamera *temp_r3_3237;
     void *temp_r3_3223;
     void *temp_r3_3230;
@@ -1944,7 +1944,7 @@ f32 EventCamera::Resolve() {
     }
 }
 
-s32 EventCamera::LoadDone() {
+void EventCamera::LoadDone() {
     f64 sp28;
     f64 sp20;
     f32 sp18;

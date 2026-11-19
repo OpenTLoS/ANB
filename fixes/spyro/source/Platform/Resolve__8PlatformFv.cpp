@@ -1,4 +1,4 @@
-f32 Platform::Resolve() {
+void Platform::Resolve() {
     PlatformDescriptor *desc;
 
     KDPropEx::Resolve();

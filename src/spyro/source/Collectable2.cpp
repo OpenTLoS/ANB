@@ -261,7 +261,7 @@ void Collectable2::Draw() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *Collectable2::Update() {
+void Collectable2::Update() {
     MKVector3 sp260;
     MKVector3 sp250;
     Matrix sp210;
@@ -490,18 +490,18 @@ void *Collectable2::Update() {
 }
 #endif
 
-f32 Collectable2::Resolve() {
+void Collectable2::Resolve() {
     MKProp::Resolve();
 }
 
-s32 Collectable2::LoadDone() {
+void Collectable2::LoadDone() {
     s32 temp_r3;
 
     MKProp::LoadDone();
     this->unk4 = MKModel_Create((const char *) MKModel_GetName(M2C_FIELD(this->unk0, MKModel **, 0x2C)), NULL, 2, NULL);
     temp_r3 = MKModel_GetWorldMatrix(this->unk4);
     this->unk8 = (void *) temp_r3;
-    return temp_r3;
+    return;
 }
 
 void Collectable2::Deinit() {

@@ -20,9 +20,9 @@ class GameCamera2 : public KDCamera {  // base: ctor/dtor vtable stores
 public:
     virtual ~GameCamera2(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
+    virtual void Resolve(void);
     virtual void Message(MKMessage *);
     virtual void ResetCamera(void);
     virtual void ClearData(void);

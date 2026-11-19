@@ -369,7 +369,7 @@ void ElecTier3::Draw() {
     }
 }
 
-void *ElecTier3::Update() {
+void ElecTier3::Update() {
     Enemy::Update();
     if ((u8) this->unkB54 != 0) {
         UpdateScan();
@@ -547,7 +547,7 @@ void ElecTier2::UpdateMovementCustom() {
     UpdateModel();
 }
 
-void *ElecTier2::Update() {
+void ElecTier2::Update() {
     MKVector3 sp8;
     f32 temp_f1_1007;
     f32 temp_f1_1018;
@@ -749,7 +749,7 @@ void ElecTier2::SetupCollision() {
 }
 
 #if 0 // DRAFT: undefined identifier 'P19ElecTier2Descriptor'
-s32 ElecTier2::LoadDone() {
+void ElecTier2::LoadDone() {
     Enemy::LoadDone();
     this->unkB28.Init(checked_cast<P19ElecTier2Descriptor, 16MKPropDescriptor>__FP16MKPropDescriptor((MKPropDescriptor *) this->unk0) + 0x2CC, (MKCollisionInfo *) this->unk634);
     this->unkB28.LoadDone((MKProp *) this, NULL);
@@ -950,7 +950,7 @@ void ElecTier1::Message(MKMessage *arg0) {
 }
 #endif
 
-void *ElecTier1::Update() {
+void ElecTier1::Update() {
     s32 sp8;
     void *temp_r3_1907;
 

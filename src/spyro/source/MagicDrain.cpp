@@ -112,7 +112,7 @@ void MagicDrain::Draw() {
 
 }
 
-void *MagicDrain::Update() {
+void MagicDrain::Update() {
     MKVector3 sp68;
     f64 sp60;
     f64 sp58;
@@ -203,7 +203,7 @@ void *MagicDrain::Update() {
     }
 }
 
-f32 MagicDrain::Resolve() {
+void MagicDrain::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -246,7 +246,7 @@ f32 MagicDrain::Resolve() {
     }
 }
 
-s32 MagicDrain::LoadDone() {
+void MagicDrain::LoadDone() {
     Projectile::LoadDone();
 }
 

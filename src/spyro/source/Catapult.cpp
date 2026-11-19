@@ -636,7 +636,7 @@ void Catapult::IdleEnter() {
     }
 }
 
-void *Catapult::Update() {
+void Catapult::Update() {
     MKVector3 sp10;
     CatapultDescriptor *desc;
     f32 temp_f1_915;
@@ -688,7 +688,7 @@ void Catapult::Unload() {
 #endif
 
 #if 0 // DRAFT: undefined identifier 'groups'
-s32 Catapult::LoadDone() {
+void Catapult::LoadDone() {
     s32 var_ctr_1026;
     s32 var_r3_1025;
     struct _struct_groups_0x18 *temp_r4_1030;

@@ -31,7 +31,7 @@ void WaterTrickleEmitter::Deinit() {
 }
 
 extern "C" f64 acos(f64);
-void *WaterTrickleEmitter::Update() {
+void WaterTrickleEmitter::Update() {
     MKVector3 sp50;
     MKVector3 sp60;
     f32 sp18;
@@ -91,7 +91,7 @@ void *WaterTrickleEmitter::Update() {
     }
 }
 
-s32 WaterTrickleEmitter::LoadDone() {
+void WaterTrickleEmitter::LoadDone() {
     MKProp::LoadDone();
     if (this->unk94 != 0) {
         this->unk4C.LoadDone();

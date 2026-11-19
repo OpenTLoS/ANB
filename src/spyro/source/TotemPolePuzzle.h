@@ -18,8 +18,8 @@ public:
     virtual ~TotemPolePiece(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Message(MKMessage *);
     virtual void pure_slot16() = 0;  // name unknown: no descendant fills this slot
@@ -55,9 +55,9 @@ public:
     virtual ~TotemPolePuzzle(void);
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     TotemPolePuzzle(void);
     /* 0x0c8 */ void* unkC8;
     /* 0x0cc */ s32 unkCC;

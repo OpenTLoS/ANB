@@ -82,7 +82,7 @@ void ConvexTier3::UpdateMovementCustom() {
     UpdateModel();
 }
 
-void *ConvexTier3::Update() {
+void ConvexTier3::Update() {
     Enemy::Update();
 }
 
@@ -106,7 +106,7 @@ void ConvexTier3::Deinit() {
     Enemy::Deinit();
 }
 
-f32 ConvexTier3::Resolve() {
+void ConvexTier3::Resolve() {
     MKVector3 sp18;
     ModelCloth *cloth;
     s32 i;
@@ -212,7 +212,7 @@ void ConvexTier2::UpdateMovementCustom() {
 }
 #endif
 
-void *ConvexTier2::Update() {
+void ConvexTier2::Update() {
     Enemy::Update();
 }
 
@@ -298,7 +298,7 @@ void ConvexTier2::Deinit() {
     Enemy::Deinit();
 }
 
-f32 ConvexTier2::Resolve() {
+void ConvexTier2::Resolve() {
     MKVector3 sp18;
     ModelCloth *cloth;
     s32 i;

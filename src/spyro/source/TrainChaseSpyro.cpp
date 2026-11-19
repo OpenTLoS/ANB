@@ -2794,7 +2794,7 @@ void TrainChaseSpyro::UpdateSpyro() {
 }
 #endif
 
-void *TrainChaseSpyro::Update() {
+void TrainChaseSpyro::Update() {
     f64 sp18;
     f64 sp10;
     s32 sp8;
@@ -2883,13 +2883,13 @@ void TrainChaseSpyro::Reset() {
     }
 }
 
-f32 TrainChaseSpyro::Resolve() {
+void TrainChaseSpyro::Resolve() {
     KDPropEx::Resolve();
     this->unk29C->Init((SpyroFXData *) M2C_FIELD(&gb, void **, 0x2C4), (MKProp *) this, &this->unk2A8);
 }
 
 extern "C" char __vt__12SpyroEffects[];
-s32 TrainChaseSpyro::LoadDone() {
+void TrainChaseSpyro::LoadDone() {
     MKVector3 sp28;
     MKVector3 sp18;
     MKVector3 sp8;
@@ -2960,7 +2960,7 @@ s32 TrainChaseSpyro::LoadDone() {
     ((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->Init((KDStateMachine<TrainChaseSpyro>::State *) ((s8 *) &lit_747 + 0x48), NULL);
     ((KDStateMachine<TrainChaseSpyro> *) &this->unk260)->SetState(this, 0, 0U);
     Disable();
-    return 0;
+    return;
 }
 
 s32 TrainChaseSpyro::LoadLine(MKIniLine *arg0) {

@@ -110,7 +110,7 @@ void GuardianCageCrystal::Draw() {
     Shatterable::Draw();
 }
 
-void *GuardianCageCrystal::Update() {
+void GuardianCageCrystal::Update() {
     f64 sp100;
     f64 spF8;
     f64 spF0;
@@ -253,7 +253,7 @@ void *GuardianCageCrystal::Update() {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'const char[17]' to 'long *'
-f32 GuardianCageCrystal::Resolve() {
+void GuardianCageCrystal::Resolve() {
     MKVector3 sp8;
     void *temp_r31_441;
 

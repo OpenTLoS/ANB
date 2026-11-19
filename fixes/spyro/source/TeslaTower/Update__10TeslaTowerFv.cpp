@@ -1,4 +1,4 @@
-void *TeslaTower::Update() {
+void TeslaTower::Update() {
     MKVector3 sp58;
     MKVector3 sp48;
     MKVector4 sp38;

@@ -104,7 +104,7 @@ void MoltenMetalBucket::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: ')' expected
-void *MoltenMetalBucket::Update() {
+void MoltenMetalBucket::Update() {
     s8 sp1A8;
     s32 sp1A4;
     s32 sp1A0;
@@ -348,7 +348,7 @@ void *MoltenMetalBucket::Update() {
 }
 #endif
 
-f32 MoltenMetalBucket::Resolve() {
+void MoltenMetalBucket::Resolve() {
     MoltenMetalBucketDescriptor *desc_a;
     MoltenMetalBucketDescriptor *desc_b;
 
@@ -365,7 +365,7 @@ f32 MoltenMetalBucket::Resolve() {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char *[3]' to 'const char **'
-s32 MoltenMetalBucket::LoadDone() {
+void MoltenMetalBucket::LoadDone() {
     GameProp::LoadDone();
     this->unk80->InitEvents(pMoltenMetalBucketEvents);
     this->unk17C = checked_cast<LiquidFX *, MKProp>(gMK->CreateProp(""));

@@ -17,7 +17,7 @@ public:
     virtual ~Door(void);
     virtual void Init(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     Door(void);
     void SetState(DoorStates);

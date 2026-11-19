@@ -253,7 +253,7 @@ void TrainController::Message(MKMessage *arg0) {
     }
 }
 
-void *TrainController::Update() {
+void TrainController::Update() {
     SteamTrainCaboose *temp_r3_482;
 
     MKProp::Update();
@@ -289,7 +289,7 @@ void TrainController::Reset() {
     this->unk6C = 0;
 }
 
-s32 TrainController::LoadDone() {
+void TrainController::LoadDone() {
     void *temp_r4_577;
 
     MKProp::LoadDone();

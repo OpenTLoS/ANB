@@ -1,4 +1,4 @@
-void *Catapult::Update() {
+void Catapult::Update() {
     MKVector3 sp10;
     CatapultDescriptor *desc;
     f32 temp_f1_915;

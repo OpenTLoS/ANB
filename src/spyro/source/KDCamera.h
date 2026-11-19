@@ -29,9 +29,9 @@ class KDCamera : public MKProp {  // base: ctor/dtor vtable stores
 public:
     virtual ~KDCamera(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
+    virtual void Resolve(void);
     virtual void Message(MKMessage *);
     virtual void ResetCamera(void);
     virtual void ClearData(void);

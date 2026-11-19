@@ -28,7 +28,7 @@ s32 Connector::UpdateState() {
     return ((Level *) (M2C_FIELD(&gb, Level **, 0x32C)))->SetDesiredChunks(&this->unkA0, this->unkAC);
 }
 
-s32 Connector::LoadDone() {
+void Connector::LoadDone() {
     s32 count;
     s32 off;
     const char *name;

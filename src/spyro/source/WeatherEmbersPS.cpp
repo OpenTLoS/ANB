@@ -148,7 +148,7 @@ void WeatherEmbersPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 WeatherEmbersPS::LoadDone() {
+void WeatherEmbersPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

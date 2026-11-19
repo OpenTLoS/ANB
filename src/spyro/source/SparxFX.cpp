@@ -462,7 +462,7 @@ void SparxFX::Draw() {
 }
 #endif
 
-void *SparxFX::Update() {
+void SparxFX::Update() {
     f64 sp158;
     f64 sp150;
     f64 sp148;
@@ -743,7 +743,7 @@ loop_24:
     }
 }
 
-s32 SparxFX::LoadDone() {
+void SparxFX::LoadDone() {
     MKAnimScript *var_r3_1491;
     const char *name;
 
@@ -761,7 +761,7 @@ s32 SparxFX::LoadDone() {
     this->unkE8->SetAnim((MKAnim *) this->unkE8->GetAnim(1), 1.0f, 0.0f, 0, -1);
 }
 
-f32 SparxFX::Resolve() {
+void SparxFX::Resolve() {
     f64 sp40;
     f64 sp38;
     f64 sp30;

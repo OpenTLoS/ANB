@@ -45,10 +45,10 @@ class SwampFlutterCritter : public Critters {  // base: ctor/dtor vtable stores
 public:
     virtual ~SwampFlutterCritter(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     SwampFlutterCritter(void);
     void FindNewFlyParameters(SwampFlutter *);

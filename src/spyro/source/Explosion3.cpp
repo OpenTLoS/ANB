@@ -258,7 +258,7 @@ void Explosion3::Deinit() {
     }
 }
 
-void *Explosion3::Update() {
+void Explosion3::Update() {
     f64 sp20;
     f64 sp18;
     f64 sp10;
@@ -316,7 +316,7 @@ void *Explosion3::Update() {
     }
 }
 
-s32 Explosion3::LoadDone() {
+void Explosion3::LoadDone() {
     Explosion3Descriptor *desc;
 
     MKProp::LoadDone();
@@ -326,7 +326,7 @@ s32 Explosion3::LoadDone() {
     this->unk6C = M2C_FIELD(desc, s32 *, 0x64);
 }
 
-f32 Explosion3::Resolve() {
+void Explosion3::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

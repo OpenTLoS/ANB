@@ -1,4 +1,4 @@
-void *KDPropEx::Update() {
+void KDPropEx::Update() {
     KDPropEx *sp8;
     KDPropExDescriptor *desc;
     KDProperty *var_r31;
@@ -17,7 +17,7 @@ loop_2_cond:
     if (var_r31 != NULL) {
         goto loop_2;
     }
-    ret = KDProp::Update();
+    KDProp::Update();
     *(KDPropEx **) KDProperty::pInstanceMem = sp8;
-    return ret;
+    return;
 }

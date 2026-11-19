@@ -1,4 +1,4 @@
-s32 EnemySpawner::LoadDone() {
+void EnemySpawner::LoadDone() {
     MKProp::LoadDone();
     if (!(this->unk10 & 0x160000)) {
         PropFlagsClear((unsigned int *) &this->unk10, 0x80000U);

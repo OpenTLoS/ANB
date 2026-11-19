@@ -91,7 +91,7 @@ void MoltenMetalPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 MoltenMetalPS::LoadDone() {
+void MoltenMetalPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

@@ -184,7 +184,7 @@ void GameProp::PropUpdate() {
 }
 
 #if 0 // DRAFT: ')' expected
-void *GameProp::Update() {
+void GameProp::Update() {
     void *sp34;
     s32 sp30;
     s32 sp2C;
@@ -283,7 +283,7 @@ void GameProp::Reset() {
 }
 
 #if 0 // DRAFT: undefined identifier 'pLoopingSoundEvents'
-s32 GameProp::LoadDone() {
+void GameProp::LoadDone() {
     MKAnimScript *temp_r3_581;
     MKModel *temp_r0_590;
     void *temp_r30_591;

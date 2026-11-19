@@ -834,7 +834,7 @@ void FootStepFX::Draw() {
     }
 }
 
-void *FootStepFX::Update() {
+void FootStepFX::Update() {
 
 }
 

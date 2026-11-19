@@ -1,4 +1,4 @@
-s32 WobbleProp::LoadDone() {
+void WobbleProp::LoadDone() {
     WobblePropDescriptor *temp_r3;
 
     GameProp::LoadDone();

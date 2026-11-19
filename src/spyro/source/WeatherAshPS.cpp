@@ -148,7 +148,7 @@ void WeatherAshPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 WeatherAshPS::LoadDone() {
+void WeatherAshPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

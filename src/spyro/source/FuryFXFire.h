@@ -29,8 +29,8 @@ public:
     virtual ~FuryFXFire(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Message(MKMessage *);
     FuryFXFire(void);

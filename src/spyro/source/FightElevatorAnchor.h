@@ -15,8 +15,8 @@ public:
     virtual ~FightElevatorAnchor(void);
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
-    virtual s32 LoadDone(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Update(void);
     FightElevatorAnchor(void);
     MKVector3 GetZapAnchorPos(void);
     /* 0x1a8 */ MKSceneManager* unk1A8;

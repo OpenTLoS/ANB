@@ -1,4 +1,4 @@
-void *ScorchTrail::Update() {
+void ScorchTrail::Update() {
     s32 i;
     u8 *node;
 

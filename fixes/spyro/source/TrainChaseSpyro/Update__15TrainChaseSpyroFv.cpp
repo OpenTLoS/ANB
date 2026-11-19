@@ -1,4 +1,4 @@
-void *TrainChaseSpyro::Update() {
+void TrainChaseSpyro::Update() {
     f64 sp18;
     f64 sp10;
     s32 sp8;

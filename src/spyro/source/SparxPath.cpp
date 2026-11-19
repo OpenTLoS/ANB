@@ -72,7 +72,7 @@ void SparxPath::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-f32 SparxPath::Resolve() {
+void SparxPath::Resolve() {
     MKProp::Resolve();
     this->unkC0 *= 100.0f;
 }

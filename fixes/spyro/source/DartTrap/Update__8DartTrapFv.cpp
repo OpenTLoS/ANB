@@ -1,4 +1,4 @@
-void *DartTrap::Update() {
+void DartTrap::Update() {
     s32 temp_r0_401;
 
     KDProp::Update();

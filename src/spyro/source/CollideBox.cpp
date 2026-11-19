@@ -47,7 +47,7 @@ void CollideBox::Message(MKMessage *arg0) {
     KDProp::Message(arg0);
 }
 
-s32 CollideBox::LoadDone() {
+void CollideBox::LoadDone() {
     KDProp::LoadDone();
     if ((u8) this->unk90 != 0) {
         this->unk70.unk4 = 1;

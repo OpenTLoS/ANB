@@ -1,4 +1,4 @@
-f32 SkiffterCritter::Resolve() {
+void SkiffterCritter::Resolve() {
     s32 temp_r0_1810;
     s32 temp_r31_1789;
     s32 var_r4_1803;

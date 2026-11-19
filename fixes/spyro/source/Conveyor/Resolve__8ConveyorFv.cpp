@@ -1,4 +1,4 @@
-f32 Conveyor::Resolve() {
+void Conveyor::Resolve() {
     MKVector3 sp8;
     s32 var_r25;
     s32 var_r24;

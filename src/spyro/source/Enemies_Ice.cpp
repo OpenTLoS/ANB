@@ -239,7 +239,7 @@ void IceTier2::DrawCustomGlow() {
 }
 #endif
 
-void *IceTier2::Update() {
+void IceTier2::Update() {
     s32 sp8;
     u8 var_r31_401;
 
@@ -360,7 +360,7 @@ void IceTier1::Spawn(EnemyGeneratorDoor *arg0) {
 }
 
 #if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
-void *IceTier1::Update() {
+void IceTier1::Update() {
     Matrix spC0;
     MKVector3 spA8;
     f64 spA0;

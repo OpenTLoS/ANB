@@ -1,4 +1,4 @@
-s32 Coronas::LoadDone() {
+void Coronas::LoadDone() {
     s32 i;
     Corona *slot;
 

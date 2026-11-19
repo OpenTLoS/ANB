@@ -1,4 +1,4 @@
-s32 Connector::LoadDone() {
+void Connector::LoadDone() {
     s32 count;
     s32 off;
     const char *name;

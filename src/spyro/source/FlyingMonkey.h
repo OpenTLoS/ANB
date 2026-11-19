@@ -15,7 +15,7 @@ class ProjectileDescriptor;
 class FlyingMonkey : public Projectile {  // base: vtable prefix
 public:
     virtual ~FlyingMonkey(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Fire(const MKVector3 &, const MKVector3 &, MKProp *, int, int);
     virtual void FireAtTarget(const MKVector3 &, const MKVector3 &, float, MKProp *, int, int);
     virtual void Collided(MKCollisionResult &);

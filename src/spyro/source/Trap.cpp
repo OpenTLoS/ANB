@@ -197,7 +197,7 @@ void Trap::Reset() {
     this->unkD8 = 1;
 }
 
-f32 Trap::Resolve() {
+void Trap::Resolve() {
     MKSceneManager *temp_r3_291;
     MKSceneManager *temp_r3_297;
 
@@ -213,7 +213,7 @@ f32 Trap::Resolve() {
     }
 }
 
-s32 Trap::LoadDone() {
+void Trap::LoadDone() {
     GameProp::LoadDone();
     if ((MKSceneManager *) this->unkD4 != NULL) {
         this->unk10 |= 4;

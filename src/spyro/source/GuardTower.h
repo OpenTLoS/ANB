@@ -11,7 +11,7 @@ class GuardTower : public LavaSmashProp {  // base: base ctor call
 public:
     virtual ~GuardTower(void);
     virtual void Init(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     GuardTower(void);
     /* 0x208 */ f32 unk208;
 };

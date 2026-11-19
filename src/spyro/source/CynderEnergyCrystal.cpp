@@ -116,17 +116,17 @@ void CynderEnergyCrystal::Message(MKMessage *arg0) {
     GameProp::Message(arg0);
 }
 
-void *CynderEnergyCrystal::Update() {
+void CynderEnergyCrystal::Update() {
     GameProp::Update();
     UpdateMovement();
     UpdateModel();
 }
 
-f32 CynderEnergyCrystal::Resolve() {
+void CynderEnergyCrystal::Resolve() {
     KDPropEx::Resolve();
 }
 
-s32 CynderEnergyCrystal::LoadDone() {
+void CynderEnergyCrystal::LoadDone() {
     f64 sp68;
     f64 sp60;
     f64 sp58;

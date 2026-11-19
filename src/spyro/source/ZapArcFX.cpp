@@ -435,7 +435,7 @@ void ZapArcFX::Draw() {
     } while (var_r28_684 < 0x50);
 }
 
-void *ZapArcFX::Update() {
+void ZapArcFX::Update() {
     MKVector3 sp18;
     s32 temp_r5_793;
     s32 var_r30_760;
@@ -467,7 +467,7 @@ void *ZapArcFX::Update() {
     } while (var_r30_760 < 0x50);
 }
 
-s32 ZapArcFX::LoadDone() {
+void ZapArcFX::LoadDone() {
     GameProp::LoadDone();
     this->unkD0 = MKModel_GetNmbrOfSubObjects(this->unk4, (SubObjectType) 0);
 }

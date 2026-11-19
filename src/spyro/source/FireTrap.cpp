@@ -68,7 +68,7 @@ void FireTrap::Message(MKMessage *arg0) {
     }
 }
 
-void *FireTrap::Update() {
+void FireTrap::Update() {
     struct {
         s32 unk0;
         s32 unk4;

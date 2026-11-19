@@ -415,7 +415,7 @@ void GrubbleCritter::SetHideState(Grubble *arg0) {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *GrubbleCritter::Update() {
+void GrubbleCritter::Update() {
     s8 sp2E8;
     s32 sp2E4;
     s32 sp2E0;
@@ -810,7 +810,7 @@ loop_50:
 }
 #endif
 
-f32 GrubbleCritter::Resolve() {
+void GrubbleCritter::Resolve() {
     s32 temp_r0_1151;
     s32 var_r3_1145;
     s32 var_r6_1146;
@@ -826,7 +826,7 @@ f32 GrubbleCritter::Resolve() {
     }
 }
 
-s32 GrubbleCritter::LoadDone() {
+void GrubbleCritter::LoadDone() {
     s32 temp_r31_1176;
     void *var_r3_1184;
 

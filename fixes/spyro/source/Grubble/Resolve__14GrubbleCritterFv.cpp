@@ -1,4 +1,4 @@
-f32 GrubbleCritter::Resolve() {
+void GrubbleCritter::Resolve() {
     s32 temp_r0_1151;
     s32 var_r3_1145;
     s32 var_r6_1146;

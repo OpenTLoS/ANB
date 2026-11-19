@@ -16,7 +16,7 @@ public:
     virtual ~ScryingPool(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     ScryingPool(void);
     /* 0x090 */ s32 unk90;

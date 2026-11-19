@@ -2,7 +2,7 @@ extern "C" void *malloc(u32);
 extern M2C_UNK gEmptyPtrListDL;
 MKVector3 KDRand_Vector(const MKVector3 &, const MKVector3 &);
 
-s32 SwarmProp::LoadDone() {
+void SwarmProp::LoadDone() {
     f64 temp_f29;
     f64 temp_f30;
     MKVector3 sp28;

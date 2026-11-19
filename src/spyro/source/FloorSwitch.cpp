@@ -161,7 +161,7 @@ void FloorSwitch::Draw() {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *FloorSwitch::Update() {
+void FloorSwitch::Update() {
     s8 sp130;
     f64 sp128;
     f64 sp120;
@@ -396,7 +396,7 @@ void *FloorSwitch::Update() {
 #endif
 
 #if 0 // DRAFT: ')' expected
-s32 FloorSwitch::LoadDone() {
+void FloorSwitch::LoadDone() {
     Trap::LoadDone();
     if ((s32) M2C_FIELD(checked_cast<FloorSwitchDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0xEC) != 0) {
         operator new(0x28U, NULL, 0);

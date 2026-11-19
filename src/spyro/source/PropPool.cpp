@@ -13,7 +13,7 @@
 
 extern MKSceneManager *gMK;
 
-s32 PropPool::LoadDone() {
+void PropPool::LoadDone() {
     s32 var_r29_116;
     s32 var_r29_133;
     s32 var_r29_150;

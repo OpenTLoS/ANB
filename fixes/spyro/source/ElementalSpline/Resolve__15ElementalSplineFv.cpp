@@ -1,4 +1,4 @@
-f32 ElementalSpline::Resolve() {
+void ElementalSpline::Resolve() {
     MKVector4 vec;
     s32 temp_r0_4497;
 

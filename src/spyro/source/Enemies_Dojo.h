@@ -21,7 +21,7 @@ class SpawnPointObject;
 class DojoEnemy : public Enemy {  // base: base ctor call
 public:
     virtual ~DojoEnemy(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
     virtual void Message(MKMessage *);
     virtual void SetDefaults(void);

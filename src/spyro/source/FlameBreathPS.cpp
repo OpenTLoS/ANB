@@ -120,7 +120,7 @@ void FlameBreathPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 FlameBreathPS::LoadDone() {
+void FlameBreathPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

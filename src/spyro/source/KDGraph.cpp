@@ -13,7 +13,7 @@
 #include <m2c_macros.h>
 
 #if 0 // DRAFT: illegal implicit conversion from 'KDGraphNodeProp' to 'long'
-f32 KDGraphNodeProp::Resolve() {
+void KDGraphNodeProp::Resolve() {
     s32 temp_r3_63;
     s32 temp_r3_67;
     s32 var_r30_59;
@@ -35,7 +35,7 @@ f32 KDGraphNodeProp::Resolve() {
 }
 #endif
 
-s32 KDGraphNodeProp::LoadDone() {
+void KDGraphNodeProp::LoadDone() {
     f64 sp10;
     f64 sp8;
 

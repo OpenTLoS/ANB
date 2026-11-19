@@ -1,4 +1,4 @@
-f32 CharacterGraphNodeProp::Resolve() {
+void CharacterGraphNodeProp::Resolve() {
     KDSplinePathSegmentProp *var_r29_147;
     CharacterGraphNodeProp *temp_r4_164;
     s32 temp_r3_155;

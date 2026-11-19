@@ -110,7 +110,7 @@ void WobbleProp::Draw() {
 }
 
 #if 0 // DRAFT: undefined identifier 'spA0'
-void *WobbleProp::Update() {
+void WobbleProp::Update() {
     f64 spC0;
     f64 spB8;
     f64 spB0;
@@ -225,7 +225,7 @@ void *WobbleProp::Update() {
         }
         this->unkE0 = temp_f28_351;
     }
-    return M2C_BITWISE(void *, var_f1_322);
+    M2C_BITWISE(void *, var_f1_322);
 }
 #endif
 
@@ -233,7 +233,7 @@ void WobbleProp::Message(MKMessage *arg0) {
     GameProp::Message(arg0);
 }
 
-s32 WobbleProp::LoadDone() {
+void WobbleProp::LoadDone() {
     WobblePropDescriptor *temp_r3;
 
     GameProp::LoadDone();

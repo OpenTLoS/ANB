@@ -17,9 +17,9 @@ class MeleeTrails : public GameProp {  // base: base ctor call
 public:
     virtual ~MeleeTrails(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Draw(void);
     MeleeTrails(void);
     void ResolveAnims(MKAnimScript *);

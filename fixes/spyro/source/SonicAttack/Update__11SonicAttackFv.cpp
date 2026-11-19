@@ -1,4 +1,4 @@
-void *SonicAttack::Update() {
+void SonicAttack::Update() {
     MKVector3 dir;
     f32 dx;
     f32 dy;

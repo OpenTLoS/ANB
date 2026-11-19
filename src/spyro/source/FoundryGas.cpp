@@ -133,7 +133,7 @@ void FoundryGas::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 FoundryGas::LoadDone() {
+void FoundryGas::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

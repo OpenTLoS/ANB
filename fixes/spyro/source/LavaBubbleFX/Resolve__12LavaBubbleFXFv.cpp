@@ -1,4 +1,4 @@
-f32 LavaBubbleFX::Resolve() {
+void LavaBubbleFX::Resolve() {
     MKVector3 sp38;
     MKVector4 sp28;
     s32 temp_r0_1433;

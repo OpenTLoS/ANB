@@ -734,7 +734,7 @@ block_38:
 #endif
 
 #if 0 // DRAFT: undefined identifier 'unksp6C'
-void *Crate::Update() {
+void Crate::Update() {
     MKCollisionResult spB0;
     Matrix sp70;
     f64 sp68;
@@ -890,7 +890,7 @@ void Crate::Draw() {
     }
 }
 
-f32 Crate::Resolve() {
+void Crate::Resolve() {
     void *temp_r3_1733;
 
     KDPropEx::Resolve();
@@ -901,7 +901,7 @@ f32 Crate::Resolve() {
 }
 
 #if 0 // DRAFT: expression syntax error
-s32 Crate::LoadDone() {
+void Crate::LoadDone() {
     Matrix sp30;
     M2C_UNK sp2C;
     f64 sp28;

@@ -1,4 +1,4 @@
-s32 WaterVolume::LoadDone() {
+void WaterVolume::LoadDone() {
     Matrix sp10;
     s32 temp_r31_161;
 

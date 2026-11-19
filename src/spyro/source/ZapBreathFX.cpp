@@ -2437,7 +2437,7 @@ void ZapBreathFX::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: type mismatch 'long' and 'ScorchTrail *'
-void *ZapBreathFX::Update() {
+void ZapBreathFX::Update() {
     f64 sp360;
     f64 sp358;
     f64 sp350;
@@ -3027,7 +3027,7 @@ loop_54:
 #endif
 
 #if 0 // DRAFT: illegal type
-f32 ZapBreathFX::Resolve() {
+void ZapBreathFX::Resolve() {
     f64 sp100;
     f64 spF8;
     f64 spF0;

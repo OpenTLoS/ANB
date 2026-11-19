@@ -14,7 +14,7 @@ class MineCartDoor : public GameProp {  // base: base ctor call
 public:
     virtual ~MineCartDoor(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     MineCartDoor(void);
     void SetState(int);

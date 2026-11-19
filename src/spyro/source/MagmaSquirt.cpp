@@ -115,7 +115,7 @@ void MagmaSquirt::Draw() {
 
 }
 
-void *MagmaSquirt::Update() {
+void MagmaSquirt::Update() {
     MKVector3 sp128;
     MKVector3 sp138;
     MKVector3 sp118;
@@ -223,7 +223,7 @@ void *MagmaSquirt::Update() {
     }
 }
 
-f32 MagmaSquirt::Resolve() {
+void MagmaSquirt::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -266,7 +266,7 @@ f32 MagmaSquirt::Resolve() {
     }
 }
 
-s32 MagmaSquirt::LoadDone() {
+void MagmaSquirt::LoadDone() {
     Projectile::LoadDone();
     this->unk150 = checked_cast<LiquidFX *, MKProp>(gMK->CreateProp("MoltenMetalFX"));
 }

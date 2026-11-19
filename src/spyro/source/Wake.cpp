@@ -118,7 +118,7 @@ void Wake::Draw(void) {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *Wake::Update() {
+void Wake::Update() {
     f64 spD8;
     f64 spD0;
     f64 spC8;

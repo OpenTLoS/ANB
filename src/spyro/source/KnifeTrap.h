@@ -13,7 +13,7 @@ class KnifeTrap : public Trap {  // base: base ctor call
 public:
     virtual ~KnifeTrap(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     KnifeTrap(void);
 };
 

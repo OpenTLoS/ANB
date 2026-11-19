@@ -66,7 +66,7 @@ static CharacterBodyFxInit earthTier1BodyFXInit;    /* unable to generate initia
 static CharacterBodyFxInit earthTier3BodyFXInit;    /* unable to generate initializer: confusing struct layout */
 #endif
 
-void *EarthTier3::Update() {
+void EarthTier3::Update() {
     Enemy::Update();
     TestForSpikes();
 }
@@ -138,7 +138,7 @@ void EarthTier3Descriptor::LoadDone() {
 }
 #endif
 
-void *EarthTier2::Update() {
+void EarthTier2::Update() {
     Enemy::Update();
     TestForSpikes();
 }
@@ -169,7 +169,7 @@ void EarthTier2::Init() {
 #endif
 
 #if 0 // DRAFT: pointer/array required
-void *EarthTier1::Update() {
+void EarthTier1::Update() {
     f64 sp38;                                       /* compiler-managed */
     f64 sp30;                                       /* compiler-managed */
     f64 sp28;

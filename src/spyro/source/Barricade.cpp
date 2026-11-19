@@ -134,15 +134,15 @@ void BarricadeProp::Message(MKMessage *arg0) {
     }
 }
 
-void *BarricadeProp::Update() {
+void BarricadeProp::Update() {
     Shatterable::Update();
 }
 
-f32 BarricadeProp::Resolve() {
+void BarricadeProp::Resolve() {
     Shatterable::Resolve();
 }
 
-s32 BarricadeProp::LoadDone() {
+void BarricadeProp::LoadDone() {
     Shatterable::LoadDone();
     if ((s32) this->unk180 > 0) {
         this->unk1AC = 1;

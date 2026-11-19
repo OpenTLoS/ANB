@@ -275,7 +275,7 @@ void PuddleSplash::Emit(const MKVector3 &arg0, const float &arg1, bool arg2) {
     } while (var_ctr_381 != 0);
 }
 
-void *PuddleSplash::Update() {
+void PuddleSplash::Update() {
     s32 var_ctr_457;
     s32 var_r4_453;
     void *temp_r6_460;
@@ -297,7 +297,7 @@ void *PuddleSplash::Update() {
     } while (var_ctr_457 != 0);
 }
 
-s32 PuddleSplash::LoadDone() {
+void PuddleSplash::LoadDone() {
     s32 temp_r0_512;
     s32 temp_r3_511;
     s32 var_ctr_508;

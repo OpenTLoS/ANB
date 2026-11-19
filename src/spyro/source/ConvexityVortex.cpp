@@ -219,7 +219,7 @@ loop_8:
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *ConvexityVortex::Update() {
+void ConvexityVortex::Update() {
     f64 spF0;                                       /* compiler-managed */
     f64 spE8;
     f64 spE0;                                       /* compiler-managed */
@@ -398,7 +398,7 @@ loop_39:
 }
 #endif
 
-s32 ConvexityVortex::LoadDone() {
+void ConvexityVortex::LoadDone() {
     MKProp::LoadDone();
     {
         u32 *dst = (u32 *) &this->unk60;
@@ -417,7 +417,7 @@ s32 ConvexityVortex::LoadDone() {
     this->unk98 = MKProp::loadInfo.unk48;
     this->unk9C = 1.0f;
     /* r3 still holds &MKProp::loadInfo at blr. */
-    return (s32) &MKProp::loadInfo;
+    return;
 }
 
 void ConvexityVortex::Init() {

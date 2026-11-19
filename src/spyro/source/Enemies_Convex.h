@@ -20,8 +20,8 @@ public:
     virtual ~ConvexTier2(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void Despawn(bool);
     virtual void UpdateMovementCustom(void);
@@ -43,8 +43,8 @@ public:
     virtual ~ConvexTier3(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void Despawn(bool);
     virtual void UpdateMovementCustom(void);

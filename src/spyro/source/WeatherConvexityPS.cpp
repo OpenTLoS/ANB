@@ -148,7 +148,7 @@ void WeatherConvexityPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 WeatherConvexityPS::LoadDone() {
+void WeatherConvexityPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

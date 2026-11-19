@@ -55,7 +55,7 @@ void TotemPolePuzzle::Deinit() {
     GameProp::Deinit();
 }
 
-void *TotemPolePuzzle::Update() {
+void TotemPolePuzzle::Update() {
     s32 i;
     s32 off;
     TotemPolePiece *piece;
@@ -77,7 +77,7 @@ done:
 }
 
 #if 0 // DRAFT: illegal type
-s32 TotemPolePuzzle::LoadDone() {
+void TotemPolePuzzle::LoadDone() {
     f64 sp70;                                       /* compiler-managed */
     f64 sp68;
     f64 sp60;
@@ -313,7 +313,7 @@ block_12:
 }
 #endif
 
-f32 TotemPolePiece::Resolve() {
+void TotemPolePiece::Resolve() {
     ((Targetable *) ((s8 *) this + 0xC8))->RegisterTargetable();
 }
 
@@ -321,7 +321,7 @@ void TotemPolePiece::Draw() {
     GameProp::Draw();
 }
 
-void *TotemPolePiece::Update() {
+void TotemPolePiece::Update() {
     Matrix sp10;
     M2C_UNK spC;
     f32 temp_f2_589;

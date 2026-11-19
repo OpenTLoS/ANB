@@ -2208,7 +2208,7 @@ loop_3:
 }
 #endif
 
-void *FireBoss::Update() {
+void FireBoss::Update() {
     s32 sp8;
     f32 temp_f1_4257;
     f32 temp_f1_4268;
@@ -2311,7 +2311,7 @@ void FireBoss::SetDefaults() {
     this->unkFC8 = 0;
 }
 
-f32 FireBoss::Resolve() {
+void FireBoss::Resolve() {
     void **var_r5;
     void *temp_r3;
     void *temp_r4;
@@ -2340,7 +2340,7 @@ f32 FireBoss::Resolve() {
     }
 }
 
-s32 FireBoss::LoadDone() {
+void FireBoss::LoadDone() {
     FireBossDriver *temp_r3_4511;
     MKModel *temp_r31_4496;
 

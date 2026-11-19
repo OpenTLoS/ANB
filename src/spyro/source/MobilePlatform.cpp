@@ -563,7 +563,7 @@ void MobilePlatform::PropUpdate() {
 }
 
 #if 0 // DRAFT: undefined identifier 'unk11'
-s32 MobilePlatform::LoadDone() {
+void MobilePlatform::LoadDone() {
     Matrix sp30;
     f64 sp28;
     f64 sp20;

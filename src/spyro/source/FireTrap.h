@@ -15,7 +15,7 @@ class FireTrap : public Trap {  // base: vtable prefix
 public:
     virtual ~FireTrap(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     FireTrap(void);
     /* 0x0e0 */ f32 unkE0;

@@ -1,4 +1,4 @@
-void *RefFXEmitter::Update() {
+void RefFXEmitter::Update() {
     Matrix sp60;
     MKVector3 sp48;
     f32 sp30;

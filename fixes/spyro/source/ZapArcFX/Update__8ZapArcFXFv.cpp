@@ -1,4 +1,4 @@
-void *ZapArcFX::Update() {
+void ZapArcFX::Update() {
     MKVector3 sp18;
     s32 temp_r5_793;
     s32 var_r30_760;

@@ -1,5 +1,5 @@
 class CutsceneSystem;
-void *Lever::Update() {
+void Lever::Update() {
     KDSoundPlayer *temp_r3_388;
     KDSynkerPlayer3 *temp_r3_354;
     LeverDescriptor *desc;

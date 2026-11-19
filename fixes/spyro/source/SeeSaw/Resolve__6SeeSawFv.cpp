@@ -1,4 +1,4 @@
-f32 SeeSaw::Resolve() {
+void SeeSaw::Resolve() {
     SeeSawDescriptor *desc;
     SeeSawDescriptor *desc2;
 

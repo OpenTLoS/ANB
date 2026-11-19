@@ -1,4 +1,4 @@
-f32 MagmaSquirt::Resolve() {
+void MagmaSquirt::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

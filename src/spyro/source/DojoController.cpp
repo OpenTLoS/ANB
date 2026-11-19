@@ -5767,7 +5767,7 @@ void DojoController::PlayButtonTone() {
     KDSound_SetPitch(KDSound_Play(GS_ButtonPush4, 0U, -1), (0.1f * (f32) this->unk67C) + 0.8f);
 }
 
-void *DojoController::Update() {
+void DojoController::Update() {
     if (M2C_FIELD(&gb, f32 *, 0x30C) > 0.0f) {
         this->unk360.Update(this, 0);
     }
@@ -5775,7 +5775,7 @@ void *DojoController::Update() {
         this->unk7F0 = 0;
         this->unk7EC = PhrasePlayer_PlayEvent((const char *) &this->unk7F1);
     }
-    return MKProp::Update();
+    MKProp::Update();
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'signed char *'
@@ -6534,7 +6534,7 @@ void DojoController::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'DojoController' to 'int'
-f32 DojoController::Resolve() {
+void DojoController::Resolve() {
     s32 sp24;
     s32 sp20;
     s32 sp1C;
@@ -6598,7 +6598,7 @@ f32 DojoController::Resolve() {
 }
 #endif
 
-s32 DojoController::LoadDone() {
+void DojoController::LoadDone() {
     s32 var_r30_12978;
     s32 var_r31_12979;
 

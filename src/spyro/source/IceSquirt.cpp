@@ -111,7 +111,7 @@ void IceSquirt::Draw() {
 
 }
 
-void *IceSquirt::Update() {
+void IceSquirt::Update() {
     f64 sp48;
     f64 sp40;
     MKVector3 sp30;
@@ -180,7 +180,7 @@ void *IceSquirt::Update() {
     }
 }
 
-f32 IceSquirt::Resolve() {
+void IceSquirt::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -223,7 +223,7 @@ f32 IceSquirt::Resolve() {
     }
 }
 
-s32 IceSquirt::LoadDone() {
+void IceSquirt::LoadDone() {
     Projectile::LoadDone();
     this->unk150 = checked_cast<LiquidFX *, MKProp>(gMK->CreateProp("LiquidIceFX"));
 }

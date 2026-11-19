@@ -1,4 +1,4 @@
-f32 BigBeetleHive::Resolve() {
+void BigBeetleHive::Resolve() {
     BeetleNestSmall *nest;
     s32 var_r28_585;
     s32 var_r31_587;

@@ -503,7 +503,7 @@ void FuryFXFire::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'void' to 'KDInput *'
-void *FuryFXFire::Update() {
+void FuryFXFire::Update() {
     s8 sp991;
     s8 sp990;
     s32 sp98C;
@@ -1636,7 +1636,7 @@ loop_156:
 }
 #endif
 
-f32 FuryFXFire::Resolve() {
+void FuryFXFire::Resolve() {
     f64 spC0;
     f64 spB8;
     f64 spB0;

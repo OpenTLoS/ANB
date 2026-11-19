@@ -117,7 +117,7 @@ void IceBitsPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 IceBitsPS::LoadDone() {
+void IceBitsPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

@@ -504,7 +504,7 @@ void BirdCritter::SetIdleState(Bird *arg0) {
 }
 
 #if 0 // DRAFT: ')' expected
-void *BirdCritter::Update() {
+void BirdCritter::Update() {
     f64 sp108;                                      /* compiler-managed */
     f64 sp100;                                      /* compiler-managed */
     f64 spF8;
@@ -764,7 +764,7 @@ loop_63:
 #endif
 
 #if 0 // DRAFT: ')' expected
-f32 BirdCritter::Resolve() {
+void BirdCritter::Resolve() {
     f64 sp20;
     f64 sp18;
     MKVector3 sp8;
@@ -817,7 +817,7 @@ loop_7:
 }
 #endif
 
-s32 BirdCritter::LoadDone() {
+void BirdCritter::LoadDone() {
     s32 temp_r31_1623;
     void *var_r3_1631;
 

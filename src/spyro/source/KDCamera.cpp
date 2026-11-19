@@ -2738,11 +2738,11 @@ loop_3:
 }
 #endif
 
-f32 KDCamera::Resolve() {
+void KDCamera::Resolve() {
     MKProp::Resolve();
 }
 
-s32 KDCamera::LoadDone() {
+void KDCamera::LoadDone() {
     MKProp::LoadDone();
     ClearData();
     this->unk10 |= 0xC;

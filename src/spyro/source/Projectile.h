@@ -21,10 +21,10 @@ class Projectile : public GameProp {  // base: base ctor call
 public:
     virtual ~Projectile(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Message(MKMessage *);
     virtual void Disable(void);

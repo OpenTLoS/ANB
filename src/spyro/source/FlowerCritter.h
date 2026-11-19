@@ -16,9 +16,9 @@ public:
     virtual ~FlowerCritter(void);
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Draw(void);
     FlowerCritter(void);
     /* 0x168 */ u8 pad168[0x8];

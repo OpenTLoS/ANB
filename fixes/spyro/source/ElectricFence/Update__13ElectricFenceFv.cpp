@@ -1,4 +1,4 @@
-void *ElectricFence::Update() {
+void ElectricFence::Update() {
     f64 sp18;
     f64 sp10;
     MKSceneManager *temp_r3_445;

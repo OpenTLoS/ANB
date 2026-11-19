@@ -885,7 +885,7 @@ void Leviathan::UpdateMove() {
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'KDUniformSpline' to 'double'
-void *Leviathan::Update() {
+void Leviathan::Update() {
     f64 spE8;
     f64 spE0;
     f64 spD8;
@@ -1021,7 +1021,7 @@ void *Leviathan::Update() {
 }
 #endif
 
-f32 Leviathan::Resolve() {
+void Leviathan::Resolve() {
     MKAnimScript *temp_r30_1588;
     MKAnimScript *temp_r30_1608;
     MKAnimScript *temp_r30_1626;
@@ -1068,7 +1068,7 @@ void Leviathan::SetAnim(int arg0) {
 }
 
 static const char *pLeviathanAnimEvents[3] = { "SmallSplashes", "HugeSplashes", NULL };
-s32 Leviathan::LoadDone() {
+void Leviathan::LoadDone() {
     Platform::LoadDone();
     if ((u32) this->unk18C != 0U) {
         this->unk198 /= this->unk188;

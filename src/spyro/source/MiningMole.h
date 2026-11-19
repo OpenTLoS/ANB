@@ -18,9 +18,9 @@ class Exhumor : public Enemy {  // base: base ctor call
 public:
     virtual ~Exhumor(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     Exhumor(void);
     /* 0xb10 */ s32 unkB10;
@@ -31,7 +31,7 @@ class MiningMole : public Enemy {  // base: base ctor call
 public:
     virtual ~MiningMole(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Message(MKMessage *);
     virtual void Despawn(bool);
     virtual s32 Spawn(const Matrix *, SpawnPointRef *);
@@ -44,9 +44,9 @@ class MiningMoleLeader : public Enemy {  // base: base ctor call
 public:
     virtual ~MiningMoleLeader(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     MiningMoleLeader(void);
     /* 0xb10 */ s32 unkB10;

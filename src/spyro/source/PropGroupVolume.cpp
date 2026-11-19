@@ -190,7 +190,7 @@ void PropGroupVolume::Reset() {
     Disable();
 }
 
-s32 PropGroupVolume::LoadDone() {
+void PropGroupVolume::LoadDone() {
     MKProp::LoadDone();
     if ((u8) this->unk2AD != 0) {
         Enable();

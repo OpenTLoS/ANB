@@ -18,10 +18,10 @@ class FallingLeaves : public MKParticleSystem {  // base: ctor/dtor vtable store
 public:
     virtual ~FallingLeaves(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Message(MKMessage *);
     virtual void UpdateParticles(void);

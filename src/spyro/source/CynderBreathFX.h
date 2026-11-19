@@ -31,8 +31,8 @@ public:
     virtual ~CynderBreathFX(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     CynderBreathFX(void);
     void SetHitList(MKPtrList<MKProp> *);

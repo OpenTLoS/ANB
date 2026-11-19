@@ -776,7 +776,7 @@ void FuryFXEarth2::Draw() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKCollisionResult' to 'double'
-void *FuryFXEarth2::Update() {
+void FuryFXEarth2::Update() {
     MKCollisionResult sp290;
     s8 sp288;
     f64 sp280;
@@ -1203,7 +1203,7 @@ loop_49:
 }
 #endif
 
-f32 FuryFXEarth2::Resolve() {
+void FuryFXEarth2::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -1246,7 +1246,7 @@ f32 FuryFXEarth2::Resolve() {
     }
 }
 
-s32 FuryFXEarth2::LoadDone() {
+void FuryFXEarth2::LoadDone() {
     void **temp_r6_2089;
     void *temp_r31_2091;
 
@@ -1264,7 +1264,7 @@ loop_5:
         this->unkC0 = ((u8 *) this->unkC0) + 4;
         goto loop_5;
     }
-    return (s32) this->unkC0;
+    return;
 }
 
 void FuryFXEarth2::Init() {

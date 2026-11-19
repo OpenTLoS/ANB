@@ -2680,7 +2680,7 @@ void SpeedWaySpyro::Start() {
     }
 }
 
-void *SpeedWaySpyro::Update() {
+void SpeedWaySpyro::Update() {
     f64 sp30;
     f64 sp28;
     f64 sp20;
@@ -3011,7 +3011,7 @@ void SpeedWaySpyro::Message(MKMessage *arg0) {
 #endif
 
 #if 0 // DRAFT: undefined identifier 'unk84'
-f32 SpeedWaySpyro::Resolve() {
+void SpeedWaySpyro::Resolve() {
     M2C_UNK sp80;
     M2C_UNK sp4C;
     M2C_UNK sp10;
@@ -3048,7 +3048,7 @@ f32 SpeedWaySpyro::Resolve() {
 #endif
 
 #if 0 // DRAFT: function call 'GetAnim(signed char *)' does not match 'MKAnimScript::GetAnim(int)' 'MKAnimScript::GetAnim(const char *)'
-s32 SpeedWaySpyro::LoadDone() {
+void SpeedWaySpyro::LoadDone() {
     s32 sp10;
     s32 spC;
     s32 sp8;

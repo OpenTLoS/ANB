@@ -1376,7 +1376,7 @@ void EarthBreathFX::Draw() {
     DrawShotgunMuzzelFlash();
 }
 
-void *EarthBreathFX::Update() {
+void EarthBreathFX::Update() {
     MKVector3 sp58;
     MKVector3 sp68;
     MKVector3 vStart;
@@ -1465,7 +1465,7 @@ void *EarthBreathFX::Update() {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'const char[12]' to 'signed char *'
-f32 EarthBreathFX::Resolve() {
+void EarthBreathFX::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

@@ -1,4 +1,4 @@
-s32 FireBoss::LoadDone() {
+void FireBoss::LoadDone() {
     FireBossDriver *temp_r3_4511;
     MKModel *temp_r31_4496;
 

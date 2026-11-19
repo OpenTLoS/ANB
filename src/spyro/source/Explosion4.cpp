@@ -1511,7 +1511,7 @@ void Explosion4::Draw() {
 #endif
 
 #if 0 // DRAFT: undefined identifier 'unk0'
-void *Explosion4::Update() {
+void Explosion4::Update() {
     s8 sp406;
     s8 sp405;
     s8 sp404;
@@ -2005,7 +2005,7 @@ loop_30:
 }
 #endif
 
-f32 Explosion4::Resolve() {
+void Explosion4::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -2048,7 +2048,7 @@ f32 Explosion4::Resolve() {
     }
 }
 
-s32 Explosion4::LoadDone() {
+void Explosion4::LoadDone() {
     Explosion4Descriptor *temp_r3_desc;
 
     MKProp::LoadDone();

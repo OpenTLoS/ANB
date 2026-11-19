@@ -1,4 +1,4 @@
-s32 SpawnEffectBox::LoadDone() {
+void SpawnEffectBox::LoadDone() {
     s32 stricmp(s8 *, const char *);
     s32 temp_r30_470;
     s32 var_r29_485;

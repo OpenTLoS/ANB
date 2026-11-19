@@ -987,7 +987,7 @@ loop_114:
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'KDUniformSpline' to 'double'
-void *GunPowderFuse::Update() {
+void GunPowderFuse::Update() {
     f64 sp178;
     f64 sp170;
     f64 sp168;
@@ -1451,7 +1451,7 @@ void GunPowderFuse::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-f32 GunPowderFuse::Resolve() {
+void GunPowderFuse::Resolve() {
     MKVector3 pos;
     MKVector4 col;
     f32 radius;

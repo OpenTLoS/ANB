@@ -289,7 +289,7 @@ loop_2:
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *FlyingChunkPS::Update() {
+void FlyingChunkPS::Update() {
     u8 sp5C0;
     s32 sp5BC;
     void *sp5B8;

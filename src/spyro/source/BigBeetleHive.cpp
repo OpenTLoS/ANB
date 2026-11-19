@@ -346,7 +346,7 @@ void BigBeetleHive::UpdateAttachedNests() {
     } while (var_r29_518 < 5);
 }
 
-void *BigBeetleHive::Update() {
+void BigBeetleHive::Update() {
     BigBeetleHiveDescriptor *desc;
 
     Shatterable::Update();
@@ -357,7 +357,7 @@ void *BigBeetleHive::Update() {
     }
 }
 
-f32 BigBeetleHive::Resolve() {
+void BigBeetleHive::Resolve() {
     BeetleNestSmall *nest;
     s32 var_r28_585;
     s32 var_r31_587;
@@ -378,7 +378,7 @@ f32 BigBeetleHive::Resolve() {
     } while (var_r28_585 < 5);
 }
 
-s32 BigBeetleHive::LoadDone() {
+void BigBeetleHive::LoadDone() {
     Shatterable::LoadDone();
     this->unk1A8 = MKDynamicBone_GetDynamicBone(this->unk4, ((Animation *) (MKModel_GetAnimation(this->unk4)))->GetNodeIndex("d_spine1"));
 }

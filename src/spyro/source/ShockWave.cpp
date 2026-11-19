@@ -201,7 +201,7 @@ void ShockWave::Draw() {
 }
 
 #if 0 // DRAFT: illegal operand
-void *ShockWave::Update() {
+void ShockWave::Update() {
     s8 spD1;
     s8 spD0;
     s32 spCC;
@@ -444,7 +444,7 @@ void ShockWave::Deinit() {
     KDProp::Deinit();
 }
 
-s32 ShockWave::LoadDone() {
+void ShockWave::LoadDone() {
     Animation *temp_r3_1075;
     MKHeap **temp_r3_1102;
     s32 var_r28_1057;

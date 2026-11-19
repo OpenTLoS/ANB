@@ -970,7 +970,7 @@ void EarthBoss::CheckAnimEvents() {
 }
 #endif
 
-void *EarthBoss::Update() {
+void EarthBoss::Update() {
     EarthBossArm *temp_r3_1580;
 
     TempDisableCollision(1U);
@@ -1109,7 +1109,7 @@ void EarthBoss::SetupCollision() {
     SetupCollisionSphere(5, "Spine03", "Spine02", 350.0f, *((MKVector3 *) &sp68));
 }
 
-s32 EarthBoss::LoadDone() {
+void EarthBoss::LoadDone() {
     Enemy::LoadDone();
     this->unkA40 = this->unkA3C;
     this->unkCCC = (s32) Tools_GetMatchingNodeIndex(this->unk4, "L_Bicep");
@@ -2662,7 +2662,7 @@ loop_49:
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'Matrix' to 'float'
-void *EarthBossArm::Update() {
+void EarthBossArm::Update() {
     f32 sp3BC;
     f32 sp3B8;
     f32 sp3B4;
@@ -3168,7 +3168,7 @@ void EarthBossArm::Init2(EarthBoss *arg0) {
     SetRetracted();
 }
 
-s32 EarthBossArm::LoadDone() {
+void EarthBossArm::LoadDone() {
     MKCollisionInfo *var_r3_5565;
     MKHeap *temp_r31_5547;
 

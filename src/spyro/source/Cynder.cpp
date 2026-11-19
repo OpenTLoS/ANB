@@ -2882,7 +2882,7 @@ block_12:
 }
 #endif
 
-void *Cynder::Update() {
+void Cynder::Update() {
     s32 sp8;
 
     Enemy::Update();
@@ -3001,7 +3001,7 @@ void Cynder::SetupCollision() {
     mgr->AddCapsule((MKVector3 *) &this->unk60, (MKVector3 *) &this->unk70, radius, sp38, sp28, (MKCollisionMode) 2, (MKCollisionInfo *) this->unk634, M2C_FIELD(temp_r31, u32 *, 0x70));
 }
 
-f32 Cynder::Resolve() {
+void Cynder::Resolve() {
     MKVector3 sp38;
     MKVector4 sp28;
     Corona *temp_r4_5341;
@@ -3051,7 +3051,7 @@ f32 Cynder::Resolve() {
 }
 
 #if 0 // DRAFT: undefined identifier '__vptr'
-s32 Cynder::LoadDone() {
+void Cynder::LoadDone() {
     MKVector3 sp8;
     CynderBossGoal_Think *temp_r30_5434;
     CynderConcurrentGoal_Think *temp_r30_5399;

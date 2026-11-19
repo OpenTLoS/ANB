@@ -2331,7 +2331,7 @@ block_8:
 }
 #endif
 
-void *Shatterable::Update() {
+void Shatterable::Update() {
     s32 sp8;
     ShatterableDescriptor *temp_r29_4050;
     ShatterableDescriptor *temp_r4_4082;
@@ -2443,7 +2443,7 @@ loop_18:
 }
 #endif
 
-f32 Shatterable::Resolve() {
+void Shatterable::Resolve() {
     MKProp *temp_r3_4287;
     MKSceneManager *temp_r3_4283;
 
@@ -2496,7 +2496,7 @@ loop_2:
 #endif
 
 #if 0 // DRAFT: undefined identifier 'P21ShatterableDescriptor'
-s32 Shatterable::LoadDone() {
+void Shatterable::LoadDone() {
     f64 sp10;
     f64 sp8;
     ShatterableDescriptor *temp_r31_4474;

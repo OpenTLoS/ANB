@@ -771,7 +771,7 @@ loop_6:
 #endif
 
 #if 0 // DRAFT: undefined identifier 'sp70'
-void *FallingLeaves::Update() {
+void FallingLeaves::Update() {
     M2C_UNK sp4C;
     f64 sp48;                                       /* compiler-managed */
     f64 sp40;
@@ -1180,11 +1180,11 @@ void FallingLeaves::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-f32 FallingLeaves::Resolve() {
+void FallingLeaves::Resolve() {
     MKProp::Resolve();
 }
 
-s32 FallingLeaves::LoadDone() {
+void FallingLeaves::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

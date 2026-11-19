@@ -1,7 +1,7 @@
 static f32 lit_535 = 1000.0f;
 static f32 lit_542 = 2.5f;
 
-f32 FireBombFX::Resolve() {
+void FireBombFX::Resolve() {
     FireBombFXDescriptor *desc;
     MKVector4 v48;
     MKVector4 v58;

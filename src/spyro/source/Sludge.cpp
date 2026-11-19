@@ -48,7 +48,7 @@ extern M2C_UNK gb;
 extern MKPropDescriptor *pSludgeDescriptor;
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *Sludge::Update() {
+void Sludge::Update() {
     Matrix sp1B0;
     Matrix sp170;
     f64 sp160;                                      /* compiler-managed */
@@ -557,7 +557,7 @@ void Sludge::Collided(MKCollisionResult &arg0) {
 }
 #endif
 
-s32 Sludge::LoadDone() {
+void Sludge::LoadDone() {
     f64 sp20;
     f64 sp18;
     f32 sp10;

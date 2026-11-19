@@ -59,7 +59,7 @@ void UIProp::Draw() {
     }
 }
 
-void *UIProp::Update() {
+void UIProp::Update() {
     void **temp_r3_83;
 
     MKProp::Update();
@@ -108,7 +108,7 @@ void UIProp::Reset() {
 }
 
 #if 0 // DRAFT: function call 'Init(UIObject *, unsigned char[20])' does not match 'UIObject::Init()'
-s32 UIProp::LoadDone() {
+void UIProp::LoadDone() {
     UIObject *var_r31_207;
     UIStringTable *temp_r30_196;
     s32 temp_r31_198;

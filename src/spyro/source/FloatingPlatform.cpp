@@ -211,13 +211,13 @@ void FloatingPlatform::Reset() {
     }
 }
 
-f32 FloatingPlatform::Resolve() {
+void FloatingPlatform::Resolve() {
     Platform::Resolve();
     this->unk184 = M2C_FIELD(this->unk8, f32 *, 0x34);
     this->unk190 = MKModel_GetRefPointIndex(this->unk4, "r_flame");
 }
 
-s32 FloatingPlatform::LoadDone() {
+void FloatingPlatform::LoadDone() {
     Platform::LoadDone();
     this->unk188 *= 100.0f;
     this->unk18C *= 100.0f;

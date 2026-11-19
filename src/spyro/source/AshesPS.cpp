@@ -87,7 +87,7 @@ void AshesPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 AshesPS::LoadDone() {
+void AshesPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

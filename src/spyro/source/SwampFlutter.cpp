@@ -255,7 +255,7 @@ void SwampFlutterCritter::FindNewFlyParameters(SwampFlutter *arg0) {
 #endif
 
 #if 0 // DRAFT: illegal operand
-void *SwampFlutterCritter::Update() {
+void SwampFlutterCritter::Update() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -321,7 +321,7 @@ loop_8:
 #endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'SwampFlutterCritterDescriptor' to 'void *'
-f32 SwampFlutterCritter::Resolve() {
+void SwampFlutterCritter::Resolve() {
     f64 sp20;
     f64 sp18;
     MKVector3 sp8;
@@ -357,7 +357,7 @@ loop_2:
 }
 #endif
 
-s32 SwampFlutterCritter::LoadDone() {
+void SwampFlutterCritter::LoadDone() {
     s32 temp_r31_643;
     void *var_r3_651;
 

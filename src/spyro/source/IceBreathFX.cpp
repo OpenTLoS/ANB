@@ -2309,7 +2309,7 @@ void IceBreathFX::Draw() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'FuryFXIce2 *' to 'float'
-void *IceBreathFX::Update() {
+void IceBreathFX::Update() {
     u8 sp300;
     s32 sp2FC;
     MKCollisionInfo *sp2F8;
@@ -2854,7 +2854,7 @@ void *IceBreathFX::Update() {
 }
 #endif
 
-f32 IceBreathFX::Resolve() {
+void IceBreathFX::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

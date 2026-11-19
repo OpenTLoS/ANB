@@ -1,4 +1,4 @@
-f32 FightElevator::Resolve() {
+void FightElevator::Resolve() {
     f32 temp_f1;
 
     Platform::Resolve();
@@ -6,8 +6,8 @@ f32 FightElevator::Resolve() {
     temp_f1 = this->unk188;
     if (temp_f1 > 0.0f) {
         this->unk1A8 /= temp_f1;
-        return temp_f1;
+        return;
     }
     this->unk1A8 = 0.0f;
-    return temp_f1;
+    return;
 }

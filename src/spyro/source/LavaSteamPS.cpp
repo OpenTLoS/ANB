@@ -131,7 +131,7 @@ void LavaSteamPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 LavaSteamPS::LoadDone() {
+void LavaSteamPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

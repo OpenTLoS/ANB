@@ -16,7 +16,7 @@ class ShapedTrailFX;
 class LavaBall : public Projectile {  // base: base ctor call
 public:
     virtual ~LavaBall(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Fire(const MKVector3 &, const MKVector3 &, MKProp *, int, int);
     virtual void FireAtTarget(const MKVector3 &, const MKVector3 &, float, MKProp *, int, int);
     virtual void Collided(MKCollisionResult &);

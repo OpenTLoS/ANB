@@ -74,7 +74,7 @@ void SteamValve::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
-void *SteamValve::Update() {
+void SteamValve::Update() {
     u8 sp280;
     s32 sp27C;
     void *sp278;
@@ -354,7 +354,7 @@ void *SteamValve::Update() {
 }
 #endif
 
-s32 SteamValve::LoadDone() {
+void SteamValve::LoadDone() {
     GameProp::LoadDone();
     this->unkC8 = checked_cast<Steam *, MKProp>(gMK->CreateProp("Steam"));
     if ((u8) this->unkDC == 0) {

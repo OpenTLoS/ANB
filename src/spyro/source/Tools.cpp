@@ -741,12 +741,12 @@ u8 GetClosest(PushOutResult *arg0, int &arg1, MKVector3 &arg2, const MKVector3 &
 }
 #endif
 
-f32 Tools_PropCreator::Resolve() {
+void Tools_PropCreator::Resolve() {
     MKProp::Resolve();
 }
 
 extern "C" s32 stricmp(const char *, const char *);
-s32 Tools_PropCreator::LoadDone() {
+void Tools_PropCreator::LoadDone() {
     MKProp::LoadDone();
     if (stricmp((const char *) Tools_PropCreator_Name, "") == 0) {
         Tools_PropCreator_Name = NULL;

@@ -1855,7 +1855,7 @@ void FlameBreathFX::Draw() {
     }
 }
 
-void *FlameBreathFX::Update() {
+void FlameBreathFX::Update() {
     f64 sp300;
     f64 sp2F8;
     f64 sp2F0;
@@ -2305,7 +2305,7 @@ void *FlameBreathFX::Update() {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'const char[11]' to 'signed char *'
-f32 FlameBreathFX::Resolve() {
+void FlameBreathFX::Resolve() {
     f64 spA0;
     f64 sp98;
     f64 sp90;

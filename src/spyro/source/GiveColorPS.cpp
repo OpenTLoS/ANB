@@ -179,7 +179,7 @@ void GiveColorPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 GiveColorPS::LoadDone() {
+void GiveColorPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

@@ -398,7 +398,7 @@ void LavaBubbleFX::Draw() {
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *LavaBubbleFX::Update() {
+void LavaBubbleFX::Update() {
     f64 sp228;                                      /* compiler-managed */
     f64 sp220;                                      /* compiler-managed */
     f64 sp218;
@@ -882,7 +882,7 @@ void *LavaBubbleFX::Update() {
 }
 #endif
 
-f32 LavaBubbleFX::Resolve() {
+void LavaBubbleFX::Resolve() {
     MKVector3 sp38;
     MKVector4 sp28;
     s32 temp_r0_1433;
@@ -910,7 +910,7 @@ f32 LavaBubbleFX::Resolve() {
     } while (var_r29_1406 < 0x14);
 }
 
-s32 LavaBubbleFX::LoadDone() {
+void LavaBubbleFX::LoadDone() {
     GameProp::LoadDone();
     this->unkCC = MKModel_GetMaterial(this->unk4, 0, 0U);
     this->unkD0 = (MKMaterial *) (MKMaterial_Create("FX_007"));

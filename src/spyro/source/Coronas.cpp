@@ -74,7 +74,7 @@ void *Coronas::Alloc(const MKVector3 &arg0, const MKVector4 &arg1, const float &
     return NULL;
 }
 
-void *Coronas::Update() {
+void Coronas::Update() {
     MKProp::Update();
 }
 
@@ -445,11 +445,11 @@ void Coronas::Reset() {
     MKProp::Reset();
 }
 
-f32 Coronas::Resolve() {
+void Coronas::Resolve() {
 
 }
 
-s32 Coronas::LoadDone() {
+void Coronas::LoadDone() {
     s32 i;
     Corona *slot;
 

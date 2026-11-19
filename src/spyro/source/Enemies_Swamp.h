@@ -61,7 +61,7 @@ class SwampTier3 : public Enemy {  // base: base ctor call
 public:
     virtual ~SwampTier3(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void CheckAnimEvents(void);
     virtual s32 Spawn(const Matrix *, SpawnPointRef *);
     virtual s32 CanMoveAwayFromHero(void);

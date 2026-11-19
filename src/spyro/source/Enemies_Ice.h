@@ -33,7 +33,7 @@ public:
     virtual ~IceTier1(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Spawn(EnemyGeneratorDoor *);
     IceTier1(void);
     /* 0xb10 */ Goal<Enemy>* unkB10;
@@ -51,7 +51,7 @@ public:
     virtual ~IceTier2(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     virtual void SetupCollision(void);
     virtual void UpdateCollisionItems(void);

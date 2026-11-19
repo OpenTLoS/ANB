@@ -16,8 +16,8 @@ class WobbleProp : public GameProp {  // base: base ctor call
 public:
     virtual ~WobbleProp(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Update(void);
     virtual void Draw(void);
     virtual void Message(MKMessage *);
     WobbleProp(void);

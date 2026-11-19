@@ -1,4 +1,4 @@
-s32 TrainController::LoadDone() {
+void TrainController::LoadDone() {
     void *temp_r4_577;
 
     MKProp::LoadDone();

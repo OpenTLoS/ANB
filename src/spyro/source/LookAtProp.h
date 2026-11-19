@@ -19,9 +19,9 @@ public:
     virtual ~LookAtProp(void);
     virtual void Init(void);
     virtual s32 LoadLine(MKIniLine *);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
+    virtual void Resolve(void);
     virtual void Message(MKMessage *);
     LookAtProp(void);
     /* 0x04c */ MKProp* unk4C;

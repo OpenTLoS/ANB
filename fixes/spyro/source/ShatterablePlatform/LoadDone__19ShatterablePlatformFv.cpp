@@ -1,4 +1,4 @@
-s32 ShatterablePlatform::LoadDone() {
+void ShatterablePlatform::LoadDone() {
     Shatterable::LoadDone();
     this->unk208 = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x50);
     this->unk210 = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x58);

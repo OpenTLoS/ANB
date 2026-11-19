@@ -152,7 +152,7 @@ void GoopFX::Draw() {
     checked_cast<GoopFXDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->DrawGoopList();
 }
 
-void *GoopFX::Update() {
+void GoopFX::Update() {
     checked_cast<GoopFXDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->UpdateGoopList();
 }
 

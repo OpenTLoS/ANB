@@ -1,4 +1,4 @@
-f32 ShatterableBoat::Resolve() {
+void ShatterableBoat::Resolve() {
     Shatterable::Resolve();
     InitOars();
     ShatterableBoatDescriptor *desc = checked_cast<ShatterableBoatDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);

@@ -1,4 +1,4 @@
-void *Door::Update() {
+void Door::Update() {
     s32 temp_r0_123;
     s32 temp_r4_136;
     s32 temp_r4_160;

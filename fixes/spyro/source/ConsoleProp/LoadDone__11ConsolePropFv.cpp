@@ -1,4 +1,4 @@
-s32 ConsoleProp::LoadDone() {
+void ConsoleProp::LoadDone() {
     s32 off;
     s32 i;
 

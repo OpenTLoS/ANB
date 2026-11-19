@@ -1,4 +1,4 @@
-s32 LavaCannon::LoadDone() {
+void LavaCannon::LoadDone() {
     Matrix sp70;
     Matrix sp30;
     MKVector3 sp20;

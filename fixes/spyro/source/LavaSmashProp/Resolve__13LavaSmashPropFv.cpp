@@ -1,4 +1,4 @@
-f32 LavaSmashProp::Resolve() {
+void LavaSmashProp::Resolve() {
     LavaSmashPropDescriptor *desc;
     LavaSmashPropDescriptor *fade;
 

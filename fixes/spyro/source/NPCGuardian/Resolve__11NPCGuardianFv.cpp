@@ -1,4 +1,4 @@
-f32 NPCGuardian::Resolve() {
+void NPCGuardian::Resolve() {
     NPCGuardianGoal_Think *temp_r3_goal;
     s32 temp_r31_86;
     u32 temp_r3_78;
@@ -17,5 +17,5 @@ f32 NPCGuardian::Resolve() {
     if (!(this->unk680 & 0x160000)) {
         Disable();
     }
-    return this->unkB14.Send(NULL);
+    this->unkB14.Send(NULL);
 }

@@ -64,7 +64,7 @@ void WaterVolume::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-f32 WaterVolume::Resolve() {
+void WaterVolume::Resolve() {
     s8 sp14;
     MKCollisionInfo *sp10;
     s32 spC;
@@ -80,7 +80,7 @@ f32 WaterVolume::Resolve() {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(&gb, void **, 0x3B8), void **, 0x44), M2C_UNK (**)(void *, s32 *, MKCollisionInfo *, M2C_UNK), 0x2C)(M2C_FIELD(&gb, void **, 0x3B8), &sp8, temp_r5_98, 0x40F);
 }
 
-s32 WaterVolume::LoadDone() {
+void WaterVolume::LoadDone() {
     Matrix sp10;
     s32 temp_r31_161;
 

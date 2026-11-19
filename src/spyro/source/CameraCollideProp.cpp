@@ -20,7 +20,7 @@ void CameraCollideProp::Reset() {
     this->unk70.unk4 = 0;
 }
 
-s32 CameraCollideProp::LoadDone() {
+void CameraCollideProp::LoadDone() {
     s8 sp14;
     MKCollisionInfo *sp10;
     s32 spC;

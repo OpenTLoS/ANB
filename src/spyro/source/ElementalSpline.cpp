@@ -2432,7 +2432,7 @@ void ElementalSpline::Draw() {
     }
 }
 
-void *ElementalSpline::Update() {
+void ElementalSpline::Update() {
     u8 var_r31_4413;
 
     MKProp::Update();
@@ -2464,7 +2464,7 @@ void ElementalSpline::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-f32 ElementalSpline::Resolve() {
+void ElementalSpline::Resolve() {
     MKVector4 vec;
     s32 temp_r0_4497;
 

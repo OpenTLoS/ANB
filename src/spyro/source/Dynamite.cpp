@@ -185,7 +185,7 @@ void Dynamite::Activate() {
 }
 
 #if 0 // DRAFT: illegal type
-void *Dynamite::Update() {
+void Dynamite::Update() {
     f64 sp200;
     f64 sp1F8;
     f64 sp1F0;
@@ -592,7 +592,7 @@ void Dynamite::SetInitialState() {
 }
 #endif
 
-s32 Dynamite::LoadDone() {
+void Dynamite::LoadDone() {
     f64 sp20;
     f64 sp18;
     f32 sp14;

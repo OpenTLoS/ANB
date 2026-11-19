@@ -173,7 +173,7 @@ void MudGutsCritter::FindNewSwimParameters(MudGuts *arg0) {
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *MudGutsCritter::Update() {
+void MudGutsCritter::Update() {
     f64 sp50;
     f64 sp48;
     f64 sp40;
@@ -240,7 +240,7 @@ loop_15:
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
-f32 MudGutsCritter::Resolve() {
+void MudGutsCritter::Resolve() {
     MKVector3 sp8;
     MudGuts *temp_r28_471;
     s32 var_r29_464;
@@ -267,7 +267,7 @@ loop_2:
 }
 #endif
 
-s32 MudGutsCritter::LoadDone() {
+void MudGutsCritter::LoadDone() {
     s32 temp_r31_520;
     void *var_r3_528;
 

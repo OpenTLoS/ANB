@@ -1,4 +1,4 @@
-void *ElecZapCrystal::Update() {
+void ElecZapCrystal::Update() {
     MKVector3 velRand;
     MKVector3 velMin;
     MKVector3 velMax;

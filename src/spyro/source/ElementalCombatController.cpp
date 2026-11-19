@@ -122,7 +122,7 @@ loop_2:
 }
 #endif
 
-void *ElementalCombatController::Update() {
+void ElementalCombatController::Update() {
     s32 temp_r3_240;
 
     MKProp::Update();
@@ -200,7 +200,7 @@ void ElementalCombatController::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-f32 ElementalCombatController::Resolve() {
+void ElementalCombatController::Resolve() {
     s32 *slots;
     s32 value;
     s32 i;
@@ -212,10 +212,10 @@ f32 ElementalCombatController::Resolve() {
             slots[i] = (s32) checked_cast<SpawnPoint *, MKProp>(MKSceneManager::PropResolver_Resolve(value));
         }
     }
-    return MKProp::Resolve();
+    MKProp::Resolve();
 }
 
-s32 ElementalCombatController::LoadDone() {
+void ElementalCombatController::LoadDone() {
     s32 temp_r0_440;
     s32 var_r30_430;
     s32 var_r31_431;

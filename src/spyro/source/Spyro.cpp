@@ -8516,7 +8516,7 @@ void Spyro::UpdateMovement() {
 #endif
 
 #if 0 // DRAFT: undefined identifier 'unk340'
-void *Spyro::Update() {
+void Spyro::Update() {
     s8 spE9;
     s8 spE8;
     s32 spE4;
@@ -9036,7 +9036,7 @@ void Spyro::UpdateSpyroCameraInfo() {
 }
 
 #if 0 // DRAFT: illegal operand
-f32 Spyro::Resolve() {
+void Spyro::Resolve() {
     void *temp_r3_15877;
 
     if (this == (u32) M2C_FIELD(this->unk0, u32 *, 0x28)) {
@@ -9136,7 +9136,7 @@ void Spyro::Reset() {
 #endif
 
 #if 0 // DRAFT: function call 'MKModel_Create(MKHeap *, signed char *, int, int)' does not match 'MKModel_Create(const char *, const char *, int, MKModelSLW *)'
-s32 Spyro::LoadDone() {
+void Spyro::LoadDone() {
     Matrix sp90;
     M2C_UNK sp8C;
     AddCameraTrackedShakePropMessage sp70;

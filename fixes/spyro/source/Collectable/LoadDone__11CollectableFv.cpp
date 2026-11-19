@@ -1,4 +1,4 @@
-s32 Collectable::LoadDone() {
+void Collectable::LoadDone() {
     this->unk50 = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x40);
     this->unk58 = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x48);
     M2C_FIELD(this, f64 *, 0x60) = (f64) M2C_FIELD(&MKProp::loadInfo, f64 *, 0x50);

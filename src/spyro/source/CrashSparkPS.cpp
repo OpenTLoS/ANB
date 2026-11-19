@@ -456,7 +456,7 @@ void CrashSparkPS::Draw() {
 #endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *CrashSparkPS::Update() {
+void CrashSparkPS::Update() {
     f64 sp58;
     f64 sp50;
     MKVector3 sp40;

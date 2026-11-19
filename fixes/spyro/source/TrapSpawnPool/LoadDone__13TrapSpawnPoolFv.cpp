@@ -1,4 +1,4 @@
-s32 TrapSpawnPool::LoadDone() {
+void TrapSpawnPool::LoadDone() {
     s32 temp_r31_411;
     s32 var_r30_426;
     s32 var_r31_427;

@@ -1272,7 +1272,7 @@ void SpeedwayCynder::Draw() {
     }
 }
 
-void *SpeedwayCynder::Update() {
+void SpeedwayCynder::Update() {
     KDProp::Update();
     UpdateLookAtNodes();
     UpdateCameraZTime();
@@ -1280,7 +1280,7 @@ void *SpeedwayCynder::Update() {
     KDSound_Play3d(this->unk80, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, 0.0f, 0U);
 }
 
-f32 SpeedwayCynder::Resolve() {
+void SpeedwayCynder::Resolve() {
     MKProp::Resolve();
     this->unk380 = checked_cast<FireBombFXDescriptor *, MKPropDescriptor>(M2C_FIELD(*gMK, MKPropDescriptor *(**)(void **, const char *), 0x5C)(gMK, "CynderFireBomb"));
     this->unk378 = (s32) checked_cast<SpeedWay *, MKProp>(M2C_FIELD(*gMK, MKProp *(**)(void **, const char *), 0x60)(gMK, "SpeedWay"));
@@ -1323,7 +1323,7 @@ void SpeedwayCynder::Reset() {
 #endif
 
 #if 0 // DRAFT: function call 'GetAnim(signed char *)' does not match 'MKAnimScript::GetAnim(int)' 'MKAnimScript::GetAnim(const char *)'
-s32 SpeedwayCynder::LoadDone() {
+void SpeedwayCynder::LoadDone() {
     s32 temp_r0_2710;
     s32 temp_r0_2715;
     s32 temp_r0_2733;

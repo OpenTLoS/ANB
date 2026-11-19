@@ -1,4 +1,4 @@
-f32 Kane::Resolve() {
+void Kane::Resolve() {
     s32 spC;
     s32 sp8;
     u32 temp_r3_91;

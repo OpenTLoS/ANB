@@ -1,4 +1,4 @@
-s32 SplineProp::LoadDone() {
+void SplineProp::LoadDone() {
     MKVector3 sp10;
     f32 sp8;
 

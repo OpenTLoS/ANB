@@ -1,4 +1,4 @@
-void *MagicDrain::Update() {
+void MagicDrain::Update() {
     MKVector3 sp68;
     f64 sp60;
     f64 sp58;

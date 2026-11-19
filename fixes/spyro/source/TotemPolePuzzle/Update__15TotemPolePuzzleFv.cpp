@@ -1,4 +1,4 @@
-void *TotemPolePuzzle::Update() {
+void TotemPolePuzzle::Update() {
     s32 i;
     s32 off;
     TotemPolePiece *piece;

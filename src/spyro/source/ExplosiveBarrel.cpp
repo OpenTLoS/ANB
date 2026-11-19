@@ -403,7 +403,7 @@ block_50:
 }
 #endif
 
-void *ExplosiveBarrel::Update() {
+void ExplosiveBarrel::Update() {
     f64 volumeLo;
     f64 volumeHi;
     f32 inside;
@@ -430,7 +430,7 @@ void *ExplosiveBarrel::Update() {
             Explode();
             break;
         }
-        return this->unk1AC->Update();
+        this->unk1AC->Update();
     case 2:
         Explode();
         break;
@@ -444,7 +444,7 @@ void *ExplosiveBarrel::Update() {
     case 4:
         break;
     default:
-        return this->unk1AC->Update();
+        this->unk1AC->Update();
     }
 }
 
@@ -475,11 +475,11 @@ void ExplosiveBarrel::SetDefaults() {
 }
 #endif
 
-f32 ExplosiveBarrel::Resolve() {
+void ExplosiveBarrel::Resolve() {
     Shatterable::Resolve();
 }
 
-s32 ExplosiveBarrel::LoadDone() {
+void ExplosiveBarrel::LoadDone() {
     ExplosiveBarrelDescriptor *desc;
     BurningWick *wick;
     MKVector3 dir;

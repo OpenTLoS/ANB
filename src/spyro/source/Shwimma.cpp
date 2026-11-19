@@ -69,7 +69,7 @@ loop_4:
 }
 
 #if 0 // DRAFT: illegal operand
-void *ShwimmaCritter::Update() {
+void ShwimmaCritter::Update() {
     s8 sp1B8;
     s32 sp1B4;
     s32 sp1B0;
@@ -668,7 +668,7 @@ void ShwimmaCritter::FindNewMoveParameters(Shwimma *arg0, float arg1) {
 }
 #endif
 
-f32 ShwimmaCritter::Resolve() {
+void ShwimmaCritter::Resolve() {
     s32 i;
     s32 off;
     s32 slot;
@@ -684,7 +684,7 @@ f32 ShwimmaCritter::Resolve() {
     }
 }
 
-s32 ShwimmaCritter::LoadDone() {
+void ShwimmaCritter::LoadDone() {
     s32 temp_r31_1148;
     void *var_r3_1156;
 

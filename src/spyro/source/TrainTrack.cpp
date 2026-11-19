@@ -571,7 +571,7 @@ void TrainTrack::Message(MKMessage *arg0) {
     }
 }
 
-void *TrainTrack::Update() {
+void TrainTrack::Update() {
     MKProp::Update();
 }
 
@@ -579,11 +579,11 @@ void TrainTrack::Reset() {
     MKProp::Reset();
 }
 
-f32 TrainTrack::Resolve() {
+void TrainTrack::Resolve() {
     MKProp::Resolve();
 }
 
-s32 TrainTrack::LoadDone() {
+void TrainTrack::LoadDone() {
     MKProp::LoadDone();
     Disable();
 }

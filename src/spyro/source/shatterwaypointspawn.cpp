@@ -55,7 +55,7 @@ void ShatterWaypointSpawn::SetSpawnPos(int arg0, const MKVector3 &arg1) {
     }
 }
 
-f32 ShatterWaypointSpawn::Resolve() {
+void ShatterWaypointSpawn::Resolve() {
     f64 sp10;
     f64 sp8;
     s32 var_r31_60;
@@ -79,7 +79,7 @@ loop_4:
 }
 
 #if 0 // DRAFT: undefined identifier '__vptr'
-s32 ShatterWaypointSpawn::LoadDone() {
+void ShatterWaypointSpawn::LoadDone() {
     f64 sp10;
     f64 sp8;
     SpawnPointData *temp_r30_115;

@@ -31,10 +31,10 @@ class GrubbleCritter : public Critters {  // base: ctor/dtor vtable stores
 public:
     virtual ~GrubbleCritter(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     GrubbleCritter(void);
     void FindNewWalkParameters(Grubble *);

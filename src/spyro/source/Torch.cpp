@@ -61,7 +61,7 @@ void Torch::Deinit() {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *Torch::Update() {
+void Torch::Update() {
     f64 sp188;
     f64 sp180;
     f64 sp178;
@@ -237,7 +237,7 @@ void *Torch::Update() {
 }
 #endif
 
-s32 Torch::LoadDone() {
+void Torch::LoadDone() {
     f64 spA0;
     f64 sp98;
     f64 sp90;

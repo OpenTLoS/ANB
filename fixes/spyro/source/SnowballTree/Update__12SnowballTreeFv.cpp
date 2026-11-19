@@ -1,4 +1,4 @@
-void *SnowballTree::Update() {
+void SnowballTree::Update() {
     SnowballTreeDescriptor *desc;
     f32 timer;
 

@@ -1,4 +1,4 @@
-f32 GunPowderFuse::Resolve() {
+void GunPowderFuse::Resolve() {
     MKVector3 pos;
     MKVector4 col;
     f32 radius;

@@ -56,7 +56,7 @@ void CrashMistPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 CrashMistPS::LoadDone() {
+void CrashMistPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

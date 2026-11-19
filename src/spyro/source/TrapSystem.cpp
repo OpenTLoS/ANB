@@ -38,7 +38,7 @@ void TrapSystem::Draw() {
     MKProp::Draw();
 }
 
-void *TrapSystem::Update() {
+void TrapSystem::Update() {
     MKProp *var_r31_69;
 
     MKProp::Update();
@@ -85,7 +85,7 @@ block_9:
     }
 }
 
-s32 TrapSystem::LoadDone() {
+void TrapSystem::LoadDone() {
     MKProp::LoadDone();
     this->unk50.SetIdentity();
     this->unk50.SetRotationPYR(*((MKVector3 *) ((u8 *) &MKProp::loadInfo + 0x50)));

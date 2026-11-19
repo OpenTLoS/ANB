@@ -390,7 +390,7 @@ void MineCart::UpdateEffects() {
 #endif
 
 #if 0 // DRAFT: declaration syntax error
-void *MineCart::Update() {
+void MineCart::Update() {
     f64 sp38;
     f64 sp30;
     f64 sp28;
@@ -494,7 +494,7 @@ void *MineCart::Update() {
 #endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
-f32 MineCart::Resolve() {
+void MineCart::Resolve() {
     MKVector3 sp8;
     s32 var_r27_776;
     s32 var_r31_778;
@@ -520,7 +520,7 @@ f32 MineCart::Resolve() {
 }
 #endif
 
-s32 MineCart::LoadDone() {
+void MineCart::LoadDone() {
     GameProp::LoadDone();
     this->unkE8.Init(this->unk4, (MKProp *) this, 2000.0f, NULL, 1500.0f);
     this->unkE8.Show(1U);

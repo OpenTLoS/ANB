@@ -271,7 +271,7 @@ void Platform::UpdateShadow() {
 }
 #endif
 
-f32 Platform::Resolve() {
+void Platform::Resolve() {
     PlatformDescriptor *desc;
 
     KDPropEx::Resolve();
@@ -339,7 +339,7 @@ void Platform::PropUpdate() {
     UpdateScale();
 }
 
-s32 Platform::LoadDone() {
+void Platform::LoadDone() {
     M2C_FIELD(&MKProp::loadInfo, f64 *, 0x60) = (f64) M2C_FIELD(&MKVector3::one, f64 *, 0);
     M2C_FIELD(&MKProp::loadInfo, f64 *, 0x68) = (f64) M2C_FIELD(&MKVector3::one, f64 *, 8);
     GameProp::LoadDone();

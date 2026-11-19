@@ -1,4 +1,4 @@
-s32 GameCamera2::LoadDone() {
+void GameCamera2::LoadDone() {
     void *temp_r3;
 
     this->unk14 = 2;

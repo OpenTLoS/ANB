@@ -1,4 +1,4 @@
-f32 Ball::Resolve() {
+void Ball::Resolve() {
     BallDescriptor *temp_r31_5414;
     BallDescriptor *temp_r3_5417;
     BallDescriptor *temp_r31_5423;

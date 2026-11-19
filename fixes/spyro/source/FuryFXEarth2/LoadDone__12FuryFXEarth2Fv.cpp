@@ -1,4 +1,4 @@
-s32 FuryFXEarth2::LoadDone() {
+void FuryFXEarth2::LoadDone() {
     void **temp_r6_2089;
     void *temp_r31_2091;
 
@@ -16,5 +16,5 @@ loop_5:
         this->unkC0 = ((u8 *) this->unkC0) + 4;
         goto loop_5;
     }
-    return (s32) this->unkC0;
+    return;
 }

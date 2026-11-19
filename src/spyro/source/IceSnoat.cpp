@@ -397,7 +397,7 @@ void IceSnoatCritter::FindNewBounceParameters(IceSnoat *arg0) {
 }
 #endif
 
-void *IceSnoatCritter::Update() {
+void IceSnoatCritter::Update() {
     f64 spD0;
     f64 spC8;
     f64 spC0;
@@ -868,7 +868,7 @@ void IceSnoatCritter::SetBounceState(IceSnoat *arg0) {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-f32 IceSnoatCritter::Resolve() {
+void IceSnoatCritter::Resolve() {
     s8 spF8;
     s32 spF4;
     s32 spF0;
@@ -983,7 +983,7 @@ loop_4:
 }
 #endif
 
-s32 IceSnoatCritter::LoadDone() {
+void IceSnoatCritter::LoadDone() {
     s32 temp_r31_1532;
     void *var_r3_1540;
 

@@ -1,4 +1,4 @@
-f32 ShwimmaCritter::Resolve() {
+void ShwimmaCritter::Resolve() {
     s32 i;
     s32 off;
     s32 slot;

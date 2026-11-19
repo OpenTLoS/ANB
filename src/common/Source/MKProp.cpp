@@ -494,7 +494,7 @@ void MKProp::Draw() {
 
 }
 
-void *MKProp::Update() {
+void MKProp::Update() {
 
 }
 
@@ -502,11 +502,11 @@ void MKProp::Reset() {
 
 }
 
-f32 MKProp::Resolve() {
+void MKProp::Resolve() {
 
 }
 
-s32 MKProp::LoadDone() {
+void MKProp::LoadDone() {
     MKModel *temp_r3_1331;
 
     ((MKPropLoadInfo *) &MKProp::loadInfo)->LoadDone();

@@ -17,7 +17,7 @@
 extern "C" M2C_UNK free(void *);                               /* extern */
 extern "C" void *malloc(s32);                                  /* extern */
 
-s32 ConsoleProp::LoadDone() {
+void ConsoleProp::LoadDone() {
     s32 off;
     s32 i;
 

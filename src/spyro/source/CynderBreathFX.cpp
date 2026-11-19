@@ -380,7 +380,7 @@ void CynderBreathFX::BreathFire() {
 #endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *CynderBreathFX::Update() {
+void CynderBreathFX::Update() {
     s8 spA0;
     f64 sp98;
     f64 sp90;
@@ -446,7 +446,7 @@ void *CynderBreathFX::Update() {
 }
 #endif
 
-f32 CynderBreathFX::Resolve() {
+void CynderBreathFX::Resolve() {
     MKProp::Resolve();
 }
 

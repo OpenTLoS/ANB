@@ -1,4 +1,4 @@
-f32 IceSquirt::Resolve() {
+void IceSquirt::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

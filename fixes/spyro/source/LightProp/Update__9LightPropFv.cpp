@@ -1,4 +1,4 @@
-void *LightProp::Update() {
+void LightProp::Update() {
     f64 sp20;
     f64 sp18;
     MKVector4 sp8;

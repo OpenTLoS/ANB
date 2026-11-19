@@ -15,7 +15,7 @@ class FlameBreathPS : public MKParticleSystem {  // base: ctor/dtor vtable store
 public:
     virtual ~FlameBreathPS(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
     virtual void UpdateParticles(void);
     FlameBreathPS(void);

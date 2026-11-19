@@ -214,7 +214,7 @@ void ChunkProp::Message(MKMessage *arg0) {
     MKProp::Message(arg0);
 }
 
-s32 ChunkProp::LoadDone() {
+void ChunkProp::LoadDone() {
     MKProp::LoadDone();
     Disable();
 }

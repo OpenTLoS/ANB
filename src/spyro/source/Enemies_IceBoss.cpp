@@ -1519,7 +1519,7 @@ void IceBoss::Draw() {
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void *IceBoss::Update() {
+void IceBoss::Update() {
     f64 sp48;
     f64 sp40;
     MKVector3 sp30;
@@ -1959,7 +1959,7 @@ void IceBoss::InitBodyPart(int arg0, const char *arg1, int arg2, int arg3, SubOb
 }
 #endif
 
-f32 IceBoss::Resolve() {
+void IceBoss::Resolve() {
     f64 sp20;
     f64 sp18;
     f32 sp14;
@@ -1990,7 +1990,7 @@ f32 IceBoss::Resolve() {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
-s32 IceBoss::LoadDone() {
+void IceBoss::LoadDone() {
     f64 sp40;
     f64 sp38;
     f64 sp30;

@@ -26,7 +26,7 @@ extern "C" void **malloc(s32);                                 /* extern */
 extern MKSceneManager *gMK;
 extern M2C_UNK gb;
 
-void *TrapSpawnPool::Update() {
+void TrapSpawnPool::Update() {
     u8 sp1C;
     s32 sp18;
     s32 sp14;
@@ -72,7 +72,7 @@ void TrapSpawnPool::Reset() {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'Matrix *' to 'float'
-f32 TrapSpawnPool::Resolve() {
+void TrapSpawnPool::Resolve() {
     MKCollisionResult sp60;
     f32 sp58;
     f32 sp54;
@@ -219,7 +219,7 @@ loop_28:
 }
 #endif
 
-s32 TrapSpawnPool::LoadDone() {
+void TrapSpawnPool::LoadDone() {
     s32 temp_r31_411;
     s32 var_r30_426;
     s32 var_r31_427;

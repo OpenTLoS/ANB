@@ -120,7 +120,7 @@ void WeatherRainPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 WeatherRainPS::LoadDone() {
+void WeatherRainPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

@@ -15,7 +15,7 @@ public:
     virtual ~Chest(void);
     virtual void Init(void);
     virtual void Reset(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Message(MKMessage *);
     Chest(void);
     void SetState(int);

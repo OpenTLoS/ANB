@@ -88,7 +88,7 @@ void DragonBustDoor::Draw() {
     GameProp::Draw();
 }
 
-void *DragonBustDoor::Update() {
+void DragonBustDoor::Update() {
     Door::Update();
 }
 

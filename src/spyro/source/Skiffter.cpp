@@ -80,7 +80,7 @@ loop_4:
 }
 
 #if 0 // DRAFT: illegal type
-void *SkiffterCritter::Update() {
+void SkiffterCritter::Update() {
     s8 sp480;
     s32 sp47C;
     s32 sp478;
@@ -1141,11 +1141,11 @@ loop_197:
         var_r28_182 += 0x80;
         goto loop_197;
     }
-    return var_r3_0;
+    return;
 }
 #endif
 
-f32 SkiffterCritter::Resolve() {
+void SkiffterCritter::Resolve() {
     s32 temp_r0_1810;
     s32 temp_r31_1789;
     s32 var_r4_1803;
@@ -1172,7 +1172,7 @@ loop_5:
     }
 }
 
-s32 SkiffterCritter::LoadDone() {
+void SkiffterCritter::LoadDone() {
     Critters::LoadDone();
 }
 

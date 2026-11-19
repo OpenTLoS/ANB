@@ -1,4 +1,4 @@
-void *DojoController::Update() {
+void DojoController::Update() {
     if (M2C_FIELD(&gb, f32 *, 0x30C) > 0.0f) {
         this->unk360.Update(this, 0);
     }
@@ -6,5 +6,5 @@ void *DojoController::Update() {
         this->unk7F0 = 0;
         this->unk7EC = PhrasePlayer_PlayEvent((const char *) &this->unk7F1);
     }
-    return MKProp::Update();
+    MKProp::Update();
 }

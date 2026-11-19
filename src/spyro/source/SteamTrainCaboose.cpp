@@ -451,7 +451,7 @@ block_34:
 #endif
 
 #if 0 // DRAFT: undefined identifier 'unksp32C'
-void *SteamTrainCaboose::Update() {
+void SteamTrainCaboose::Update() {
     f32 sp36C;
     f32 sp368;
     f32 sp364;
@@ -828,7 +828,7 @@ void SteamTrainCaboose::Reset() {
 }
 
 #if 0 // DRAFT: undefined identifier '__vptr'
-s32 SteamTrainCaboose::LoadDone() {
+void SteamTrainCaboose::LoadDone() {
     M2C_UNK sp8;
     SpawnPointData *temp_r26_1450;
     SpawnPointObject *temp_r25_1476;

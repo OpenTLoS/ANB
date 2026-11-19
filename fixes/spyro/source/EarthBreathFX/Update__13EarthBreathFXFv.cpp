@@ -1,4 +1,4 @@
-void *EarthBreathFX::Update() {
+void EarthBreathFX::Update() {
     MKVector3 sp58;
     MKVector3 sp68;
     MKVector3 vStart;

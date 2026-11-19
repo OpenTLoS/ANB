@@ -190,7 +190,7 @@ block_28:
 #endif
 
 class CutsceneSystem;
-void *Lever::Update() {
+void Lever::Update() {
     KDSoundPlayer *temp_r3_388;
     KDSynkerPlayer3 *temp_r3_354;
     LeverDescriptor *desc;
@@ -240,12 +240,12 @@ void *Lever::Update() {
     }
 }
 
-f32 Lever::Resolve() {
+void Lever::Resolve() {
     KDPropEx::Resolve();
 }
 
 #if 0 // DRAFT: ')' expected
-s32 Lever::LoadDone() {
+void Lever::LoadDone() {
     Matrix sp50;
     Matrix sp10;
 

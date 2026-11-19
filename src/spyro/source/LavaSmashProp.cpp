@@ -383,7 +383,7 @@ void LavaSmashProp::Message(MKMessage *arg0) {
     ((KDSoundPlayer *) &this->unk1A8)->Message(arg0);
 }
 
-void *LavaSmashProp::Update() {
+void LavaSmashProp::Update() {
     f32 sp1C;
     f32 sp18;
     f32 sp14;
@@ -409,7 +409,7 @@ void *LavaSmashProp::Update() {
     }
 }
 
-f32 LavaSmashProp::Resolve() {
+void LavaSmashProp::Resolve() {
     LavaSmashPropDescriptor *desc;
     LavaSmashPropDescriptor *fade;
 
@@ -427,7 +427,7 @@ void LavaSmashProp::Reset() {
     this->unk1D0 = 0;
 }
 
-s32 LavaSmashProp::LoadDone() {
+void LavaSmashProp::LoadDone() {
     Shatterable::LoadDone();
     M2C_FIELD(this, f64 *, 0x1E8) = (f64) M2C_FIELD(&MKProp::loadInfo, f64 *, 0x40);
     M2C_FIELD(this, f64 *, 0x1F0) = (f64) M2C_FIELD(&MKProp::loadInfo, f64 *, 0x48);

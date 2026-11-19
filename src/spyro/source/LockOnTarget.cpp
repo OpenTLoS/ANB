@@ -193,7 +193,7 @@ void LockOnTarget::Draw() {
 }
 #endif
 
-void *LockOnTarget::Update() {
+void LockOnTarget::Update() {
     LockOnTargetDescriptor *desc;
     f32 temp_f1_451;
 

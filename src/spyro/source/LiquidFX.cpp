@@ -1554,7 +1554,7 @@ loop_62:
 #endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
-void *LiquidFX::Update() {
+void LiquidFX::Update() {
     u8 sp360;
     s32 sp35C;
     void *sp358;
@@ -2355,7 +2355,7 @@ void *LiquidFX::Update() {
 }
 #endif
 
-f32 LiquidFX::Resolve() {
+void LiquidFX::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -2398,7 +2398,7 @@ f32 LiquidFX::Resolve() {
     }
 }
 
-s32 LiquidFX::LoadDone() {
+void LiquidFX::LoadDone() {
     GameProp::LoadDone();
     this->unk3F64 = (MKMaterial *) (MKMaterial_Create("p_debris_lava"));
     this->unk3F6C = (MKMaterial *) (MKMaterial_Create("liquidice"));

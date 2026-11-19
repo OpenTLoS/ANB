@@ -153,7 +153,7 @@ void SteamFireBall::Collided(MKCollisionResult &arg0) {
 }
 #endif
 
-void *SteamFireBall::Update() {
+void SteamFireBall::Update() {
     Matrix sp190;
     Matrix sp150;
     Matrix sp110;
@@ -320,13 +320,13 @@ void *SteamFireBall::Update() {
     }
 }
 
-f32 SteamFireBall::Resolve() {
+void SteamFireBall::Resolve() {
     KDPropEx::Resolve();
     this->unk150.Init(this->unk180, (MKProp *) this, 2000.0f, NULL, 1500.0f);
     this->unk150.Show(0U);
 }
 
-s32 SteamFireBall::LoadDone() {
+void SteamFireBall::LoadDone() {
     Projectile::LoadDone();
     this->unk180 = MKModel_Create("P9022_DropBoxShadow", NULL, 2, NULL);
 }

@@ -2370,7 +2370,7 @@ void Character::Draw() {
 }
 
 #if 0 // DRAFT: declaration syntax error
-void *Character::Update() {
+void Character::Update() {
     MKVector3 sp18;
     f64 sp10;
     f64 sp8;
@@ -2514,7 +2514,7 @@ void Character::SetDefaults() {
     this->unk6A4 = 0;
 }
 
-f32 Character::Resolve() {
+void Character::Resolve() {
     MKProp *temp_r3_4440;
 
     MKProp::Resolve();
@@ -2526,7 +2526,7 @@ f32 Character::Resolve() {
 }
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKResource *' to 'const char *'
-s32 Character::LoadDone() {
+void Character::LoadDone() {
     f64 sp20;
     MKVector3 sp10;
     s32 spC;

@@ -26,8 +26,8 @@ public:
     virtual ~FuryFXEarth(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     FuryFXEarth(void);
     void TriggerBoulders(void);

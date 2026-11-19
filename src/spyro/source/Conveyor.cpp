@@ -46,7 +46,7 @@ void Conveyor::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'Conveyor' to 'signed char *'
-void *Conveyor::Update() {
+void Conveyor::Update() {
     f32 sp28C;
     f32 sp288;
     f32 sp284;
@@ -399,7 +399,7 @@ void *Conveyor::Update() {
 }
 #endif
 
-f32 Conveyor::Resolve() {
+void Conveyor::Resolve() {
     MKVector3 sp8;
     s32 var_r25;
     s32 var_r24;
@@ -429,7 +429,7 @@ f32 Conveyor::Resolve() {
     } while (var_r25 < 2);
 }
 
-s32 Conveyor::LoadDone() {
+void Conveyor::LoadDone() {
     GameProp::LoadDone();
 }
 

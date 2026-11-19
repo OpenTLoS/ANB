@@ -37,7 +37,7 @@
 
 extern MKSceneManager *gMK;
 
-void *ExplosiveBarrelSpawner::Update() {
+void ExplosiveBarrelSpawner::Update() {
     void *temp_r3_44;
     void *temp_r3_53;
     void *temp_r3_58;

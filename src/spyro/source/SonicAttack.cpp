@@ -372,7 +372,7 @@ void SonicAttack::Draw() {
     temp_r31_550->Release();
 }
 
-void *SonicAttack::Update() {
+void SonicAttack::Update() {
     MKVector3 dir;
     f32 dx;
     f32 dy;
@@ -441,7 +441,7 @@ void *SonicAttack::Update() {
     UpdateSonicRings();
 }
 
-s32 SonicAttack::LoadDone() {
+void SonicAttack::LoadDone() {
     Matrix sp30;
     M2C_UNK sp2C;
     f64 sp28;

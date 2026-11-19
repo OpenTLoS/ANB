@@ -151,7 +151,7 @@ void WeatherSnowPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 WeatherSnowPS::LoadDone() {
+void WeatherSnowPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

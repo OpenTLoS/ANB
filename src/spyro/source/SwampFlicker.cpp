@@ -67,7 +67,7 @@ loop_2:
 }
 
 #if 0 // DRAFT: illegal explicit conversion from 'SwampFlickerDescriptor' to 'void *'
-void *SwampFlicker::Update() {
+void SwampFlicker::Update() {
     s8 sp208;
     s32 sp204;
     s32 sp200;
@@ -299,7 +299,7 @@ loop_16:
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'SwampFlickerDescriptor' to 'void *'
-s32 SwampFlicker::LoadDone() {
+void SwampFlicker::LoadDone() {
     s8 sp190;
     s32 sp18C;
     s32 sp188;

@@ -162,13 +162,13 @@ void SpeedWay::GetPathMatrix(float arg0) {
 }
 #endif
 
-f32 SpeedWay::Resolve() {
+void SpeedWay::Resolve() {
     MKProp::Resolve();
     ((KDPathSegment *) &this->unk4C)->Resolve();
     ((KDPathSegment *) &this->unk94)->Resolve();
 }
 
-s32 SpeedWay::LoadDone() {
+void SpeedWay::LoadDone() {
     MKProp::LoadDone();
     ((KDSplinePathSegment *) &this->unk4C)->LoadDone();
     ((KDSplinePathSegment *) &this->unk94)->LoadDone();

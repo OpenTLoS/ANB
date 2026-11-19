@@ -14,10 +14,10 @@ class LavaBubbleFX : public GameProp {  // base: vtable prefix
 public:
     virtual ~LavaBubbleFX(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     LavaBubbleFX(void);
     void CreateBubble(const MKVector3 &, const MKVector3 &);

@@ -13,8 +13,8 @@ class SludgeDescriptor;
 class Sludge : public Projectile {  // base: base ctor call
 public:
     virtual ~Sludge(void);
-    virtual s32 LoadDone(void);
-    virtual void * Update(void);
+    virtual void LoadDone(void);
+    virtual void Update(void);
     virtual void Collided(MKCollisionResult &);
     Sludge(void);
     static void * CreateInstance(void);

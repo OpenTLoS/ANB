@@ -1,4 +1,4 @@
-f32 LavaCannon::Resolve() {
+void LavaCannon::Resolve() {
     LavaCannonDescriptor *desc;
 
     Shatterable::Resolve();

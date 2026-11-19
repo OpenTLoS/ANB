@@ -1,4 +1,4 @@
-f32 MoltenMetalBucket::Resolve() {
+void MoltenMetalBucket::Resolve() {
     MoltenMetalBucketDescriptor *desc_a;
     MoltenMetalBucketDescriptor *desc_b;
 

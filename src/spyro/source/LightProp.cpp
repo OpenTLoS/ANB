@@ -78,7 +78,7 @@ void LightProp::SetOrientation(Matrix *arg0) {
     }
 }
 
-void *LightProp::Update() {
+void LightProp::Update() {
     f64 sp20;
     f64 sp18;
     MKVector4 sp8;
@@ -104,7 +104,7 @@ void *LightProp::Update() {
     }
 }
 
-s32 LightProp::LoadDone() {
+void LightProp::LoadDone() {
     f64 sp60;
     f64 sp58;
     f64 sp50;

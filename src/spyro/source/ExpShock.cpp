@@ -116,7 +116,7 @@ void ExpShock::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 ExpShock::LoadDone() {
+void ExpShock::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

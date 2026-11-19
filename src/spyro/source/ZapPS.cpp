@@ -107,7 +107,7 @@ void ZapPS::Deinit() {
     MKParticleSystem::Deinit();
 }
 
-s32 ZapPS::LoadDone() {
+void ZapPS::LoadDone() {
     MKBaseParticleSystem::LoadDone();
 }
 

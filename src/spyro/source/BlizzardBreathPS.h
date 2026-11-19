@@ -14,7 +14,7 @@ class BlizzardBreathPS : public MKParticleSystem {  // base: ctor/dtor vtable st
 public:
     virtual ~BlizzardBreathPS(void);
     virtual void Init(void);
-    virtual s32 LoadDone(void);
+    virtual void LoadDone(void);
     virtual void Deinit(void);
     virtual void UpdateParticles(void);
     BlizzardBreathPS(void);

@@ -2939,7 +2939,7 @@ block_62:
 #endif
 
 #if 0 // DRAFT: ')' expected
-void *Ball::Update() {
+void Ball::Update() {
     f64 sp48;
     f64 sp40;
     f64 sp38;
@@ -3174,7 +3174,7 @@ void Ball::PutInTree() {
 }
 #endif
 
-f32 Ball::Resolve() {
+void Ball::Resolve() {
     BallDescriptor *temp_r31_5414;
     BallDescriptor *temp_r3_5417;
     BallDescriptor *temp_r31_5423;
@@ -3193,7 +3193,7 @@ f32 Ball::Resolve() {
 }
 
 #if 0 // DRAFT: pointer/array required
-s32 Ball::LoadDone() {
+void Ball::LoadDone() {
     f64 sp20;
     f64 sp18;
     f32 sp14;

@@ -19,8 +19,8 @@ public:
     virtual ~FuryFXIce2(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual f32 Resolve(void);
-    virtual void * Update(void);
+    virtual void Resolve(void);
+    virtual void Update(void);
     virtual void Draw(void);
     FuryFXIce2(void);
     void ResetFury(void);

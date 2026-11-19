@@ -293,7 +293,7 @@ void LavaCannon::Draw() {
 }
 
 #if 0 // DRAFT: ')' expected
-void *LavaCannon::Update() {
+void LavaCannon::Update() {
     Matrix sp80;
     f64 sp70;
     f64 sp68;
@@ -478,7 +478,7 @@ void *LavaCannon::Update() {
 }
 #endif
 
-f32 LavaCannon::Resolve() {
+void LavaCannon::Resolve() {
     LavaCannonDescriptor *desc;
 
     Shatterable::Resolve();
@@ -487,7 +487,7 @@ f32 LavaCannon::Resolve() {
     MKModel_GetAnimation(this->unk80->unk8)->EnableCustomMatrices(1);
 }
 
-s32 LavaCannon::LoadDone() {
+void LavaCannon::LoadDone() {
     Matrix sp70;
     Matrix sp30;
     MKVector3 sp20;

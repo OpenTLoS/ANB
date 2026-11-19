@@ -90,7 +90,7 @@ void SeeSaw::Message(MKMessage *arg0) {
 #endif
 
 #if 0 // DRAFT: undefined identifier 'unk8C'
-void *SeeSaw::Update() {
+void SeeSaw::Update() {
     void *sp1B0;
     f64 sp1A8;                                      /* compiler-managed */
     f64 sp1A0;
@@ -322,7 +322,7 @@ loop_24:
 }
 #endif
 
-s32 SeeSaw::LoadDone() {
+void SeeSaw::LoadDone() {
     f32 sp8;
     MKHeap **temp_r3_600;
     f32 temp_f0_602;
@@ -392,7 +392,7 @@ s32 SeeSaw::LoadLine(MKIniLine *arg0) {
     return var_r31_699;
 }
 
-f32 SeeSaw::Resolve() {
+void SeeSaw::Resolve() {
     SeeSawDescriptor *desc;
     SeeSawDescriptor *desc2;
 

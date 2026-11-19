@@ -1,4 +1,4 @@
-s32 WaterTrickleEmitter::LoadDone() {
+void WaterTrickleEmitter::LoadDone() {
     MKProp::LoadDone();
     if (this->unk94 != 0) {
         this->unk4C.LoadDone();

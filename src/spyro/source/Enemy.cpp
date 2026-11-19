@@ -5337,7 +5337,7 @@ loop_6:
 #endif
 
 #if 0 // DRAFT: undefined identifier 'unkC'
-void *Enemy::Update() {
+void Enemy::Update() {
     s32 sp8;
     CharacterBreathFX *temp_r3_10900;
     KDSynkerPlayer3 *temp_r3_10793;
@@ -6242,7 +6242,7 @@ void Enemy::SetDefaults() {
 #endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'void' to 'signed char *'
-f32 Enemy::Resolve() {
+void Enemy::Resolve() {
     f32 sp6C;
     f32 sp68;
     f32 sp64;
@@ -6315,7 +6315,7 @@ f32 Enemy::Resolve() {
 #endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
-s32 Enemy::LoadDone() {
+void Enemy::LoadDone() {
     AttackSweepData *var_r3_12507;
     AttackSweepData *var_r3_12528;
     AttackSweepData *var_r3_12550;

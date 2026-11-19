@@ -1,4 +1,4 @@
-s32 ExplosiveBarrel::LoadDone() {
+void ExplosiveBarrel::LoadDone() {
     ExplosiveBarrelDescriptor *desc;
     BurningWick *wick;
     MKVector3 dir;

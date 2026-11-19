@@ -24,7 +24,7 @@ public:
     virtual ~FuryFXFire2(void);
     virtual void Init(void);
     virtual void Deinit(void);
-    virtual void * Update(void);
+    virtual void Update(void);
     virtual void Draw(void);
     FuryFXFire2(void);
     void ResetFury(void);

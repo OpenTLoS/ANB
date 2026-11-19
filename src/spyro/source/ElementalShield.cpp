@@ -126,7 +126,7 @@ void ElementalShield::Message(MKMessage *arg0) {
 }
 
 #if 0 // DRAFT: function call 'KDSound_Play3d(long, long, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, unsigned in
-void *ElementalShield::Update() {
+void ElementalShield::Update() {
     s8 spC1;
     s8 spC0;
     s32 spBC;
