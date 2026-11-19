@@ -61,6 +61,42 @@ UNPLACED = re.compile(r"\b(?:checked_cast|ui_cast|ui_cast_ptr|property_cast|prop
                       r"KDMath_Smooth|KDMath_CriticalDamp|KDMath_Dampen|ByteReverse|Endian|Model_RenderChunkGC)\s*<")
 
 
+# A call to a weak template instance, as m2c spells it:
+# `checked_cast<P15CrateDescriptor, 16MKPropDescriptor>__FP16MKPropDescriptor(`.
+TEMPLATE_CALL = re.compile(r"\b([A-Za-z_]\w*)<([^<>()\n]*)>(__F\w*)\s*\(")
+
+
+def template_calls(text: str) -> str:
+    """Spell weak template-instance calls as source (`checked_cast<CrateDescriptor *, MKPropDescriptor>(`).
+
+    A call with more than one template argument is parenthesized whole, because
+    the comma between its arguments would otherwise split an enclosing macro
+    argument (`M2C_FIELD(checked_cast<A *, B>(p), T *, off)`)."""
+    out, pos = [], 0
+    for m in TEMPLATE_CALL.finditer(text):
+        if m.start() < pos:
+            continue
+        try:
+            q = parse(f"{m.group(1)}<{m.group(2).replace(', ', ',')}>{m.group(3)}").name.qualified_name[0]
+            args = [render(t) for t in q.template_params]
+        except Exception:  # noqa: BLE001 - names the demangler rejects stay mangled
+            continue
+        head = f"{q.name}<{', '.join(args)}>("
+        if len(args) < 2:
+            out += [text[pos:m.start()], head]
+            pos = m.end()
+            continue
+        depth, end = 1, m.end()
+        while end < len(text) and depth:
+            depth += {"(": 1, ")": -1}.get(text[end], 0)
+            end += 1
+        if depth:
+            continue
+        out += [text[pos:m.start()], "(", head, template_calls(text[m.end():end]), ")"]
+        pos = end
+    return "".join(out) + text[pos:]
+
+
 SDK_HEADERS = ["os", "gx", "dvd", "pad", "vi", "ai", "ar", "card", "ax", "mtx", "dsp", "exi", "si", "axfx", "mix"]
 SDK_NAME = re.compile(r"\b(?:OS|GX|DVD|PAD|VI|AI|AR|ARQ|CARD|AX|PSMTX|PSVEC|PSQUAT|C_MTX|C_VEC|MTX|VEC|DSP|EXI|SI|MIX|Mtx|Vec|Quaternion)\w*\b")
 # Prologue/epilogue of functions with over-aligned locals, which m2c leaves in the body.
@@ -326,7 +362,7 @@ class Converter:
                 used |= names
                 out.append(fn)
             i = j + 1
-        body = devirtualize(self.cxx_names("\n".join(out)), self.model.slot_fn)
+        body = devirtualize(self.cxx_names(template_calls("\n".join(out))), self.model.slot_fn)
         body = re.sub(r"\n{3,}", "\n\n", body).strip() + "\n"
         code = re.sub(r'"(?:\\.|[^"\\])*"', '""', body)
         used |= {n for n in re.findall(r"\b([A-Z]\w*(?:::\w+)*?)(?=\s*\*|::|\s+\w+;)", code) if n in self.owner_of}
