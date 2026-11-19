@@ -1,6 +1,6 @@
 void LineSegmentTrail::Init() {
+    s32 off;
     s32 i;
-    LSTrail **trails;
 
     MKProp::Init();
     this->unk4C = NULL;
@@ -9,9 +9,11 @@ void LineSegmentTrail::Init() {
     this->unk70 = NULL;
     this->unk74.Init(0x14, 0U);
     this->unk88.Init(0x14, 0U);
-    trails = (LSTrail **) ((s8 *) this + 0x58);
-    for (i = 0; i < 6; i++) {
-        trails[i] = NULL;
+    i = 0;
+    off = 0;
+    for (; i < 6; i++) {
+        *(LSTrail **) ((s8 *) this + off + 0x58) = NULL;
+        off += 4;
     }
     LineSegmentTrailPool::Init();
 }

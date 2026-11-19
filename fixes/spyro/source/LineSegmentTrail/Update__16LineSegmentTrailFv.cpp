@@ -1,13 +1,15 @@
 void LineSegmentTrail::Update() {
+    s32 off;
     s32 i;
-    LSTrail **trails;
     LSTrail *trail;
 
-    trails = (LSTrail **) ((s8 *) this + 0x58);
-    for (i = 0; i < 6; i++) {
-        trail = trails[i];
+    i = 0;
+    off = 0;
+    for (; i < 6; i++) {
+        trail = *(LSTrail **) ((s8 *) this + off + 0x58);
         if (trail != NULL) {
             UpdateTrail(trail);
         }
+        off += 4;
     }
 }

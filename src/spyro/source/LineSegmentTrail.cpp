@@ -92,7 +92,7 @@ void LineSegmentTrailPool::Deinit() {
         }
         off = 0;
         for (i = 0; i < 0xA; i++) {
-            buf = *(void **) (pool + off);
+            buf = *(void **) (*(s8 **) LineSegmentTrailPool::pTrailPool + off);
             if (MKHeap::Current() != NULL) {
                 ((MKHeap *) (MKHeap::Current()))->Free(buf, NULL, 0);
             } else {
@@ -100,7 +100,7 @@ void LineSegmentTrailPool::Deinit() {
             }
             off += 0x30;
         }
-        buf = pool;
+        buf = *(s8 **) LineSegmentTrailPool::pTrailPool;
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(buf, NULL, 0);
         } else {
@@ -432,16 +432,18 @@ loop_28:
 #endif
 
 void LineSegmentTrail::Update() {
+    s32 off;
     s32 i;
-    LSTrail **trails;
     LSTrail *trail;
 
-    trails = (LSTrail **) ((s8 *) this + 0x58);
-    for (i = 0; i < 6; i++) {
-        trail = trails[i];
+    i = 0;
+    off = 0;
+    for (; i < 6; i++) {
+        trail = *(LSTrail **) ((s8 *) this + off + 0x58);
         if (trail != NULL) {
             UpdateTrail(trail);
         }
+        off += 4;
     }
 }
 
@@ -453,8 +455,8 @@ void LineSegmentTrail::SetUserData(MKAnimScript *arg0, const int &arg1, const in
 }
 
 void LineSegmentTrail::Init() {
+    s32 off;
     s32 i;
-    LSTrail **trails;
 
     MKProp::Init();
     this->unk4C = NULL;
@@ -463,9 +465,11 @@ void LineSegmentTrail::Init() {
     this->unk70 = NULL;
     this->unk74.Init(0x14, 0U);
     this->unk88.Init(0x14, 0U);
-    trails = (LSTrail **) ((s8 *) this + 0x58);
-    for (i = 0; i < 6; i++) {
-        trails[i] = NULL;
+    i = 0;
+    off = 0;
+    for (; i < 6; i++) {
+        *(LSTrail **) ((s8 *) this + off + 0x58) = NULL;
+        off += 4;
     }
     LineSegmentTrailPool::Init();
 }

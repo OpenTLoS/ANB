@@ -18,7 +18,7 @@ void LineSegmentTrailPool::Deinit() {
         }
         off = 0;
         for (i = 0; i < 0xA; i++) {
-            buf = *(void **) (pool + off);
+            buf = *(void **) (*(s8 **) LineSegmentTrailPool::pTrailPool + off);
             if (MKHeap::Current() != NULL) {
                 ((MKHeap *) (MKHeap::Current()))->Free(buf, NULL, 0);
             } else {
@@ -26,7 +26,7 @@ void LineSegmentTrailPool::Deinit() {
             }
             off += 0x30;
         }
-        buf = pool;
+        buf = *(s8 **) LineSegmentTrailPool::pTrailPool;
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(buf, NULL, 0);
         } else {
