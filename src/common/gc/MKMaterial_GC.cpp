@@ -64,55 +64,49 @@ static u32 currentPrim = 4;
 static M2C_UNK MKPrimitive_BaseColor;               /* unable to generate initializer: unknown type */
 static s32 TransformInfo = 1;
 
-#if 0 // DRAFT: illegal explicit conversion from 'long *' to '_GXColor'
 u8 MKMaterial_EnableFog(bool arg0) {
     f32 sp14;
     f32 sp10;
     s32 spC;
     s32 sp8;
-    u8 temp_r31_19;
+    u8 temp_r31;
 
-    temp_r31_19 = MKMaterial_bFogEnabled;
+    temp_r31 = MKMaterial_bFogEnabled;
     MKMaterial_bFogEnabled = arg0;
     if (arg0 != 0) {
         MKView_GetProjection(NULL, &sp14, &sp10);
-        spC = (long) (MKMaterial_fogColor);
-        GXSetFog(GX_FOG_LIN, MKMaterial_fogNear, MKMaterial_fogFar, sp14, sp10, (GXColor) &spC);
+        spC = *(s32 *) MKMaterial_fogColor;
+        GXSetFog(GX_FOG_LIN, MKMaterial_fogNear, MKMaterial_fogFar, sp14, sp10, *(GXColor *) &spC);
     } else {
-        sp8 = (long) (MKMaterial_fogColor);
-        GXSetFog(GX_FOG_NONE, MKMaterial_fogNear, MKMaterial_fogFar, 0.0f, 0.0f, (GXColor) &sp8);
+        sp8 = *(s32 *) MKMaterial_fogColor;
+        GXSetFog(GX_FOG_NONE, MKMaterial_fogNear, MKMaterial_fogFar, 0.0f, 0.0f, *(GXColor *) &sp8);
     }
-    return temp_r31_19;
+    return temp_r31;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'long *' to '_GXColor'
 void MKMaterial_SetFogColor(const MKVector4 &arg0) {
-    s32 sp8;
+    GXColor sp8;
 
-    M2C_FIELD(&MKMaterial_fogColor, s8 *, 0) = (s8) (255.0f * arg0.unk0);
-    M2C_FIELD(&MKMaterial_fogColor, s8 *, 1) = (s8) (255.0f * arg0.unk4);
-    M2C_FIELD(&MKMaterial_fogColor, s8 *, 2) = (s8) (255.0f * arg0.unk8);
-    sp8 = M2C_FIELD(&MKMaterial_fogColor, s32 *, 0);
-    GXSetFogColor((GXColor) &sp8);
+    MKMaterial_fogColor[0] = (s8) (255.0f * arg0.unk0);
+    MKMaterial_fogColor[1] = (s8) (255.0f * arg0.unk4);
+    MKMaterial_fogColor[2] = (s8) (255.0f * arg0.unk8);
+    *(s32 *) &sp8 = *(s32 *) MKMaterial_fogColor;
+    GXSetFogColor(sp8);
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'long *' to '_GXColor'
 void MKMaterial_SetFogPlanes(float arg0, float arg1) {
     f32 sp10;
     f32 spC;
-    s32 sp8;
+    GXColor sp8;
 
     MKMaterial_fogNear = arg0;
     MKMaterial_fogFar = arg1;
     if ((u8) MKMaterial_bFogEnabled != 0) {
         MKView_GetProjection(NULL, &sp10, &spC);
-        sp8 = (long) (MKMaterial_fogColor);
-        GXSetFog(GX_FOG_LIN, MKMaterial_fogNear, MKMaterial_fogFar, sp10, spC, (GXColor) &sp8);
+        *(s32 *) &sp8 = *(s32 *) MKMaterial_fogColor;
+        GXSetFog(GX_FOG_LIN, MKMaterial_fogNear, MKMaterial_fogFar, sp10, spC, sp8);
     }
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 f32 MKMaterial_SetVertex4F(int arg0, float arg1, float arg2, float arg3, float arg4) {
@@ -208,7 +202,6 @@ void MKMaterial_SetLocalities(const Matrix *arg0, const BoundingVolume *arg1, in
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'long *' to '_GXColor'
 void MKMaterial_RenderMeshChunk(MeshChunk *arg0) {
     f64 sp28;
     f64 sp20;
@@ -228,15 +221,15 @@ void MKMaterial_RenderMeshChunk(MeshChunk *arg0) {
 
     var_r4_305 = &MKVector4::one;
     if ((MKMaterial *) gpCurrentMaterial != NULL) {
-        var_r4_305 = (MKVector4 *) (&MKMaterial_GeometryColor + 0x50);
+        var_r4_305 = (MKVector4 *) (MKMaterial_GeometryColor + 0x50);
     }
-    sp10 = M2C_FIELD(&MKMaterial_GeometryColor, f64 *, 0) * M2C_FIELD(var_r4_305, f64 *, 0);
-    sp18 = M2C_FIELD(&MKMaterial_GeometryColor, f64 *, 8) * M2C_FIELD(var_r4_305, f64 *, 8);
+    sp10 = M2C_FIELD(MKMaterial_GeometryColor, f64 *, 0) * M2C_FIELD(var_r4_305, f64 *, 0);
+    sp18 = M2C_FIELD(MKMaterial_GeometryColor, f64 *, 8) * M2C_FIELD(var_r4_305, f64 *, 8);
     var_r0_324 = 0;
     sp20 = sp10;
     sp28 = sp18;
-    if ((f32) sp20 == M2C_FIELD(&MKMaterial_GeometryColor, f32 *, 0x40)) {
-        temp_r3_333 = &MKMaterial_GeometryColor + 0x40;
+    if ((f32) sp20 == M2C_FIELD(MKMaterial_GeometryColor, f32 *, 0x40)) {
+        temp_r3_333 = MKMaterial_GeometryColor + 0x40;
         if (((*(f32 *) ((u8 *) &sp20 + 0x4)) == M2C_FIELD(temp_r3_333, f32 *, 4)) && ((f32) sp28 == M2C_FIELD(temp_r3_333, f32 *, 8)) && ((*(f32 *) ((u8 *) &sp28 + 0x4)) == M2C_FIELD(temp_r3_333, f32 *, 0xC))) {
             var_r0_324 = 1;
         }
@@ -245,11 +238,11 @@ void MKMaterial_RenderMeshChunk(MeshChunk *arg0) {
         temp_r0_372 = ((u32) (128.0f * (f32) sp20) << 0x18) + (((u32) (128.0f * (*(f32 *) ((u8 *) &sp20 + 0x4))) << 0x10) + ((u32) (128.0f * (f32) sp28) << 8) + (u32) (128.0f * (*(f32 *) ((u8 *) &sp28 + 0x4))));
         sp8 = temp_r0_372;
         spC = temp_r0_372;
-        GXSetChanMatColor(GX_COLOR0A0, (GXColor) &spC);
-        M2C_FIELD(&MKMaterial_GeometryColor, f32 *, 0x40) = sp20;
-        M2C_FIELD(&MKMaterial_GeometryColor, f64 *, 0x48) = sp28;
+        GXSetChanMatColor(GX_COLOR0A0, *(GXColor *) &spC);
+        M2C_FIELD(MKMaterial_GeometryColor, f32 *, 0x40) = sp20;
+        M2C_FIELD(MKMaterial_GeometryColor, f64 *, 0x48) = sp28;
     }
-    temp_r29_387 = arg0 + (arg0->unk10 + 0x20);
+    temp_r29_387 = (u8 *) arg0 + (arg0->unk10 + 0x20);
     GXSetArray(GX_VA_CLR0, temp_r29_387, 4U);
     var_r5_393 = 0;
     temp_r29_395 = (float *) (((u8 *) temp_r29_387) + arg0->unk14);
@@ -261,12 +254,12 @@ void MKMaterial_RenderMeshChunk(MeshChunk *arg0) {
         var_r5_404 = 0xC;
     }
     GXSetArray(GX_VA_POS, temp_r29_395, var_r5_404);
-    temp_r30_412 = temp_r29_395 + arg0->unk18;
+    temp_r30_412 = (u8 *) temp_r29_395 + arg0->unk18;
     GXSetArray(GX_VA_TEX0, temp_r30_412, 4U);
     switch ((s32) TransformInfo) {                  /* irregular */
     case 1:
         MK_SetVDMode((MK_VertexDescriptorMode) 3);
-        GXCallDisplayList(arg0 + 0x20, arg0->unk10);
+        GXCallDisplayList((u8 *) arg0 + 0x20, arg0->unk10);
         return;
     case 2:
         if (((u8) MKLight_LightMask == 0) && ((s32) M2C_FIELD(gpCurrentMaterial->unk24, s32 *, 0x28) == 3) && ((MKMaterial *) gpCurrentMaterial->unk3C == NULL)) {
@@ -279,11 +272,10 @@ void MKMaterial_RenderMeshChunk(MeshChunk *arg0) {
         return;
     case 3:
         MK_SetVDMode((MK_VertexDescriptorMode) 4);
-        Model_DrawWeightedBlendShape((MeshChunkGC *) arg0, temp_r29_395, (u32) arg0->unk6, pAnimMats, ((u8 *) temp_r30_412) + arg0->unk1C);
+        Model_DrawWeightedBlendShape((MeshChunkGC *) arg0, temp_r29_395, (u32) arg0->unk6, pAnimMats, (f32 *) (((u8 *) temp_r30_412) + arg0->unk1C));
         return;
     }
 }
-#endif
 
 void MKMaterial_RenderVerticesEnd() {
 
@@ -321,7 +313,6 @@ void MKMaterial_RenderImmediateEnd() {
     GXSetCullMode(GX_CULL_NONE);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'long *' to '_GXColor'
 void MKMaterial_RenderImmediateBegin(unsigned int arg0, unsigned int arg1) {
     f64 sp48;
     f64 sp40;
@@ -347,15 +338,15 @@ void MKMaterial_RenderImmediateBegin(unsigned int arg0, unsigned int arg1) {
 
     var_r5_966 = &MKVector4::one;
     if ((MKMaterial *) gpCurrentMaterial != NULL) {
-        var_r5_966 = (MKVector4 *) (&MKMaterial_GeometryColor + 0x50);
+        var_r5_966 = (MKVector4 *) ((u8 *) MKMaterial_GeometryColor + 0x50);
     }
-    sp20 = M2C_FIELD(&MKMaterial_GeometryColor, f64 *, 0) * M2C_FIELD(var_r5_966, f64 *, 0);
-    sp28 = M2C_FIELD(&MKMaterial_GeometryColor, f64 *, 8) * M2C_FIELD(var_r5_966, f64 *, 8);
+    sp20 = M2C_FIELD(MKMaterial_GeometryColor, f64 *, 0) * M2C_FIELD(var_r5_966, f64 *, 0);
+    sp28 = M2C_FIELD(MKMaterial_GeometryColor, f64 *, 8) * M2C_FIELD(var_r5_966, f64 *, 8);
     var_r0_986 = 0;
     sp30 = sp20;
     sp38 = sp28;
-    if ((f32) sp30 == M2C_FIELD(&MKMaterial_GeometryColor, f32 *, 0x40)) {
-        temp_r3_995 = &MKMaterial_GeometryColor + 0x40;
+    if ((f32) sp30 == M2C_FIELD(MKMaterial_GeometryColor, f32 *, 0x40)) {
+        temp_r3_995 = (u8 *) MKMaterial_GeometryColor + 0x40;
         if (((*(f32 *) ((u8 *) &sp30 + 0x4)) == M2C_FIELD(temp_r3_995, f32 *, 4)) && ((f32) sp38 == M2C_FIELD(temp_r3_995, f32 *, 8)) && ((*(f32 *) ((u8 *) &sp38 + 0x4)) == M2C_FIELD(temp_r3_995, f32 *, 0xC))) {
             var_r0_986 = 1;
         }
@@ -364,18 +355,18 @@ void MKMaterial_RenderImmediateBegin(unsigned int arg0, unsigned int arg1) {
         temp_r0_1034 = ((u32) (128.0f * (f32) sp30) << 0x18) + (((u32) (128.0f * (*(f32 *) ((u8 *) &sp30 + 0x4))) << 0x10) + ((u32) (128.0f * (f32) sp38) << 8) + (u32) (128.0f * (*(f32 *) ((u8 *) &sp38 + 0x4))));
         sp8 = temp_r0_1034;
         spC = temp_r0_1034;
-        GXSetChanMatColor(GX_COLOR0A0, (GXColor) &spC);
-        M2C_FIELD(&MKMaterial_GeometryColor, f32 *, 0x40) = sp30;
-        M2C_FIELD(&MKMaterial_GeometryColor, f64 *, 0x48) = sp38;
+        GXSetChanMatColor(GX_COLOR0A0, *(GXColor *) &spC);
+        M2C_FIELD(MKMaterial_GeometryColor, f32 *, 0x40) = sp30;
+        M2C_FIELD(MKMaterial_GeometryColor, f64 *, 0x48) = sp38;
     }
-    temp_r8_1047 = &MKMaterial_GeometryColor + 0x10;
+    temp_r8_1047 = (u8 *) MKMaterial_GeometryColor + 0x10;
     M2C_FIELD(&MKPrimitive_BaseColor, s8 *, 0) = 0x80;
     M2C_FIELD(&MKPrimitive_BaseColor, s8 *, 1) = 0x80;
     M2C_FIELD(&MKPrimitive_BaseColor, s8 *, 2) = 0x80;
     M2C_FIELD(&MKPrimitive_BaseColor, s8 *, 3) = 0x80;
     currentPrim = arg0 & 7;
     currentType = arg0;
-    temp_r7_1055 = &MKMaterial_GeometryColor + 0x28;
+    temp_r7_1055 = (u8 *) MKMaterial_GeometryColor + 0x28;
     M2C_FIELD(temp_r7_1055, f64 *, 0) = (f64) M2C_FIELD(temp_r8_1047, f64 *, 0);
     M2C_FIELD(temp_r7_1055, f32 *, 8) = (f32) M2C_FIELD(temp_r8_1047, f32 *, 8);
     M2C_FIELD(temp_r7_1055, u8 *, 0xC) = (u8) M2C_FIELD(temp_r8_1047, u8 *, 0xC);
@@ -430,12 +421,11 @@ void MKMaterial_RenderImmediateBegin(unsigned int arg0, unsigned int arg1) {
             GXSetCullMode(GX_CULL_BACK);
             return;
         default:
-            GXSetCullMode(M2C_FIELD(&gMKDefaults, s32 *, 0x90) != 0);
+            GXSetCullMode((GXCullMode) (M2C_FIELD(&gMKDefaults, s32 *, 0x90) != 0));
             break;
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'sp14'
 s32 MKMaterial_BeginInternal() {
@@ -507,10 +497,9 @@ s32 MKMaterial_Begin() {
     return 0;
 }
 
-#if 0 // DRAFT: illegal operand
 void MKMaterial_SetMaterial(MKMaterial *arg0) {
     MKMaterial *var_r3_0;
-    enum _GXTevStageID var_r31_1454;
+    s32 var_r31_1454;
 
     var_r3_0 = arg0;
     if (var_r3_0 == NULL) {
@@ -531,10 +520,10 @@ void MKMaterial_SetMaterial(MKMaterial *arg0) {
         GXSetNumTevStages(1U);
         GXSetNumIndStages(0U);
         GXSetNumTexGens(0U);
-        var_r31_1454 = GX_TEVSTAGE0;
+        var_r31_1454 = 0;
         do {
-            GXSetTevSwapMode(var_r31_1454, GX_TEV_SWAP0, GX_TEV_SWAP0);
-            GXSetTevDirect(var_r31_1454);
+            GXSetTevSwapMode((enum _GXTevStageID) var_r31_1454, GX_TEV_SWAP0, GX_TEV_SWAP0);
+            GXSetTevDirect((enum _GXTevStageID) var_r31_1454);
             var_r31_1454 += 1;
         } while (var_r31_1454 < 0x10);
         MKMaterial_SetGeometryColor(MKVector4::one);
@@ -545,7 +534,6 @@ void MKMaterial_SetMaterial(MKMaterial *arg0) {
     }
     gpCurrentMaterial = var_r3_0;
 }
-#endif
 
 void MKMaterial_SetGeometryColor(const MKVector4 &arg0) {
     u8 var_r0_1497;
