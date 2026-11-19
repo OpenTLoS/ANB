@@ -4,7 +4,6 @@ extern PADStatus oldStatus[4];
 f32 MKInput_GetStatePlatformSpecific(int arg0, MKInputDevices arg1, float *arg2) {
     f32 var_f0_109;
     f32 var_f1_106;
-    u16 temp_r6_296;
 
     var_f1_106 = 0.0f;
     var_f0_109 = 0.0f;
@@ -37,11 +36,10 @@ f32 MKInput_GetStatePlatformSpecific(int arg0, MKInputDevices arg1, float *arg2)
                 break;
             default:
                 if ((arg0 >= 0) && (arg0 < 0x15)) {
-                    temp_r6_296 = ButtonMasks[arg0];
-                    if (padStatus[(s32) arg1].button & temp_r6_296) {
+                    if (padStatus[(s32) arg1].button & ButtonMasks[arg0]) {
                         var_f1_106 = 1.0f;
                     }
-                    if (oldStatus[(s32) arg1].button & temp_r6_296) {
+                    if (oldStatus[(s32) arg1].button & ButtonMasks[arg0]) {
                         var_f0_109 = 1.0f;
                     }
                 }
