@@ -204,6 +204,8 @@ s32 Video_Update(Video *arg0) {
     }
     temp_r3_387 = THPPlayerGetState();
     switch (temp_r3_387) {
+    case 1:
+    case 2:
     case 4:
         Video_GetYUVData((void **) ((u8 *) M2C_FIELD(&currentVideo, u8 **, 0x30) + 0x3C), (void **) ((u8 *) M2C_FIELD(&currentVideo, u8 **, 0x30) + 0x40), (void **) ((u8 *) M2C_FIELD(&currentVideo, u8 **, 0x30) + 0x44));
         THPPlayerSetVolume(GetVideoVolume(), 0);
@@ -249,11 +251,14 @@ MKHeap *Video_CreateStreaming(const char *arg0, bool arg1, int arg2, void *arg3,
     s32 temp_r29_527;
     s8 *temp_r3_505;
     void *var_r3_544;
+    s32 temp_r7;
+    s32 temp_r8;
+    s8 *temp_r5;
 
     Video_SwitchSoundState((sound_state) 1);
     sprintf((char *) sp8, "video/%s.thp", arg0);
     temp_r3_505 = (s8 *) strstr(sp8, (s8 *) "_50");
-    if ((temp_r3_505 != NULL) && (File_Length((const char *) sp8) == 0)) {
+    if ((temp_r3_505 != NULL) && ((s32) File_Length((const char *) sp8) == 0)) {
         M2C_FIELD(temp_r3_505, s8 *, 1) = 0x36;
     }
     if (THPPlayerOpen(sp8, 0) == 0) {
@@ -292,14 +297,17 @@ MKHeap *Video_CreateStreaming(const char *arg0, bool arg1, int arg2, void *arg3,
     currentVideo.unk2C = (s32) temp_r29_600;
     MKMaterial_SetParameter((MKMaterial *) temp_r29_600, (MKMaterialParameter) 1, 1);
     MKMaterial_SetParameter((MKMaterial *) currentVideo.unk2C, (MKMaterialParameter) 2, 1);
+    temp_r5 = (s8 *) M2C_FIELD(&currentVideo, s8 **, 0x30);
     M2C_FIELD(&currentVideo, s8 *, 0x36) = 0;
 loop_12:
+    temp_r8 = M2C_FIELD(&ActivePlayer, s32 *, 0xCC);
+    temp_r7 = M2C_FIELD(&ActivePlayer, s32 *, 0xC8);
     if ((u32) M2C_FIELD(&ActivePlayer, u32 *, 0xF8) == 0U) {
-        if (((M2C_FIELD(&ActivePlayer, s32 *, 0xCC) ^ (M2C_FIELD(&ActivePlayer, s32 *, 0xCC) + 0x3C)) | (M2C_FIELD(&ActivePlayer, s32 *, 0xC8) ^ 0)) != 0) {
+        if (((temp_r8 ^ (temp_r8 + 0x3C)) | (temp_r7 ^ 0)) != 0) {
             goto loop_12;
         }
     }
-    Video_GetYUVData((void **) ((s8 *) M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x3C), (void **) ((s8 *) M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x40), (void **) ((s8 *) M2C_FIELD(&currentVideo, s8 **, 0x30) + 0x44));
+    Video_GetYUVData((void **) (temp_r5 + 0x3C), (void **) (temp_r5 + 0x40), (void **) (temp_r5 + 0x44));
     return &currentVideo;
 }
 

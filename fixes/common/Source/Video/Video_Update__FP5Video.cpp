@@ -7,6 +7,8 @@ s32 Video_Update(Video *arg0) {
     }
     temp_r3_387 = THPPlayerGetState();
     switch (temp_r3_387) {
+    case 1:
+    case 2:
     case 4:
         Video_GetYUVData((void **) ((u8 *) M2C_FIELD(&currentVideo, u8 **, 0x30) + 0x3C), (void **) ((u8 *) M2C_FIELD(&currentVideo, u8 **, 0x30) + 0x40), (void **) ((u8 *) M2C_FIELD(&currentVideo, u8 **, 0x30) + 0x44));
         THPPlayerSetVolume(GetVideoVolume(), 0);
