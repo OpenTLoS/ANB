@@ -235,16 +235,14 @@ block_7:
 }
 #endif
 
-#if 0 // DRAFT: function call 'Console_Print(signed char *, char *)' does not match 'Console_Print(const char *, ...)'
 f32 CmdHoldBlank(int arg0, char **arg1) {
     if (arg0 > 1) {
-        Console_Print((s8 *) (lit_stringBase0 + 0x2C0), *arg1);
+        Console_Print((const char *) (lit_stringBase0 + 0x2C0), *arg1);
         return 0.0f;
     }
     M2C_FIELD(M2C_FIELD(&gb, void **, 0xC), s8 *, 0xA9) = 1;
     return 1.0f;
 }
-#endif
 
 #if 0 // DRAFT: function call 'Console_Print(signed char *, signed char *)' does not match 'Console_Print(const char *, ...)'
 f32 CmdPlayThrough(int arg0, char **arg1) {
@@ -276,11 +274,9 @@ f32 CmdGameState(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, unsigned char[5], float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdSlowMoKillBlowSpeedGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(&gb, f32 *, 0x388));
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(&gb, f32 *, 0x388));
 }
-#endif
 
 #if 0 // DRAFT: function call 'sscanf(signed char *, float *)' does not match 'sscanf(signed char *, float *, float *)'
 f32 CmdSlowMoKillBlowSpeed(int arg0, char **arg1) {
@@ -329,11 +325,9 @@ f32 CmdSlowMoKillBlowSpeed(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, unsigned char[5], float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdSlowMoSpeedGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(&gb, f32 *, 0x384));
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(&gb, f32 *, 0x384));
 }
-#endif
 
 #if 0 // DRAFT: function call 'sscanf(signed char *, float *)' does not match 'sscanf(signed char *, float *, float *)'
 f32 CmdSlowMoSpeed(int arg0, char **arg1) {
@@ -382,11 +376,9 @@ f32 CmdSlowMoSpeed(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, unsigned char[5], float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdSlowMoChanceGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0x40));
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0x40));
 }
-#endif
 
 #if 0 // DRAFT: function call 'sscanf(signed char *, float *)' does not match 'sscanf(signed char *, float *, float *)'
 f32 CmdSlowMoChance(int arg0, char **arg1) {
@@ -577,11 +569,9 @@ loop_7:
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, unsigned char[5], float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdStatFuryGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0xB8));
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0xB8));
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'StatAccessor'
 void CmdStatFury(int arg0, char **arg1) {
@@ -589,11 +579,9 @@ void CmdStatFury(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, unsigned char[5], float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdStatMagicGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0xA0));
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0xA0));
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'StatAccessor'
 void CmdStatMagic(int arg0, char **arg1) {
@@ -601,11 +589,9 @@ void CmdStatMagic(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, unsigned char[5], float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdStatSpiritGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0x88));
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0x88));
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'StatAccessor'
 void CmdStatSpirit(int arg0, char **arg1) {
@@ -613,11 +599,9 @@ void CmdStatSpirit(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, unsigned char[5], float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdStatHealthGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0x70));
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), lit_stringBase0, M2C_FIELD(GameData::gameData, f32 *, 0x70));
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'StatAccessor'
 void CmdStatHealth(int arg0, char **arg1) {
@@ -1334,11 +1318,9 @@ f32 CmdInputVibration(int arg0, char **arg1) {
     return 0.0f;
 }
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdSndModeGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), (f32) Sound_GetSystemAudioMode());
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), (f32) Sound_GetSystemAudioMode());
 }
-#endif
 
 #if 0 // DRAFT: function call 'sscanf(signed char *, float *)' does not match 'sscanf(signed char *, float *, float *)'
 f32 CmdSndMode(int arg0, char **arg1) {
@@ -1409,11 +1391,9 @@ block_25:
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdSndSoundVolGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), KDSound_GetMasterSoundVolume());
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), KDSound_GetMasterSoundVolume());
 }
-#endif
 
 #if 0 // DRAFT: function call 'sscanf(signed char *, float *)' does not match 'sscanf(signed char *, float *, float *)'
 f32 CmdSndSoundVol(int arg0, char **arg1) {
@@ -1466,11 +1446,9 @@ f32 CmdSndSoundVol(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_snPrintf(char *, int, signed char *, float)' does not match 'Str_snPrintf(char *, int, const char *, ...)'
 void CmdSndMusicVolGetStr(char *arg0, int arg1) {
-    Str_snPrintf(arg0, arg1, (s8 *) (lit_stringBase0 + 0x2D4), KDSound_GetMasterMusicVolume());
+    Str_snPrintf(arg0, arg1, (const char *) (lit_stringBase0 + 0x2D4), KDSound_GetMasterMusicVolume());
 }
-#endif
 
 #if 0 // DRAFT: function call 'sscanf(signed char *, float *)' does not match 'sscanf(signed char *, float *, float *)'
 f32 CmdSndMusicVol(int arg0, char **arg1) {
