@@ -1,12 +1,14 @@
 void MKPackage_LoadDynamic(char *arg0, bool arg1, char *arg2) {
     PackageQueueInfo *var_r3_784;
     s32 temp_r30_775;
+    s32 temp_r5_776;
     u32 temp_r3_773;
     void MKPackage_LoadInternal(bool);
 
     pHeapToLoadInto = MKHeap::Current();
     *binaryPackageName = 0;
-    bTempMemBeingUsed = *(s32 *) MKHeap::tempMemOverride > 0;
+    temp_r5_776 = *(s32 *) MKHeap::tempMemOverride;
+    bTempMemBeingUsed = temp_r5_776 > 0;
     temp_r3_773 = strlen(arg0);
     packageTextSize = temp_r3_773;
     temp_r30_775 = temp_r3_773 + 1;
