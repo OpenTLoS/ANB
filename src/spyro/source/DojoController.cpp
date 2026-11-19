@@ -4565,35 +4565,31 @@ void DojoController::StateDojoFinishUpdate() {
     }
 }
 
-#if 0 // DRAFT: function call 'strcpy(signed char *, const char[17])' does not match 'strcpy(char *, const char *)'
 void DojoController::StateDojoFinishEnter() {
     if (PhrasePlayer_IsAnyEventPlaying() == 0) {
         this->unk7F0 = 1;
         this->unk39C = M2C_FIELD(&gb, f32 *, 0x30C) + 2.0f;
         switch ((s32) M2C_FIELD(GameData::gameData, s32 *, 0x18C)) { /* irregular */
         case 0:
-            strcpy(&this->unk7F1, "FireDojoComplete");
+            strcpy((char *) &this->unk7F1, "FireDojoComplete");
             break;
         case 2:
-            strcpy(&this->unk7F1, "IceDojoComplete");
+            strcpy((char *) &this->unk7F1, "IceDojoComplete");
             break;
         case 3:
-            strcpy(&this->unk7F1, "EarthDojoComplete");
+            strcpy((char *) &this->unk7F1, "EarthDojoComplete");
             break;
         case 1:
-            strcpy(&this->unk7F1, "ElectricityDojoComplete");
+            strcpy((char *) &this->unk7F1, "ElectricityDojoComplete");
             break;
         }
     }
     M2C_FIELD(&gb, s8 *, 0xA) = 0;
-    ((GameGlobals *) &gb)->GetSpyro();
-    if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-        ((GameGlobals *) &gb)->GetSpyro();
-        ((Spyro *) (M2C_ERROR(/* Read from unset register $r3 */)))->BroadcaseCollectRequestMessage(7500.0f);
+    if (((GameGlobals *) &gb)->GetSpyro() != NULL) {
+        ((GameGlobals *) &gb)->GetSpyro()->BroadcaseCollectRequestMessage(7500.0f);
     }
     this->unk3B0 = M2C_FIELD(&gb, f32 *, 0x30C) + 4.0f;
 }
-#endif
 
 void DojoController::StateDojoSuccessExit() {
     M2C_FIELD(&gb, s8 *, 5) = 1;
@@ -5195,11 +5191,8 @@ block_37:
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 void DojoController::StateDojoFightEnter() {
-    s8 *sp14;
-    s32 spC;
-    s32 sp8;
+    s32 sp8[4];
     s32 temp_r0_10022;
     void **temp_r3_10018;
     void **temp_r7_10030;
@@ -5212,15 +5205,14 @@ void DojoController::StateDojoFightEnter() {
     if (((s32) M2C_FIELD(temp_r3_10018, s32 *, 0x14) == 0) && ((temp_r0_10022 = M2C_FIELD(temp_r3_10018, s32 *, 8), ((temp_r0_10022 == 1) != 0)) || (temp_r0_10022 == 2))) {
         ClearCombatArcs();
         temp_r7_10030 = this->unk70;
-        DialogBox_ColorButtons(*(gpTranslation_StringArray + ((((M2C_FIELD(temp_r7_10030, s32 *, 8) - 1) * 4) + M2C_FIELD(temp_r7_10030, s32 *, 0x10) + 0x1AF) * 4)), &this->unk468, 0, 0x200);
-        spC = 0;
-        sp14 = &this->unk468;
-        spC = 0;
-        sp8 = 0x96;
-        InGame_SystemMessage((MKMessage *) &sp8);
+        DialogBox_ColorButtons((const char *) *(void **) ((u8 *) gpTranslation_StringArray + ((((M2C_FIELD(temp_r7_10030, s32 *, 8) - 1) * 4) + M2C_FIELD(temp_r7_10030, s32 *, 0x10) + 0x1AF) * 4)), (char *) &this->unk468, 0, 0x200);
+        sp8[1] = 0;
+        sp8[3] = (s32) &this->unk468;
+        sp8[1] = 0;
+        sp8[0] = 0x96;
+        InGame_SystemMessage((MKMessage *) sp8);
     }
 }
-#endif
 
 void DojoController::StateDojoInstructExit() {
     s32 sp14;
@@ -5589,16 +5581,15 @@ void DojoController::StateDojoInstructUpdate() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'DojoController' to 'void *'
 void DojoController::StateDojoInstructEnter() {
-    f64 sp10;
-    f64 sp8;
-    s32 temp_r30_10730;
-    s32 var_r29_10719;
     s32 var_r31_10716;
-    void **temp_r3_10746;
+    s32 var_r29_10719;
+    s32 temp_r30_10730;
+    f64 sp8;
+    f64 sp10;
     void *temp_r3_10732;
     void *temp_r3_10737;
+    void **temp_r3_10746;
 
     var_r31_10716 = 0;
     var_r29_10719 = 0;
@@ -5609,9 +5600,9 @@ void DojoController::StateDojoInstructEnter() {
     (*(f32 *) ((u8 *) &sp8 + 0x4)) -= 2000.0f;
     do {
         temp_r30_10730 = var_r31_10716 + 0x3F4;
-        temp_r3_10732 = *(this + temp_r30_10730);
+        temp_r3_10732 = M2C_FIELD(this, void **, temp_r30_10730);
         M2C_FIELD(M2C_FIELD(temp_r3_10732, void **, 0x44), M2C_UNK (**)(void *, f64 *), 0x38)(temp_r3_10732, &sp8);
-        temp_r3_10737 = *(this + temp_r30_10730);
+        temp_r3_10737 = M2C_FIELD(this, void **, temp_r30_10730);
         M2C_FIELD(M2C_FIELD(temp_r3_10737, void **, 0x44), M2C_UNK (**)(void *), 0x34)(temp_r3_10737);
         var_r29_10719 += 1;
         var_r31_10716 += 4;
@@ -5619,24 +5610,20 @@ void DojoController::StateDojoInstructEnter() {
     temp_r3_10746 = this->unk70;
     M2C_FIELD(*temp_r3_10746, M2C_UNK (**)(void **), 0x2C)(temp_r3_10746);
 }
-#endif
 
 void DojoController::StateDojoStatueDownExit() {
 
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void DojoController::StateDojoStatueDownUpdate() {
     s32 spC;
     s32 sp8;
-    DragonStatue *temp_r3_10781;
 
     if ((s32) M2C_FIELD(GameData::gameData, s32 *, 0x18C) != 0) {
         if (this->unk404->IsUp() != 0) {
-            temp_r3_10781 = this->unk404;
             spC = 0;
             sp8 = 0xB5;
-            temp_r3_10781->Message(&sp8, 0);
+            this->unk404->Message((MKMessage *) &sp8);
         }
         if (this->unk404->IsDown() != 0) {
             this->unk360.SetState(this, 2, 0U);
@@ -5645,7 +5632,6 @@ void DojoController::StateDojoStatueDownUpdate() {
         this->unk360.SetState(this, 2, 0U);
     }
 }
-#endif
 
 void DojoController::StateDojoStatueDownEnter() {
     switch ((s32) M2C_FIELD(GameData::gameData, s32 *, 0x18C)) { /* irregular */
@@ -5781,18 +5767,16 @@ void DojoController::PlayButtonTone() {
     KDSound_SetPitch(KDSound_Play(GS_ButtonPush4, 0U, -1), (0.1f * (f32) this->unk67C) + 0.8f);
 }
 
-#if 0 // DRAFT: function call 'PhrasePlayer_PlayEvent(signed char *)' does not match 'PhrasePlayer_PlayEvent(const char *)'
 void *DojoController::Update() {
     if (M2C_FIELD(&gb, f32 *, 0x30C) > 0.0f) {
         this->unk360.Update(this, 0);
     }
     if (((u8) this->unk7F0 != 0) && (M2C_FIELD(&gb, f32 *, 0x30C) >= this->unk39C)) {
         this->unk7F0 = 0;
-        this->unk7EC = PhrasePlayer_PlayEvent(&this->unk7F1);
+        this->unk7EC = PhrasePlayer_PlayEvent((const char *) &this->unk7F1);
     }
-    MKProp::Update();
+    return MKProp::Update();
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'signed char *'
 void DojoController::SetupSmashPropsVanguard(int arg0, MKVector3 arg1, MKVector3 arg2, float arg3, bool arg4, bool arg5, float arg6) {
@@ -6473,7 +6457,6 @@ void DojoController::AddCombatArc(unsigned int arg0) {
     }
 }
 
-#if 0 // DRAFT: illegal operand
 void DojoController::ClearCombatArcs() {
     s32 temp_r0_12623;
     s32 temp_r4_12647;
@@ -6487,22 +6470,20 @@ void DojoController::ClearCombatArcs() {
     do {
         temp_r0_12623 = var_r3_12620 + 0x410;
         var_r3_12620 += 4;
-        *(this + temp_r0_12623) = 0;
+        M2C_FIELD(this, s32 *, temp_r0_12623) = 0;
         var_ctr_12621 -= 1;
     } while (var_ctr_12621 != 0);
     this->unk670 = 0;
     this->unk448 = 0;
     this->unk40C = 0;
     this->unk67C = 0;
-    ((GameGlobals *) &gb)->GetSpyro();
-    ((CombatStateData *) (M2C_ERROR(/* Read from unset register $r3 */) + 0x460))->ClearCombatArcHitFlags();
+    ((CombatStateData *) ((u8 *) ((GameGlobals *) &gb)->GetSpyro() + 0x460))->ClearCombatArcHitFlags();
     this->unk3A4 = M2C_FIELD(&gb, f32 *, 0x30C) + 0.0f;
     temp_r3_12643 = this->unk70;
     if (((s32) M2C_FIELD(temp_r3_12643, s32 *, 0x14) == 0) && ((temp_r4_12647 = M2C_FIELD(temp_r3_12643, s32 *, 8), ((temp_r4_12647 == 1) != 0)) || (temp_r4_12647 == 2))) {
-        DialogBox_ColorButtons(*(gpTranslation_StringArray + ((((temp_r4_12647 - 1) * 4) + M2C_FIELD(temp_r3_12643, s32 *, 0x10) + 0x1AF) * 4)), &this->unk468, this->unk670, 0x200);
+        DialogBox_ColorButtons((const char *) *(void **) ((u8 *) gpTranslation_StringArray + ((((temp_r4_12647 - 1) * 4) + M2C_FIELD(temp_r3_12643, s32 *, 0x10) + 0x1AF) * 4)), (char *) &this->unk468, this->unk670, 0x200);
     }
 }
-#endif
 
 void DojoController::AttemptSpawn() {
     if (((u8) this->unk2C0.unk4C >> 7U) & 1) {
