@@ -1018,23 +1018,27 @@ void Crate::Init() {
     this->unk184 = -1;
     CrateDescriptor *d = checked_cast<CrateDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
     this->unkE0.Init((ShatterObjectDescriptor *) ((u8 *) d + 0x128), (KDPropEx *) this);
-    this->unk1DC.unk0 = NULL;
+    this->unk1D8 = NULL;
     this->unk188 = NULL;
     this->unk170 = 0.0f;
     CrateDescriptor *d2 = checked_cast<CrateDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
     this->unk190.Init((PlatformObjectDesc *) ((u8 *) d2 + 0x110), &this->unk70);
 }
 
+#pragma dont_inline on
+#pragma dont_inline on
 void CrateDescriptor::LoadDone() {
     GamePropDescriptor::LoadDone();
-    MKModel_RefPointExists(this->unk2C, (const char *) CRATE_REF_TARGET, (int *) &this->unk108);
-    this->unk114 = ((MKVector3 *) (MKModel_GetBoundingVolume(this->unk2C, (SubObjectType) 0, -1)))->Magnitude();
-    this->unk118 = 0.1f * this->unk114;
-    if ((u8) this->unk1B8 != 0) {
+    MKModel_RefPointExists(this->unk2C, (const char *) CRATE_REF_TARGET, (int *) ((u8 *) this + 0x108));
+    *(f32 *) ((u8 *) this + 0x114) = ((MKVector3 *) (MKModel_GetBoundingVolume(this->unk2C, (SubObjectType) 0, -1)))->Magnitude();
+    *(f32 *) ((u8 *) this + 0x118) = 0.1f * *(f32 *) ((u8 *) this + 0x114);
+    if (*(u8 *) ((u8 *) this + 0x1B8) != 0) {
         this->unkC |= 0x40;
     }
-    this->unk128.LoadDone(this->unk2C, (const char *) this->unk0);
+    ((ShatterObjectDescriptor *) ((u8 *) this + 0x128))->LoadDone(this->unk2C, (const char *) this->unk0);
 }
+#pragma dont_inline reset
+#pragma dont_inline reset
 
 #if 0 // DRAFT: undefined identifier 'unkE4'
 s32 CrateDescriptor::LoadLine(MKIniLine *arg0) {
