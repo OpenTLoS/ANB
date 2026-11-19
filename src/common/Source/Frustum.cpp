@@ -6,7 +6,6 @@
 #include "common/Source/Matrix.h"
 #include <m2c_macros.h>
 
-#if 0 // DRAFT: illegal explicit conversion from 'Matrix' to 'float'
 s32 Frustum::IsVisible(const Matrix *arg0, const BoundingVolume *arg1) const {
     Matrix sp150;
     f64 sp148;
@@ -115,7 +114,7 @@ s32 Frustum::IsVisible(const Matrix *arg0, const BoundingVolume *arg1) const {
     sp150.Scale3x3(arg0, *((MKVector3 *) &sp130));
     temp_f0_107 = this->unk4;
     temp_f1_111 = this->unk0;
-    temp_f4_112 = M2C_BITWISE(f32, sp150);
+    temp_f4_112 = sp150.unk0;
     temp_f2_117 = this->unk8;
     sp70 = (temp_f2_117 * sp150.unk20) + ((temp_f1_111 * temp_f4_112) + (temp_f0_107 * sp150.unk10));
     sp74 = (temp_f2_117 * sp150.unk24) + ((temp_f1_111 * sp150.unk4) + (temp_f0_107 * sp150.unk14));
@@ -241,7 +240,6 @@ s32 Frustum::IsVisible(const Matrix *arg0, const BoundingVolume *arg1) const {
     }
     return 1;
 }
-#endif
 
 s32 Frustum::IsVisible(const BoundingVolume *arg0) const {
     f64 sp60;
