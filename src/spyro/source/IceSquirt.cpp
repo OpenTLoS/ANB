@@ -180,8 +180,7 @@ void *IceSquirt::Update() {
     }
 }
 
-#if 0 // DRAFT: identifier 'IceSquirt::Resolve()' redeclared was declared as: 'float ()' now declared as: 'void ()'
-void IceSquirt::Resolve() {
+f32 IceSquirt::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -223,7 +222,6 @@ void IceSquirt::Resolve() {
         ((LightManager *) (M2C_FIELD(&gb, LightManager **, 0x80)))->EnableLight(temp_r4_352, 0U);
     }
 }
-#endif
 
 s32 IceSquirt::LoadDone() {
     Projectile::LoadDone();
