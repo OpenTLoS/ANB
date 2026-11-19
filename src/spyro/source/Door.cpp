@@ -93,7 +93,7 @@ void Door::Update() {
             break;
         case 1:
             if (this->unk80->unk2C & 1) {
-                if (checked_cast<DoorDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unkF4 != 0) {
+                if (M2C_FIELD((checked_cast<DoorDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)), u8 *, 0xF4) != 0) {
                     this->unk70.unk4 = 0;
                 }
                 SetState((DoorStates) 2);
@@ -109,7 +109,7 @@ void Door::Update() {
             break;
         case 3:
             if (this->unk80->unk2C & 1) {
-                if (checked_cast<DoorDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unkF4 != 0) {
+                if (M2C_FIELD((checked_cast<DoorDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)), u8 *, 0xF4) != 0) {
                     this->unk70.unk4 = 1;
                 }
                 SetState((DoorStates) 0);
@@ -127,19 +127,19 @@ void Door::Init() {
 void DoorDescriptor::LoadDone() {
     GamePropDescriptor::LoadDone();
     M2C_FIELD(this, s32 *, 0xE4) = (s32) ((MKAnimScript *) this->unk34)->GetAnim("Closed");
-    this->unkE8 = (long) (((MKAnimScript *) this->unk34)->GetAnim("Opening"));
-    this->unkEC = (long) (((MKAnimScript *) this->unk34)->GetAnim("Open"));
-    this->unkF0 = (long) (((MKAnimScript *) this->unk34)->GetAnim("Closing"));
+    M2C_FIELD(this, s32 *, 0xE8) = (s32) ((MKAnimScript *) this->unk34)->GetAnim("Opening");
+    M2C_FIELD(this, s32 *, 0xEC) = (s32) ((MKAnimScript *) this->unk34)->GetAnim("Open");
+    M2C_FIELD(this, s32 *, 0xF0) = (s32) ((MKAnimScript *) this->unk34)->GetAnim("Closing");
 }
 
 s32 DoorDescriptor::LoadLine(MKIniLine *arg0) {
     bool sp8;
 
-    if (GamePropDescriptor::LoadLine(arg0) != 0) {
+    if ((u8) GamePropDescriptor::LoadLine(arg0) != 0) {
         return 1;
     }
-    if (arg0->LoadBool("disableCollideOnOpen", &sp8, 0) != 0) {
-        this->unkF4 = sp8;
+    if ((u8) arg0->LoadBool("disableCollideOnOpen", &sp8, 0) != 0) {
+        M2C_FIELD(this, u8 *, 0xF4) = sp8;
         return 1;
     }
     return 0;

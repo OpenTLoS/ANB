@@ -16,7 +16,7 @@ void Door::Update() {
             break;
         case 1:
             if (this->unk80->unk2C & 1) {
-                if (checked_cast<DoorDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unkF4 != 0) {
+                if (M2C_FIELD((checked_cast<DoorDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)), u8 *, 0xF4) != 0) {
                     this->unk70.unk4 = 0;
                 }
                 SetState((DoorStates) 2);
@@ -32,7 +32,7 @@ void Door::Update() {
             break;
         case 3:
             if (this->unk80->unk2C & 1) {
-                if (checked_cast<DoorDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unkF4 != 0) {
+                if (M2C_FIELD((checked_cast<DoorDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)), u8 *, 0xF4) != 0) {
                     this->unk70.unk4 = 1;
                 }
                 SetState((DoorStates) 0);
