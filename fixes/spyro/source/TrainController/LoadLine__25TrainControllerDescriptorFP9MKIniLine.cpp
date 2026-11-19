@@ -4,23 +4,19 @@ s32 TrainControllerDescriptor::LoadLine(MKIniLine *arg0) {
     f32 *var_r23;
     f32 *var_r24;
     f32 *var_r25;
-    s32 var_r26;
-    MKIniLine *var_r28;
     u8 var_r29;
     s32 var_r30;
+    s32 var_r26;
 
-    var_r28 = arg0;
-    if (MKPropDescriptor::LoadLine(arg0) != 0) {
+    if ((u8) MKPropDescriptor::LoadLine(arg0) != 0) {
         return 1;
     }
-    if (var_r28->IsField("Stage_01") == 0) {
-        return 0;
-    }
+    if ((u8) arg0->IsField("Stage_01") != 0) {
     var_r30 = 0;
     var_r26 = 0;
     var_r29 = 0;
     while (var_r29 == 0) {
-        var_r22 = var_r28->unkC->GetSubLine(var_r28);
+        var_r22 = arg0->unkC->GetSubLine(arg0);
         var_r25 = (f32 *) ((u8 *) this + var_r26 + 0x60);
         var_r24 = (f32 *) ((u8 *) this + var_r26 + 0x64);
         var_r23 = (f32 *) ((u8 *) this + var_r26 + 0x68);
@@ -39,10 +35,12 @@ s32 TrainControllerDescriptor::LoadLine(MKIniLine *arg0) {
         }
         var_r30 += 1;
         var_r26 += 0xC;
-        var_r28 = var_r28->unkC->GetNextLine(var_r28);
-        if (var_r28->IsField((const char *) Str_Printf("Stage_%02d", var_r30 + 1)) == 0) {
+        arg0 = arg0->unkC->GetNextLine(arg0);
+        if ((u8) arg0->IsField((const char *) Str_Printf("Stage_%02d", var_r30 + 1)) == 0) {
             var_r29 = 1;
         }
     }
     return 1;
+    }
+    return 0;
 }

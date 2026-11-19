@@ -14,8 +14,8 @@ void TrainController::Reset() {
             temp_r3_532->Reset();
         }
         SetStage(0);
-        sp8[0] = 0xD5;
         sp8[1] = 0;
+        sp8[0] = 0xD5;
         ((MKSceneManager *) gMK)->SendMessage((MKMessage *) sp8, 0x40000, true, NULL, 0.0f, true);
     }
     this->unk6C = 0;

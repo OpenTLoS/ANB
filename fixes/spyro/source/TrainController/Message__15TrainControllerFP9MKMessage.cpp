@@ -140,7 +140,6 @@ void TrainController::Message(MKMessage *arg0) {
         temp_r3_379 = MKSceneManager::PropResolver_Resolve((s32) this->unk58);
         if (temp_r3_379 != NULL) {
             temp_r3_379->Message(arg0);
-            return;
         }
         return;
     case 0x14B:
