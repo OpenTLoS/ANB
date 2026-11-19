@@ -263,13 +263,11 @@ loop_53:
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 void MKGrass_QueueDraw(const MKModel *arg0, const unsigned short *arg1) {
-    f64 sp20;
-    f64 sp18;
-    f32 sp10;
-    f32 spC;
+    MKVector3 sp18;
     f32 sp8;
+    f32 spC;
+    f32 sp10;
     MKHeap **temp_r3_415;
     MKModel ***temp_r6_409;
     MKModel **temp_r31_411;
@@ -279,8 +277,8 @@ void MKGrass_QueueDraw(const MKModel *arg0, const unsigned short *arg1) {
     void *temp_r6_444;
     void *var_r8_451;
 
-    if ((u8) MKGrass_bEnable != 0) {
-        temp_r6_409 = drawQueue - 4;
+    if (MKGrass_bEnable[0] != 0) {
+        temp_r6_409 = (MKModel ***) ((u8 *) drawQueue - 4);
         drawQueue = temp_r6_409;
         temp_r31_411 = *temp_r6_409;
         M2C_FIELD(temp_r31_411, MKModel **, 0) = (MKModel *) (arg0);
@@ -289,40 +287,37 @@ void MKGrass_QueueDraw(const MKModel *arg0, const unsigned short *arg1) {
         sp8 = (0.5f * M2C_FIELD(temp_r3_415, f32 *, 0x10)) + M2C_FIELD(temp_r3_415, f32 *, 0);
         spC = (0.5f * M2C_FIELD(temp_r3_415, f32 *, 0x14)) + M2C_FIELD(temp_r3_415, f32 *, 4);
         sp10 = (0.5f * M2C_FIELD(temp_r3_415, f32 *, 0x18)) + M2C_FIELD(temp_r3_415, f32 *, 8);
-        sp18 = (f64) sp8;
-        sp20 = (f64) sp10;
-        OmniLight_FindNearest(*((MKVector3 *) &sp18), M2C_FIELD(temp_r3_415, f32 *, 0xC));
+        sp18.unk0 = sp8;
+        sp18.unk4 = spC;
+        sp18.unk8 = sp10;
+        M2C_FIELD(temp_r31_411, s8 *, 8) = (s8) (((s32 (*)(const MKVector3 &, float)) OmniLight_FindNearest)(sp18, M2C_FIELD(temp_r3_415, f32 *, 0xC)) != 0);
         var_r7_439 = 0;
-        M2C_FIELD(temp_r31_411, s8 *, 8) = (s8) (M2C_ERROR(/* Read from unset register $r3 */) != 0);
         var_r3_441 = 0;
         temp_r6_444 = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), void **, 0x24);
-loop_7:
-        if (var_r7_439 < (s32) M2C_FIELD(temp_r6_444, s32 *, 4)) {
-            var_r8_451 = gpGrassTypes + (*(temp_r6_444 + (var_r3_441 + 8)) * 0x30);
-loop_4:
-            if (var_r8_451 != NULL) {
+        while (var_r7_439 < (s32) M2C_FIELD(temp_r6_444, s32 *, 4)) {
+            var_r8_451 = (void *) ((u8 *) gpGrassTypes + ((s32) M2C_FIELD(temp_r6_444, u16 *, var_r3_441 + 8)) * 0x30);
+            while (var_r8_451 != NULL) {
                 temp_r5_459 = M2C_FIELD(var_r8_451, void **, 0x2C);
-                if (temp_r5_459 != NULL) {
-                    M2C_FIELD(temp_r5_459, s8 *, 0x26) = 1;
-                    var_r8_451 = M2C_FIELD(var_r8_451, void **, 0x20);
-                    goto loop_4;
+                if (temp_r5_459 == NULL) {
+                    break;
                 }
+                M2C_FIELD(temp_r5_459, s8 *, 0x26) = 1;
+                var_r8_451 = M2C_FIELD(var_r8_451, void **, 0x20);
             }
             var_r7_439 += 1;
             var_r3_441 += 8;
-            goto loop_7;
         }
         if ((u32) M2C_FIELD(drawQueue, u32 *, -4) == 0U) {
             MKGrass_Draw();
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: function call 'MKMaterial_GetEffectType(MKMaterial *, signed char **)' does not match 'MKMaterial_GetEffectType(MKMaterial *, const char **)'
+extern "C" void free(void *);
+extern "C" s32 stricmp(const char *, const char *);
 void MKGrass_ProcessGrassStripData(MKModel *arg0) {
-    s8 *sp8;
-    MKHeap *temp_r3_550;
+    const char *sp8;
+    s32 temp_r3_550;
     MeshChunkExplorer *temp_r21_591;
     s16 temp_r24_512;
     s16 temp_r26_493;
@@ -331,6 +326,7 @@ void MKGrass_ProcessGrassStripData(MKModel *arg0) {
     s32 var_r23_534;
     s32 var_r28_530;
     s32 var_r28_592;
+    s32 var_r31_total;
     u8 *temp_r23_603;
     u8 *temp_r5_600;
     u8 *var_r24_576;
@@ -338,27 +334,27 @@ void MKGrass_ProcessGrassStripData(MKModel *arg0) {
     u8 *var_r3_502;
     u8 *var_r3_521;
 
+    var_r31_total = 0;
     temp_r24_492 = gnGrassTypes;
     temp_r26_493 = MKModel_GetNmbrOfMaterials(arg0);
     if (MKHeap::Current() != NULL) {
-        var_r3_502 = (unsigned char *) (((MKHeap *) (MKHeap::Main()))->TAlloc(temp_r24_492, NULL, 0, 0U));
+        var_r3_502 = (u8 *) (((MKHeap *) (MKHeap::Main()))->TAlloc(temp_r24_492, NULL, 0, 0U));
     } else {
         var_r3_502 = malloc(temp_r24_492);
     }
     temp_r24_512 = MKModel_GetNmbrOfSubObjects(arg0, (SubObjectType) 0);
     if (MKHeap::Current() != NULL) {
-        var_r3_521 = (unsigned char *) (((MKHeap *) (MKHeap::Main()))->TAlloc((s32) temp_r24_512, NULL, 0, 0U));
+        var_r3_521 = (u8 *) (((MKHeap *) (MKHeap::Main()))->TAlloc(temp_r24_512, NULL, 0, 0U));
     } else {
-        var_r3_521 = malloc((s32) temp_r24_512);
+        var_r3_521 = malloc(temp_r24_512);
     }
     var_r28_530 = 0;
     memset(var_r3_502, 0, (u32) gnGrassTypes);
     var_r23_534 = 0;
-loop_13:
-    if (var_r23_534 < temp_r26_493) {
+    while (var_r23_534 < temp_r26_493) {
         MKMaterial_GetEffectType(MKModel_GetMaterial(arg0, var_r23_534, 0U), &sp8);
-        if (stricmp() == 0) {
-            temp_r3_550 = MKGrass_GetGrassTypeId(sp8);
+        if (stricmp(sp8, "Grass") == 0) {
+            temp_r3_550 = (s32) MKGrass_GetGrassTypeId(sp8);
             if (temp_r3_550 >= 0) {
                 if ((u8) var_r3_502[temp_r3_550] == 0) {
                     var_r28_530 += 1;
@@ -367,35 +363,31 @@ loop_13:
             }
         }
         var_r23_534 += 1;
-        goto loop_13;
     }
     if (var_r28_530 != 0) {
         if (MKHeap::Current() != NULL) {
-            var_r24_576 = (unsigned char *) (((MKHeap *) (MKHeap::Current()))->Alloc(((var_r28_530 - 1) * 8) + 0x10, NULL, 0));
+            var_r24_576 = (u8 *) (((MKHeap *) (MKHeap::Current()))->Alloc(((var_r28_530 - 1) * 8) + 0x10, NULL, 0));
         } else {
             var_r24_576 = malloc(((var_r28_530 - 1) * 8) + 0x10);
         }
         M2C_FIELD(var_r24_576, s32 *, 0) = 0;
         M2C_FIELD(var_r24_576, s32 *, 4) = var_r28_530;
-        MKModel_ExploreBegin(arg0);
+        temp_r21_591 = ((MeshChunkExplorer *(*)(const MKModel *)) MKModel_ExploreBegin)(arg0);
         var_r26_590 = var_r3_502;
-        temp_r21_591 = M2C_ERROR(/* Read from unset register $r3 */);
         var_r28_592 = 0;
         var_r22_593 = 0;
-loop_22:
-        if (var_r22_593 < (s32) gnGrassTypes) {
+        while (var_r22_593 < (s32) gnGrassTypes) {
             if ((u8) *var_r26_590 != 0) {
                 temp_r5_600 = &var_r24_576[var_r28_592];
                 M2C_FIELD(temp_r5_600, s16 *, 8) = var_r22_593;
                 temp_r23_603 = temp_r5_600 + 8;
                 M2C_FIELD(temp_r5_600, s16 *, 0xA) = 0;
                 CreateGrassStripData(arg0, temp_r21_591, (GrassUsedType *) temp_r23_603);
-                OptimiseGrassTypeData(arg0, (GrassUsedType *) temp_r23_603);
+                var_r31_total += OptimiseGrassTypeData(arg0, (GrassUsedType *) temp_r23_603);
                 var_r28_592 += 8;
             }
             var_r22_593 += 1;
             var_r26_590 += 1;
-            goto loop_22;
         }
         M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), u8 **, 0x24) = var_r24_576;
         MKModel_ExploreEnd(temp_r21_591);
@@ -403,134 +395,114 @@ loop_22:
     if (MKHeap::Current() != NULL) {
         ((MKHeap *) (MKHeap::Main()))->TFree(var_r3_502, NULL, 0);
     } else {
-        free(var_r3_502);
+        free((void *) var_r3_502);
     }
     if (MKHeap::Current() != NULL) {
         ((MKHeap *) (MKHeap::Main()))->TFree(var_r3_521, NULL, 0);
         return;
     }
-    free(var_r3_521);
+    free((void *) var_r3_521);
 }
-#endif
 
 void MKGrass_DrawStats() {
 
 }
 
-#if 0 // DRAFT: illegal type
 void MKGrass_Update() {
-    f32 temp_f0_726;
-    f32 temp_f1_728;
-    s32 temp_r0_697;
-    s32 var_r26_688;
-    s32 var_r31_690;
     s8 *var_r27_678;
-    void *temp_r0_716;
-    void *temp_r28_715;
-    void *temp_r29_721;
     void *temp_r3_681;
     void *temp_r3_695;
+    void *temp_r28_715;
+    void *temp_r29_721;
+    s32 var_r26_688;
+    s32 var_r31_690;
+    f32 temp_f0_726;
+    f32 temp_f1_728;
 
-    var_r27_678 = (signed char *) (gpGrassTypes);
-loop_9:
-    if (var_r27_678 < (void *) (gpGrassTypes + (gnGrassTypes * 0x30))) {
+    var_r27_678 = (s8 *) gpGrassTypes;
+    while ((u32) var_r27_678 < (u32) ((s8 *) gpGrassTypes + gnGrassTypes * 0x30)) {
         temp_r3_681 = M2C_FIELD(var_r27_678, void **, 0x2C);
         if ((temp_r3_681 != NULL) && ((u8) M2C_FIELD(temp_r3_681, u8 *, 0x24) != 0)) {
             var_r26_688 = 0;
             var_r31_690 = 0;
             do {
                 temp_r3_695 = M2C_FIELD(var_r27_678, void **, 0x2C);
-                temp_r0_697 = var_r31_690 + 0x6A0;
-                *(temp_r3_695 + temp_r0_697) = (gUpdateTimeDelta * ((M2C_FIELD(temp_r3_695, f32 *, 0x40) * 0.0625f * (f32) var_r26_688) + M2C_FIELD(temp_r3_695, f32 *, 0x3C))) + *(temp_r3_695 + temp_r0_697);
-loop_6:
+                *(f32 *) ((u8 *) temp_r3_695 + var_r31_690 + 0x6A0) = (gUpdateTimeDelta * ((M2C_FIELD(temp_r3_695, f32 *, 0x40) * 0.0625f * (f32) var_r26_688) + M2C_FIELD(temp_r3_695, f32 *, 0x3C))) + *(f32 *) ((u8 *) temp_r3_695 + var_r31_690 + 0x6A0);
                 temp_r28_715 = M2C_FIELD(var_r27_678, void **, 0x2C);
-                temp_r0_716 = ((u8 *) temp_r28_715) + 0x6A0;
-                if (*(var_r31_690 + temp_r0_716) > 6.2831855f) {
-                    *(var_r31_690 + temp_r0_716) = *(var_r31_690 + temp_r0_716) - 6.2831855f;
-                    goto loop_6;
+                while (*(f32 *) ((u8 *) temp_r28_715 + var_r31_690 + 0x6A0) > 6.2831855f) {
+                    *(f32 *) ((u8 *) temp_r28_715 + var_r31_690 + 0x6A0) = *(f32 *) ((u8 *) temp_r28_715 + var_r31_690 + 0x6A0) - 6.2831855f;
                 }
-                temp_r29_721 = ((u8 *) temp_r28_715) + var_r31_690;
+                temp_r29_721 = (u8 *) temp_r28_715 + var_r31_690;
                 var_r26_688 += 1;
                 temp_f0_726 = M2C_FIELD(temp_r29_721, f32 *, 0x720);
-                temp_f1_728 = M2C_FIELD(temp_r28_715, f32 *, 0x38) * _table_sinf(*(temp_r28_715 + (var_r31_690 + 0x6A0)));
+                temp_f1_728 = M2C_FIELD(temp_r28_715, f32 *, 0x38) * _table_sinf(*(f32 *) ((u8 *) temp_r28_715 + var_r31_690 + 0x6A0));
                 var_r31_690 += 4;
                 M2C_FIELD(temp_r29_721, f32 *, 0x6E0) = (f32) (temp_f0_726 * temp_f1_728);
             } while (var_r26_688 < 0x10);
         }
         var_r27_678 += 0x30;
-        goto loop_9;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKHeap' to 'MKHeap *'
 void MKGrass_DestroyGrassData(MKModel *arg0) {
-    MKHeap *temp_r30_767;
-    s32 var_r29_763;
-    s32 var_r31_764;
+    void *temp_r30;
+    s32 var_r31;
+    s32 var_r29;
 
-    var_r29_763 = 0;
-    var_r31_764 = 0;
-    temp_r30_767 = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), MKHeap **, 0x24);
-loop_2:
-    if (var_r29_763 < (s32) temp_r30_767->unk4) {
-        ((MKHeap *) (*(temp_r30_767 + (var_r31_764 + 0xC))))->FreeFromAnyHeap(NULL, NULL, M2C_ERROR(/* Read from unset register $r6 */));
-        var_r29_763 += 1;
-        var_r31_764 += 8;
-        goto loop_2;
+    var_r29 = 0;
+    var_r31 = 0;
+    temp_r30 = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), void **, 0x24);
+    while (var_r31 < *(s32 *) ((u8 *) temp_r30 + 4)) {
+        ((MKHeap *) *(void **) ((u8 *) temp_r30 + var_r29 + 0xC))->FreeFromAnyHeap(NULL, NULL, 0);
+        var_r31 += 1;
+        var_r29 += 8;
     }
-    temp_r30_767->FreeFromAnyHeap(NULL, NULL, M2C_ERROR(/* Read from unset register $r6 */));
+    ((MKHeap *) temp_r30)->FreeFromAnyHeap(NULL, NULL, 0);
     M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x24) = 0;
 }
-#endif
 
-#if 0 // DRAFT: type mismatch 'void **' and 'MKModel *'
 void MKGrass_RemoveModel(MKModel *arg0) {
-    MKModel ***temp_r4_833;
-    MKModel ***var_r6_827;
-    MKModel **temp_r4_843;
-    MKModel **temp_r5_836;
-    s32 *temp_r5_818;
-    void ***temp_r4_822;
-    void ***var_r6_799;
-    void **temp_r0_808;
+    void ***var_r6;
+    void **temp_r0;
+    void ***temp_r4;
+    s32 *temp_r5;
+    MKModel ***var_r6_2;
+    MKModel **temp_r4_2;
+    MKModel ***temp_r4_3;
+    MKModel **temp_r5_2;
 
-    var_r6_799 = grassModelsList;
-loop_4:
-    temp_r0_808 = *var_r6_799;
-    if (temp_r0_808 == NULL) {
-        var_r6_799 = NULL;
-    } else if (temp_r0_808 == arg0) {
-
-    } else {
-        var_r6_799 += 4;
-        goto loop_4;
+    var_r6 = grassModelsList;
+    temp_r0 = *var_r6;
+    while ((temp_r0 != NULL) && ((MKModel *) temp_r0 != arg0)) {
+        var_r6 += 1;
+        temp_r0 = *var_r6;
     }
-    if (var_r6_799 != NULL) {
-        temp_r5_818 = M2C_FIELD(M2C_FIELD(**var_r6_799, void **, 0x30), s32 **, 0x24);
-        *temp_r5_818 -= 1;
-        temp_r4_822 = grassModelsList;
-        grassModelsList = temp_r4_822 + 4;
-        *var_r6_799 = *temp_r4_822;
-        var_r6_827 = drawQueue;
-loop_11:
-        temp_r4_843 = *var_r6_827;
-        if (temp_r4_843 != NULL) {
-            if (arg0 == (MKModel *) *temp_r4_843) {
-                temp_r4_833 = drawQueue;
-                drawQueue = temp_r4_833 + 4;
-                temp_r5_836 = *temp_r4_833;
-                *temp_r4_833 = *var_r6_827;
-                *var_r6_827 = temp_r5_836;
+    if (temp_r0 == NULL) {
+        var_r6 = NULL;
+    }
+    if (var_r6 != NULL) {
+        temp_r5 = M2C_FIELD(M2C_FIELD(**var_r6, void **, 0x30), s32 **, 0x24);
+        *temp_r5 -= 1;
+        temp_r4 = grassModelsList;
+        grassModelsList = temp_r4 + 1;
+        *var_r6 = *temp_r4;
+        var_r6_2 = drawQueue;
+        temp_r4_2 = *var_r6_2;
+        while (temp_r4_2 != NULL) {
+            if (arg0 == *temp_r4_2) {
+                temp_r4_3 = drawQueue;
+                drawQueue = temp_r4_3 + 1;
+                temp_r5_2 = *temp_r4_3;
+                *temp_r4_3 = *var_r6_2;
+                *var_r6_2 = temp_r5_2;
             }
-            var_r6_827 += 4;
-            goto loop_11;
+            var_r6_2 += 1;
+            temp_r4_2 = *var_r6_2;
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal type
+extern "C" void *malloc(unsigned long);
 void MKGrass_AddModel(MKModel *arg0) {
     s32 var_r29_883;
     s32 var_r30_882;
@@ -541,87 +513,78 @@ void MKGrass_AddModel(MKModel *arg0) {
     u8 *var_r3_903;
     u8 *var_r3_933;
     void ***temp_r3_876;
-    void *temp_r31_869;
+    u8 *temp_r31_869;
 
     if ((s32) gnGrassTypes != 0) {
         if ((u32) M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), u32 *, 0x24) == 0U) {
             MKGrass_ProcessGrassStripData(arg0);
         }
-        temp_r31_869 = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), void **, 0x24);
+        temp_r31_869 = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), u8 **, 0x24);
         if (temp_r31_869 != NULL) {
             M2C_FIELD(temp_r31_869, s32 *, 0) = (s32) (M2C_FIELD(temp_r31_869, s32 *, 0) + 1);
-            temp_r3_876 = grassModelsList - 4;
+            temp_r3_876 = (void ***) ((u8 *) grassModelsList - 4);
             grassModelsList = temp_r3_876;
-            *temp_r3_876 = &arg0->unk0;
+            *temp_r3_876 = (void **) arg0;
             if ((s32) M2C_FIELD(temp_r31_869, s32 *, 0) == 1) {
                 var_r30_882 = 0;
                 var_r29_883 = 0;
-loop_27:
-                if (var_r30_882 < (s32) M2C_FIELD(temp_r31_869, s32 *, 4)) {
-                    var_r28_890 = gpGrassTypes + (*(temp_r31_869 + (var_r29_883 + 8)) * 0x30);
-loop_25:
-                    if (var_r28_890 != NULL) {
+                while (var_r30_882 < (s32) M2C_FIELD(temp_r31_869, s32 *, 4)) {
+                    var_r28_890 = (s8 *) gpGrassTypes + ((s32) M2C_FIELD(temp_r31_869, u16 *, var_r29_883 + 8) * 0x30);
+                    while (var_r28_890 != NULL) {
                         temp_r0_893 = M2C_FIELD(var_r28_890, u8 **, 0x2C);
                         if (temp_r0_893 == NULL) {
                             if (MKHeap::Current() != NULL) {
-                                var_r3_903 = (unsigned char *) (((MKHeap *) (MKHeap::Current()))->Alloc(0x810, NULL, 0));
+                                var_r3_903 = (u8 *) (((MKHeap *) (MKHeap::Current()))->Alloc(0x810, NULL, 0));
                             } else {
-                                var_r3_903 = malloc(0x810);
+                                var_r3_903 = (u8 *) malloc((unsigned long) 0x810);
                             }
                             M2C_FIELD(var_r28_890, u8 **, 0x2C) = var_r3_903;
                             var_r27_910 = var_r3_903;
                         } else {
                             var_r27_910 = temp_r0_893;
-loop_21:
-                            if (var_r27_910 != NULL) {
-                                if ((s32) M2C_FIELD(var_r27_910, s32 *, 0x20) == (s32) *MKResource::sWorkingChunkID) {
+                            while (var_r27_910 != NULL) {
+                                if ((s32) M2C_FIELD(var_r27_910, s32 *, 0x20) == *(s32 *) MKResource::sWorkingChunkID) {
                                     var_r27_910 = NULL;
-                                } else {
-                                    temp_r0_923 = M2C_FIELD(var_r27_910, u8 **, 0x80C);
-                                    if (temp_r0_923 == NULL) {
-                                        if (MKHeap::Current() != NULL) {
-                                            var_r3_933 = (unsigned char *) (((MKHeap *) (MKHeap::Current()))->Alloc(0x810, NULL, 0));
-                                        } else {
-                                            var_r3_933 = malloc(0x810);
-                                        }
-                                        M2C_FIELD(var_r27_910, u8 **, 0x80C) = var_r3_933;
-                                        var_r27_910 = var_r3_933;
-                                    } else {
-                                        var_r27_910 = temp_r0_923;
-                                        goto loop_21;
-                                    }
+                                    break;
                                 }
+                                temp_r0_923 = M2C_FIELD(var_r27_910, u8 **, 0x80C);
+                                if (temp_r0_923 == NULL) {
+                                    if (MKHeap::Current() != NULL) {
+                                        var_r3_933 = (u8 *) (((MKHeap *) (MKHeap::Current()))->Alloc(0x810, NULL, 0));
+                                    } else {
+                                        var_r3_933 = (u8 *) malloc((unsigned long) 0x810);
+                                    }
+                                    M2C_FIELD(var_r27_910, u8 **, 0x80C) = var_r3_933;
+                                    var_r27_910 = var_r3_933;
+                                    break;
+                                }
+                                var_r27_910 = temp_r0_923;
                             }
                         }
                         if (var_r27_910 != NULL) {
                             memset(var_r27_910, 0, 0x810U);
-                            strncpy((s8 *) var_r27_910, var_r28_890, 0x1FU);
-                            M2C_FIELD(var_r27_910, s32 *, 0x20) = (s32) *MKResource::sWorkingChunkID;
+                            strncpy((char *) var_r27_910, (const char *) var_r28_890, 0x1FU);
+                            M2C_FIELD(var_r27_910, s32 *, 0x20) = *(s32 *) MKResource::sWorkingChunkID;
                         }
                         var_r28_890 = M2C_FIELD(var_r28_890, s8 **, 0x20);
-                        goto loop_25;
                     }
                     var_r30_882 += 1;
                     var_r29_883 += 8;
-                    goto loop_27;
                 }
             }
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 void MKGrass_SetWindDirection(const MKVector3 &arg0, float arg1) {
     MKVector3 sp8;
 
     sp8 = Normalise(arg0);
-    M2C_FIELD(&MKGrass_windDirection, f32 *, 0) = M2C_BITWISE(f32, sp8);
+    M2C_FIELD(&MKGrass_windDirection, f32 *, 0) = sp8.unk0;
     M2C_FIELD(&MKGrass_windDirection, f32 *, 4) = sp8.unk4;
     M2C_FIELD(&MKGrass_windDirection, f32 *, 8) = sp8.unk8;
     M2C_FIELD(&MKGrass_windDirection, f32 *, 0xC) = arg1;
 }
-#endif
 
 void MKGrass_SetPushAwaySphere(const MKVector3 &arg0, int arg1) {
     void *temp_r4_1018;
@@ -648,22 +611,19 @@ loop_4:
     goto loop_4;
 }
 
-#if 0 // DRAFT: function call 'strcmpi(signed char *, const char *)' does not match 'strcmpi(signed char *, signed char *)'
+extern "C" s32 strcmpi(const char *, const char *);
 MKHeap *MKGrass_GetGrassTypeId(const char *arg0) {
-    s8 *var_r31_1052;
+    s8 *var_r31;
 
-    var_r31_1052 = (signed char *) (gpGrassTypes);
-loop_4:
-    if (var_r31_1052 >= (void *) (gpGrassTypes + (gnGrassTypes * 0x30))) {
-        return (MKHeap *)-1;
+    var_r31 = (s8 *) gpGrassTypes;
+    while ((u32) var_r31 < (u32) ((s8 *) gpGrassTypes + gnGrassTypes * 0x30)) {
+        if (strcmpi((const char *) var_r31, arg0) == 0) {
+            return (MKHeap *) (((s32) var_r31 - (s32) gpGrassTypes) / 0x30);
+        }
+        var_r31 += 0x30;
     }
-    if (strcmpi(var_r31_1052, arg0) == 0) {
-        return (MKHeap *) ((s32) (var_r31_1052 - gpGrassTypes) / 48);
-    }
-    var_r31_1052 += 0x30;
-    goto loop_4;
+    return (MKHeap *) -1;
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void MKGrass_ProcessTypes(void *arg0) {
@@ -938,12 +898,12 @@ loop_33:
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
+void UpdateDebugMenus();
 void MKGrass_LevelDeinit() {
+    MKModel *temp_r3_1655;
     MKHeap *temp_r3_1649;
     MKHeap *var_r29_1625;
     MKHeap *var_r4_1621;
-    MKModel *temp_r3_1655;
     s32 var_r30_1615;
     s32 var_r31_1616;
     void ***temp_r3_1597;
@@ -952,58 +912,54 @@ void MKGrass_LevelDeinit() {
     void *temp_r4_1594;
 
     var_r31_1591 = grassModelsList;
-loop_6:
     temp_r3_1612 = *var_r31_1591;
-    if (temp_r3_1612 != NULL) {
+    while (temp_r3_1612 != NULL) {
         temp_r4_1594 = *temp_r3_1612;
         if (temp_r4_1594 == NULL) {
             temp_r3_1597 = grassModelsList;
-            grassModelsList = temp_r3_1597 + 4;
+            grassModelsList = (void ***) ((u8 *) temp_r3_1597 + 4);
             *var_r31_1591 = *temp_r3_1597;
-        } else if ((s32) M2C_FIELD(temp_r4_1594, s32 *, 0x20) == (s32) *MKResource::sWorkingChunkID) {
+        } else if ((s32) M2C_FIELD(temp_r4_1594, s32 *, 0x20) == *(s32 *) MKResource::sWorkingChunkID) {
             MKGrass_RemoveModel((MKModel *) temp_r3_1612);
         }
-        var_r31_1591 += 4;
-        goto loop_6;
+        var_r31_1591 = (void ***) ((u8 *) var_r31_1591 + 4);
+        temp_r3_1612 = *var_r31_1591;
     }
+
     var_r30_1615 = 0;
     var_r31_1616 = 0;
-loop_22:
-    if (var_r30_1615 < (s32) gnGrassTypes) {
-        var_r4_1621 = M2C_FIELD(&gpGrassTypes[var_r31_1616], MKHeap **, 0x2C);
+    while (var_r30_1615 < (s32) gnGrassTypes) {
+        var_r4_1621 = (MKHeap *) M2C_FIELD((s8 *) gpGrassTypes + var_r31_1616, u8 **, 0x2C);
         if (var_r4_1621 != NULL) {
             var_r29_1625 = NULL;
-            if ((s32) *MKResource::sWorkingChunkID == (s32) var_r4_1621->unk20) {
+            if (*(s32 *) MKResource::sWorkingChunkID == (s32) M2C_FIELD(var_r4_1621, s32 *, 0x20)) {
                 var_r29_1625 = var_r4_1621;
-                M2C_FIELD(&gpGrassTypes[var_r31_1616], u32 *, 0x2C) = (u32) M2C_FIELD(var_r4_1621, u32 *, 0x80C);
-            } else if ((u32) M2C_FIELD(var_r4_1621, u32 *, 0x80C) != 0U) {
-loop_16:
-                temp_r3_1649 = M2C_FIELD(var_r4_1621, MKHeap **, 0x80C);
-                if (temp_r3_1649 != NULL) {
-                    if ((s32) temp_r3_1649->unk20 == (s32) *MKResource::sWorkingChunkID) {
+                M2C_FIELD((s8 *) gpGrassTypes + var_r31_1616, u8 **, 0x2C) = M2C_FIELD(var_r4_1621, u8 **, 0x80C);
+            } else if (M2C_FIELD(var_r4_1621, u8 **, 0x80C) != NULL) {
+                temp_r3_1649 = (MKHeap *) M2C_FIELD(var_r4_1621, u8 **, 0x80C);
+                while (temp_r3_1649 != NULL) {
+                    if ((s32) M2C_FIELD(temp_r3_1649, s32 *, 0x20) == *(s32 *) MKResource::sWorkingChunkID) {
                         var_r29_1625 = temp_r3_1649;
-                        M2C_FIELD(var_r4_1621, MKHeap **, 0x80C) = (MKHeap *) M2C_FIELD(temp_r3_1649, MKHeap **, 0x80C);
-                    } else {
-                        var_r4_1621 = temp_r3_1649;
-                        goto loop_16;
+                        M2C_FIELD(var_r4_1621, u8 **, 0x80C) = M2C_FIELD(temp_r3_1649, u8 **, 0x80C);
+                        break;
                     }
+                    var_r4_1621 = temp_r3_1649;
+                    temp_r3_1649 = (MKHeap *) M2C_FIELD(var_r4_1621, u8 **, 0x80C);
                 }
             }
             if (var_r29_1625 != NULL) {
-                temp_r3_1655 = var_r29_1625->unk9C;
+                temp_r3_1655 = M2C_FIELD(var_r29_1625, MKModel **, 0x9C);
                 if (temp_r3_1655 != NULL) {
                     MKModel_Destroy(temp_r3_1655);
                 }
-                var_r29_1625->FreeFromAnyHeap(NULL, NULL, M2C_ERROR(/* Read from unset register $r6 */));
+                var_r29_1625->FreeFromAnyHeap(NULL, NULL, 0);
             }
         }
         var_r30_1615 += 1;
         var_r31_1616 += 0x30;
-        goto loop_22;
     }
     UpdateDebugMenus();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'MKGrassType::Data'
 void MKGrass_LevelInit() {
@@ -1381,15 +1337,13 @@ loop_102:
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 u8 MKGrass_Enable(bool arg0) {
-    u8 temp_r0_2621;
+    u8 temp_r0;
 
-    temp_r0_2621 = (unsigned char) (MKGrass_bEnable);
-    MKGrass_bEnable = arg0;
-    return temp_r0_2621;
+    temp_r0 = MKGrass_bEnable[0];
+    MKGrass_bEnable[0] = arg0;
+    return temp_r0;
 }
-#endif
 
 #if 0 // DRAFT: illegal function definition
 void CopyTypeData(MKGrassType::Data *arg0, const MKGrassType::Data *arg1) {
@@ -1425,7 +1379,7 @@ void CopyTypeData(MKGrassType::Data *arg0, const MKGrassType::Data *arg1) {
 }
 #endif
 
-#if 0 // DRAFT: type mismatch 'void ***' and 'long *'
+extern "C" void free(void *);
 void MKGrass_DeinitModule() {
     s8 *temp_r31_2744;
     void ***temp_r31_2722;
@@ -1433,14 +1387,14 @@ void MKGrass_DeinitModule() {
 
     do {
         temp_r3_2721 = grassModelsList;
-        temp_r31_2722 = temp_r3_2721 - 4;
+        temp_r31_2722 = (void ***) ((u8 *) temp_r3_2721 - 4);
         grassModelsList = temp_r31_2722;
     } while ((u32) M2C_FIELD(temp_r3_2721, u32 *, -4) != 0U);
-    if (temp_r31_2722 != &gEmptyPtrList) {
+    if (temp_r31_2722 != (void ***) &gEmptyPtrList) {
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(temp_r31_2722, NULL, 0);
         } else {
-            free((u8 *) temp_r31_2722);
+            free((void *)temp_r31_2722);
         }
     }
     temp_r31_2744 = (signed char *) (gpGrassTypes);
@@ -1448,11 +1402,10 @@ void MKGrass_DeinitModule() {
     if (MKHeap::Current() != NULL) {
         ((MKHeap *) (MKHeap::Current()))->Free(temp_r31_2744, NULL, 0);
     } else {
-        free((u8 *) temp_r31_2744);
+        free((void *)temp_r31_2744);
     }
     gpGrassTypes = NULL;
 }
-#endif
 
 void UpdateDebugMenus() {
 
