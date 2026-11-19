@@ -58,17 +58,15 @@ void MKModel_SetClothManualUpdate(MKModel *arg0, bool arg1) {
     }
 }
 
-#if 0 // DRAFT: illegal type
 MKCloth *MKModel_GetClothSubObject(const MKModel *arg0, int arg1) {
     ModelCloth *temp_r3_51;
 
     temp_r3_51 = arg0->unk84;
     if (temp_r3_51 != NULL) {
-        return temp_r3_51->unk8 + (arg1 * 0xF8);
+        return (MKCloth *)((s8 *)temp_r3_51->unk8 + (arg1 * 0xF8));
     }
     return NULL;
 }
-#endif
 
 ModelCloth *MKModel_GetCloth(const MKModel *arg0) {
     return arg0->unk84;
@@ -331,8 +329,7 @@ void MKModel_CalculateCentre(const MKModel *arg0, MKVector3 *arg1) {
     }
 }
 
-#if 0 // DRAFT: illegal function overloading
-s32 MKModel_GetMaterial(const MKModel *arg0, int arg1, bool arg2) {
+MKMaterial *MKModel_GetMaterial(const MKModel *arg0, int arg1, bool arg2) {
     u8 var_r5_783;
 
     var_r5_783 = 0;
@@ -340,17 +337,16 @@ s32 MKModel_GetMaterial(const MKModel *arg0, int arg1, bool arg2) {
         var_r5_783 = 1;
     }
     if (var_r5_783 != 0) {
-        return *(arg0->unk80 + (arg1 * 4));
+        return ((MKMaterial **) arg0->unk80)[arg1];
     }
-    return *(M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x54) + (arg1 * 4));
+    return M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), MKMaterial ***, 0x54)[arg1];
 }
-#endif
 
 s16 MKModel_GetNmbrOfMaterials(const MKModel *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s16 *, 6);
 }
 
-#if 0 // DRAFT: undefined identifier '__upper_map'
+extern u8 __upper_map[];
 s32 MKModel_IsSubObjectPrefixed(const MKModel *arg0, SubObjectType arg1, int arg2, char arg3) {
     s32 var_r5_825;
     s8 *temp_r3_823;
@@ -363,20 +359,19 @@ s32 MKModel_IsSubObjectPrefixed(const MKModel *arg0, SubObjectType arg1, int arg
     if (arg3 == -1) {
         var_r6_828 = -1U;
     } else {
-        var_r6_828 = *(&__upper_map + (u8) arg3);
+        var_r6_828 = __upper_map[(u8) arg3];
     }
-    temp_r0_836 = (u8) M2C_FIELD(temp_r3_823, s8 *, 0);
+    temp_r0_836 = (u8) temp_r3_823[0];
     if ((s8) temp_r0_836 == -1) {
         var_r0_840 = -1U;
     } else {
-        var_r0_840 = *(&__upper_map + (u8) (s8) temp_r0_836);
+        var_r0_840 = __upper_map[(u8) (s8) temp_r0_836];
     }
-    if (((s32) var_r0_840 == (s32) var_r6_828) && ((s32) M2C_FIELD(temp_r3_823, u8 *, 1) == 0x5F)) {
+    if (((s32) var_r0_840 == (s32) var_r6_828) && ((s32) temp_r3_823[1] == 0x5F)) {
         var_r5_825 = 1;
     }
     return var_r5_825;
 }
-#endif
 
 void MKModel_SetSubObjectLocalMatrix(MKModel *arg0, SubObjectType arg1, int arg2, Matrix *arg3) {
     M2C_FIELD((arg0 + (arg2 * 4)), Matrix **, 0x90) = arg3;
@@ -393,20 +388,21 @@ s16 MKModel_GetSubObjectBoneIndex(const MKModel *arg0, SubObjectType arg1, int a
     return M2C_FIELD((M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x50) + (arg2 << 6)), s16 *, 0x3A);
 }
 
-#if 0 // DRAFT: pointer/array required
 s8 *MKModel_GetSubObjectName(const MKModel *arg0, SubObjectType arg1, int arg2) {
-    switch ((s32) arg1) {                           /* irregular */
+    s8 *temp_r3;
+
+    switch ((s32) arg1) {
+    case 0:
+        temp_r3 = (s8 *) M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s8 **, 0x50) + (arg2 << 6);
+        return M2C_FIELD(temp_r3, s8 **, 0x30);
     case 1:
-        return *(M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x44), s32 *, 4) + (arg2 * 8));
+        return *(s8 **) ((s8 *) M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x44), s8 **, 4) + (arg2 * 8));
     case 2:
         return (signed char *) (((MKCloth *) (MKModel_GetClothSubObject(arg0, arg2)))->GetName());
-    case 0:
-        return M2C_FIELD((M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x50) + (arg2 << 6)), s8 **, 0x30);
     default:
         return NULL;
     }
 }
-#endif
 
 s16 MKModel_GetNmbrOfSubObjects(const MKModel *arg0, SubObjectType arg1) {
     ModelCloth *temp_r3_984;
@@ -528,7 +524,6 @@ void MKModel_EnableSubObject(MKModel *arg0, SubObjectType arg1, int arg2, bool a
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 u8 MKModel_GetSubObjectFlag(const MKModel *arg0, SubObjectType arg1, int arg2) {
     u8 var_r4_1198;
 
@@ -537,30 +532,27 @@ u8 MKModel_GetSubObjectFlag(const MKModel *arg0, SubObjectType arg1, int arg2) {
         var_r4_1198 = 1;
     }
     if (var_r4_1198 != 0) {
-        return *(arg0->unk88 + arg2);
+        return M2C_FIELD(arg0, u8 **, 0x88)[arg2];
     }
     return 0U;
 }
-#endif
 
 s32 MKModel_GetSubObjectOrigin(const MKModel *arg0, SubObjectType arg1, int arg2) {
     return M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x50) + ((arg2 << 6) + 0x20);
 }
 
-#if 0 // DRAFT: illegal type
 s32 MKModel_IsSubObjectEnabled(const MKModel *arg0, SubObjectType arg1, int arg2) {
-    switch ((s32) arg1) {                           /* irregular */
+    switch ((s32) arg1) {
+    case 0:
+        return (((u8 *) arg0->unk88)[arg2] & 0xF) == 0;
     case 1:
-        return (*(arg0->unk88 + (M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s16 *, 4) + arg2)) & 0xF) == 0;
+        return (((u8 *) arg0->unk88)[M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s16 *, 4) + arg2] & 0xF) == 0;
     case 2:
         return (MKModel_GetClothSubObject(arg0, arg2)->unkF0 & 0xF) == 0;
-    case 0:
-        return (*(arg0->unk88 + arg2) & 0xF) == 0;
     default:
         return 0;
     }
 }
-#endif
 
 s32 MKModel_GetSubObjectIndex(const MKModel *arg0, SubObjectType arg1, const char *arg2) {
     s32 sp8;
@@ -754,29 +746,25 @@ s32 MKModel_GetRefPointMatrix(const MKModel *arg0, int arg1, Matrix *arg2, bool 
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 s32 MKModel_GetRefPointData(const MKModel *arg0, int arg1) {
-    return *(M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x58) + (arg1 * 4));
+    s32 *list = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 **, 0x58);
+    return list[arg1];
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 u8 MKModel_GetRefPointType(const MKModel *arg0, int arg1) {
-    return M2C_FIELD(*(M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x58) + (arg1 * 4)), u8 *, 0x16);
+    s32 *list = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 **, 0x58);
+    return M2C_FIELD((s8 *)list[arg1], u8 *, 0x16);
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 f32 MKModel_GetRefPointRadius(const MKModel *arg0, int arg1) {
-    return M2C_FIELD(*(M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x58) + (arg1 * 4)), f32 *, 0xC);
+    s32 *list = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 **, 0x58);
+    return M2C_FIELD((s8 *)list[arg1], f32 *, 0xC);
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 s8 *MKModel_GetRefPointName(const MKModel *arg0, int arg1) {
-    return M2C_FIELD(*(M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x58) + (arg1 * 4)), s8 **, 0x10);
+    s32 *list = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 **, 0x58);
+    return M2C_FIELD((s8 *)list[arg1], s8 **, 0x10);
 }
-#endif
 
 s32 MKModel_GetRefPointIndex(const MKModel *arg0, const char *arg1) {
     s32 sp8;
@@ -820,14 +808,12 @@ s16 MKModel_GetNmbrOfRefPoints(const MKModel *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s16 *, 0xA);
 }
 
-#if 0 // DRAFT: illegal type
 MKHeap **MKModel_GetBoundingVolume(const MKModel *arg0, SubObjectType arg1, int arg2) {
     if (arg2 < 0) {
-        return M2C_FIELD(arg0->unk0, void **, 0x30) + 0x30;
+        return (MKHeap **)((s8 *)M2C_FIELD(arg0->unk0, void **, 0x30) + 0x30);
     }
-    return (MKHeap **) (M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x50) + (arg2 << 6));
+    return (MKHeap **)((s8 *)M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 **, 0x50) + (arg2 << 6));
 }
-#endif
 
 void MKModel_EnableTrivialRejection(MKModel *arg0, bool arg1) {
     arg0->unk4 = (arg0->unk4 & ~1) | (arg1 & 1);
@@ -1745,7 +1731,6 @@ block_79:
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 void MKModel_DestroyCloth(MKModel *arg0) {
     ModelCloth *temp_r3_3219;
     s32 var_r29_3222;
@@ -1756,17 +1741,14 @@ void MKModel_DestroyCloth(MKModel *arg0) {
         if (temp_r3_3219 != NULL) {
             var_r29_3222 = 0;
             var_r31_3223 = 0;
-loop_4:
-            if (var_r29_3222 < (s32) temp_r3_3219->unk4) {
-                ((MKCloth *) (temp_r3_3219->unk8 + var_r31_3223))->Deinit();
+            while (var_r29_3222 < (s32) temp_r3_3219->unk4) {
+                ((MKCloth *) ((s8 *) temp_r3_3219->unk8 + var_r31_3223))->Deinit();
                 var_r29_3222 += 1;
                 var_r31_3223 += 0xF8;
-                goto loop_4;
             }
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal operand
 void MKModelTemplateData::UnpackTemplatePointers(bool arg0) {
