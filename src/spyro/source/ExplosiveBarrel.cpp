@@ -138,136 +138,67 @@ u8 ExplosiveBarrel::IsActive() {
     return this->unk1B8;
 }
 
-#if 0 // DRAFT: ')' expected
 void ExplosiveBarrel::TriggerShatterFX() {
-    f64 sp120;                                      /* compiler-managed */
-    f64 sp118;
-    f64 sp110;
-    f64 sp108;
-    f64 sp100;                                      /* compiler-managed */
-    f64 spF8;
-    f64 spF0;
-    f64 spE8;
-    f64 spE0;
-    f64 spD8;
-    f64 spD0;
-    f64 spC8;
-    MKVector3 spB8;
-    f64 spB0;
-    f64 spA8;
-    f64 spA0;
-    f64 sp98;
-    MKVector3 sp88;
-    f64 sp80;
-    f64 sp78;
-    f32 sp70;
-    f32 sp6C;
-    f32 sp68;
-    f32 sp60;
-    f64 sp58;
-    f32 sp50;
-    f32 sp4C;
-    f32 sp48;
-    f32 sp40;
-    f64 sp38;
-    f32 sp30;
-    f64 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp14;
-    f32 sp10;
-    s32 sp8;
-    f32 temp_f26_258;
-    f32 temp_f26_295;
-    f32 temp_f26_351;
-    f32 temp_f27_263;
-    f32 temp_f27_300;
-    f32 temp_f27_356;
-    f32 temp_f29_393;
-    f32 temp_f31_388;
-    f64 temp_f0_274;
-    f64 temp_f0_314;
-    f64 temp_f0_367;
-    f64 temp_f0_407;
-    s32 var_r29_247;
-    s32 var_r29_340;
-    void *temp_r3_225;
-    void *temp_r3_231;
-    void *temp_r4_249;
-    void *temp_r4_342;
+    ExplosiveBarrelDescriptor *desc;
+    MKVector3 pos;
+    MKVector3 rv;
+    MKVector3 scaled;
+    MKVector3 vel;
+    f32 a;
+    f32 b;
+    f32 c;
+    f32 size;
+    s32 i;
 
     this->unk1BA = 0;
-    M2C_FIELD(M2C_FIELD(checked_cast<ExplosiveBarrelDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), void **, 0x16C), s32 *, 0x88) = (s32) GS_TNTBarrelExplode;
-    temp_r3_225 = this->unk8;
-    spD8 = M2C_FIELD(temp_r3_225, f64 *, 0x30);
-    spE0 = M2C_FIELD(temp_r3_225, f64 *, 0x38);
-    temp_r3_231 = checked_cast<ExplosiveBarrelDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    sp8 = 1;
-    ((Explosion4 *) (M2C_FIELD(temp_r3_231, Explosion4 **, 0x16C)))->Trigger(*((MKVector3 *) &spD8), this->unk1B0, 1U, (MKProp *) this, 0xF, 1U, 1U, 1U, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
-    var_r29_247 = 0;
-    do {
-        temp_r4_249 = this->unk8;
-        sp118 = M2C_FIELD(temp_r4_249, f64 *, 0x30);
-        sp120 = M2C_FIELD(temp_r4_249, f64 *, 0x38);
-        temp_f26_258 = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
-        temp_f27_263 = MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
-        spB8 = MKVector(MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f), temp_f27_263, temp_f26_258);
-        temp_f0_274 = spB8 * 5.53552857e-315;
-        sp28 = temp_f0_274;
-        spC8 = temp_f0_274;
-        sp30 = spB8.unk8 * 100.0f;
-        spD0 = (f64) sp30;
-        sp118 += temp_f0_274;
-        sp120 = (f32) sp120 + (f32) spD0;
-        temp_f26_295 = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
-        temp_f27_300 = MKRand_Float((int *) &gViewSeed, 0.0f, 3.0f);
-        sp68 = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
-        sp6C = temp_f27_300;
-        sp70 = temp_f26_295;
-        spA8 = (f64) sp68;
-        spB0 = (f64) sp70;
-        temp_f0_314 = spA8 * 5.49408334e-315;
-        sp58 = temp_f0_314;
-        sp108 = temp_f0_314;
-        sp60 = (f32) spB0 * 50.0f;
-        sp110 = (f64) sp60;
-        sp14 = MKRand_Float((int *) &gViewSeed, 2.0f, 3.0f);
-        gb.EmitDust(*((MKVector3 *) &sp118), *((MKVector3 *) &sp108), sp14, 0.0f);
-        var_r29_247 += 1;
-    } while (var_r29_247 < 4);
-    var_r29_340 = 0;
-    do {
-        temp_r4_342 = this->unk8;
-        spF8 = M2C_FIELD(temp_r4_342, f64 *, 0x30);
-        sp100 = M2C_FIELD(temp_r4_342, f64 *, 0x38);
-        temp_f26_351 = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
-        temp_f27_356 = MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
-        sp88 = MKVector(MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f), temp_f27_356, temp_f26_351);
-        temp_f0_367 = sp88 * 5.53552857e-315;
-        sp18 = temp_f0_367;
-        sp98 = temp_f0_367;
-        sp20 = sp88.unk8 * 100.0f;
-        spA0 = (f64) sp20;
-        spF8 += temp_f0_367;
-        sp100 = (f32) sp100 + (f32) spA0;
-        temp_f31_388 = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
-        temp_f29_393 = MKRand_Float((int *) &gViewSeed, 0.0f, 6.0f);
-        sp48 = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
-        sp4C = temp_f29_393;
-        sp50 = temp_f31_388;
-        sp78 = (f64) sp48;
-        sp80 = (f64) sp50;
-        temp_f0_407 = sp78 * 5.53552857e-315;
-        sp38 = temp_f0_407;
-        spE8 = temp_f0_407;
-        sp40 = (f32) sp80 * 100.0f;
-        spF0 = (f64) sp40;
-        sp10 = MKRand_Float((int *) &gViewSeed, 0.25f, 0.5f);
-        gb.EmitCrud(*((MKVector3 *) &spF8), *((MKVector3 *) &spE8), sp10);
-        var_r29_340 += 1;
-    } while (var_r29_340 < 8);
+    desc = checked_cast<ExplosiveBarrelDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    M2C_FIELD(M2C_FIELD(desc, void **, 0x16C), s32 *, 0x88) = GS_TNTBarrelExplode;
+    pos = *((MKVector3 *) ((s8 *) this->unk8 + 0x30));
+    desc = checked_cast<ExplosiveBarrelDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    M2C_FIELD(desc, Explosion4 **, 0x16C)->Trigger(pos, this->unk1B0, true, (MKProp *) this, 0xF, true, true, true, true);
+
+    for (i = 0; i < 4; i++) {
+        pos = *((MKVector3 *) ((s8 *) this->unk8 + 0x30));
+        a = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
+        b = MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
+        rv = MKVector(MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f), b, a);
+        scaled.unk0 = rv.unk0 * 100.0f;
+        scaled.unk4 = rv.unk4 * 100.0f;
+        scaled.unk8 = rv.unk8 * 100.0f;
+        pos.unk0 = pos.unk0 + scaled.unk0;
+        pos.unk4 = pos.unk4 + scaled.unk4;
+        pos.unk8 = pos.unk8 + scaled.unk8;
+        a = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
+        b = MKRand_Float((int *) &gViewSeed, 0.0f, 3.0f);
+        c = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
+        vel.unk0 = c * 50.0f;
+        vel.unk4 = b * 50.0f;
+        vel.unk8 = a * 50.0f;
+        size = MKRand_Float((int *) &gViewSeed, 2.0f, 3.0f);
+        gb.EmitDust(pos, vel, size, 0.0f);
+    }
+
+    for (i = 0; i < 8; i++) {
+        pos = *((MKVector3 *) ((s8 *) this->unk8 + 0x30));
+        a = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
+        b = MKRand_Float((int *) &gViewSeed, 0.0f, 1.0f);
+        rv = MKVector(MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f), b, a);
+        scaled.unk0 = rv.unk0 * 100.0f;
+        scaled.unk4 = rv.unk4 * 100.0f;
+        scaled.unk8 = rv.unk8 * 100.0f;
+        pos.unk0 = pos.unk0 + scaled.unk0;
+        pos.unk4 = pos.unk4 + scaled.unk4;
+        pos.unk8 = pos.unk8 + scaled.unk8;
+        a = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
+        b = MKRand_Float((int *) &gViewSeed, 0.0f, 6.0f);
+        c = MKRand_Float((int *) &gViewSeed, -1.0f, 1.0f);
+        vel.unk0 = c * 100.0f;
+        vel.unk4 = b * 100.0f;
+        vel.unk8 = a * 100.0f;
+        size = MKRand_Float((int *) &gViewSeed, 0.25f, 0.5f);
+        gb.EmitCrud(pos, vel, size);
+    }
 }
-#endif
 
 f32 ExplosiveBarrel::GetRadius() {
     ExplosiveBarrelDescriptor *desc;
@@ -430,7 +361,7 @@ void ExplosiveBarrel::Update() {
             Explode();
             break;
         }
-        this->unk1AC->Update();
+        return this->unk1AC->Update();
     case 2:
         Explode();
         break;
@@ -444,7 +375,7 @@ void ExplosiveBarrel::Update() {
     case 4:
         break;
     default:
-        this->unk1AC->Update();
+        return this->unk1AC->Update();
     }
 }
 

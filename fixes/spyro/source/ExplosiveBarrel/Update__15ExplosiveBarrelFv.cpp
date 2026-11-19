@@ -25,7 +25,7 @@ void ExplosiveBarrel::Update() {
             Explode();
             break;
         }
-        this->unk1AC->Update();
+        return this->unk1AC->Update();
     case 2:
         Explode();
         break;
@@ -39,6 +39,6 @@ void ExplosiveBarrel::Update() {
     case 4:
         break;
     default:
-        this->unk1AC->Update();
+        return this->unk1AC->Update();
     }
 }
