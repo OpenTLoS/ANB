@@ -835,12 +835,10 @@ loop_2:
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void MKFFTNormalMap::LoadDone() {
-    gRandomSeed = this->unk5020;
+    *(s32 *) &gRandomSeed = this->unk5020;
     BuildWave();
 }
-#endif
 
 u8 MKFFTNormalMap::LoadLine(MKIniLine *arg0) {
     u8 var_r31_1310;
@@ -918,7 +916,6 @@ void MKFFTBaseType::Deinit() {
     free(temp_r31_1512);
 }
 
-#if 0 // DRAFT: function call 'strcmp(signed char *, unsigned long)' does not match 'strcmp(const char *, const char *)'
 void MKFFTWaterType::RemoveFromLinkedList() {
     MKFFTWaterType *temp_r0_1563;
     MKFFTWaterType *temp_r0_1575;
@@ -930,17 +927,17 @@ void MKFFTWaterType::RemoveFromLinkedList() {
     var_r29_1543 = 0;
     var_r31_1544 = 0;
 loop_1:
-    temp_r4_1546 = *(pWaterTypes + var_r31_1544);
-    if ((temp_r4_1546 == 0U) || (strcmp(&this->unk509A, temp_r4_1546 + 0x509A) != 0)) {
+    temp_r4_1546 = *(u32 *) (pWaterTypes + var_r31_1544);
+    if ((temp_r4_1546 == 0U) || (strcmp((const char *) &this->unk509A, (const char *) (temp_r4_1546 + 0x509A)) != 0)) {
         var_r29_1543 += 1;
         var_r31_1544 += 4;
         if (var_r29_1543 < 0xA) {
             goto loop_1;
         }
     }
-    temp_r0_1563 = (MKFFTWaterType *) (pWaterTypes[var_r29_1543]);
+    temp_r0_1563 = *(MKFFTWaterType **) (pWaterTypes + var_r29_1543 * 4);
     if (temp_r0_1563 == this) {
-        pWaterTypes[var_r29_1543] = (unsigned char) (this->unk5160);
+        *(MKFFTWaterType **) (pWaterTypes + var_r29_1543 * 4) = this->unk5160;
         return;
     }
     var_r3_1570 = temp_r0_1563;
@@ -952,9 +949,7 @@ loop_8:
     }
     var_r3_1570->unk5160 = this->unk5160;
 }
-#endif
 
-#if 0 // DRAFT: function call 'strcmp(signed char *, unsigned long)' does not match 'strcmp(const char *, const char *)'
 void MKFFTWaterType::FixUpLinkedList() {
     MKFFTWaterType *temp_r0_1625;
     MKFFTWaterType *var_r29_1598;
@@ -969,9 +964,9 @@ void MKFFTWaterType::FixUpLinkedList() {
     var_r28_1599 = 0;
     var_r31_1600 = 0;
 loop_1:
-    temp_r4_1602 = *(pWaterTypes + var_r31_1600);
-    if ((temp_r4_1602 != 0U) && (strcmp(&this->unk509A, temp_r4_1602 + 0x509A) == 0)) {
-        var_r29_1598 = (MKFFTWaterType *) (*(pWaterTypes + var_r31_1600));
+    temp_r4_1602 = *(u32 *) (pWaterTypes + var_r31_1600);
+    if ((temp_r4_1602 != 0U) && (strcmp((const char *) &this->unk509A, (const char *) (temp_r4_1602 + 0x509A)) == 0)) {
+        var_r29_1598 = *(MKFFTWaterType **) (pWaterTypes + var_r31_1600);
     } else {
         var_r28_1599 += 1;
         var_r31_1600 += 4;
@@ -992,16 +987,15 @@ loop_8:
         var_r5_1632 = 0;
         var_r3_1634 = 0;
 loop_12:
-        if ((var_r5_1632 < 0xA) && ((u32) *(pWaterTypes + var_r3_1634) != 0U)) {
+        if ((var_r5_1632 < 0xA) && (*(u32 *) (pWaterTypes + var_r3_1634) != 0U)) {
             var_r5_1632 += 1;
             var_r3_1634 += 4;
             goto loop_12;
         }
-        pWaterTypes[var_r5_1632] = (unsigned char) (this);
+        *(MKFFTWaterType **) (pWaterTypes + var_r5_1632 * 4) = this;
     }
     this->unk5160 = NULL;
 }
-#endif
 
 void MKFFTWaterType::LoadDone() {
     ((MKFFTBaseType *) this)->LoadDone();
@@ -1011,52 +1005,45 @@ void MKFFTBaseType::Update() {
     this->unk10.Update();
 }
 
-#if 0 // DRAFT: function call 'MKMaterial_Create(signed char *)' does not match 'MKMaterial_Create(const char *)'
 void MKFFTBaseType::LoadDone() {
     if ((s8 *) pSkyMapName != NULL) {
-        this->unk5048 = MKMaterial_Create(pSkyMapName);
+        this->unk5048 = (MKMaterial *) MKMaterial_Create((const char *) pSkyMapName);
     }
     this->unk10.LoadDone();
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 MKFFTWaterType::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1720;
 
     var_r31_1720 = 0;
-    if ((((MKFFTBaseType *) this)->LoadLine(arg0) != 0) || (arg0->LoadVector4("specularLight", &this->unk5140, 0) != 0) || (arg0->LoadFloat("specularRed", &this->unk5140.unk0, 0) != 0) || (arg0->LoadFloat("specularGreen", &this->unk5140.unk4, 0) != 0) || (arg0->LoadFloat("specularBlue", &this->unk5140.unk8, 0) != 0) || (arg0->LoadFloat("specularScale", &this->unk5120, 0) != 0) || (arg0->LoadInt("specularPower", (int *) &this->unk5154, 0) != 0) || (arg0->LoadFloat("specularVariance", &this->unk5158, 0) != 0) || (arg0->LoadBool("subTractiveBase", (u8 *) &this->unk515C, 0) != 0) || (this->unk50D4.LoadLine(arg0) != 0)) {
+    if ((((MKFFTBaseType *) this)->LoadLine(arg0) != 0) || (arg0->LoadVector4("specularLight", &this->unk5140, 0) != 0) || (arg0->LoadFloat("specularRed", &this->unk5140.unk0, 0) != 0) || (arg0->LoadFloat("specularGreen", &this->unk5140.unk4, 0) != 0) || (arg0->LoadFloat("specularBlue", &this->unk5140.unk8, 0) != 0) || (arg0->LoadFloat("specularScale", &this->unk5120, 0) != 0) || (arg0->LoadInt("specularPower", (int *) &this->unk5154, 0) != 0) || (arg0->LoadFloat("specularVariance", &this->unk5158, 0) != 0) || (arg0->LoadBool("subTractiveBase", (bool *) &this->unk515C, 0) != 0) || (this->unk50D4.LoadLine(arg0) != 0)) {
         var_r31_1720 = 1;
     }
     return var_r31_1720;
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 u8 MKFFTBaseType::LoadLine(MKIniLine *arg0) {
     u8 var_r31_1824;
 
     var_r31_1824 = 0;
-    if ((arg0->LoadVector4("baseColor", &this->unk5058, 0) != 0) || (arg0->LoadFloat("waterRed", &this->unk5058.unk0, 0) != 0) || (arg0->LoadFloat("waterGreen", &this->unk5058.unk4, 0) != 0) || (arg0->LoadFloat("waterBlue", &this->unk5058.unk8, 0) != 0) || (arg0->LoadFloat("waterAlpha", &this->unk5058.unkC, 0) != 0) || (arg0->LoadFloat("reflectionVariance", &this->unk5068, 0) != 0) || (arg0->LoadFloat("reflectionBrightness", &this->unk506C, 0) != 0) || (arg0->LoadString("useSkyMap", &pSkyMapName, 0) != 0) || (arg0->LoadBool("screenSpaceSkyMap", (u8 *) &this->unk5070, 0) != 0) || (arg0->LoadFloat("skymapScrollSpeed", &this->unk50CC, 0) != 0) || (this->unk10.LoadLine(arg0) != 0)) {
+    if ((arg0->LoadVector4("baseColor", &this->unk5058, 0) != 0) || (arg0->LoadFloat("waterRed", &this->unk5058.unk0, 0) != 0) || (arg0->LoadFloat("waterGreen", &this->unk5058.unk4, 0) != 0) || (arg0->LoadFloat("waterBlue", &this->unk5058.unk8, 0) != 0) || (arg0->LoadFloat("waterAlpha", &this->unk5058.unkC, 0) != 0) || (arg0->LoadFloat("reflectionVariance", &this->unk5068, 0) != 0) || (arg0->LoadFloat("reflectionBrightness", &this->unk506C, 0) != 0) || (arg0->LoadString("useSkyMap", (const char **) &pSkyMapName, 0) != 0) || (arg0->LoadBool("screenSpaceSkyMap", (bool *) &this->unk5070, 0) != 0) || (arg0->LoadFloat("skymapScrollSpeed", &this->unk50CC, 0) != 0) || (this->unk10.LoadLine(arg0) != 0)) {
         var_r31_1824 = 1;
     }
     return var_r31_1824;
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void MKFFTWaterType::Init(MKModel *arg0, const char *arg1, MKFFTWater *arg2) {
     Texture *temp_r3_1954;
 
     ((MKFFTBaseType *) this)->Init(arg0, arg1, arg2);
     FixUpLinkedList();
-    this->unk50D4.Init(Str_Printf("FFT_%s_Ref", arg1));
-    temp_r3_1954 = (Texture *) (Str_Printf("FFT_%s_Spec", arg1));
-    this->unk5128 = (Texture *) (temp_r3_1954->CreateFromRawData(NULL, NULL, 0x20, 0x20, 0, M2C_ERROR(/* Read from unset register $r9 */)));
-    this->unk5124 = MKMaterial_Create(&temp_r3_1954->unk0);
+    this->unk50D4.Init((const char *) Str_Printf("FFT_%s_Ref", arg1));
+    temp_r3_1954 = (Texture *) Str_Printf("FFT_%s_Spec", arg1);
+    this->unk5128 = (Texture *) temp_r3_1954->CreateFromRawData(NULL, NULL, 0x20, 0x20, 0, 0);
+    this->unk5124 = (MKMaterial *) MKMaterial_Create((const char *) temp_r3_1954);
     MKMaterial_SetParameter(this->unk5124, (MKMaterialParameter) 5, 0);
-    this->unk50D0 = (Texture *) (((Texture *) (Str_Printf("FFT_%s_Ind", arg1)))->CreateFromRawData(NULL, NULL, 0x20, 0x20, 0, M2C_ERROR(/* Read from unset register $r9 */)));
-    M2C_FIELD(this, s8 *, 0x515C) = 1;
+    this->unk50D0 = (Texture *) ((Texture *) Str_Printf("FFT_%s_Ind", arg1))->CreateFromRawData(NULL, NULL, 0x20, 0x20, 0, 0);
+    *(u8 *) &this->unk515C = 1;
     this->unk5140.unk0 = 0.0f;
     this->unk5140.unk4 = 0.0f;
     this->unk5140.unk8 = 0.0f;
@@ -1065,7 +1052,6 @@ void MKFFTWaterType::Init(MKModel *arg0, const char *arg1, MKFFTWater *arg2) {
     this->unk5154 = 0x10;
     this->unk5158 = 0.5f;
 }
-#endif
 
 #if 0 // DRAFT: function call 'strcpy(MKFFTBaseType *, const char *)' does not match 'strcpy(char *, const char *)'
 void MKFFTBaseType::Init(MKModel *arg0, const char *arg1, MKFFTWater *arg2) {
@@ -1170,10 +1156,11 @@ loop_2:
     MKModel_Destroy(this->unk4);
 }
 
-#if 0 // DRAFT: pointer/array required
 void MKFFTWater::PostDrawOcean(unsigned short *arg0) {
     MKOcean *temp_r3_2272;
     MKOcean *temp_r9_2241;
+    u8 *temp_r7_8;
+    u16 *temp_r7_50c4;
     s32 temp_r0_2249;
     s32 var_r10_2234;
     s32 var_r11_2236;
@@ -1181,83 +1168,92 @@ void MKFFTWater::PostDrawOcean(unsigned short *arg0) {
     s32 var_r6_2237;
     u16 temp_r8_2242;
 
-    if ((MKOcean *) this->unk0 != NULL) {
+    if (this->unk0 != NULL) {
         var_r10_2234 = 0;
         var_r5_2235 = 0;
         var_r11_2236 = 0;
         var_r6_2237 = 0;
-loop_5:
-        if (var_r11_2236 < (s32) *arg0) {
+        while (var_r11_2236 < (s32) *arg0) {
             temp_r9_2241 = this->unk0;
-            temp_r8_2242 = *(arg0 + (var_r6_2237 + 2));
-            if ((u8) *(temp_r9_2241->unk8 + (temp_r8_2242 & 0x7FFF)) != 0) {
+            temp_r8_2242 = *(u16 *) ((u8 *) arg0 + var_r6_2237 + 2);
+            temp_r7_8 = M2C_FIELD(temp_r9_2241, u8 **, 0x8);
+            if (temp_r7_8[temp_r8_2242 & 0x7FFF] != 0) {
                 temp_r0_2249 = var_r5_2235 + 2;
                 var_r10_2234 += 1;
                 var_r5_2235 += 2;
-                *(temp_r9_2241->unk50C4 + temp_r0_2249) = temp_r8_2242;
+                temp_r7_50c4 = M2C_FIELD(temp_r9_2241, u16 **, 0x50C4);
+                *(u16 *) ((u8 *) temp_r7_50c4 + temp_r0_2249) = temp_r8_2242;
             }
             var_r11_2236 += 1;
             var_r6_2237 += 2;
-            goto loop_5;
         }
-        *this->unk0->unk50C4 = (u16) var_r10_2234;
-        M2C_FIELD(&this->unk0->unk50C4[var_r10_2234], s16 *, 2) = 0xFFFF;
+        temp_r9_2241 = this->unk0;
+        temp_r7_50c4 = M2C_FIELD(temp_r9_2241, u16 **, 0x50C4);
+        *temp_r7_50c4 = (u16) var_r10_2234;
+        temp_r9_2241 = this->unk0;
+        temp_r7_50c4 = M2C_FIELD(temp_r9_2241, u16 **, 0x50C4);
+        *(u16 *) ((u8 *) temp_r7_50c4 + (var_r10_2234 * 2) + 2) = 0xFFFF;
         if (var_r10_2234 != 0) {
             temp_r3_2272 = this->unk0;
             if ((u8) temp_r3_2272->unk520C != 0) {
-                temp_r3_2272->EndDraw(temp_r3_2272->unk50C4);
+                temp_r7_50c4 = M2C_FIELD(temp_r3_2272, u16 **, 0x50C4);
+                temp_r3_2272->EndDraw(temp_r7_50c4);
             }
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 void MKFFTWater::PreDrawOcean(unsigned short *arg0) {
+    MKOcean *temp_r8_2303;
     MKOcean *temp_r3_2334;
     MKOcean *temp_r3_2339;
-    MKOcean *temp_r8_2303;
+    u8 *temp_r7_8;
+    u16 *temp_r7_50c4;
     s32 temp_r0_2311;
+    s32 var_r9_2296;
     s32 var_r10_2298;
     s32 var_r3_2297;
     s32 var_r5_2299;
-    s32 var_r9_2296;
     u16 temp_r7_2304;
 
-    if ((MKOcean *) this->unk0 != NULL) {
+    if (this->unk0 != NULL) {
         var_r9_2296 = 0;
         var_r3_2297 = 0;
         var_r10_2298 = 0;
         var_r5_2299 = 0;
-loop_5:
-        if (var_r10_2298 < (s32) *arg0) {
+        while (var_r10_2298 < (s32) *arg0) {
             temp_r8_2303 = this->unk0;
-            temp_r7_2304 = *(arg0 + (var_r5_2299 + 2));
-            if ((u8) *(temp_r8_2303->unk8 + (temp_r7_2304 & 0x7FFF)) != 0) {
+            temp_r7_2304 = *(u16 *) ((u8 *) arg0 + var_r5_2299 + 2);
+            temp_r7_8 = M2C_FIELD(temp_r8_2303, u8 **, 0x8);
+            if (temp_r7_8[temp_r7_2304 & 0x7FFF] != 0) {
                 temp_r0_2311 = var_r3_2297 + 2;
                 var_r9_2296 += 1;
                 var_r3_2297 += 2;
-                *(temp_r8_2303->unk50C4 + temp_r0_2311) = temp_r7_2304;
+                temp_r7_50c4 = M2C_FIELD(temp_r8_2303, u16 **, 0x50C4);
+                *(u16 *) ((u8 *) temp_r7_50c4 + temp_r0_2311) = temp_r7_2304;
             }
             var_r10_2298 += 1;
             var_r5_2299 += 2;
-            goto loop_5;
         }
-        *this->unk0->unk50C4 = (u16) var_r9_2296;
-        M2C_FIELD(&this->unk0->unk50C4[var_r9_2296], s16 *, 2) = 0xFFFF;
+        temp_r8_2303 = this->unk0;
+        temp_r7_50c4 = M2C_FIELD(temp_r8_2303, u16 **, 0x50C4);
+        *temp_r7_50c4 = (u16) var_r9_2296;
+        temp_r8_2303 = this->unk0;
+        temp_r7_50c4 = M2C_FIELD(temp_r8_2303, u16 **, 0x50C4);
+        *(u16 *) ((u8 *) temp_r7_50c4 + (var_r9_2296 * 2) + 2) = 0xFFFF;
         if (var_r9_2296 != 0) {
             temp_r3_2334 = this->unk0;
             if ((u8) temp_r3_2334->unk520C != 0) {
                 temp_r3_2334->Update();
                 temp_r3_2339 = this->unk0;
-                temp_r3_2339->Draw(temp_r3_2339->unk50C4);
+                temp_r7_50c4 = M2C_FIELD(temp_r3_2339, u16 **, 0x50C4);
+                temp_r3_2339->Draw(temp_r7_50c4);
             }
         }
     }
     bWaveDataChanged = 0;
     bWaterColorChanged = 0;
 }
-#endif
 
 void MKFFTWater::ManagedDraw() {
     MKFFTWaterType *temp_r3_2374;
