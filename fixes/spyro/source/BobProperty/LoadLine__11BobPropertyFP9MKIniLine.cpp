@@ -5,7 +5,7 @@ s32 BobProperty::LoadLine(MKIniLine *arg0) {
         this->unk18 = arg0;
     }
     var_r31_409 = 0;
-    if ((arg0->LoadString("subObject", (const char **) &this->unk10, 0) != 0) || (arg0->LoadVector3("Range", (MKVector3 *) &this->unk20, 0) != 0) || (arg0->LoadFloat("Period", &this->unk30, 0) != 0)) {
+    if (((u8) arg0->LoadString("subObject", (const char **) &this->unk10, 0) != 0) || ((u8) arg0->LoadVector3("Range", (MKVector3 *) &this->unk20, 0) != 0) || ((u8) arg0->LoadFloat("Period", &this->unk30, 0) != 0)) {
         var_r31_409 = 1;
     }
     return var_r31_409;
