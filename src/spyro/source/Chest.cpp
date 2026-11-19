@@ -72,7 +72,6 @@ void Chest::Reset() {
     SetState(0);
 }
 
-#if 0 // DRAFT: illegal type
 void *Chest::Update() {
     f64 sp70;                                       /* compiler-managed */
     f64 sp68;
@@ -101,7 +100,7 @@ void *Chest::Update() {
         temp_r0_140 = this->unkE0;
         switch (temp_r0_140) {                      /* irregular */
         case 1:
-            if (this->unk80->unk2C & 1) {
+            if (M2C_FIELD(M2C_FIELD(this, void **, 0x80), u32 *, 0x2C) & 1) {
                 SetState(2);
                 return;
             }
@@ -133,7 +132,7 @@ void *Chest::Update() {
                     sp40 = (f64) sp10;
                     sp68 -= temp_f0_211;
                     sp70 = (f32) sp70 - (f32) sp40;
-                    ((CollectableSpawner *) (M2C_FIELD(&gb, CollectableSpawner **, 0x10)))->Spawn(*((MKVector3 *) &sp68), 300.0f, ((3.1415927f * ((f32) this->unkE4 / 10.0f)) - KDMath_GetYaw(*(temp_r3_172 + 0x20))) - 1.5707964f);
+                    ((CollectableSpawner *) (M2C_FIELD(&gb, CollectableSpawner **, 0x10)))->Spawn(*((MKVector3 *) &sp68), 300.0f, ((3.1415927f * ((f32) this->unkE4 / 10.0f)) - KDMath_GetYaw(*((MKVector3 *) ((char *) temp_r3_172 + 0x20)))) - 1.5707964f);
                     this->unkE4 += 1;
                 }
             }
@@ -141,7 +140,6 @@ void *Chest::Update() {
         }
     }
 }
-#endif
 
 void Chest::Init() {
     Trap::Init();
