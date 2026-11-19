@@ -1,7 +1,7 @@
 void MKWidget_Destroy(MKWidget *arg0) {
-    MKWidget *temp_r29_815;
-    MKWidget *temp_r3_814;
     u8 var_r31_818;
+    MKWidget *temp_r3_814;
+    MKWidget *temp_r29_815;
 
     temp_r3_814 = MKWidget_GetFocus();
     temp_r29_815 = arg0->unk18;

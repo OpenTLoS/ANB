@@ -242,15 +242,13 @@ s32 MKWidget_IsType(MKWidget *arg0, const char *arg1) {
     void *var_r31_595;
 
     var_r31_595 = arg0->unkC;
-loop_4:
-    if (var_r31_595 == NULL) {
-        return 0;
+    while (var_r31_595 != NULL) {
+        if (strcmp(arg1, (const char *) M2C_FIELD(var_r31_595, s8 **, 0)) == 0) {
+            return 1;
+        }
+        var_r31_595 = M2C_FIELD(var_r31_595, void **, 8);
     }
-    if (strcmp(arg1, (const char *) M2C_FIELD(var_r31_595, s8 **, 0)) == 0) {
-        return 1;
-    }
-    var_r31_595 = M2C_FIELD(var_r31_595, void **, 8);
-    goto loop_4;
+    return 0;
 }
 
 void MKWidget_GetSystem(MKWidget *arg0) {
@@ -355,9 +353,9 @@ void MKWidget_CreateEditable(const char *arg0, const char *arg1, const MKWidgetA
 #endif
 
 void MKWidget_Destroy(MKWidget *arg0) {
-    MKWidget *temp_r29_815;
-    MKWidget *temp_r3_814;
     u8 var_r31_818;
+    MKWidget *temp_r3_814;
+    MKWidget *temp_r29_815;
 
     temp_r3_814 = MKWidget_GetFocus();
     temp_r29_815 = arg0->unk18;
