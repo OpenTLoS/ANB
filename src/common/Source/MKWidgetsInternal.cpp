@@ -2084,11 +2084,9 @@ block_56:
 }
 #endif
 
-#if 0 // DRAFT: cannot construct MKWidgetEditable's base class 'MKWidgetContainer'
-MKWidgetEditable::MKWidgetEditable(MKWidgetDescriptor *arg0) {
+MKWidgetEditable::MKWidgetEditable(MKWidgetDescriptor *arg0) : MKWidgetContainer(arg0) {
     this->unk50 = 0;
 }
-#endif
 
 void MKWidgetColor::BuildAggregateMetaData() {
 
@@ -2352,11 +2350,9 @@ block_7:
     }
 }
 
-#if 0 // DRAFT: cannot construct MKWidgetImage's base class 'MKWidget'
-MKWidgetImage::MKWidgetImage(MKWidgetDescriptor *arg0) {
+MKWidgetImage::MKWidgetImage(MKWidgetDescriptor *arg0) : MKWidget(arg0) {
     this->unk28 = NULL;
 }
-#endif
 
 void MKWidgetTabStrip::BuildAggregateMetaData() {
 
@@ -2637,11 +2633,9 @@ loop_48:
 }
 #endif
 
-#if 0 // DRAFT: cannot construct MKWidgetTabStrip's base class 'MKWidgetContainer'
-MKWidgetTabStrip::MKWidgetTabStrip(MKWidgetDescriptor *arg0) {
+MKWidgetTabStrip::MKWidgetTabStrip(MKWidgetDescriptor *arg0) : MKWidgetContainer(arg0) {
     this->unk40 = 0;
 }
-#endif
 
 void MKWidgetTextBox::BuildAggregateMetaData() {
 
@@ -4503,15 +4497,13 @@ block_87:
 }
 #endif
 
-#if 0 // DRAFT: cannot construct MKWidgetListBox's base class 'MKWidgetScrollableFrame'
-MKWidgetListBox::MKWidgetListBox(MKWidgetDescriptor *arg0) {
+MKWidgetListBox::MKWidgetListBox(MKWidgetDescriptor *arg0) : MKWidgetScrollableFrame(arg0) {
     if ((u8) this->unk8 == 0) {
         M2C_FIELD(this->unk4, s32 *, 0x80) = 3;
         MKWidget_EnableFlag((MKWidget *) this, 0x01002000U);
     }
     this->unk3A0 = -1;
 }
-#endif
 
 void MKWidgetScrollableFrame::BuildAggregateMetaData() {
 
@@ -5998,15 +5990,15 @@ block_23:
 }
 #endif
 
-#if 0 // DRAFT: cannot construct MKWidgetThumb's base class 'MKWidget'
-MKWidgetThumb::MKWidgetThumb(MKWidgetDescriptor *arg0) {
-    M2C_FIELD(this, f64 *, 0x28) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 0);
-    this->unk30 = M2C_FIELD(&MKVector3::zero, f64 *, 8);
-    M2C_FIELD(this, f64 *, 0x38) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 0);
-    this->unk40 = M2C_FIELD(&MKVector3::zero, f64 *, 8);
+MKWidgetThumb::MKWidgetThumb(MKWidgetDescriptor *arg0) : MKWidget(arg0) {
+    f64 zero0 = M2C_FIELD(&MKVector3::zero, f64 *, 0);
+    f64 zero8 = M2C_FIELD(&MKVector3::zero, f64 *, 8);
+    M2C_FIELD(this, f64 *, 0x28) = zero0;
+    M2C_FIELD(this, f64 *, 0x38) = zero0;
+    this->unk30 = zero8;
+    this->unk40 = zero8;
     this->unk58 = 0;
 }
-#endif
 
 void MKWidgetCheckBox::BuildAggregateMetaData() {
 
@@ -6337,15 +6329,13 @@ block_29:
 }
 #endif
 
-#if 0 // DRAFT: cannot construct MKWidgetCheckMark's base class 'MKWidget'
-MKWidgetCheckMark::MKWidgetCheckMark(MKWidgetDescriptor *arg0) {
+MKWidgetCheckMark::MKWidgetCheckMark(MKWidgetDescriptor *arg0) : MKWidget(arg0) {
     if ((u8) this->unk8 == 0) {
         M2C_FIELD(this->unk4, s32 *, 0x68) = 0;
     }
     this->unk28 = 0;
     this->unk29 = 0;
 }
-#endif
 
 void MKWidgetButton::BuildAggregateMetaData() {
 
@@ -7877,15 +7867,13 @@ MKWidgetFrame::MKWidgetFrame(MKWidgetDescriptor *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'MKInputReceiver_Create(unsigned char (*)(MKInputEvent *, void *), int, int, MKWidgetSystem *)' does not match 'MKInputReceiver_Create(bool (*)(MK
 void MKWidgetSystem::CreateInputReceiver(bool arg0) {
     if (arg0 != 0) {
-        this->unk78 = MKInputReceiver_Create((u8 (*)(MKInputEvent *, void *)) SystemReceiverCallback, -1, 4, this);
+        this->unk78 = MKInputReceiver_Create((bool (*)(MKInputEvent *, void *)) SystemReceiverCallback, -1, 4, this);
         return;
     }
     MKInputReceiver_Destroy(this->unk78);
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 s32 SystemReceiverCallback(MKInputEvent *arg0, void *arg1) {
@@ -8662,15 +8650,15 @@ loop_74:
 }
 #endif
 
-#if 0 // DRAFT: cannot construct MKWidgetContainer's base class 'MKWidget'
-MKWidgetContainer::MKWidgetContainer(MKWidgetDescriptor *arg0) {
+MKWidgetContainer::MKWidgetContainer(MKWidgetDescriptor *arg0) : MKWidget(arg0) {
+    f64 zero0 = M2C_FIELD(&MKVector3::zero, f64 *, 0);
+    f64 zero8 = M2C_FIELD(&MKVector3::zero, f64 *, 8);
     this->unk28 = NULL;
     this->unk2C = 0;
-    M2C_FIELD(this, f64 *, 0x30) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 0);
-    M2C_FIELD(this, f64 *, 0x38) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 8);
+    M2C_FIELD(this, f64 *, 0x30) = zero0;
+    M2C_FIELD(this, f64 *, 0x38) = zero8;
     MKWidget_DisableFlag((MKWidget *) this, 4U);
 }
-#endif
 
 void MKWidget::BuildAggregateMetaData() {
 
@@ -8715,14 +8703,12 @@ void MKWidget::GetLocalToWorldMatrix(Matrix *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'MKVector3 *'
-MKWidget *MKWidget::GetWidgetUnderPoint(MKVector3 arg0) {
+MKWidget * MKWidget::GetWidgetUnderPoint(MKVector3 arg0) {
     if (IsFlagSet(2U) != 0) {
-        return TestPoint(arg0);
+        return TestPoint(&arg0);
     }
     return NULL;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'Matrix' to 'double'
 MKWidget *MKWidget::TestPoint(MKVector3 *arg0) {
@@ -8773,13 +8759,11 @@ void MKWidget::UpdateState() {
 
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKWidgetRenderContext' to 'MKWidgetRenderContext *'
 void MKWidget::Draw(MKWidgetRenderContext arg0) {
     if (IsFlagSet(2U) != 0) {
-        Render(arg0);
+        Render(&arg0);
     }
 }
-#endif
 
 s32 MKWidget::Render(MKWidgetRenderContext *arg0) {
     Matrix sp10;
@@ -9253,12 +9237,10 @@ void WidgetDrawBevel(const MKVector3 &arg0, const MKVector3 &arg1, float arg2, c
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKVector3 *' to 'MKWidgetScissorRect *'
 void PopScissorRect() {
-    pScissorRectStack = M2C_FIELD(pScissorRectStack, MKVector3 **, 0x20);
+    pScissorRectStack = pScissorRectStack->unk20;
     ApplyScissorRect();
 }
-#endif
 
 #if 0 // DRAFT: function call 'Max(MKVector3, MKWidgetScissorRect)' does not match 'Max(const MKVector3 &, const MKVector3 &)'
 u8 PushScissorRect(MKWidgetScissorRect *arg0) {
