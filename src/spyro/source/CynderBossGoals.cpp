@@ -325,14 +325,13 @@ block_19:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkCB0'
 void CynderBossGoal_HoverAttack::Activate() {
     AnimSequence *temp_r4_386;
     Cynder *temp_r3_367;
     Cynder *temp_r3_382;
 
     this->unk8 = 0;
-    this->unkC->unkCB0 = 1;
+    M2C_FIELD(this->unkC, u8 *, 0xCB0) = 1;
     temp_r3_367 = this->unkC;
     temp_r3_367->unk6B5 |= 0x10;
     ((Character *) this->unkC)->StopMovement(1U);
@@ -343,7 +342,6 @@ void CynderBossGoal_HoverAttack::Activate() {
         ((Enemy *) temp_r3_382)->SetAnim(temp_r4_386, (AnimTransition *) temp_r4_386, 0.15f, 0U);
     }
 }
-#endif
 
 u8 CynderBossGoal_HoverRight::Update() {
     Character *temp_r3_406;
@@ -842,21 +840,18 @@ void CynderBossGoal_Stage3Fury::Activate() {
     ((EventMessage *) (this->unkC + 0xEEC))->Send(NULL);
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void CynderBossGoal_Stage2Fury::Terminate() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     EventCamera *temp_r3_1494;
 
     this->unk8 = 1;
     if (EventCamera_GetCurrent() != NULL) {
         temp_r3_1494 = EventCamera_GetCurrent();
-        spC = 0;
-        sp8 = 0xB4;
-        M2C_FIELD(temp_r3_1494->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+        sp8[1] = 0;
+        sp8[0] = 0xB4;
+        M2C_FIELD(M2C_FIELD(temp_r3_1494, void **, 0x44), M2C_UNK (**)(void *, s32 *), 0x2C)(temp_r3_1494, sp8);
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 u8 CynderBossGoal_Stage2Fury::Update() {
@@ -935,7 +930,6 @@ void CynderGoal_FlyingAttackMode::Reset() {
     this->unk3C = 0;
 }
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 void CynderGoal_FlyingAttackMode::Terminate() {
     Cynder *temp_r3_1719;
     u8 var_r31_1720;
@@ -948,12 +942,11 @@ void CynderGoal_FlyingAttackMode::Terminate() {
         var_r31_1720 = 1;
     }
     if (var_r31_1720 != 0) {
-        this->unkC->unkF14 = gb.unk30C + 30.0f;
+        this->unkC->unkF14 = M2C_FIELD(&gb, f32 *, 0x30C) + 30.0f;
         return;
     }
     this->unkC->unkF14 = 0.0f;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk30C'
 u8 CynderGoal_FlyingAttackMode::Update() {
@@ -1331,13 +1324,11 @@ void CynderGoal_TurnToAttack::Activate() {
 }
 #endif
 
-#if 0 // DRAFT: declaration syntax error
 void CynderGoal_GroundAttackMode::AddGoal_MoveToAttackRange(EnemyAttack *arg0) {
     Goal<Cynder> *temp_r4_2523;
     f32 temp_f31_2516;
 
-    temp_f31_2516 = arg0->unk18;
-    if (this->unk20->GetDist() > temp_f31_2516) {
+    if (this->unk20->GetDist() > (temp_f31_2516 = arg0->unk18)) {
         AddSubgoalToFront((Goal<Cynder> *) this->unk2C);
         temp_r4_2523 = this->unk2C;
         M2C_FIELD(temp_r4_2523, AITargetData **, 0x20) = (AITargetData *) this->unk20;
@@ -1345,7 +1336,6 @@ void CynderGoal_GroundAttackMode::AddGoal_MoveToAttackRange(EnemyAttack *arg0) {
         M2C_FIELD(temp_r4_2523, s8 *, 0x3D) = (s8) (M2C_FIELD(this->unkC, u8 *, 0xD01) == 0);
     }
 }
-#endif
 
 u8 CynderGoal_GroundAttackMode::AddGoal_Attack(EnemyAttack *arg0) {
     s32 temp_r4_2549;
@@ -1412,7 +1402,6 @@ void CynderGoal_GroundAttackMode::Terminate() {
     RemoveAllSubgoals();
 }
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 u8 CynderGoal_GroundAttackMode::Update() {
     Enemy *temp_r4_2719;
 
@@ -1420,13 +1409,12 @@ u8 CynderGoal_GroundAttackMode::Update() {
     this->unk8 = UpdateSubgoals();
     if ((u8) this->unk8 == 2) {
         temp_r4_2719 = this->unkC;
-        if ((temp_r4_2719->unkAC8 > 0.0f) && (((s32) temp_r4_2719->unkAE8 != 2) || !(gb.unk30C >= M2C_FIELD(temp_r4_2719, f32 *, 0xF14)))) {
+        if ((temp_r4_2719->unkAC8 > 0.0f) && (((s32) temp_r4_2719->unkAE8 != 2) || !(M2C_FIELD(&gb, f32 *, 0x30C) >= M2C_FIELD(temp_r4_2719, f32 *, 0xF14)))) {
             Activate();
         }
     }
     return this->unk8;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk30C'
 void CynderGoal_GroundAttackMode::Activate() {
@@ -2836,7 +2824,6 @@ u8 CynderBossGoal_TestMode::Update() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 void CynderBossGoal_TestMode::Activate() {
     Goal<Cynder> *temp_r5_5413;
     void **temp_r5_5404;
@@ -2852,9 +2839,8 @@ void CynderBossGoal_TestMode::Activate() {
     temp_r5_5413 = this->unk20;
     M2C_FIELD(temp_r5_5413, s32 *, 0x10) = 1;
     M2C_FIELD(temp_r5_5413, s32 *, 0x14) = 0xA;
-    this->unk50 = gb.unk30C + 5.0f;
+    this->unk50 = M2C_FIELD(&gb, f32 *, 0x30C) + 5.0f;
 }
-#endif
 
 void CynderBossGoal_TestMode::Deinit() {
     Goal<Cynder> *temp_r3_5439;
@@ -3942,13 +3928,12 @@ block_18:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkAEC'
 void CynderBossGoal_Idle::Activate() {
     Character *temp_r3_7399;
     s32 temp_r0_7412;
 
     this->unk8 = 0;
-    this->unkC->unkAEC = 0;
+    M2C_FIELD(this->unkC, s32 *, 0xAEC) = 0;
     this->unkC->StopMovement(1U);
     temp_r3_7399 = this->unkC;
     temp_r3_7399->unkA0 = 0.0f;
@@ -3961,7 +3946,6 @@ void CynderBossGoal_Idle::Activate() {
         ((Enemy *) this->unkC)->SetInvulnerableToMeleeAttacks(1U, 1U);
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk8B8'
 u8 CynderBossGoal_Leap::Update() {
@@ -4087,7 +4071,6 @@ u8 CynderBossGoal_Leap::Update() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk8B8'
 void CynderBossGoal_Leap::Activate() {
     MKVector3 sp8;
     Character *temp_r3_7677;
@@ -4108,11 +4091,11 @@ void CynderBossGoal_Leap::Activate() {
     ((Enemy *) this->unkC)->SetAnim((AnimSequenceType) 9, var_r5_7665, 0, 0.15f, 4U, 0U);
     temp_r3_7677 = this->unkC;
     var_r31_7678 = 0;
-    if (((u8) temp_r3_7677->unk8B8 == 2) || (((TargetContext *) &temp_r3_7677->unk8B0)->Get() != NULL)) {
+    if (((u8) M2C_FIELD(temp_r3_7677, u8 *, 0x8B8) == 2) || (((TargetContext *) ((u8 *) temp_r3_7677 + 0x8B0))->Get() != NULL)) {
         var_r31_7678 = 1;
     }
     if (var_r31_7678 != 0) {
-        sp8 = ((AITargetData *) &this->unkC->unk870)->GetDir();
+        sp8 = ((AITargetData *) ((u8 *) this->unkC + 0x870))->GetDir();
         M2C_FIELD(this, MKVector3 *, 0x10) = sp8;
         return;
     }
@@ -4120,7 +4103,6 @@ void CynderBossGoal_Leap::Activate() {
     M2C_FIELD(this, f64 *, 0x10) = (f64) M2C_FIELD(temp_r3_7701, f64 *, 0xC0);
     M2C_FIELD(this, f64 *, 0x18) = (f64) M2C_FIELD(temp_r3_7701, f64 *, 0xC8);
 }
-#endif
 
 void CynderBossGoal_AttackPhase3::Terminate() {
     gb.unk35D = 0;
@@ -4460,18 +4442,16 @@ block_9:
     return this->unk8;
 }
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 void CynderBossGoal_AttackPhase2::Activate() {
     this->unk8 = 0;
     RemoveAllSubgoals();
-    if (!(gb.unk30C >= this->unkC->unkF14)) {
+    if (!(M2C_FIELD(&gb, f32 *, 0x30C) >= this->unkC->unkF14)) {
         AddSubgoal((Goal<Cynder> *) this->unk24);
         ((CynderGoal_GroundAttackMode *) this->unk24)->SetParams(&this->unkC->unk870, this->unk20, 0U);
         return;
     }
     AddSubgoal((Goal<Cynder> *) this->unk28);
 }
-#endif
 
 void CynderBossGoal_AttackPhase2::Deinit() {
     Goal<Cynder> *temp_r3_8418;
@@ -4596,7 +4576,6 @@ u8 CynderBossGoal_AttackPhase1::Update() {
     return this->unk8;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKProp *' to 'AITargetData *'
 void CynderBossGoal_AttackPhase1::Activate() {
     this->unk8 = 0;
     RemoveAllSubgoals();
@@ -4604,9 +4583,8 @@ void CynderBossGoal_AttackPhase1::Activate() {
         AddSubgoal((Goal<Cynder> *) this->unk24);
     }
     AddSubgoal((Goal<Cynder> *) this->unk28);
-    ((CynderGoal_GroundAttackMode *) this->unk28)->SetParams(this->unkC + 0x870, this->unk20, 0U);
+    ((CynderGoal_GroundAttackMode *) this->unk28)->SetParams((AITargetData *) ((u8 *) this->unkC + 0x870), this->unk20, 0U);
 }
-#endif
 
 void CynderBossGoal_AttackPhase1::Deinit() {
     Goal<Cynder> *temp_r3_8709;
@@ -5611,7 +5589,6 @@ u8 CynderBossGoal_FlyAlongWaypoints::Update() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk8C0'
 void CynderBossGoal_FlyAlongWaypoints::Activate() {
     Character *temp_r3_10524;
     Character *temp_r3_10528;
@@ -5624,13 +5601,12 @@ void CynderBossGoal_FlyAlongWaypoints::Activate() {
     temp_r3_10528->unk6B5 |= 0x10;
     this->unkC->SetMovementType((CharacterMoveType) 2);
     this->unk18 = 0;
-    this->unkC->unk8C0.Set(*(this->unk10 + (this->unk18 * 0x10)), 1U);
+    ((AITargetData *) ((u8 *) this->unkC + 0x8C0))->Set(*(MKVector3 *) (this->unk10 + (this->unk18 * 0x10)), 1U);
     temp_r4_10544 = this->unkC;
-    temp_r4_10544->unk8C0.Update(temp_r4_10544->unk588);
+    ((AITargetData *) ((u8 *) temp_r4_10544 + 0x8C0))->Update(temp_r4_10544->unk588);
     ((Cynder *) this->unkC)->EnableFlyingRotation(1U);
     ((Enemy *) this->unkC)->SetAnim((AnimSequenceType) 0xA, 0xDE, 0, 0.15f, 0U, 0U);
 }
-#endif
 
 void CynderBossGoal_FlyAlongSpline::PerformBreathAttack() {
     AnimSequence *temp_r5_10592;
@@ -5644,16 +5620,14 @@ void CynderBossGoal_FlyAlongSpline::PerformBreathAttack() {
     ((Enemy *) temp_r3_10586)->SetAnim((AnimSequenceType) temp_r5_10592->unk6C, temp_r5_10592->unk68, 0, 0.15f, 0U, 0U);
 }
 
-#if 0 // DRAFT: undefined identifier 'unkCB0'
 void CynderBossGoal_FlyAlongSpline::Terminate() {
     if (((u8) this->unk24 >> 5U) & 1) {
         this->unkC->unkCEC->End();
     }
     this->unk24 &= ~0x20;
-    this->unkC->unkCB0 = 1;
+    M2C_FIELD(this->unkC, u8 *, 0xCB0) = 1;
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'KDUniformSpline' to 'double'
 u8 CynderBossGoal_FlyAlongSpline::Update() {
