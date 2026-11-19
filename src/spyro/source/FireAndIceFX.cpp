@@ -334,28 +334,24 @@ s32 FireAndIceFX::Draw(unsigned short *arg0) {
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
-void FireAndIceFX::Update() {
+void FireAndIceFX::Update(void) {
     MKVector3 sp68;
     MKVector3 sp58;
-    f64 sp50;
-    f64 sp48;
+    MKVector3 sp48;
     MKVector3 sp38;
     MKVector3 sp28;
     MKVector3 sp18;
     f32 sp10;
-    f64 sp8;
     f32 temp_f2_657;
     f32 temp_f2_784;
     f32 var_f0_625;
     f32 var_f0_658;
     f32 var_f0_752;
     f32 var_f0_785;
-    f64 temp_f0_694;
     s32 temp_r0_608;
 
     temp_r0_608 = this->unk78;
-    switch (temp_r0_608) {                          /* irregular */
+    switch (temp_r0_608) {
     case 1:
         var_f0_625 = this->unk94 + gUpdateTimeDelta;
         if (var_f0_625 < 1.0f) {
@@ -392,13 +388,12 @@ void FireAndIceFX::Update() {
             }
             sp28 = MKVector(100.0f, 100.0f, 100.0f);
             sp38 = ((MKVector3 *) &this->unk50)->operator*(gUpdateTimeDelta);
-            temp_f0_694 = M2C_FIELD(this, f64 *, 0x40) + M2C_BITWISE(f64, sp38);
-            sp8 = temp_f0_694;
-            sp48 = temp_f0_694;
             sp10 = this->unk48 + sp38.unk8;
-            sp50 = (f64) sp10;
+            sp48.unk0 = this->unk40 + sp38.unk0;
+            sp48.unk4 = this->unk44 + sp38.unk4;
+            sp48.unk8 = sp10;
             sp58 = MKVector(1.0f, 0.1f, 1.0f);
-            sp18 = Min(*((MKVector3 *) &sp48), sp28);
+            sp18 = Min(sp48, sp28);
             sp68 = Max(sp18, sp58);
             M2C_FIELD(this, MKVector3 *, 0x40) = sp68;
             this->unk50 += 30.0f * gUpdateTimeDelta;
@@ -469,12 +464,9 @@ block_27:
         break;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'const float *' to 'float'
 void FireAndIceFX::Init(MKModel *arg0, const float &arg1, const float &arg2) {
     Matrix sp10;
-    M2C_UNK spC;
     f32 temp_f1_919;
 
     this->unk60 = NULL;
@@ -483,16 +475,16 @@ void FireAndIceFX::Init(MKModel *arg0, const float &arg1, const float &arg2) {
     this->unk6C = (MKMaterial *) (MKMaterial_Create("FX_337"));
     this->unk70 = NULL;
     this->unk70 = (MKMaterial *) (MKMaterial_Create("ZapEnv"));
-    M2C_STRUCT_COPY((s32) &spC + 4, (s32) (&Matrix::identity - 4) + 4, 0x40);
+    M2C_STRUCT_COPY(&sp10, &Matrix::identity, 0x40);
     sp10.Scale3x3(&sp10, 2.0f);
     MKMaterial_SetTextureMatrix(this->unk60, &sp10);
     sp10.SetIdentity();
     sp10.Scale3x3(&sp10, 6.0f);
     this->unk78 = 0;
     this->unk80 = 0.0f;
-    temp_f1_919 = &arg2;
+    temp_f1_919 = arg2;
     this->unk74 = arg0;
-    this->unk88 = &arg1;
+    this->unk88 = arg1;
     this->unk8C = temp_f1_919;
     this->unk90 = temp_f1_919;
     this->unk40 = 1.0f;
@@ -508,4 +500,3 @@ void FireAndIceFX::Init(MKModel *arg0, const float &arg1, const float &arg2) {
     this->unkA0 = 0.0f;
     this->unkA8 = 1.0f;
 }
-#endif
