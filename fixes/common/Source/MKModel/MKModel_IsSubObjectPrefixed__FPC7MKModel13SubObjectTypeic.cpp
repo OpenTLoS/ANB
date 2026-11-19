@@ -4,8 +4,8 @@ s32 MKModel_IsSubObjectPrefixed(const MKModel *arg0, SubObjectType arg1, int arg
     s32 var_r5_825;
     s8 *temp_r3_823;
     u8 temp_r0_836;
-    u8 var_r0_840;
-    u8 var_r6_828;
+    s32 var_r0_840;
+    s32 var_r6_828;
 
     temp_r3_823 = MKModel_GetSubObjectName(arg0, arg1, arg2);
     var_r5_825 = 0;

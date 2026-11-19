@@ -351,8 +351,8 @@ s32 MKModel_IsSubObjectPrefixed(const MKModel *arg0, SubObjectType arg1, int arg
     s32 var_r5_825;
     s8 *temp_r3_823;
     u8 temp_r0_836;
-    u8 var_r0_840;
-    u8 var_r6_828;
+    s32 var_r0_840;
+    s32 var_r6_828;
 
     temp_r3_823 = MKModel_GetSubObjectName(arg0, arg1, arg2);
     var_r5_825 = 0;
@@ -544,11 +544,15 @@ s32 MKModel_GetSubObjectOrigin(const MKModel *arg0, SubObjectType arg1, int arg2
 s32 MKModel_IsSubObjectEnabled(const MKModel *arg0, SubObjectType arg1, int arg2) {
     switch ((s32) arg1) {
     case 0:
-        return (((u8 *) arg0->unk88)[arg2] & 0xF) == 0;
+        {
+            u8 *temp_r3;
+            temp_r3 = (u8 *) arg0->unk88;
+            return ((temp_r3[arg2] & 0xF) == 0) ? 1 : 0;
+        }
     case 1:
-        return (((u8 *) arg0->unk88)[M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s16 *, 4) + arg2] & 0xF) == 0;
+        return ((((u8 *) arg0->unk88)[M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s16 *, 4) + arg2] & 0xF) == 0) ? 1 : 0;
     case 2:
-        return (MKModel_GetClothSubObject(arg0, arg2)->unkF0 & 0xF) == 0;
+        return ((MKModel_GetClothSubObject(arg0, arg2)->unkF0 & 0xF) == 0) ? 1 : 0;
     default:
         return 0;
     }
@@ -1732,9 +1736,9 @@ block_79:
 #endif
 
 void MKModel_DestroyCloth(MKModel *arg0) {
+    s32 var_r31_3223;
     ModelCloth *temp_r3_3219;
     s32 var_r29_3222;
-    s32 var_r31_3223;
 
     if ((u32) (((u8) arg0->unk4 >> 5U) & 7) >= 2U) {
         temp_r3_3219 = MKModel_GetCloth(arg0);
