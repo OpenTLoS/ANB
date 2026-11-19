@@ -1,6 +1,6 @@
 void FireBossDescriptor::Init() {
-    void *temp_r29_5228;
     s32 var_r30_5219;
+    void *temp_r29_5228;
     s32 var_r28_5224;
 
     EnemyDescriptor::Init();

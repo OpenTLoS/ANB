@@ -25,7 +25,7 @@ void FireBoss::InsideEdgeChange() {
         var_r31_509 = 1;
         KDSound_Play3d(GS_TrainTurnSqueal2, (const MKVector3 *) ((u8 *) this->unk8 + 0x30), 0U, -1, 0.0f, false);
     }
-    if ((var_r31_509 != 0) && (this->unkF64->IsCharging() != 0)) {
+    if ((var_r31_509 != 0) && ((u8) this->unkF64->IsCharging() != 0)) {
         this->unkF64->ChargeExit();
     }
     SetCurrentEdge(var_r30_538, CalcEdgeSplineStartTime(var_r30_538));
