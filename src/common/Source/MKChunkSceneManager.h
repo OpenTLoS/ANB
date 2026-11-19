@@ -67,7 +67,7 @@ public:
     virtual void SetChunkDrawOrder(MKLevelChunk **);
     virtual void FindDescriptorInLocalChunk(const char *);
     virtual u32 FindTerrainModel(const char *);
-    MKChunkSceneManager * StripExtension(const char *, char);
+    static MKChunkSceneManager * StripExtension(const char *, char);
     static u8 bChunksUseHeaps[0x1];
     static u8 bPackageSystemInUse[0x1];
     /* 0x0d4 */ u8 padD4[0x4];
