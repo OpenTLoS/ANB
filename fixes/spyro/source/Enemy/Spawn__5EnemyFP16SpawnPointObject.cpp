@@ -10,7 +10,7 @@ s32 Enemy::Spawn(SpawnPointObject *arg0) {
     temp_r6_5545 = arg0->unk0;
     this->unk18 = temp_r6_5545->unk18;
     this->unkA48 = (s32) arg0;
-    if (this->Spawn((const Matrix *) &arg0->unk10, var_r5_5532) != 0) {
+    if ((u8) this->Spawn((const Matrix *) &arg0->unk10, var_r5_5532) != 0) {
         return 1;
     }
     this->unkA48 = 0;

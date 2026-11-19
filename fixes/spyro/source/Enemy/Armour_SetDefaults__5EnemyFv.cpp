@@ -1,6 +1,6 @@
 void Enemy::Armour_SetDefaults() {
-    s32 var_r30_1842;
     s32 var_r31_1843;
+    s32 var_r30_1842;
 
     var_r30_1842 = 0;
     var_r31_1843 = 0;

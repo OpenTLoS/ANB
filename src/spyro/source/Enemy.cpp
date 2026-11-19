@@ -182,13 +182,12 @@ void Enemy::TestForTraps() {
 }
 
 void Enemy::TestForSpikes() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
 
     if (((s32) this->unk110.unk16C > 0) && (this->unk110.unk4C & 0x80)) {
-        spC = 0;
-        sp8 = 0xE0;
-        Message((MKMessage *) &sp8);
+        sp8[1] = 0;
+        sp8[0] = 0xE0;
+        Message((MKMessage *) sp8);
     }
 }
 
@@ -980,8 +979,8 @@ loop_7:
 #endif
 
 void Enemy::Armour_SetDefaults() {
-    s32 var_r30_1842;
     s32 var_r31_1843;
+    s32 var_r30_1842;
 
     var_r30_1842 = 0;
     var_r31_1843 = 0;
@@ -2826,7 +2825,7 @@ s32 Enemy::Spawn(SpawnPointObject *arg0) {
     temp_r6_5545 = arg0->unk0;
     this->unk18 = temp_r6_5545->unk18;
     this->unkA48 = (s32) arg0;
-    if (this->Spawn((const Matrix *) &arg0->unk10, var_r5_5532) != 0) {
+    if ((u8) this->Spawn((const Matrix *) &arg0->unk10, var_r5_5532) != 0) {
         return 1;
     }
     this->unkA48 = 0;
@@ -3517,20 +3516,18 @@ void Enemy::SetupExclusionRegion() {
 #endif
 
 void Enemy::TryChangeEnemyRegion() {
-    MKVector3 sp28;
-    MKVector3 sp18;
     MKVector3 sp8;
-    u8 var_r31_6795;
-    u8 var_r31_6812;
+    bool var_r31_6795;
+    bool var_r31_6812;
 
-    if (this->unk800.TryChangeRegion(this->unk588) != 0) {
+    if ((u8) this->unk800.TryChangeRegion(this->unk588) != 0) {
         SetupExclusionRegion();
         var_r31_6795 = 0;
         if (((u8) M2C_FIELD(this, u8 *, 0x8B8) == 2) || (this->unk870.unk40.Get() != NULL)) {
             var_r31_6795 = 1;
         }
         if (var_r31_6795 != 0) {
-            sp28 = this->unk870.GetPos();
+            MKVector3 sp28 = this->unk870.GetPos();
             var_r31_6812 = 0;
             if (this->unk800.IsPointWithin(sp28) != 0) {
                 sp8 = this->unk800.GetRegionPos();
@@ -3539,18 +3536,16 @@ void Enemy::TryChangeEnemyRegion() {
                 }
             }
             this->unk870.SetInsideRegion(var_r31_6812);
-            sp18 = this->unk870.GetPos();
+            MKVector3 sp18 = this->unk870.GetPos();
             this->unk870.SetInsideExclusionRegion(this->unk838.IsPointWithin(sp18));
         }
     }
 }
 
 void Enemy::SetupEnemyRegion(const MKVector3 &arg0, float arg1) {
-    MKVector3 sp28;
-    MKVector3 sp18;
     MKVector3 sp8;
-    u8 var_r31_6863;
-    u8 var_r31_6880;
+    bool var_r31_6863;
+    bool var_r31_6880;
 
     this->unk800.SetupRegion(arg0, arg1);
     SetupExclusionRegion();
@@ -3559,7 +3554,7 @@ void Enemy::SetupEnemyRegion(const MKVector3 &arg0, float arg1) {
         var_r31_6863 = 1;
     }
     if (var_r31_6863 != 0) {
-        sp28 = this->unk870.GetPos();
+        MKVector3 sp28 = this->unk870.GetPos();
         var_r31_6880 = 0;
         if (this->unk800.IsPointWithin(sp28) != 0) {
             sp8 = this->unk800.GetRegionPos();
@@ -3568,7 +3563,7 @@ void Enemy::SetupEnemyRegion(const MKVector3 &arg0, float arg1) {
             }
         }
         this->unk870.SetInsideRegion(var_r31_6880);
-        sp18 = this->unk870.GetPos();
+        MKVector3 sp18 = this->unk870.GetPos();
         this->unk870.SetInsideExclusionRegion(this->unk838.IsPointWithin(sp18));
     }
 }
