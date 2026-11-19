@@ -298,7 +298,7 @@ CharacterGraphNode *CharacterGraphNode::GetRandomLink(int arg0) {
     var_r30_691 = 0;
     while ((var_r30_691 < arg0) && (var_r31_690->GetNumLinks() != 0)) {
         var_r3_697 = MKRand_Int((int *) &gViewSeed, 0, 5);
-        while ((temp_r3_707 = *(KDGraphNode **) ((u8 *) var_r31_690 + ((var_r3_697 * 4) + 0x18))) == NULL) {
+        while ((temp_r3_707 = *(KDGraphNode **) ((u32) var_r31_690 + var_r3_697 * 4 + 0x18)) == NULL) {
             var_r3_697 = MKRand_Int((int *) &gViewSeed, 0, 6);
         }
         var_r31_690 = checked_cast<CharacterGraphNode *, KDGraphNode>(temp_r3_707);
@@ -341,7 +341,7 @@ s32 CharacterGraphNode::Link(CharacterGraphNode *arg0, int arg1, LinkInformation
         var_r8_782 = 0;
         var_r5_783 = 0;
         for (var_ctr_784 = 6; var_ctr_784 != 0; var_ctr_784 -= 1) {
-            if (*(u32 *) ((u8 *) this + var_r5_783 + 0x18) == 0) {
+            if (*(u32 *) ((u32) this + var_r5_783 + 0x18) == 0) {
                 temp_r5_790 = (u8 *) this + var_r5_783;
                 M2C_FIELD(temp_r5_790, CharacterGraphNode **, 0x18) = arg0;
                 M2C_FIELD(temp_r5_790, s32 *, 0x50) = (s32) arg2;
