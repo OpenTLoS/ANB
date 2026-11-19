@@ -88,20 +88,15 @@ extern GameGlobals gb;
 static M2C_UNK lit_727;                                /* unable to generate initializer: unknown type */
 SpyroHurtState states__14SpyroHurtState;            /* unable to generate initializer: confusing struct layout */
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 s32 SpyroHurtState::CynderFuryDazedTransition() {
-    Spyro *temp_r4_40;
-    Spyro *temp_r4_58;
     s32 temp_r0_65;
 
     if (this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk2C & 1) {
-        temp_r4_40 = this->unk10;
-        if ((u32) this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk20 == (u32) M2C_FIELD(temp_r4_40->unkB4, u32 *, 0x284)) {
-            temp_r4_40->SetAnim(0x51U, 0.0f, (Spyro::AnimScriptNode) 0, 0U, 1.0f);
+        if ((u32) this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk20 == (u32) M2C_FIELD(this->unk10->unkB4, u32 *, 0x284)) {
+            this->unk10->SetAnim(0x51U, 0.0f, (Spyro::AnimScriptNode) 0, 0U, 1.0f);
             goto block_8;
         }
-        temp_r4_58 = this->unk10;
-        if ((u32) temp_r4_40->GetAnimScript((Spyro::AnimScriptNode) 0)->unk20 == (u32) M2C_FIELD(temp_r4_58->unkB4, u32 *, 0x28C)) {
+        if ((u32) this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk20 == (u32) M2C_FIELD(this->unk10->unkB4, u32 *, 0x28C)) {
             temp_r0_65 = this->unk94 + 1;
             this->unk94 = temp_r0_65;
             if (temp_r0_65 >= 2) {
@@ -111,13 +106,12 @@ s32 SpyroHurtState::CynderFuryDazedTransition() {
             }
             goto block_8;
         }
-        temp_r4_58->TryChangeState(1U, 4U, NULL, 0U);
+        this->unk10->TryChangeState(1U, 4U, NULL, 0U);
         return 1;
     }
 block_8:
     return 0;
 }
-#endif
 
 void SpyroHurtState::CynderFuryDazedUpdate() {
     CynderFuryDazedTransition();
@@ -127,7 +121,6 @@ void SpyroHurtState::CynderFuryDazedExit() {
     ((Stat *) &GameData::gameData[0x70])->SetValue(M2C_FIELD(GameData::gameData, f32 *, 0x74), 1U);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroHurtState::CynderFuryDazedEnter() {
     Spyro *temp_r4_156;
 
@@ -137,7 +130,6 @@ void SpyroHurtState::CynderFuryDazedEnter() {
     temp_r4_156->unk428 |= 0x20;
     this->unk94 = 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 u8 SpyroHurtState::TransitionToIdle() {
@@ -525,15 +517,8 @@ void SpyroHurtState::FrozenEnter() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 u8 SpyroHurtState::DazedTransition() {
-    s8 sp1D;
-    s8 sp1C;
-    f32 sp18;
-    f32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
+    u8 sp8[0x16];
     Spyro *temp_r3_959;
     Spyro *temp_r4_943;
 
@@ -544,22 +529,19 @@ u8 SpyroHurtState::DazedTransition() {
             if ((u8) temp_r3_959->unk3D6 != 0) {
                 return temp_r3_959->TryChangeState(1U, 3U, NULL, 0U);
             }
-            sp1C = 1;
-            sp1D = 1;
-            spC = 0;
-            sp10 = 0x52;
-            sp8 = 0x187;
-            sp14 = 0.5f;
-            sp18 = 0.2f;
-            sp1D = 0;
-            sp1C = 0;
-            return temp_r3_959->TryChangeState(1U, 4U, (MKMessage *) &sp8, 0U);
+            *(s32 *) &sp8[0] = 0x187;
+            *(s32 *) &sp8[4] = 0;
+            *(s32 *) &sp8[8] = 0x52;
+            *(f32 *) &sp8[0xC] = 0.5f;
+            *(f32 *) &sp8[0x10] = 0.2f;
+            sp8[0x14] = 0;
+            sp8[0x15] = 0;
+            return temp_r3_959->TryChangeState(1U, 4U, (MKMessage *) sp8, 0U);
         }
         return this->unk10->TryChangeState(1U, 6U, NULL, 0U);
     }
     return 0U;
 }
-#endif
 
 void SpyroHurtState::DazedUpdate() {
     this->unk30.Update(this->unk10);
@@ -588,37 +570,27 @@ void SpyroHurtState::DazedEnter() {
     temp_r3_1076->unk428 |= 0x20;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 u8 SpyroHurtState::SquashTransition() {
-    s8 sp1D;
-    s8 sp1C;
-    f32 sp18;
-    f32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
+    u8 sp8[0x16];
 
     if (this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk2C & 1) {
         this->unk8C += gUpdateTimeDelta;
         if (this->unk8C >= 1.0f) {
             if (TransitionToIdle() != 0) {
-                sp1C = 1;
-                sp1D = 1;
-                spC = 0;
-                sp10 = 0x4F;
-                sp8 = 0x187;
-                sp14 = 1.0f;
-                sp18 = 0.2f;
-                sp1D = 0;
-                sp1C = 0;
-                return this->unk10->TryChangeState(1U, 4U, (MKMessage *) &sp8, 0U);
+                *(s32 *) &sp8[0] = 0x187;
+                *(s32 *) &sp8[4] = 0;
+                *(s32 *) &sp8[8] = 0x4F;
+                *(f32 *) &sp8[0xC] = 1.0f;
+                *(f32 *) &sp8[0x10] = 0.2f;
+                sp8[0x14] = 0;
+                sp8[0x15] = 0;
+                return this->unk10->TryChangeState(1U, 4U, (MKMessage *) sp8, 0U);
             }
             return this->unk10->TryChangeState(1U, 6U, NULL, 0U);
         }
     }
     return 0U;
 }
-#endif
 
 void SpyroHurtState::SquashUpdate() {
     SquashTransition();
@@ -632,7 +604,6 @@ void SpyroHurtState::SquashExit() {
     this->unk10->unk178.unk38 = 1;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroHurtState::SquashEnter() {
     Spyro *temp_r4_1210;
     Spyro *temp_r5_1206;
@@ -646,7 +617,6 @@ void SpyroHurtState::SquashEnter() {
     temp_r4_1210->unk428 |= 0x20;
     this->unk10->unk178.unk38 = 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 u8 SpyroHurtState::TumbleTransition() {
@@ -714,37 +684,32 @@ void SpyroHurtState::TumbleExit() {
     temp_r3_1332->unk428 |= 0x40000;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroHurtState::TumbleEnter() {
-    f64 sp20;
-    f64 sp18;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
+    MKVector3 sp18;
+    MKVector3 sp8;
     Spyro *temp_r3_1377;
     Spyro *temp_r3_1381;
 
     this->unk10->SetDesiredVelocity(MKVector3::zero, 540000.0f);
-    sp8 = -this->unk50;
-    spC = -this->unk54;
-    sp10 = -this->unk58;
-    sp18 = (f64) sp8;
-    sp20 = (f64) sp10;
-    this->unk10->unk3A8.YawTowards(*((MKVector3 *) &sp18), 900.0f);
+    sp8.unk0 = -this->unk50;
+    sp8.unk4 = -this->unk54;
+    sp8.unk8 = -this->unk58;
+    *(f64 *) &sp18.unk0 = *(f64 *) &sp8.unk0;
+    *(f64 *) &sp18.unk8 = *(f64 *) &sp8.unk8;
+    this->unk10->unk3A8.YawTowards(sp18, 900.0f);
     this->unk10->SetAnim(0x4BU, 0.15f, (Spyro::AnimScriptNode) 0, 0U, 1.0f);
     temp_r3_1377 = this->unk10;
     temp_r3_1377->unk428 &= 0xFFFBFFFF;
     temp_r3_1381 = this->unk10;
     temp_r3_1381->unk428 |= 0x20;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroHurtState::StrafeFlinchTransition() {
-    M2C_UNK var_r29_1402;
-    s32 var_r31_1401;
-    s32 var_r3_1432;
     u8 temp_r30_1406;
+    s32 var_r31_1401;
+    s32 var_r29_1402;
+    s32 var_r3_1432;
+    Spyro *temp_r3_1;
     u8 var_r31_1420;
 
     var_r31_1401 = 6;
@@ -756,8 +721,9 @@ void SpyroHurtState::StrafeFlinchTransition() {
         } else if (TransitionToIdle() != 0) {
             var_r31_1420 = 0;
             if (this->unk10->CanStrafe() != 0) {
-                this->unk10->IsAgainstMatID(2);
-                if ((u32) M2C_ERROR(/* Read from unset register $r3 */) == 0U) {
+                temp_r3_1 = this->unk10;
+                temp_r3_1->IsAgainstMatID(2);
+                if ((u32) temp_r3_1 == 0) {
                     var_r31_1420 = 1;
                 }
             }
@@ -773,7 +739,6 @@ void SpyroHurtState::StrafeFlinchTransition() {
     }
     this->unk10->TryChangeState(temp_r30_1406, (u32) var_r31_1401, (SpyroStateMsg) var_r29_1402, 0U);
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void SpyroHurtState::StrafeFlinchUpdate() {
@@ -890,23 +855,18 @@ void SpyroHurtState::StrafeFlinchUpdate() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroHurtState::StrafeFlinchExit() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     KDCamera *temp_r3_1646;
 
     temp_r3_1646 = this->unk10->GetCamera();
-    spC = 0;
-    sp8 = 0x43F;
-    M2C_FIELD(temp_r3_1646->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+    sp8[1] = 0;
+    sp8[0] = 0x43F;
+    M2C_FIELD(M2C_FIELD(temp_r3_1646, void **, 0x44), void (**)(KDCamera *, s32 *), 0x2C)(temp_r3_1646, sp8);
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode' Too many errors printed, aborting program
 void SpyroHurtState::StrafeFlinchEnter() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     KDCamera *temp_r3_1687;
     Spyro *temp_r3_1682;
 
@@ -915,23 +875,23 @@ void SpyroHurtState::StrafeFlinchEnter() {
     temp_r3_1682 = this->unk10;
     temp_r3_1682->unk428 |= 0x20;
     temp_r3_1687 = this->unk10->GetCamera();
-    spC = 0;
-    sp8 = 0x43D;
-    M2C_FIELD(temp_r3_1687->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+    sp8[1] = 0;
+    sp8[0] = 0x43D;
+    M2C_FIELD(M2C_FIELD(temp_r3_1687, void **, 0x44), void (**)(KDCamera *, s32 *), 0x2C)(temp_r3_1687, sp8);
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroHurtState::FlinchTransition() {
     u32 var_r31_1714;
+    MKAnimScript *temp_r4;
 
-    var_r31_1714 = 6;
     if (TransitionToIdle() != 0) {
         var_r31_1714 = 4;
+    } else {
+        var_r31_1714 = 6;
     }
-    this->unk10->TryChangeState(this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk2C & 1, var_r31_1714, NULL, 0U);
+    temp_r4 = this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0);
+    this->unk10->TryChangeState(temp_r4->unk2C & 1, var_r31_1714, NULL, 0U);
 }
-#endif
 
 void SpyroHurtState::FlinchUpdate() {
     FlinchTransition();
@@ -941,20 +901,15 @@ void SpyroHurtState::FlinchExit() {
 
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroHurtState::FlinchEnter() {
-    f64 sp60;
-    f64 sp58;
     MKVector3 sp48;
     MKVector3 sp38;
-    f64 sp30;
-    f64 sp28;
+    MKVector3 sp28;
+    MKVector3 sp18;
     f32 sp20;
-    f64 sp18;
     f32 sp10;
     f32 spC;
     f32 sp8;
-    f64 temp_f0_1785;
     void **temp_r4_1770;
 
     this->unk10->SetAnim(0x4AU, 0.0f, (Spyro::AnimScriptNode) 0, 0U, 1.0f);
@@ -962,22 +917,19 @@ void SpyroHurtState::FlinchEnter() {
     if ((temp_r4_1770 != NULL) && (M2C_FIELD(*temp_r4_1770, s32 *, 0xC) & 8)) {
         sp38 = ((MKProp *) temp_r4_1770)->GetPos();
         sp48 = ((MKProp *) this->unk10)->GetPos();
-        temp_f0_1785 = sp48 - M2C_BITWISE(f64, sp38);
-        sp18 = temp_f0_1785;
-        M2C_FIELD(this, f64 *, 0x50) = temp_f0_1785;
+        sp18.unk0 = sp48.unk0 - sp38.unk0;
+        sp18.unk4 = sp48.unk4 - sp38.unk4;
+        *(f64 *) &M2C_FIELD(this, f64 *, 0x50) = *(f64 *) &sp18.unk0;
         sp20 = sp48.unk8 - sp38.unk8;
-        sp58 = temp_f0_1785;
-        M2C_FIELD(this, f64 *, 0x58) = (f64) sp20;
-        sp60 = (f64) sp20;
+        *(f64 *) &M2C_FIELD(this, f64 *, 0x58) = *(f64 *) &sp20;
         sp8 = -this->unk50;
         spC = -this->unk54;
         sp10 = -this->unk58;
-        sp28 = (f64) sp8;
-        sp30 = (f64) sp10;
-        this->unk10->unk3A8.YawTowards(*((MKVector3 *) &sp28), 900.0f);
+        *(f64 *) &sp28.unk0 = *(f64 *) &sp8;
+        *(f64 *) &sp28.unk8 = *(f64 *) &sp10;
+        this->unk10->unk3A8.YawTowards(sp28, 900.0f);
     }
 }
-#endif
 
 s32 SpyroHurtState::Transition() {
     return 0;
@@ -987,21 +939,18 @@ void SpyroHurtState::Update() {
     this->unk14.Update(this, 0);
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroHurtState::Exit() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     KDCamera *temp_r3_1862;
 
     this->unk14.Exit(this);
     this->unk10->SetLVEScale(MKVector3::one);
     temp_r3_1862 = this->unk10->GetCamera();
-    spC = 0;
-    sp8 = 0x42D;
-    M2C_FIELD(temp_r3_1862->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+    sp8[1] = 0;
+    sp8[0] = 0x42D;
+    M2C_FIELD(M2C_FIELD(temp_r3_1862, void **, 0x44), void (**)(KDCamera *, s32 *), 0x2C)(temp_r3_1862, sp8);
     this->unk10->SetMeleeButtonStateTimeout(0U);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroHurtState::Enter(SpyroStateMessages &arg0) {
