@@ -114,134 +114,55 @@ loop_8:
     this->unk158 = -1;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'FuryFXFire2::Meteor **' to 'float'
 void FuryFXFire2::SpawnMeteor() {
-    s8 sp138;
-    s32 sp134;
-    s32 sp130;
-    s32 sp12C;
-    f32 sp128;
-    s32 sp124;
-    s8 sp123;
-    s8 sp122;
-    s16 sp120;
-    f32 sp11C;
-    f32 sp118;
-    f32 sp114;
-    f32 sp110;
-    f32 sp10C;
-    f32 sp108;
-    f32 sp100;
-    f32 spFC;
-    f32 spF8;
-    f32 spF0;
-    f32 spEC;
-    f32 spE8;
-    f64 spE0;
-    f64 spD8;
-    f64 spD0;
-    f64 spC8;
-    f64 spC0;
-    f64 spB8;
-    MKVector3 spA8;
-    MKVector3 sp98;
-    MKVector3 sp88;
-    MKVector3 sp78;
-    MKVector3 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f32 sp40;
-    f32 sp3C;
-    f32 sp38;
-    f32 sp30;
-    f64 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
-    Explosion4 *temp_r3_146;
-    Explosion4 *temp_r3_155;
-    f64 temp_f0_220;
-    f64 temp_f0_232;
-    f64 temp_f0_267;
-    void *temp_r31_177;
+    FuryFXFire2::Meteor *m;
+    FuryFXFire2::Meteor **list;
+    MKVector3 up;
+    MKVector3 lo;
+    MKVector3 hi;
+    MKVector3 rnd;
+    MKVector3 offs;
+    MKVector3 pos;
+    MKVector3 end;
+    MKCollisionResult res;
 
-    this->unk150 = M2C_BITWISE(f32, this->unk150) - gUpdateTimeDelta;
-    if (!(M2C_BITWISE(f32, this->unk150) > 0.0f)) {
-        this->unk150 = 0.05f;
-        temp_r3_146 = this->unk154;
-        if ((u32) M2C_FIELD(temp_r3_146, u32 *, -4) != 0U) {
-            spE8 = 0.0f;
-            temp_r3_155 = temp_r3_146 - 4;
-            spEC = 0.0f;
-            spF0 = 0.0f;
-            spF8 = 0.0f;
-            spFC = 0.0f;
-            sp100 = 0.0f;
-            sp108 = 0.0f;
-            sp10C = 0.0f;
-            sp110 = 0.0f;
-            sp114 = 1.0f;
-            sp118 = 0.0f;
-            sp11C = 0.0f;
-            sp120 = 0;
-            sp122 = 0;
-            sp123 = 0;
-            sp124 = 0;
-            sp128 = 3.4028235e38f;
-            sp12C = 0;
-            sp130 = 0;
-            sp134 = -1;
-            sp138 = 0;
-            this->unk154 = temp_r3_155;
-            temp_r31_177 = temp_r3_155->unk0;
-            if (temp_r31_177 != NULL) {
-                M2C_STRUCT_COPY(temp_r31_177, &Matrix::identity, 0x40);
-                M2C_FIELD(temp_r31_177, s32 *, 0x48) = 0;
-                sp68 = MKVector(0.0f, 2000.0f, 0.0f);
-                sp78 = MKVector(1.0f, 0.0f, 1.0f);
-                sp88 = MKVector(-1.0f, 0.0f, -1.0f);
-                sp98 = KDRand_Vector(sp88, sp78);
-                spA8 = sp98.operator*(1500.0f);
-                temp_f0_220 = M2C_FIELD(this, f64 *, 0xC0) + M2C_BITWISE(f64, spA8);
-                sp8 = temp_f0_220;
-                spB8 = temp_f0_220;
-                sp10 = this->unk90.unk38 + spA8.unk8;
-                spC0 = (f64) sp10;
-                temp_f0_232 = spB8 + M2C_BITWISE(f64, sp68);
-                sp18 = temp_f0_232;
-                spC8 = temp_f0_232;
-                sp20 = (f32) spC0 + sp68.unk8;
-                M2C_FIELD(temp_r31_177, f32 *, 0x30) = (f32) spC8;
-                spD0 = (f64) sp20;
-                M2C_FIELD(temp_r31_177, f32 *, 0x34) = (*(f32 *) ((u8 *) &spC8 + 0x4));
-                sp40 = 0.0f;
-                M2C_FIELD(temp_r31_177, f32 *, 0x38) = (f32) spD0;
-                M2C_FIELD(temp_r31_177, f32 *, 0x3C) = 1.0f;
-                sp38 = 0.0f;
-                sp3C = -3000.0f;
-                spD8 = (f64) M2C_FIELD(temp_r31_177, f32 *, 0x30);
-                spE0 = (f64) M2C_FIELD(temp_r31_177, f32 *, 0x38);
-                sp48 = (f64) sp38;
-                M2C_FIELD(temp_r31_177, f32 *, 0x40) = (f32) this->unk90.unk34;
-                sp50 = (f64) sp40;
-                temp_f0_267 = spD8 + sp48;
-                sp28 = temp_f0_267;
-                sp58 = temp_f0_267;
-                sp30 = (f32) spE0 + (f32) sp50;
-                sp60 = (f64) sp30;
-                if (MKCollision_RayCollide(*((MKVector3 *) &spD8), *((MKVector3 *) &sp58), (MKCollisionResult *) &spE8, (MKCollisionMode) 4, 0x0C000000) != 0) {
-                    M2C_FIELD(temp_r31_177, f32 *, 0x40) = spEC;
+    this->unk14C = this->unk14C - gUpdateTimeDelta;
+    if (!(this->unk14C > 0.0f)) {
+        this->unk14C = 0.05f;
+        list = this->unk150;
+        if (list[-1] != NULL) {
+            list = list - 1;
+            res.Init();
+            this->unk150 = list;
+            m = *list;
+            if (m != NULL) {
+                M2C_STRUCT_COPY(m, &Matrix::identity, 0x40);
+                M2C_FIELD(m, s32 *, 0x48) = 0;
+                up = MKVector(0.0f, 2000.0f, 0.0f);
+                hi = MKVector(1.0f, 0.0f, 1.0f);
+                lo = MKVector(-1.0f, 0.0f, -1.0f);
+                rnd = KDRand_Vector(lo, hi);
+                offs = rnd * 1500.0f;
+                pos.unk0 = this->unk90.unk30 + offs.unk0 + up.unk0;
+                pos.unk4 = this->unk90.unk34 + offs.unk4 + up.unk4;
+                pos.unk8 = this->unk90.unk38 + offs.unk8 + up.unk8;
+                M2C_FIELD(m, f32 *, 0x30) = pos.unk0;
+                M2C_FIELD(m, f32 *, 0x34) = pos.unk4;
+                M2C_FIELD(m, f32 *, 0x38) = pos.unk8;
+                M2C_FIELD(m, f32 *, 0x3C) = 1.0f;
+                end.unk0 = pos.unk0;
+                end.unk4 = pos.unk4 - 3000.0f;
+                end.unk8 = pos.unk8;
+                M2C_FIELD(m, f32 *, 0x40) = this->unk90.unk34;
+                if ((u8) MKCollision_RayCollide(pos, end, &res, (MKCollisionMode) 4, 0x0C000000)) {
+                    M2C_FIELD(m, f32 *, 0x40) = res.unk4;
                 }
-                M2C_FIELD(temp_r31_177, s32 *, 0x44) = 1;
-                M2C_FIELD(temp_r31_177, s32 *, 0x48) = KDSound_Play3d(GS_SpyroFuryMissile1, ((u8 *) temp_r31_177) + 0x30, 0U, -1, 0.0f, 0U);
+                M2C_FIELD(m, s32 *, 0x44) = 1;
+                M2C_FIELD(m, s32 *, 0x48) = KDSound_Play3d(GS_SpyroFuryMissile1, (MKVector3 *) ((u8 *) m + 0x30), 0U, -1, 0.0f, false);
             }
         }
     }
 }
-#endif
 
 void FuryFXFire2::DrawMeteor(FuryFXFire2::Meteor *arg1) {
     MKModel_SetWorldMatrix(this->unk148, *((Matrix *) arg1));
