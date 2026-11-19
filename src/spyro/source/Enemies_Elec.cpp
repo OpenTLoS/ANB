@@ -472,7 +472,6 @@ void ElecTier3Descriptor::Deinit() {
     EnemyDescriptor::Deinit();
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKResource * (const char *)' to 'MKMaterial *'
 void ElecTier3Descriptor::LoadDone() {
     u16 *var_r3_829;
 
@@ -480,11 +479,11 @@ void ElecTier3Descriptor::LoadDone() {
     this->unk2B4 = (s32) Tools_GetMatchingNodeIndex(this->unk2C, "body");
     this->unk2B8 = (s32) Tools_GetMatchingNodeIndex(this->unk2C, "eye");
     this->unk2BC = (s32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "body");
-    this->unk2C0 = MKMaterial_Create"teslaLight";
+    this->unk2C0 = (MKMaterial *) MKMaterial_Create("teslaLight");
     if (MKHeap::Current() != NULL) {
         var_r3_829 = (unsigned short *) (((MKHeap *) (MKHeap::Current()))->Alloc(4, NULL, 0));
     } else {
-        var_r3_829 = malloc(4);
+        var_r3_829 = (unsigned short *) malloc(4);
     }
     this->unk28C = var_r3_829;
     M2C_FIELD(this->unk28C, u16 *, 0) = 1;
@@ -492,7 +491,6 @@ void ElecTier3Descriptor::LoadDone() {
     M2C_FIELD(this->unk28C, s16 *, 4) = 0xFF;
     this->unk16C = 600.0f;
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 s32 ElecTier2::FindLandingPos(MKVector3 *arg0) {
@@ -759,21 +757,21 @@ s32 ElecTier2::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 ElecTier2::LoadLine(MKIniLine *arg0) {
     u8 sp8;
+    s32 var_r31;
 
     sp8 = 0;
-    if (Enemy::LoadLine(arg0) != 0) {
-        return 1;
+    var_r31 = 1;
+    if (Enemy::LoadLine(arg0) == 0) {
+        if (arg0->LoadBool("bStartGrounded", (bool *) &sp8, 0) != 0) {
+            this->unkB10 = sp8;
+        } else {
+            var_r31 = 0;
+        }
     }
-    if (arg0->LoadBool("bStartGrounded", &sp8, 0) != 0) {
-        this->unkB10 = sp8;
-        return 1;
-    }
-    return 0;
+    return var_r31;
 }
-#endif
 
 void ElecTier2::Deinit() {
     this->unkB28.DetachAll();
@@ -824,17 +822,15 @@ void ElecTier2Descriptor::LoadDone() {
     this->unk2D4 = 0.1f * this->unk2D0;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 ElecTier2Descriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1623;
 
     var_r31_1623 = 0;
-    if ((EnemyDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("maxTilt", &this->unk2CC, 0) != 0) || (arg0->LoadBool("bUpdateRotationMatrix", &this->unk2DD, 0) != 0)) {
+    if ((EnemyDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("maxTilt", &this->unk2CC, 0) != 0) || (arg0->LoadBool("bUpdateRotationMatrix", (bool *) &this->unk2DD, 0) != 0)) {
         var_r31_1623 = 1;
     }
     return var_r31_1623;
 }
-#endif
 
 void ElecTier2Descriptor::Init() {
     EnemyDescriptor::Init();
@@ -858,7 +854,6 @@ void ElecTier1::Despawn(bool arg0) {
     Enemy::Despawn(arg0);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKCollisionResult' to 'double'
 void ElecTier1::CheckAnimEvents() {
     MKCollisionResult spC8;
     f64 spC0;
@@ -912,7 +907,7 @@ void ElecTier1::CheckAnimEvents() {
         spB0 = (f64) sp40;
         if (MKCollision_RayCollide(*((MKVector3 *) &spA8), *((MKVector3 *) &sp88), &spC8, (MKCollisionMode) 7, 0x08000000) != 0) {
             sp58 = MKVector(0.0f, 5.0f, 0.0f);
-            sp8 = M2C_BITWISE(f64, spC8) + M2C_BITWISE(f64, sp58);
+            sp8 = (*(f64 *) &spC8) + (*(f64 *) &sp58);
             sp68 = sp8;
             sp10 = spC8.unk8 + sp58.unk8;
             spB8 = sp8;
@@ -921,11 +916,10 @@ void ElecTier1::CheckAnimEvents() {
         }
         this->unkB18 = spB8;
         this->unkB20 = spC0;
-        this->unkB10->UpdatePos((MKVector3 *) &this->unkB18, *(this->unk8 + 0x10));
+        this->unkB10->UpdatePos((MKVector3 *) &this->unkB18, *(MKVector3 *) ((u8 *) this->unk8 + 0x10));
     }
     Enemy::CheckAnimEvents();
 }
-#endif
 
 s32 ElecTier1::GetCharacterName() {
     return M2C_FIELD(gpTranslation_StringArray, s32 *, 0x370);
@@ -1011,13 +1005,11 @@ void ElecTier1::Init() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void ElecTier1Descriptor::Deinit() {
     MKMaterial_Destroy(this->unk2B4);
-    this->unk244.Deinit();
+    M2C_FIELD(this, CharacterBodyFXData *, 0x244).Deinit();
     EnemyDescriptor::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk244'
 void ElecTier1Descriptor::LoadDone() {
@@ -1037,12 +1029,10 @@ void ElecTier1Descriptor::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKResource * (const char *)' to 'MKMaterial *'
 void ElecTier1Descriptor::Init() {
     EnemyDescriptor::Init();
-    this->unk2B4 = MKMaterial_Create"fx_slimetrail";
+    this->unk2B4 = (MKMaterial *) MKMaterial_Create("fx_slimetrail");
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'elecTier1BodyFXInit'
 void Enemies_Elec_cpp::__sinit() {
