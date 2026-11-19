@@ -164,16 +164,14 @@ void MKDistanceLevelChunk::DL_Begin() {
     this->unk2D4C = NULL;
 }
 
-#if 0 // DRAFT: undefined identifier 'unk44'
 void MKDistanceLevelChunk::DL_Init(MKPropDescriptor *arg0) {
-    arg0->unk44 = NULL;
-    arg0->unk50 = NULL;
-    arg0->unk48 = NULL;
-    arg0->unk54 = NULL;
-    arg0->unk4C = NULL;
-    arg0->unk58 = NULL;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
 }
-#endif
 
 void MKDistanceLevelChunk::DrawProps(int arg0) {
     if (this->unk134 & 1) {
@@ -342,11 +340,9 @@ loop_5:
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'void (*)(MKModel *, unsigned short *, void *)' to 'float'
 void MKDistanceLevelChunk::SetTerrainDrawCallback(void (*arg0)(MKModel *, unsigned short *, void *)) {
-    this->unk144 = M2C_BITWISE(f32, arg0);
+    M2C_FIELD(this, s32 *, 0x148) = (s32) arg0;
 }
-#endif
 
 #if 0 // DRAFT: function call 'stricmp(const char *)' does not match 'stricmp(signed char *, signed char *)'
 void MKDistanceLevelChunk::EnableTerrainModel(const char *arg0, bool arg1) {
@@ -1586,23 +1582,21 @@ loop_14:
 }
 #endif
 
-#if 0 // DRAFT: function call 'stricmp(signed char *, const char *)' does not match 'stricmp(signed char *, signed char *)'
+extern "C" s32 stricmp(s8 *, const char *);
 MKPropDescriptor *MKDistanceLevelChunk::FindDescriptor(const char *arg0) {
     s32 var_r31_2717;
 
     var_r31_2717 = this->unk148;
-loop_4:
-    if ((u32) var_r31_2717 == 0U) {
-        return NULL;
+    while ((u32) var_r31_2717 != 0U) {
+        if (stricmp(M2C_FIELD(var_r31_2717, s8 **, 0), arg0) == 0) {
+            return (MKPropDescriptor *) var_r31_2717;
+        }
+        var_r31_2717 = M2C_FIELD(var_r31_2717, s32 *, 0x24);
     }
-    if (stricmp(M2C_FIELD(var_r31_2717, s8 **, 0), arg0) == 0) {
-        return (MKPropDescriptor *) var_r31_2717;
-    }
-    var_r31_2717 = M2C_FIELD(var_r31_2717, s32 *, 0x24);
-    goto loop_4;
+    return NULL;
 }
-#endif
 
+extern "C" void *__nw__FUlPCci(unsigned long, const char *, int);
 #if 0 // DRAFT: pointer/array required
 MKModel *MKDistanceLevelChunk::AddTerrainModel(const char *arg0, int arg1) {
     MKModel *temp_r3_2755;
@@ -1747,12 +1741,10 @@ loop_34:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk24'
 void MKDistanceLevelChunk::AddDescriptor(MKPropDescriptor *arg0) {
-    arg0->unk24 = this->unk148;
+    M2C_FIELD(arg0, s32 *, 0x24) = this->unk148;
     this->unk148 = (s32) arg0;
 }
-#endif
 
 #if 0 // DRAFT: illegal operand
 void MKDistanceLevelChunk::DrawTerrain(int arg0) {
@@ -1801,20 +1793,18 @@ loop_15:
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void MKDistanceLevelChunk::PostDrawWater() {
-    f32 temp_r4_3119;
-    f32 temp_r5_3116;
+    MKFFTWater *temp_r5_3116;
+    u16 *temp_r4_3119;
 
-    temp_r5_3116 = this->unk14.unk80;
-    if (M2C_BITWISE(u32, temp_r5_3116) != 0U) {
-        temp_r4_3119 = this->unk14.unk84;
-        if ((u16) *temp_r4_3119 != 0) {
-            ((MKFFTWater *) (M2C_BITWISE(MKFFTWater *, temp_r5_3116)))->PostDrawOcean(M2C_BITWISE(u16 *, temp_r4_3119));
+    temp_r5_3116 = M2C_FIELD(this, MKFFTWater **, 0x98);
+    if (temp_r5_3116 != NULL) {
+        temp_r4_3119 = M2C_FIELD(this, u16 **, 0x9C);
+        if (*temp_r4_3119 != 0) {
+            temp_r5_3116->PostDrawOcean(temp_r4_3119);
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'float' to 'signed char *'
 void MKDistanceLevelChunk::DrawWater(int arg0) {
@@ -2376,14 +2366,12 @@ s32 MKDistanceLevelChunk::InitChunk() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void MKDistanceLevelChunk::Deinit() {
-    this->unk2A2C.unk20 = M2C_BITWISE(f32, &this->unk29E0.__vptr);
-    this->unk29E0.unk20 = M2C_BITWISE(f32, &this->unk29E0);
-    this->unk2A78.unk20 = M2C_BITWISE(f32, &this->unk2A2C.__vptr);
+    this->unk2A2C.unk28 = &this->unk2A2C;
+    this->unk29E0.unk28 = &this->unk29E0;
+    this->unk2A78.unk28 = &this->unk2A78;
     MKLevelChunk::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void MKDistanceLevelChunk::Init(MKLevelChunk::MKLevelChunkInit *arg1) {
