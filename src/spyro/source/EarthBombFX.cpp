@@ -216,7 +216,7 @@ void EarthBombFX::Draw() {
 
     if ((u8) this->unkE0 != 0) {
         desc = checked_cast<EarthBombFXDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-        gRenderState = (s32) desc->unkEC;
+        gRenderState = (s32) M2C_FIELD(desc, MKMaterial **, 0xEC);
         GameProp::Draw();
         gRenderState = 0;
     }
@@ -1245,6 +1245,6 @@ void EarthBombFXDescriptor::Init() {
     GamePropDescriptor::Init();
     leaves = checked_cast<FallingLeaves *, MKProp>(((MKSceneManager *) gMK)->CreateProp("FallingGlowLeaves"));
     M2C_FIELD(this, FallingLeaves **, 0xE4) = leaves;
-    this->unkE8 = (long) (checked_cast<KDEnvParticleSystem *, MKProp>(((MKSceneManager *) gMK)->CreateProp("EarthBeamBlastPS")));
-    this->unkEC = (MKMaterial *) (MKMaterial_Create("fx_EarthBomb"));
+    M2C_FIELD(this, s32 *, 0xE8) = (long) (checked_cast<KDEnvParticleSystem *, MKProp>(((MKSceneManager *) gMK)->CreateProp("EarthBeamBlastPS")));
+    M2C_FIELD(this, MKMaterial **, 0xEC) = (MKMaterial *) (MKMaterial_Create("fx_EarthBomb"));
 }
