@@ -81,11 +81,13 @@ void MKPackage_ShowStatus(int arg0) {
 
 }
 
-#if 0 // DRAFT: undefined identifier 'FindQueuedPackage'
 s32 MKPackage_QFree(int arg0) {
     PackageQueueInfo *temp_r3_36;
     s32 temp_r3_28;
     s32 var_r31_22;
+    PackageQueueInfo *FindQueuedPackage(int);
+    void RemoveFromQueue(PackageQueueInfo *);
+    void ProcessQueue(void);
 
     var_r31_22 = 0;
     if (arg0 == (s32) activeHandle) {
@@ -102,11 +104,10 @@ s32 MKPackage_QFree(int arg0) {
     ProcessQueue();
     return var_r31_22;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'FindQueuedPackage'
 void MKPackage_QCancel(int arg0) {
     PackageQueueInfo *temp_r3_66;
+    PackageQueueInfo *FindQueuedPackage(int);
 
     if (arg0 == (s32) activeHandle) {
         QInterface = 0;
@@ -119,12 +120,11 @@ void MKPackage_QCancel(int arg0) {
         temp_r3_66->unk129 = 1;
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'FindQueuedPackage'
 u8 MKPackage_QIsLoaded(int arg0, float *arg1, int *arg2) {
     PackageQueueInfo *temp_r3_97;
     u8 temp_r3_113;
+    PackageQueueInfo *FindQueuedPackage(int);
 
     if (arg0 != (s32) activeHandle) {
         if (arg1 != NULL) {
@@ -144,18 +144,16 @@ u8 MKPackage_QIsLoaded(int arg0, float *arg1, int *arg2) {
     QInterface = 1;
     return temp_r3_113;
 }
-#endif
 
-#if 0 // DRAFT: function call 'strcpy(unsigned char *, signed char *)' does not match 'strcpy(char *, const char *)'
 s32 MKPackage_QLoadDynamic(const char *arg0, int arg1, const char *arg2) {
     s32 temp_r0_135;
     s32 temp_r3_142;
-    s8 *var_r4_155;
     void *temp_r31_139;
+    void ProcessQueue(void);
 
     temp_r0_135 = queueCount * 0x12C;
     queueCount += 1;
-    temp_r31_139 = pQueue + temp_r0_135;
+    temp_r31_139 = (s8 *)pQueue + temp_r0_135;
     memset(temp_r31_139, 0, 0x12CU);
     temp_r3_142 = nextQueueHandle;
     nextQueueHandle = temp_r3_142 + 1;
@@ -163,29 +161,27 @@ s32 MKPackage_QLoadDynamic(const char *arg0, int arg1, const char *arg2) {
     if ((s32) nextQueueHandle == 0) {
         nextQueueHandle += 1;
     }
-    if (arg2 != NULL) {
-        var_r4_155 = (signed char *) (arg2);
-    } else {
-        var_r4_155 = (signed char *) ("<Dynamic>");
-    }
-    strcpy(((u8 *) temp_r31_139) + 4, var_r4_155);
-    strncpy(((u8 *) temp_r31_139) + 0x24, arg0, 0xFFU);
+    strcpy((char *)(((u8 *) temp_r31_139) + 4), (arg2 != NULL) ? arg2 : "<Dynamic>");
+    strncpy((char *)(((u8 *) temp_r31_139) + 0x24), arg0, 0xFFU);
     M2C_FIELD(temp_r31_139, MKHeap **, 0x124) = MKHeap::Current();
-    M2C_FIELD(temp_r31_139, s8 *, 0x128) = (s8) (*MKHeap::tempMemOverride > 0);
+    M2C_FIELD(temp_r31_139, s8 *, 0x128) = (s8) (*(s32 *) MKHeap::tempMemOverride > 0);
     ProcessQueue();
     return M2C_FIELD(temp_r31_139, s32 *, 0);
 }
-#endif
 
-#if 0 // DRAFT: function call 'strcpy(unsigned char *, const char *)' does not match 'strcpy(char *, const char *)'
 s32 MKPackage_QLoad(const char *arg0, int arg1) {
     s32 temp_r0_193;
     s32 temp_r3_200;
+    s32 temp_r5_201;
+    s8 *temp_r6_202;
     void *temp_r31_197;
+    void ProcessQueue(void);
 
-    temp_r0_193 = queueCount * 0x12C;
-    queueCount += 1;
-    temp_r31_197 = pQueue + temp_r0_193;
+    temp_r5_201 = queueCount;
+    temp_r6_202 = (s8 *)pQueue;
+    temp_r0_193 = temp_r5_201 * 0x12C;
+    queueCount = temp_r5_201 + 1;
+    temp_r31_197 = temp_r6_202 + temp_r0_193;
     memset(temp_r31_197, 0, 0x12CU);
     temp_r3_200 = nextQueueHandle;
     nextQueueHandle = temp_r3_200 + 1;
@@ -193,13 +189,12 @@ s32 MKPackage_QLoad(const char *arg0, int arg1) {
     if ((s32) nextQueueHandle == 0) {
         nextQueueHandle += 1;
     }
-    strcpy(((u8 *) temp_r31_197) + 4, arg0);
+    strcpy((char *)(((u8 *) temp_r31_197) + 4), arg0);
     M2C_FIELD(temp_r31_197, MKHeap **, 0x124) = MKHeap::Current();
-    M2C_FIELD(temp_r31_197, s8 *, 0x128) = (s8) (*MKHeap::tempMemOverride > 0);
+    M2C_FIELD(temp_r31_197, s8 *, 0x128) = (s8) (*(s32 *) MKHeap::tempMemOverride > 0);
     ProcessQueue();
     return M2C_FIELD(temp_r31_197, s32 *, 0);
 }
-#endif
 
 void MKPackage_UseQ() {
     PackageQueueInfo *var_r3_245;
@@ -216,60 +211,54 @@ void MKPackage_UseQ() {
     }
 }
 
-#if 0 // DRAFT: undefined identifier 'RemoveFromQueue'
-void ProcessQueue() {
+void ProcessQueue(void) {
+    s32 temp_r4_305;
     s32 temp_r31_301;
+    void RemoveFromQueue(PackageQueueInfo *);
 
     if (((s32) activeHandle == 0) && ((s32) queueCount > 0)) {
-loop_4:
-        if (((s32) queueCount > 0) && ((u8) pQueue->unk129 != 0)) {
+        do {
             RemoveFromQueue(pQueue);
-            goto loop_4;
-        }
+        } while (((s32) queueCount > 0) && ((u8) pQueue->unk129 != 0));
         if ((s32) queueCount != 0) {
             activeHandle = pQueue->unk0;
             pQueue->unk124->Push();
-            temp_r31_301 = *MKHeap::tempMemOverride > 0;
-            ((MKHeap *) pQueue->unk128)->SetTempMemOverrideStatus((u8) *MKHeap::tempMemOverride);
-            if ((s8) (u8) pQueue->unk24 != 0) {
+            temp_r4_305 = *(s32 *) MKHeap::tempMemOverride;
+            temp_r31_301 = temp_r4_305 > 0;
+            ((MKHeap *) (u32) pQueue->unk128)->SetTempMemOverrideStatus((bool) temp_r4_305);
+            if (pQueue->unk24 != 0) {
                 QInterface = 0;
-                MKPackage_LoadDynamic(&pQueue->unk24, 1U, &pQueue->unk4);
+                MKPackage_LoadDynamic((char *) &pQueue->unk24, 1, (char *) &pQueue->unk4);
                 QInterface = 1;
             } else {
                 QInterface = 0;
-                MKPackage_Load(&pQueue->unk4, 1U);
+                MKPackage_Load((char *) &pQueue->unk4, 1);
                 QInterface = 1;
             }
-            ((MKHeap *) temp_r31_301)->SetTempMemOverrideStatus(M2C_ERROR(/* Read from unset register $r4 */));
+            ((MKHeap *) temp_r31_301)->SetTempMemOverrideStatus(1);
             MKHeap::Pop();
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'PackageQueueInfo' to 'long'
 PackageQueueInfo *FindQueuedPackage(int arg0) {
-    s32 var_ctr_342;
-    s32 var_r4_340;
+    s32 var_r4;
+    s32 count;
+    s8 *base;
 
-    var_r4_340 = 0;
-    var_ctr_342 = queueCount;
-    if ((s32) queueCount > 0) {
-loop_1:
-        if (arg0 == (s32) *(pQueue + var_r4_340)) {
-            return pQueue + var_r4_340;
-        }
-        var_r4_340 += 0x12C;
-        var_ctr_342 -= 1;
-        if (var_ctr_342 == 0) {
-            /* Duplicate return node #4. Try simplifying control flow for better match */
-            return NULL;
-        }
-        goto loop_1;
+    var_r4 = 0;
+    count = queueCount;
+    base = (s8 *)pQueue;
+    if (count > 0) {
+        do {
+            if (arg0 == *(s32 *)(base + var_r4)) {
+                return (PackageQueueInfo *)(base + var_r4);
+            }
+            var_r4 += 0x12C;
+        } while (--count != 0);
     }
     return NULL;
 }
-#endif
 
 void RemoveFromQueue(PackageQueueInfo *arg0) {
     PackageQueueInfo *var_r30_366;
@@ -463,15 +452,15 @@ u8 MKPackage_IsLoaded(float *arg0, int *arg1) {
     }
 }
 
-#if 0 // DRAFT: function call 'strcpy(signed char *, char *)' does not match 'strcpy(char *, const char *)'
 void MKPackage_LoadDynamic(char *arg0, bool arg1, char *arg2) {
     PackageQueueInfo *var_r3_784;
     s32 temp_r30_775;
     u32 temp_r3_773;
+    void MKPackage_LoadInternal(bool);
 
     pHeapToLoadInto = MKHeap::Current();
     *binaryPackageName = 0;
-    bTempMemBeingUsed = *MKHeap::tempMemOverride > 0;
+    bTempMemBeingUsed = *(s32 *) MKHeap::tempMemOverride > 0;
     temp_r3_773 = strlen(arg0);
     packageTextSize = temp_r3_773;
     temp_r30_775 = temp_r3_773 + 1;
@@ -481,43 +470,43 @@ void MKPackage_LoadDynamic(char *arg0, bool arg1, char *arg2) {
         var_r3_784 = malloc(temp_r30_775);
     }
     pPackageText = (s8 *) var_r3_784;
-    strcpy((s8 *) var_r3_784, arg0);
+    strcpy((char *) var_r3_784, arg0);
     if (arg2 == NULL) {
-        strcpy(packageName, "<Dynamic>");
+        strcpy((char *) packageName, "<Dynamic>");
     } else {
-        strcpy(packageName, arg2);
+        strcpy((char *) packageName, arg2);
     }
     MKPackage_LoadInternal(arg1);
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKHeap *' to 'float'
 void MKPackage_Load(char *arg0, bool arg1) {
     MKHeap *temp_ret_825;
     PackageQueueInfo *var_r3_901;
+    s32 temp_r4_930;
     s32 temp_r30_892;
     s32 temp_ret_856;
     s32 var_r3_927;
     s8 *temp_r3_872;
     u8 temp_r7_834;
+    void MKPackage_LoadInternal(bool);
 
     temp_ret_825 = MKHeap::Current();
-    temp_r7_834 = *MKHeap::tempMemOverride > 0;
+    temp_r7_834 = *(s32 *) MKHeap::tempMemOverride > 0;
     pHeapToLoadInto = temp_ret_825;
     bTempMemBeingUsed = temp_r7_834;
     *binaryPackageName = 0;
     pPackageText = NULL;
     packageTextSize = -1U;
-    strncpy(packageName, Str_Printf("%s.pkg", arg0, binaryPackageName, 0, temp_r7_834, *MKHeap::tempMemOverride, M2C_BITWISE(f32, temp_ret_825)), 0x20U);
-    if (((u8) gDisablePackages != 0) || (temp_ret_856 = MKArchive_Exists(packageName, (int *) &packageTextSize), ((temp_ret_856 == 0) != 0)) || ((s32) packageTextSize == 0)) {
+    strncpy((char *) packageName, (const char *) Str_Printf("%s.pkg", arg0), 0x20U);
+    if (((u8) gDisablePackages != 0) || (temp_ret_856 = MKArchive_Exists((const char *) packageName, (int *) &packageTextSize), (((u8) temp_ret_856) == 0)) || ((s32) packageTextSize == 0)) {
         MKPackage_LoadInternal(arg1);
         return;
     }
-    temp_r3_872 = Str_Printf("%s.bpk", arg0, M2C_BITWISE(f32, temp_ret_856));
-    if (MKArchive_Exists(temp_r3_872, NULL) != 0) {
+    temp_r3_872 = Str_Printf("%s.bpk", arg0);
+    if ((u8) MKArchive_Exists((const char *) temp_r3_872, NULL) != 0) {
         MKHeap::ActivateTempMemOverride();
-        if (MKArchive_RegisterArchive(temp_r3_872, arg1) != 0) {
-            strcpy(binaryPackageName, temp_r3_872);
+        if ((u8) MKArchive_RegisterArchive((const char *) temp_r3_872, arg1) != 0) {
+            strcpy((char *) binaryPackageName, (const char *) temp_r3_872);
         }
         MKHeap::DeactivateTempMemOverride();
     }
@@ -529,19 +518,19 @@ void MKPackage_Load(char *arg0, bool arg1) {
     }
     pPackageText = (s8 *) var_r3_901;
     if (arg1 == 0) {
-        MKArchive_Load(packageName, (int *) &packageTextSize, var_r3_901, -1);
+        MKArchive_Load((const char *) packageName, (int *) &packageTextSize, var_r3_901, -1);
         pPackageText[packageTextSize] = 0;
         MKPackage_LoadInternal(arg1);
         return;
     }
+    temp_r4_930 = 1;
     var_r3_927 = 2;
-    packageState = 1;
+    packageState = temp_r4_930;
     if ((s8) (u8) *binaryPackageName != 0) {
-        var_r3_927 = 1;
+        var_r3_927 = temp_r4_930;
     }
     asyncState = var_r3_927;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'ProcessPackageFilenames'
 void MKPackage_LoadInternal(bool arg0) {
@@ -957,12 +946,10 @@ void LogLoadStats() {
 
 }
 
-#if 0 // DRAFT: function call 'MKArchive_SetLoadInterceptHandler(void * (*)(signed char *, long *, void *, long *))' does not match 'MKArchive_SetLoadInterceptHandler(void * (*
 void MKPackage_DeinitModule() {
-    MKArchive_SetLoadInterceptHandler(pPreviousHandler);
+    MKArchive_SetLoadInterceptHandler((void *(*)(const char *, int *, void *, int *))pPreviousHandler);
     pPreviousHandler = NULL;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'PackageIntercept'
 void MKPackage_InitModule() {
