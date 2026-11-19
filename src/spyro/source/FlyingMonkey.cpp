@@ -290,124 +290,75 @@ block_14:
 }
 #endif
 
-#if 0 // DRAFT: function call does not match prototype
 void FlyingMonkey::Collided(MKCollisionResult &arg0) {
-    s8 spD9;
-    s8 spD8;
-    s32 spD4;
-    f32 spD0;
-    s32 spCC;
-    s8 spCA;
-    s8 spC9;
-    s8 spC8;
-    f64 spC0;                                       /* compiler-managed */
-    f64 spB8;                                       /* compiler-managed */
-    MKProp *spB4;
-    s32 spB0;
-    f64 spA8;
-    f64 spA0;
-    f64 sp98;
-    f64 sp90;
-    s32 sp8C;
-    s32 sp88;
-    s8 sp86;
-    s8 sp85;
-    s8 sp84;
-    s32 sp80;
-    s32 sp7C;
-    s32 sp78;
-    s32 sp74;
-    s32 sp70;
-    f32 sp6C;
-    f32 sp68;
-    f64 sp60;
-    f64 sp58;
-    MKProp *sp50;
-    s32 sp4C;
-    s32 sp48;
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    MKVector3 sp18;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
-    MKProp *temp_r9_529;
-    f64 temp_f2_547;
-    f64 temp_f3_546;
-    void *temp_r3_517;
-    void *temp_r7_542;
-    void *var_r31_520;
+    u8 blob48[0x3F];
+    u8 blob88[0x52];
+    void *var_r31;
+    MKProp *temp_r9;
+    void *temp_r7;
+    f64 temp_f2;
+    f64 temp_f3;
+    MKVector3 pos;
 
     Projectile::Collided(arg0);
-    if (((u8) arg0.unk50 != 0) && (temp_r3_517 = arg0.unk48, ((temp_r3_517 == NULL) == 0)) && (var_r31_520 = M2C_FIELD(temp_r3_517, void **, 8), ((var_r31_520 == NULL) == 0))) {
-
-    } else {
-        var_r31_520 = NULL;
+    var_r31 = NULL;
+    if (arg0.unk50 != 0 && arg0.unk48 != NULL) {
+        var_r31 = M2C_FIELD(arg0.unk48, void **, 8);
     }
-    if (var_r31_520 != NULL) {
-        temp_r9_529 = this->unk130;
-        if (temp_r9_529 != NULL) {
-            if (M2C_FIELD(M2C_FIELD(var_r31_520, void **, 0), s32 *, 0xC) & 8) {
-                sp4C = 0;
-                temp_r7_542 = temp_r9_529->unk8;
-                temp_f3_546 = M2C_FIELD(temp_r7_542, f64 *, 0x30);
-                temp_f2_547 = M2C_FIELD(temp_r7_542, f64 *, 0x38);
-                sp38 = temp_f3_546;
-                sp48 = 4;
-                sp50 = temp_r9_529;
-                sp58 = temp_f3_546;
-                sp60 = temp_f2_547;
-                sp68 = 10.0f;
-                sp84 = 0;
-                sp70 = 0;
-                sp78 = 0x4000;
-                sp85 = 0;
-                sp86 = 0;
-                sp74 = -1;
-                sp7C = 0;
-                sp80 = 0;
-                sp6C = 1.0f;
-                sp40 = temp_f2_547;
-                M2C_FIELD(M2C_FIELD(var_r31_520, void **, 0x44), M2C_UNK (**)(void *, s32 *, M2C_UNK, M2C_UNK, void *, M2C_UNK, f32, f64, f64), 0x2C)(var_r31_520, &sp48, 0x4000, 4, temp_r7_542, 0, 10.0f, temp_f2_547, temp_f3_546);
+    if (var_r31 != NULL) {
+        temp_r9 = this->unk130;
+        if (temp_r9 != NULL) {
+            if (M2C_FIELD(M2C_FIELD(var_r31, void **, 0), s32 *, 0xC) & 8) {
+                temp_r7 = temp_r9->unk8;
+                temp_f3 = M2C_FIELD(temp_r7, f64 *, 0x30);
+                temp_f2 = M2C_FIELD(temp_r7, f64 *, 0x38);
+                M2C_FIELD(blob48, s32 *, 0x00) = 4;
+                M2C_FIELD(blob48, s32 *, 0x04) = 0;
+                M2C_FIELD(blob48, MKProp **, 0x08) = temp_r9;
+                M2C_FIELD(blob48, f64 *, 0x10) = temp_f3;
+                M2C_FIELD(blob48, f64 *, 0x18) = temp_f2;
+                M2C_FIELD(blob48, f32 *, 0x20) = 10.0f;
+                M2C_FIELD(blob48, f32 *, 0x24) = 1.0f;
+                M2C_FIELD(blob48, s32 *, 0x28) = 0;
+                M2C_FIELD(blob48, s32 *, 0x2C) = -1;
+                M2C_FIELD(blob48, s32 *, 0x30) = 0x4000;
+                M2C_FIELD(blob48, s32 *, 0x34) = 0;
+                M2C_FIELD(blob48, s32 *, 0x38) = 0;
+                M2C_FIELD(blob48, u8 *, 0x3C) = 0;
+                M2C_FIELD(blob48, u8 *, 0x3D) = 0;
+                M2C_FIELD(blob48, u8 *, 0x3E) = 0;
+                M2C_FIELD(M2C_FIELD(var_r31, void **, 0x44), M2C_UNK (**)(void *, s32 *, M2C_UNK, M2C_UNK, void *, M2C_UNK, f32, f64, f64), 0x2C)(var_r31, (s32 *) blob48, 0x4000, 4, temp_r7, 0, 10.0f, temp_f2, temp_f3);
             } else {
-                sp10 = 0.0f;
-                sp8 = 0.0f;
-                spC = 0.0f;
-                sp8C = 0;
-                sp28 = (f64) sp8;
-                sp30 = (f64) sp10;
-                sp88 = 7;
-                spB0 = 1;
-                spB4 = temp_r9_529;
-                sp90 = (f64) sp8;
-                sp98 = (f64) sp10;
-                spC8 = 0;
-                spD4 = 2;
-                spD0 = 10.0f;
-                spC9 = 0;
-                spCA = 1;
-                spCC = -1;
-                spA0 = M2C_FIELD(&MKVector3::one, f64 *, 0);
-                spA8 = M2C_FIELD(&MKVector3::one, f64 *, 8);
-                spD8 = 0;
-                if (temp_r9_529 != NULL) {
-                    sp18 = temp_r9_529->GetPos();
-                    *(MKVector3 *) &spB8 = sp18;
+                M2C_FIELD(blob88, s32 *, 0x00) = 7;
+                M2C_FIELD(blob88, s32 *, 0x04) = 0;
+                M2C_FIELD(blob88, f64 *, 0x08) = 0.0;
+                M2C_FIELD(blob88, f64 *, 0x10) = 0.0;
+                M2C_FIELD(blob88, f64 *, 0x18) = M2C_FIELD(&MKVector3::one, f64 *, 0);
+                M2C_FIELD(blob88, f64 *, 0x20) = M2C_FIELD(&MKVector3::one, f64 *, 8);
+                M2C_FIELD(blob88, s32 *, 0x28) = 1;
+                M2C_FIELD(blob88, MKProp **, 0x2C) = temp_r9;
+                if (temp_r9 != NULL) {
+                    pos = temp_r9->GetPos();
+                    M2C_FIELD(blob88, MKVector3 *, 0x30) = pos;
                 } else {
-                    spB8 = 0.0f;
-                    (*(f32 *) ((u8 *) &spB4 + 0x8)) = 0.0f;
-                    spC0 = 0.0f;
+                    M2C_FIELD(blob88, f32 *, 0x30) = 0.0f;
+                    M2C_FIELD(blob88, f32 *, 0x34) = 0.0f;
+                    M2C_FIELD(blob88, f32 *, 0x38) = 0.0f;
                 }
-                spD9 = 0;
-                M2C_FIELD(M2C_FIELD(var_r31_520, void **, 0x44), M2C_UNK (**)(void *, s32 *, M2C_UNK, M2C_UNK, void *, M2C_UNK, f32, f64, f64), 0x2C)(var_r31_520, &sp88);
+                M2C_FIELD(blob88, u8 *, 0x40) = 0;
+                M2C_FIELD(blob88, u8 *, 0x41) = 0;
+                M2C_FIELD(blob88, u8 *, 0x42) = 1;
+                M2C_FIELD(blob88, s32 *, 0x44) = -1;
+                M2C_FIELD(blob88, f32 *, 0x48) = 10.0f;
+                M2C_FIELD(blob88, s32 *, 0x4C) = 2;
+                M2C_FIELD(blob88, u8 *, 0x50) = 0;
+                M2C_FIELD(blob88, u8 *, 0x51) = 0;
+                M2C_FIELD(M2C_FIELD(var_r31, void **, 0x44), M2C_UNK (**)(void *, s32 *), 0x2C)(var_r31, (s32 *) blob88);
             }
         }
     }
-    Disable();
+    M2C_FIELD(M2C_FIELD(this, void **, 0x44), M2C_UNK (**)(void *), 0x34)(this);
 }
-#endif
 
 void *FlyingMonkey::CreateInstance() {
     void *temp_r3_648;
