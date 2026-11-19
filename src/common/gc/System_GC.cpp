@@ -386,7 +386,6 @@ s32 System_GetWideScreenPreference() {
     return 0;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 void MKZRequest_CheckRequest(MKZRequest *arg0) {
     MKVector3 sp8;
     GXRenderModeObj *temp_r31_88;
@@ -408,7 +407,7 @@ void MKZRequest_CheckRequest(MKZRequest *arg0) {
         init_991 = 1;
     }
     MKView_TransformPoint3Dto2D(&sp8, *((MKVector3 *) arg0));
-    temp_r30_55 = (s32) (640.0f * (M2C_BITWISE(f32, sp8) / 640.0f)) - 8;
+    temp_r30_55 = (s32) (640.0f * (sp8.unk0 / 640.0f)) - 8;
     temp_r28_56 = (s32) (400.0f * (sp8.unk4 * 0.001953125f)) - 8;
     if ((sp8.unk8 < 0.0f) || (sp8.unk8 > 1.0f) || ((temp_r30_55 + 0x10) < 0) || (temp_r30_55 >= 0x280) || ((temp_r28_56 + 0x10) < 0) || (temp_r28_56 >= 0x190)) {
         arg0->unk10 = 0.0f;
@@ -457,7 +456,7 @@ void MKZRequest_CheckRequest(MKZRequest *arg0) {
     var_r6_151 = 0;
     var_ctr_152 = 0x100;
     do {
-        if ((u8) stencilVal_990 == (u8) *(arg0->unk20 + var_r6_151)) {
+        if ((u8) stencilVal_990 == *((u8 *) arg0->unk20 + var_r6_151)) {
             var_r5_150 += 1;
         }
         var_r6_151 += 1;
@@ -484,7 +483,6 @@ void MKZRequest_CheckRequest(MKZRequest *arg0) {
     GXSetDither(1U);
     MKMaterial_SetMaterial(NULL);
 }
-#endif
 
 void MKZRequest_Destroy(MKZRequest *arg0) {
     if (arg0 != NULL) {
@@ -492,26 +490,25 @@ void MKZRequest_Destroy(MKZRequest *arg0) {
     }
 }
 
-#if 0 // DRAFT: illegal type
 void *MKZRequest_Create() {
     s32 var_ctr_244;
     s32 var_r3_242;
-    void *var_r31_240;
+    u8 *base_242;
+    u8 *var_r31_240;
 
     var_r31_240 = NULL;
+    base_242 = (u8 *) pMKZRequest_RequestList;
     var_r3_242 = 0;
     var_ctr_244 = M2C_FIELD(&gMKDefaults, s32 *, 0x98);
-    if ((s32) M2C_FIELD(&gMKDefaults, s32 *, 0x98) > 0) {
-loop_1:
-        if ((s8) *(pMKZRequest_RequestList + (var_r3_242 + 0x14)) == 0) {
-            var_r31_240 = pMKZRequest_RequestList + var_r3_242;
-        } else {
+    if (var_ctr_244 > 0) {
+        do {
+            if ((s8) base_242[var_r3_242 + 0x14] == 0) {
+                var_r31_240 = base_242 + var_r3_242;
+                break;
+            }
             var_r3_242 += 0x28;
             var_ctr_244 -= 1;
-            if (var_ctr_244 != 0) {
-                goto loop_1;
-            }
-        }
+        } while (var_ctr_244 != 0);
     }
     M2C_FIELD(var_r31_240, f32 *, 0) = 0.0f;
     M2C_FIELD(var_r31_240, f32 *, 4) = 0.0f;
@@ -521,28 +518,28 @@ loop_1:
     memset(M2C_FIELD(var_r31_240, void **, 0x20), 0, 0x100U);
     return var_r31_240;
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void MKZRequest_DeinitModule() {
     s32 var_r28_288;
     s32 var_r31_290;
     void *temp_r29_295;
     void *temp_r29_315;
 
-    if ((void *) pMKZRequest_RequestList != NULL) {
+    if (pMKZRequest_RequestList != NULL) {
         var_r28_288 = 0;
         var_r31_290 = 0;
+        goto cond_6;
 loop_6:
+        temp_r29_295 = *(void **) ((u8 *) pMKZRequest_RequestList + (var_r31_290 + 0x20));
+        if (MKHeap::Current() != NULL) {
+            ((MKHeap *) (MKHeap::Current()))->Free(temp_r29_295, NULL, 0);
+        } else {
+            free(temp_r29_295);
+        }
+        var_r28_288 += 1;
+        var_r31_290 += 0x28;
+cond_6:
         if (var_r28_288 < (s32) M2C_FIELD(&gMKDefaults, s32 *, 0x98)) {
-            temp_r29_295 = *(pMKZRequest_RequestList + (var_r31_290 + 0x20));
-            if (MKHeap::Current() != NULL) {
-                ((MKHeap *) (MKHeap::Current()))->Free(temp_r29_295, NULL, 0);
-            } else {
-                free(temp_r29_295);
-            }
-            var_r28_288 += 1;
-            var_r31_290 += 0x28;
             goto loop_6;
         }
         temp_r29_315 = pMKZRequest_RequestList;
@@ -554,15 +551,13 @@ loop_6:
         pMKZRequest_RequestList = NULL;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void MKZRequest_InitModule() {
     s32 temp_r0_397;
     s32 temp_r30_351;
     s32 var_r29_366;
     s32 var_r30_368;
-    void *temp_r5_375;
+    u8 *base_368;
     void *var_r3_359;
     void *var_r3_390;
 
@@ -575,28 +570,30 @@ void MKZRequest_InitModule() {
     pMKZRequest_RequestList = var_r3_359;
     var_r29_366 = 0;
     var_r30_368 = 0;
+    goto cond_8;
 loop_8:
+    base_368 = (u8 *) pMKZRequest_RequestList;
+    *(f32 *) (base_368 + var_r30_368) = 0.0f;
+    *(f32 *) (base_368 + (var_r30_368 + 0x4)) = 0.0f;
+    *(f32 *) (base_368 + (var_r30_368 + 0x8)) = 0.0f;
+    *(f32 *) (base_368 + (var_r30_368 + 0x10)) = 0.0f;
+    *(u8 *) (base_368 + (var_r30_368 + 0x14)) = 0;
+    if (MKHeap::Current() != NULL) {
+        var_r3_390 = ((MKHeap *) (MKHeap::Current()))->Alloc(0x100, NULL, 0);
+    } else {
+        var_r3_390 = malloc(0x100);
+    }
+    temp_r0_397 = var_r30_368 + 0x20;
+    base_368 = (u8 *) pMKZRequest_RequestList;
+    *(void **) (base_368 + temp_r0_397) = var_r3_390;
+    memset(*(void **) (base_368 + temp_r0_397), 0, 0x100U);
+    var_r29_366 += 1;
+    var_r30_368 += 0x28;
+cond_8:
     if (var_r29_366 < (s32) M2C_FIELD(&gMKDefaults, s32 *, 0x98)) {
-        temp_r5_375 = pMKZRequest_RequestList + var_r30_368;
-        M2C_FIELD(temp_r5_375, f32 *, 0) = 0.0f;
-        M2C_FIELD(temp_r5_375, f32 *, 4) = 0.0f;
-        M2C_FIELD(temp_r5_375, f32 *, 8) = 0.0f;
-        *(pMKZRequest_RequestList + (var_r30_368 + 0x10)) = 0.0f;
-        *(pMKZRequest_RequestList + (var_r30_368 + 0x14)) = 0;
-        if (MKHeap::Current() != NULL) {
-            var_r3_390 = ((MKHeap *) (MKHeap::Current()))->Alloc(0x100, NULL, 0);
-        } else {
-            var_r3_390 = malloc(0x100);
-        }
-        temp_r0_397 = var_r30_368 + 0x20;
-        *(pMKZRequest_RequestList + temp_r0_397) = var_r3_390;
-        memset(*(pMKZRequest_RequestList + temp_r0_397), 0, 0x100U);
-        var_r29_366 += 1;
-        var_r30_368 += 0x28;
         goto loop_8;
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'TMEMPreloadedSegments'
 void ReleasePreloadedTextureRegion(_GXTexRegion *arg0) {
@@ -793,11 +790,10 @@ void Init_TexCache() {
 }
 #endif
 
-#if 0 // DRAFT: illegal use of keyword
 void System_IdleFunction(void *arg0) {
+    u8 System_AnyMemCardBusy(void);
     u32 temp_r3_732;
 
-case 2:                                             /* switch 1 */
 loop_1:
     gMKLastIdleTime = OSGetTick();
     if ((s8) init_833 == 0) {
@@ -894,7 +890,6 @@ loop_14:
     DiscErr_DrawErrorString();
     goto loop_1;
 }
-#endif
 
 void System_DoReset(bool arg0, bool arg1, bool arg2) {
     if (arg0 != 0) {
