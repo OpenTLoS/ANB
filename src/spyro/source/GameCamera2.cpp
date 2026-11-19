@@ -1359,28 +1359,22 @@ void GameCamera2::SlowMoAirCombatUpdate() {
     this->unk124 += M2C_ERROR(/* Read from unset register $f1 */);
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void GameCamera2::SlowMoAirCombatExit() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
 
-    spC = 0;
-    sp8 = 0x446;
-    Message(&sp8);
+    sp8[1] = 0;
+    sp8[0] = 0x446;
+    Message((MKMessage *) sp8);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void GameCamera2::SlowMoAirCombatEnter() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
 
     this->unk294 = 0.0f;
-    spC = 0;
-    sp8 = 0x445;
-    M2C_FIELD(this->__vptr, M2C_UNK (**)(s32 *, M2C_UNK), 0x2C)(&sp8, 0);
+    sp8[1] = 0;
+    sp8[0] = 0x445;
+    Message((MKMessage *) sp8);
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'float'
 void GameCamera2::GlideSetYawOffset() {
@@ -1795,22 +1789,22 @@ void GameCamera2::PlayerAdjustExit() {
     ((KDCameraSimpleDelta *) this->unk54)->DisablePitchOverride(5.0f);
 }
 
-#if 0 // DRAFT: illegal operand Too many errors printed, aborting program
 s32 GameCamera2::CameraStatesMessage(MKMessage *arg0) {
-    KDCameraStateChangeRequest *temp_r5_3534;
+    KDCameraStateChangeRequest *temp_r5;
+    s32 temp_r6;
 
-    if (KDCamera::CameraStatesMessage(arg0) != 0) {
+    if ((u8) KDCamera::CameraStatesMessage(arg0) != 0) {
         return 1;
     }
-    if (this->unk26C->IsEmuStateMessage(arg0->unk0) != 0) {
-        temp_r5_3534 = this->unk160;
-        temp_r5_3534->unk7C += 1;
-        *(temp_r5_3534 + (temp_r5_3534->unk7C * 4)) = arg0->unk0;
+    if ((u8) this->unk26C->IsEmuStateMessage(arg0->unk0) != 0) {
+        temp_r5 = this->unk160;
+        temp_r6 = arg0->unk0;
+        temp_r5->unk7C += 1;
+        ((s32 *) temp_r5)[temp_r5->unk7C] = temp_r6;
         return 1;
     }
     return 0;
 }
-#endif
 
 void GameCamera2::EmuStatesUpdate() {
     if (TestUserStateFlag(0x800U) != 0) {
@@ -2056,11 +2050,12 @@ loop_29:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'P21GameCamera2Descriptor'
 void GameCamera2::SetDeltaStages(int arg0, bool arg1) {
-    ((KDCameraSimpleDelta *) this->unk54)->SetDeltaStages(((GameCamera2Descriptor *) (checked_cast<P21GameCamera2Descriptor))->GetDeltaStages(16MKPropDescriptor>__FP16MKPropDescriptor((MKPropDescriptor *) this->unk0), arg0), 0U, arg1);
+    KDCameraDeltaStages *temp_r0;
+
+    temp_r0 = checked_cast<GameCamera2Descriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->GetDeltaStages(arg0);
+    ((KDCameraSimpleDelta *) this->unk54)->SetDeltaStages(temp_r0, 0, arg1);
 }
-#endif
 
 void GameCamera2::DeltaUpdate() {
     KDCamera::DeltaUpdate();
@@ -2310,18 +2305,19 @@ u8 GameCamera2::ProcessCameraStateRequest(int arg0) {
     }
 }
 
-#if 0 // DRAFT: pointer/array required
 s32 GameCamera2::IsUnderwater() {
-    f64 sp10;
-    f64 sp8;
-    void *temp_r6_4572;
+    f64 sp8[2];
+    f64 temp_f1;
+    f64 temp_f0;
+    void *temp_r6;
 
-    temp_r6_4572 = this->unk8;
-    sp8 = M2C_FIELD(temp_r6_4572, f64 *, 0x30);
-    sp10 = M2C_FIELD(temp_r6_4572, f64 *, 0x38);
-    ((KDWaterVolume *) &sp8)->IsWithin(*NULL, NULL, (s32 *) temp_r6_4572);
+    temp_r6 = this->unk8;
+    temp_f1 = M2C_FIELD(temp_r6, f64 *, 0x30);
+    temp_f0 = M2C_FIELD(temp_r6, f64 *, 0x38);
+    sp8[0] = temp_f1;
+    sp8[1] = temp_f0;
+    return ((KDWaterVolume *) sp8)->IsWithin(*(const MKVector3 *) NULL, NULL, (int *) temp_r6);
 }
-#endif
 
 f32 GameCamera2::GetIdealFieldOfView() {
     f64 sp28;
@@ -2465,16 +2461,17 @@ f32 GameCamera2::Resolve() {
     }
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'void' to 'const char *'
 s32 GameCamera2::LoadDone() {
+    void *temp_r3;
+
     this->unk14 = 2;
-    MKSceneManager::PropResolver_Add((MKProp *) this, *this->unk0);
+    MKSceneManager::PropResolver_Add((MKProp *) this, *(const char **) this->unk0);
     KDCamera::LoadDone();
-    if ((GameCamera2 *) M2C_FIELD(&gb, GameCamera2 **, 0x3B8) == NULL) {
-        M2C_FIELD(&gb, GameCamera2 **, 0x3B8) = this;
+    temp_r3 = &gb;
+    if ((GameCamera2 *) M2C_FIELD(temp_r3, GameCamera2 **, 0x3B8) == NULL) {
+        M2C_FIELD(temp_r3, GameCamera2 **, 0x3B8) = this;
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void GameCamera2::Deinit() {
@@ -2728,28 +2725,28 @@ void GameCamera2::InitModule() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'GameCamera2Descriptor' to 'KDCameraDeltaStages *'
 u8 GameCamera2Descriptor::LoadDeltaStages(MKIniLine *arg0) {
-    s32 var_r28_5335;
-    s32 var_r30_5338;
-    s32 var_r31_5337;
+    GameCamera2Descriptor *temp_r26;
+    MKIniLine *temp_r27;
+    s32 var_r28;
+    s32 var_r30;
+    s32 var_r31;
 
-    var_r28_5335 = 0;
-    var_r31_5337 = 0;
-    var_r30_5338 = 0;
-loop_1:
-    if (((KDCameraDeltaStages *) (*(this + (var_r30_5338 + 0xB8))))->LoadLine(arg0, *(&deltaStageInfo + var_r31_5337)) != 0) {
-        return 1U;
-    }
-    var_r28_5335 += 1;
-    var_r30_5338 += 4;
-    var_r31_5337 += 0x10;
-    if (var_r28_5335 >= 3) {
-        return 0U;
-    }
-    goto loop_1;
+    temp_r26 = this;
+    temp_r27 = arg0;
+    var_r28 = 0;
+    var_r30 = 0;
+    var_r31 = 0;
+    do {
+        if ((u8) ((KDCameraDeltaStages *) M2C_FIELD(temp_r26, void **, var_r30 + 0xB8))->LoadLine(temp_r27, M2C_FIELD(&deltaStageInfo, char **, var_r31)) != 0) {
+            return 1;
+        }
+        var_r28 += 1;
+        var_r30 += 4;
+        var_r31 += 0x10;
+    } while (var_r28 < 3);
+    return 0;
 }
-#endif
 
 KDCameraDeltaStages *GameCamera2Descriptor::GetDeltaStages(int arg0) {
     return M2C_FIELD((this + (arg0 * 4)), KDCameraDeltaStages **, 0xB8);
@@ -2771,24 +2768,20 @@ s32 GameCamera2Descriptor::LoadLine(MKIniLine *arg0) {
     return var_r31_5402;
 }
 
-#if 0 // DRAFT: function call 'operator delete(GameCamera2Descriptor)' does not match 'operator delete(void *)'
 void GameCamera2Descriptor::Deinit() {
-    s32 temp_r29_5443;
-    s32 var_r28_5440;
-    s32 var_r31_5438;
+    s32 var_r31;
+    s32 var_r28;
 
-    var_r31_5438 = 0;
-    var_r28_5440 = 0;
+    var_r31 = 0;
+    var_r28 = 0;
     do {
-        temp_r29_5443 = var_r31_5438 + 0xB8;
-        operator delete(*(this + temp_r29_5443));
-        var_r28_5440 += 1;
-        *(this + temp_r29_5443) = 0;
-        var_r31_5438 += 4;
-    } while (var_r28_5440 < 3);
+        operator delete(M2C_FIELD(this, void **, var_r31 + 0xB8));
+        var_r28 += 1;
+        M2C_FIELD(this, s32 *, var_r31 + 0xB8) = 0;
+        var_r31 += 4;
+    } while (var_r28 < 3);
     KDCameraDescriptor::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: illegal operand
 void GameCamera2Descriptor::Init() {
