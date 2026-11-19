@@ -29,18 +29,16 @@ static s8 name_982[0x20];
 
 static u32 testID = 1U;
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKCollisionAABB' to 'double'
 s32 MKCollisionManager::CalcMaxGridOverlap(const MKCollisionAABB &arg0, Matrix *arg1, MKCollisionMode arg2) {
     MKCollisionAABB sp30;
-    f64 sp28;
-    f64 sp20;
-    f32 sp18;
-    f64 sp10;
-    f32 sp8;
+    f32 dx;
+    f32 dy;
+    f32 dz;
     f32 var_f4_43;
     f64 temp_f1_46;
     f64 temp_f1_52;
     f64 temp_f1_56;
+    f32 sp8;
     s32 temp_r0_111;
     s32 temp_r3_75;
     s32 var_r0_85;
@@ -49,17 +47,16 @@ s32 MKCollisionManager::CalcMaxGridOverlap(const MKCollisionAABB &arg0, Matrix *
     if ((s32) arg2 & 1) {
         sp30.unk14 = sp30.unk4;
     }
-    sp10 = (f64) sp30.unk10 - M2C_BITWISE(f64, sp30);
-    sp20 = sp10;
-    sp18 = sp30.unk18 - sp30.unk8;
-    sp28 = (f64) sp18;
-    var_f4_43 = ((f32) sp28 * (f32) sp28) + (((f32) sp20 * (f32) sp20) + ((*(f32 *) ((u8 *) &sp20 + 0x4)) * (*(f32 *) ((u8 *) &sp20 + 0x4))));
+    dx = sp30.unk10 - sp30.unk0;
+    dy = sp30.unk14 - sp30.unk4;
+    dz = sp30.unk18 - sp30.unk8;
+    var_f4_43 = (dz * dz) + ((dx * dx) + (dy * dy));
     if (var_f4_43 > 0.0f) {
         temp_f1_46 = __frsqrte(var_f4_43);
         temp_f1_52 = 0.5 * temp_f1_46 * -(((f64) var_f4_43 * (temp_f1_46 * temp_f1_46)) - 3.0);
         temp_f1_56 = 0.5 * temp_f1_52 * -(((f64) var_f4_43 * (temp_f1_52 * temp_f1_52)) - 3.0);
         var_f4_43 = (f32) ((f64) var_f4_43 * (0.5 * temp_f1_56 * -(((f64) var_f4_43 * (temp_f1_56 * temp_f1_56)) - 3.0)));
-    } else if (var_f4_43 < M2C_BITWISE(f32, 0.0)) {
+    } else if (var_f4_43 < 0.0f) {
         var_f4_43 = __float_nan;
     } else {
         sp8 = var_f4_43;
@@ -90,51 +87,49 @@ s32 MKCollisionManager::CalcMaxGridOverlap(const MKCollisionAABB &arg0, Matrix *
     temp_r0_111 = (s32) (0.001f * var_f4_43) + 2;
     return temp_r0_111 * temp_r0_111;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk10'
 void MKCollisionManager::UpdateItemLinks(MKCollisionItem *arg0, MKCollisionMode arg1) {
-    M2C_UNK sp18;
+    u8 sp18[0x200];
     s32 sp14;
     s32 sp10;
     s32 spC;
     s32 sp8;
-    MKHeap *temp_r10_279;
-    MKHeap *temp_r10_295;
-    MKHeap *temp_r4_232;
-    MKHeap *temp_r7_276;
-    MKHeap *temp_r7_292;
-    MKHeap *temp_r8_269;
-    MKHeap *temp_r8_281;
-    MKHeap *temp_r8_296;
-    MKHeap *var_r5_221;
-    f32 temp_f1_136;
-    f32 temp_f1_145;
-    f32 temp_f1_154;
-    f32 temp_f1_163;
-    f32 temp_f1_172;
-    f32 temp_f1_181;
     f32 var_f0_135;
+    f32 temp_f1_136;
     f32 var_f0_144;
+    f32 temp_f1_145;
     f32 var_f0_153;
+    f32 temp_f1_154;
     f32 var_f0_162;
+    f32 temp_f1_163;
     f32 var_f0_171;
+    f32 temp_f1_172;
     f32 var_f0_180;
-    s32 temp_r10_263;
-    s32 temp_r11_264;
-    s32 temp_r8_262;
-    s32 temp_r9_260;
+    f32 temp_f1_181;
+    void **var_r5_221;
+    void **temp_r4_232;
+    void **temp_r7_276;
+    void **temp_r7_292;
+    void **temp_r8_269;
+    void **temp_r8_281;
+    void **temp_r8_296;
+    void **temp_r10_279;
+    void **temp_r10_295;
     s32 var_r4_249;
     s32 var_r5_255;
     s32 var_r6_252;
+    s32 temp_r8_262;
+    s32 temp_r10_263;
+    s32 temp_r11_264;
     u32 temp_r11_258;
+    u32 temp_r9_260;
 
     sp14 = 0;
     sp10 = 0;
     spC = 0;
     sp8 = 0;
     var_f0_135 = this->unk0;
-    temp_f1_136 = arg0->unk10;
+    temp_f1_136 = M2C_FIELD(arg0, f32 *, 0x10);
     if (var_f0_135 < temp_f1_136) {
 
     } else {
@@ -142,7 +137,7 @@ void MKCollisionManager::UpdateItemLinks(MKCollisionItem *arg0, MKCollisionMode 
     }
     this->unk0 = var_f0_135;
     var_f0_144 = this->unk4;
-    temp_f1_145 = arg0->unk14;
+    temp_f1_145 = M2C_FIELD(arg0, f32 *, 0x14);
     if (var_f0_144 < temp_f1_145) {
 
     } else {
@@ -150,7 +145,7 @@ void MKCollisionManager::UpdateItemLinks(MKCollisionItem *arg0, MKCollisionMode 
     }
     this->unk4 = var_f0_144;
     var_f0_153 = this->unk8;
-    temp_f1_154 = arg0->unk18;
+    temp_f1_154 = M2C_FIELD(arg0, f32 *, 0x18);
     if (var_f0_153 < temp_f1_154) {
 
     } else {
@@ -158,7 +153,7 @@ void MKCollisionManager::UpdateItemLinks(MKCollisionItem *arg0, MKCollisionMode 
     }
     this->unk8 = var_f0_153;
     var_f0_162 = this->unk10;
-    temp_f1_163 = arg0->unk20;
+    temp_f1_163 = M2C_FIELD(arg0, f32 *, 0x20);
     if (var_f0_162 > temp_f1_163) {
 
     } else {
@@ -166,7 +161,7 @@ void MKCollisionManager::UpdateItemLinks(MKCollisionItem *arg0, MKCollisionMode 
     }
     this->unk10 = var_f0_162;
     var_f0_171 = this->unk14;
-    temp_f1_172 = arg0->unk24;
+    temp_f1_172 = M2C_FIELD(arg0, f32 *, 0x24);
     if (var_f0_171 > temp_f1_172) {
 
     } else {
@@ -174,86 +169,83 @@ void MKCollisionManager::UpdateItemLinks(MKCollisionItem *arg0, MKCollisionMode 
     }
     this->unk14 = var_f0_171;
     var_f0_180 = this->unk18;
-    temp_f1_181 = arg0->unk28;
+    temp_f1_181 = M2C_FIELD(arg0, f32 *, 0x28);
     if (var_f0_180 > temp_f1_181) {
 
     } else {
         var_f0_180 = temp_f1_181;
     }
     this->unk18 = var_f0_180;
-    if ((arg0->unk30 != arg0->unk10) || (arg0->unk40 != arg0->unk20) || (arg0->unk38 != arg0->unk18) || (arg0->unk48 != arg0->unk28)) {
-        M2C_FIELD(arg0, f32 *, 0x30) = (f64) M2C_FIELD(arg0, f32 *, 0x10);
-        M2C_FIELD(arg0, f32 *, 0x38) = (f64) M2C_FIELD(arg0, f32 *, 0x18);
-        M2C_FIELD(arg0, f32 *, 0x40) = (f64) M2C_FIELD(arg0, f32 *, 0x20);
-        M2C_FIELD(arg0, f32 *, 0x48) = (f64) M2C_FIELD(arg0, f32 *, 0x28);
-        FindGridOverlap(*((MKCollisionAABB *) &arg0->unk10), (int *) &sp14, (int *) &sp10, (int *) &spC, (int *) &sp8);
-        var_r5_221 = arg0->unk58;
-loop_24:
-        temp_r4_232 = var_r5_221->unk0;
-        if (temp_r4_232 != NULL) {
-            var_r5_221 += 4;
-            *temp_r4_232->unk4 = (MKHeap *) temp_r4_232->unk0;
-            temp_r4_232->unk0->unk4 = temp_r4_232->unk4;
-            goto loop_24;
+    if (M2C_FIELD(arg0, f32 *, 0x30) != M2C_FIELD(arg0, f32 *, 0x10) || M2C_FIELD(arg0, f32 *, 0x40) != M2C_FIELD(arg0, f32 *, 0x20) || M2C_FIELD(arg0, f32 *, 0x38) != M2C_FIELD(arg0, f32 *, 0x18) || M2C_FIELD(arg0, f32 *, 0x48) != M2C_FIELD(arg0, f32 *, 0x28)) {
+        M2C_FIELD(arg0, f64 *, 0x30) = M2C_FIELD(arg0, f64 *, 0x10);
+        M2C_FIELD(arg0, f64 *, 0x38) = M2C_FIELD(arg0, f64 *, 0x18);
+        M2C_FIELD(arg0, f64 *, 0x40) = M2C_FIELD(arg0, f64 *, 0x20);
+        M2C_FIELD(arg0, f64 *, 0x48) = M2C_FIELD(arg0, f64 *, 0x28);
+        FindGridOverlap(*(MKCollisionAABB *) ((s8 *) arg0 + 0x10), (int *) &sp14, (int *) &sp10, (int *) &spC, (int *) &sp8);
+        var_r5_221 = (void **) arg0->unk58;
+        temp_r4_232 = (void **) *var_r5_221;
+        while (temp_r4_232 != NULL) {
+            var_r5_221 += 1;
+            temp_r7_276 = (void **) M2C_FIELD(temp_r4_232, void **, 4);
+            temp_r8_269 = (void **) M2C_FIELD(temp_r4_232, void **, 0);
+            M2C_FIELD(temp_r7_276, void **, 0) = (void *) temp_r8_269;
+            M2C_FIELD(temp_r8_269, void **, 4) = (void *) temp_r7_276;
+            temp_r4_232 = (void **) *var_r5_221;
         }
-loop_27:
-        if ((MKHeap *) arg0->unk58->unk0 != NULL) {
-            arg0->unk58 = (MKHeap *) &arg0->unk58->unk4;
-            goto loop_27;
+        while (*(void **) arg0->unk58 != NULL) {
+            arg0->unk58 = (MKHeap *) ((s8 *) arg0->unk58 + 4);
         }
-        memset(&sp18, 0, 0x200U);
+        memset(sp18, 0, 0x200U);
         var_r4_249 = sp10;
         var_r6_252 = var_r4_249 << 5;
-loop_38:
-        if (var_r4_249 <= sp8) {
+        while (var_r4_249 <= sp8) {
             var_r5_255 = sp14;
-loop_36:
-            if (var_r5_255 <= spC) {
-                temp_r11_258 = var_r5_255 + var_r6_252;
+            while (var_r5_255 <= spC) {
+                temp_r11_258 = (u32) (var_r5_255 + var_r6_252);
                 temp_r9_260 = (temp_r11_258 >> 1U) & 0x1FC;
-                temp_r8_262 = *(&sp18 + temp_r9_260);
+                temp_r8_262 = *(s32 *) ((s8 *) sp18 + temp_r9_260);
                 temp_r10_263 = 1 << (temp_r11_258 & 7);
                 temp_r11_264 = temp_r11_258 & 0x3FF;
                 if (!(temp_r10_263 & temp_r8_262)) {
-                    *(&sp18 + temp_r9_260) = temp_r8_262 | temp_r10_263;
-                    temp_r8_269 = arg0->unk58;
+                    *(s32 *) ((s8 *) sp18 + temp_r9_260) = temp_r8_262 | temp_r10_263;
+                    temp_r8_269 = (void **) arg0->unk58;
                     if ((u32) M2C_FIELD(temp_r8_269, u32 *, -4) != 0U) {
                         if ((s32) ((s32) arg1 & 2) != 0) {
-                            temp_r7_276 = temp_r8_269 - 4;
-                            arg0->unk58 = temp_r7_276;
-                            temp_r10_279 = temp_r7_276->unk0;
-                            temp_r8_281 = this->unk2C + ((temp_r11_264 * 0x18) + 0xC);
-                            temp_r10_279->unk8 = (s32) arg0;
-                            temp_r10_279->unk4 = temp_r8_281->unk4;
-                            temp_r10_279->unk0 = temp_r8_281;
-                            *temp_r8_281->unk4 = temp_r10_279;
-                            temp_r8_281->unk4 = (s32) temp_r10_279;
+                            temp_r7_276 = (void **) ((s8 *) temp_r8_269 - 4);
+                            arg0->unk58 = (MKHeap *) temp_r7_276;
+                            temp_r10_279 = (void **) *temp_r7_276;
+                            temp_r8_281 = (void **) ((s8 *) this->unk2C + ((temp_r11_264 * 0x18) + 0xC));
+                            M2C_FIELD(temp_r10_279, void **, 8) = (void *) arg0;
+                            M2C_FIELD(temp_r10_279, void **, 4) = M2C_FIELD(temp_r8_281, void **, 4);
+                            M2C_FIELD(temp_r10_279, void **, 0) = (void *) temp_r8_281;
+                            temp_r7_292 = (void **) M2C_FIELD(temp_r8_281, void **, 4);
+                            M2C_FIELD(temp_r7_292, void **, 0) = (void *) temp_r10_279;
+                            M2C_FIELD(temp_r8_281, void **, 4) = (void *) temp_r10_279;
                         } else {
-                            temp_r7_292 = temp_r8_269 - 4;
-                            arg0->unk58 = temp_r7_292;
-                            temp_r10_295 = temp_r7_292->unk0;
-                            temp_r8_296 = this->unk2C + (temp_r11_264 * 0x18);
-                            temp_r10_295->unk8 = (s32) arg0;
-                            temp_r10_295->unk4 = temp_r8_296->unk4;
-                            temp_r10_295->unk0 = temp_r8_296;
-                            *temp_r8_296->unk4 = temp_r10_295;
-                            temp_r8_296->unk4 = (s32) temp_r10_295;
+                            temp_r7_292 = (void **) ((s8 *) temp_r8_269 - 4);
+                            arg0->unk58 = (MKHeap *) temp_r7_292;
+                            temp_r10_295 = (void **) *temp_r7_292;
+                            temp_r8_296 = (void **) ((s8 *) this->unk2C + (temp_r11_264 * 0x18));
+                            M2C_FIELD(temp_r10_295, void **, 8) = (void *) arg0;
+                            M2C_FIELD(temp_r10_295, void **, 4) = M2C_FIELD(temp_r8_296, void **, 4);
+                            M2C_FIELD(temp_r10_295, void **, 0) = (void *) temp_r8_296;
+                            temp_r7_276 = (void **) M2C_FIELD(temp_r8_296, void **, 4);
+                            M2C_FIELD(temp_r7_276, void **, 0) = (void *) temp_r10_295;
+                            M2C_FIELD(temp_r8_296, void **, 4) = (void *) temp_r10_295;
                         }
-                        goto block_35;
+                        var_r5_255 += 1;
+                    } else {
+                        break;
                     }
                 } else {
-block_35:
                     var_r5_255 += 1;
-                    goto loop_36;
                 }
             }
             var_r4_249 += 1;
             var_r6_252 += 0x20;
-            goto loop_38;
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: function call 'strcpy(signed char *, int)' does not match 'strcpy(char *, const char *)'
 MKHeap *MKCollisionManager::CreateCollisionModel(const char *arg0, int arg1) {
@@ -299,18 +291,17 @@ block_6:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 MKHeap *MKCollisionManager::CreateCollisionModel(MKModel *arg0, int arg1) {
-    MKHeap *temp_r3_430;
+    s8 *temp_r3_430;
     s8 *temp_r30_439;
     s8 *temp_r3_425;
     s8 *var_r3_447;
 
     temp_r3_425 = GetFileName(arg0, arg1);
-    temp_r3_430 = (const char *) (FindTemplate(temp_r3_425));
+    temp_r3_430 = (s8 *) FindTemplate((const char *) temp_r3_425);
     if (temp_r3_430 != NULL) {
-        temp_r3_430->unk24 += 1;
-        return (MKHeap *) temp_r3_430->unk20;
+        M2C_FIELD(temp_r3_430, s32 *, 0x24) += 1;
+        return (MKHeap *) M2C_FIELD(temp_r3_430, MKCollisionModel **, 0x20);
     }
     temp_r30_439 = this->unk24;
     if (MKHeap::Current() != NULL) {
@@ -320,29 +311,22 @@ MKHeap *MKCollisionManager::CreateCollisionModel(MKModel *arg0, int arg1) {
     }
     this->unk24 = var_r3_447;
     M2C_FIELD(this->unk24, s8 **, 0x28) = temp_r30_439;
-    strcpy(this->unk24, temp_r3_425);
-    M2C_FIELD(this->unk24, MKCollisionModel **, 0x20) = ((MKCollisionModel *) temp_r3_425)->Create((s8 *) arg0, M2C_ERROR(/* Read from unset register $r5 */));
+    strcpy((char *) this->unk24, (const char *) temp_r3_425);
+    M2C_FIELD(this->unk24, MKCollisionModel **, 0x20) = ((MKCollisionModel *) temp_r3_425)->Create((const char *) temp_r3_425, arg0);
     M2C_FIELD(this->unk24, s32 *, 0x24) = 1;
     return (MKHeap *) M2C_FIELD(this->unk24, MKCollisionModel **, 0x20);
 }
-#endif
 
-#if 0 // DRAFT: function call 'stricmp(const char *, MKHeap *)' does not match 'stricmp(signed char *, MKHeap *)'
 MKHeap *MKCollisionManager::FindTemplate(const char *arg0) {
     s8 *var_r31_485;
 
-    var_r31_485 = this->unk24;
-loop_4:
-    if (var_r31_485 == NULL) {
-        return NULL;
+    for (var_r31_485 = this->unk24; var_r31_485 != NULL; var_r31_485 = M2C_FIELD(var_r31_485, s8 **, 0x28)) {
+        if (stricmp((s8 *) arg0, (MKHeap *) var_r31_485) == 0) {
+            return (MKHeap *) var_r31_485;
+        }
     }
-    if (stricmp(arg0, (MKHeap *) var_r31_485) == 0) {
-        return (MKHeap *) var_r31_485;
-    }
-    var_r31_485 = M2C_FIELD(var_r31_485, s8 **, 0x28);
-    goto loop_4;
+    return NULL;
 }
-#endif
 
 #if 0 // DRAFT: function call 'MKCollision_MangleName(MKHeap *, int)' does not match 'MKCollision_MangleName(const char *, int, bool)' 'MKCollision_MangleName(const char *, int
 s8 *MKCollisionManager::GetFileName(MKModel *arg0, int arg1) {
@@ -1698,73 +1682,42 @@ void MKCollisionManager::ForceUpdate(unsigned int arg0) {
     ((MKCollisionManager *) (M2C_FIELD(arg0, MKCollisionManager **, 0x50)))->UpdateItemLinks((MKCollisionItem *) arg0, (MKCollisionMode) 2);
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void MKCollisionManager::AddCapsule(MKVector3 *arg0, MKVector3 *arg1, float arg2, const MKVector4 &arg3, const MKVector4 &arg4, MKCollisionMode arg5, MKCollisionInfo *arg6, unsigned int arg7) {
     Matrix spB0;
-    f64 spA8;
-    f64 spA0;
-    f64 sp98;
-    f64 sp90;
-    f64 sp88;
-    f64 sp80;
-    f64 sp78;
-    f64 sp70;
+    MKCollisionAABB sp90;
     MKVector3 sp60;
-    f64 sp58;
-    f64 sp50;
     MKVector3 sp40;
-    f32 sp38;
-    f32 sp34;
-    f32 sp30;
-    f32 sp28;
-    f64 sp20;
-    f32 sp18;
-    f64 sp10;
-    MKCollisionManager *spC;
-    u32 sp8;
     MKCollisionCapsuleItem *temp_r31_2671;
     s32 temp_r3_2733;
+    extern char __vt__19MKCollisionItemBase[];
+    extern char __vt__15MKCollisionItem[];
+    extern char __vt__22MKCollisionCapsuleItem[];
+    void *operator new(unsigned long, const char *, int);
 
-    operator new(0xB0U, NULL, 0);
-    temp_r31_2671 = M2C_ERROR(/* Read from unset register $r3 */);
+    temp_r31_2671 = (MKCollisionCapsuleItem *) operator new(0xB0U, NULL, 0);
     if (temp_r31_2671 != NULL) {
-        temp_r31_2671->__vptr = &__vt;
-        temp_r31_2671->__vptr = &__vt;
-        temp_r31_2671->__vptr = &__vt;
+        M2C_FIELD(temp_r31_2671, void **, 0) = (void *) __vt__19MKCollisionItemBase;
+        M2C_FIELD(temp_r31_2671, void **, 0) = (void *) __vt__15MKCollisionItem;
+        M2C_FIELD(temp_r31_2671, void **, 0) = (void *) __vt__22MKCollisionCapsuleItem;
     }
     spB0.SetIdentity();
-    sp38 = arg2;
-    sp30 = arg2;
-    sp34 = arg2;
-    sp88 = (f64) sp38;
-    sp80 = (f64) sp30;
     sp60 = Min(*arg0, *arg1);
-    sp20 = sp60 - sp80;
-    sp70 = sp20;
-    sp28 = sp60.unk8 - (f32) sp88;
-    sp90 = sp20;
-    sp78 = (f64) sp28;
-    sp98 = (f64) sp28;
+    sp90.unk0 = sp60.unk0 - arg2;
+    sp90.unk4 = sp60.unk4 - arg2;
+    sp90.unk8 = sp60.unk8 - arg2;
     sp40 = Max(*arg0, *arg1);
-    sp10 = sp40 + sp80;
-    sp50 = sp10;
-    sp18 = sp40.unk8 + (f32) sp88;
-    spA0 = sp10;
-    sp58 = (f64) sp18;
-    spA8 = (f64) sp18;
-    temp_r3_2733 = CalcMaxGridOverlap(*((MKCollisionAABB *) &sp90), &spB0, arg5);
-    sp8 = arg7;
-    spC = this;
-    temp_r31_2671->Init(arg0, arg1, arg2, arg3, arg4, arg5, arg6, temp_r3_2733, M2C_ERROR(/* Unable to find stack arg 0x0 in block */), M2C_ERROR(/* Unable to find stack arg 0x4 in block */));
+    sp90.unk10 = sp40.unk0 + arg2;
+    sp90.unk14 = sp40.unk4 + arg2;
+    sp90.unk18 = sp40.unk8 + arg2;
+    temp_r3_2733 = CalcMaxGridOverlap(sp90, &spB0, arg5);
+    temp_r31_2671->Init(arg0, arg1, arg2, arg3, arg4, arg5, arg6, temp_r3_2733, arg7, this);
     if ((s32) arg5 & 2) {
         temp_r31_2671->unkC = (s32) this->unk30;
         this->unk30 = temp_r31_2671;
     }
     UpdateItemLinks((MKCollisionItem *) temp_r31_2671, arg5);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void MKCollisionManager::AddSphere(MKVector3 *arg0, float arg1, float arg2, const MKVector4 &arg3, MKCollisionMode arg4, MKCollisionInfo *arg5, unsigned int arg6) {
     Matrix sp90;
     f64 sp88;
@@ -1787,13 +1740,16 @@ void MKCollisionManager::AddSphere(MKVector3 *arg0, float arg1, float arg2, cons
     MKCollisionSphereItem *temp_r31_2794;
     f32 temp_f3_2820;
     f64 temp_f2_2815;
+    extern char __vt__19MKCollisionItemBase[];
+    extern char __vt__15MKCollisionItem[];
+    extern char __vt__21MKCollisionSphereItem[];
+    void *operator new(unsigned long, const char *, int);
 
-    operator new(0x90U, NULL, 0);
-    temp_r31_2794 = M2C_ERROR(/* Read from unset register $r3 */);
+    temp_r31_2794 = (MKCollisionSphereItem *) operator new(0x90U, NULL, 0);
     if (temp_r31_2794 != NULL) {
-        temp_r31_2794->__vptr = &__vt;
-        temp_r31_2794->__vptr = &__vt;
-        temp_r31_2794->__vptr = &__vt;
+        M2C_FIELD(temp_r31_2794, void **, 0) = (void *) __vt__19MKCollisionItemBase;
+        M2C_FIELD(temp_r31_2794, void **, 0) = (void *) __vt__15MKCollisionItem;
+        M2C_FIELD(temp_r31_2794, void **, 0) = (void *) __vt__21MKCollisionSphereItem;
     }
     sp90.SetIdentity();
     sp30 = arg1;
@@ -1822,15 +1778,17 @@ void MKCollisionManager::AddSphere(MKVector3 *arg0, float arg1, float arg2, cons
     }
     UpdateItemLinks((MKCollisionItem *) temp_r31_2794, arg4);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void MKCollisionManager::AddModel(MKModel *arg0, int arg1, MKCollisionMode arg2, MKCollisionInfo *arg3, unsigned int arg4) {
     Matrix sp10;
     MKCollisionManager *sp8;
     MKCollisionModelItem *temp_r30_2914;
     MKHeap *temp_r29_2896;
     s32 temp_r3_2930;
+    extern char __vt__19MKCollisionItemBase[];
+    extern char __vt__15MKCollisionItem[];
+    extern char __vt__20MKCollisionModelItem[];
+    void *operator new(unsigned long, const char *, int);
 
     temp_r29_2896 = CreateCollisionModel(arg0, arg1);
     if (MKModel_GetAnimation(arg0) != NULL) {
@@ -1838,16 +1796,15 @@ void MKCollisionManager::AddModel(MKModel *arg0, int arg1, MKCollisionMode arg2,
     }
     MKModel_CalculateSubObjectLocalToWorldMatrix(arg0, (SubObjectType) 0, arg1, &sp10);
     if (temp_r29_2896 != NULL) {
-        operator new(0x130U, NULL, 0);
-        temp_r30_2914 = M2C_ERROR(/* Read from unset register $r3 */);
+        temp_r30_2914 = (MKCollisionModelItem *) operator new(0x130U, NULL, 0);
         if (temp_r30_2914 != NULL) {
-            temp_r30_2914->__vptr = &__vt;
-            temp_r30_2914->__vptr = &__vt;
-            temp_r30_2914->__vptr = &__vt;
+            M2C_FIELD(temp_r30_2914, void **, 0) = (void *) __vt__19MKCollisionItemBase;
+            M2C_FIELD(temp_r30_2914, void **, 0) = (void *) __vt__15MKCollisionItem;
+            M2C_FIELD(temp_r30_2914, void **, 0) = (void *) __vt__20MKCollisionModelItem;
         }
-        temp_r3_2930 = CalcMaxGridOverlap(*((MKCollisionAABB *) &temp_r29_2896->unk8), &sp10, arg2);
+        temp_r3_2930 = CalcMaxGridOverlap(*((MKCollisionAABB *) ((u8 *) temp_r29_2896 + 8)), &sp10, arg2);
         sp8 = this;
-        temp_r30_2914->Init((MKCollisionModel *) temp_r29_2896, arg0, arg1, arg2, arg3, temp_r3_2930, arg4, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
+        temp_r30_2914->Init((MKCollisionModel *) temp_r29_2896, arg0, arg1, arg2, arg3, temp_r3_2930, arg4, sp8);
         if ((s32) arg2 & 2) {
             temp_r30_2914->unkC = (s32) this->unk30;
             this->unk30 = (MKCollisionCapsuleItem *) temp_r30_2914;
@@ -1855,7 +1812,6 @@ void MKCollisionManager::AddModel(MKModel *arg0, int arg1, MKCollisionMode arg2,
         UpdateItemLinks((MKCollisionItem *) temp_r30_2914, arg2);
     }
 }
-#endif
 
 void MKCollisionManager::Update() {
     MKCollisionCapsuleItem *var_r31_2971;
@@ -1880,45 +1836,38 @@ u8 MKCollisionManager::Enable(bool arg0) {
     return temp_r0_2998;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKHeap' to 'void *'
 void MKCollisionManager::Deinit() {
-    MKHeap *temp_r30_3060;
-    MKHeap *temp_r3_3030;
     s32 var_r28_3012;
     s32 var_r31_3013;
-    s8 *temp_r28_3087;
-    s8 *var_r27_3074;
-    void **temp_r3_3022;
-    void **temp_r3_3041;
-    void **temp_r3_3077;
-    void *temp_r27_3039;
-    void *temp_r30_3020;
     void *var_r29_3017;
+    void *temp_r30_3020;
+    void **temp_r3_3022;
     void *var_r29_3036;
+    void *temp_r27_3039;
+    void **temp_r3_3041;
+    MKHeap *temp_r30_3060;
+    s8 *var_r27_3074;
+    s8 *temp_r28_3087;
+    void **temp_r3_3077;
 
     var_r28_3012 = 0;
     var_r31_3013 = 0;
     do {
-        var_r29_3017 = *(this->unk2C + (var_r31_3013 + 4));
-loop_3:
-        temp_r3_3030 = this->unk2C;
-        if (var_r29_3017 != (void *) (temp_r3_3030 + var_r31_3013)) {
+        var_r29_3017 = M2C_FIELD(this->unk2C, void **, var_r31_3013 + 4);
+        while (var_r29_3017 != (void *) ((s8 *) this->unk2C + var_r31_3013)) {
             temp_r30_3020 = var_r29_3017;
             var_r29_3017 = M2C_FIELD(var_r29_3017, void **, 4);
             temp_r3_3022 = M2C_FIELD(temp_r30_3020, void ***, 8);
             M2C_FIELD(*temp_r3_3022, M2C_UNK (**)(void **), 8)(temp_r3_3022);
             operator delete(M2C_FIELD(temp_r30_3020, void ***, 8));
-            goto loop_3;
         }
-        var_r29_3036 = *(temp_r3_3030 + (var_r31_3013 + 0x10));
-loop_6:
-        if (var_r29_3036 != (void *) (this->unk2C + (var_r31_3013 + 0xC))) {
+        var_r29_3036 = M2C_FIELD(this->unk2C, void **, var_r31_3013 + 0x10);
+        while (var_r29_3036 != (void *) ((s8 *) this->unk2C + var_r31_3013 + 0xC)) {
             temp_r27_3039 = var_r29_3036;
             var_r29_3036 = M2C_FIELD(var_r29_3036, void **, 4);
             temp_r3_3041 = M2C_FIELD(temp_r27_3039, void ***, 8);
             M2C_FIELD(*temp_r3_3041, M2C_UNK (**)(void **), 8)(temp_r3_3041);
             operator delete(M2C_FIELD(temp_r27_3039, void ***, 8));
-            goto loop_6;
         }
         var_r28_3012 += 1;
         var_r31_3013 += 0x18;
@@ -1932,22 +1881,18 @@ loop_6:
         free(temp_r30_3060);
     }
     var_r27_3074 = this->unk24;
-loop_15:
-    if (var_r27_3074 != NULL) {
+    while (var_r27_3074 != NULL) {
         temp_r3_3077 = M2C_FIELD(var_r27_3074, void ***, 0x20);
         if (temp_r3_3077 != NULL) {
-            M2C_FIELD(*temp_r3_3077, M2C_UNK (**)(), 8)();
+            M2C_FIELD(*temp_r3_3077, M2C_UNK (**)(void **), 8)(temp_r3_3077);
             operator delete(M2C_FIELD(var_r27_3074, void ***, 0x20));
         }
         temp_r28_3087 = M2C_FIELD(var_r27_3074, s8 **, 0x28);
         operator delete(var_r27_3074);
         var_r27_3074 = temp_r28_3087;
-        goto loop_15;
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void MKCollisionManager::Init(const char **arg0, int arg1, MKSceneManager *arg2, int arg3) {
     MKCollisionModel *temp_r28_3121;
     MKCollisionModel *var_r3_3141;
@@ -1967,31 +1912,29 @@ void MKCollisionManager::Init(const char **arg0, int arg1, MKSceneManager *arg2,
     s32 var_r29_3114;
     s32 var_r30_3109;
     s32 var_r3_3222;
+    s8 *temp_r4_3226;
     void *temp_r0_3229;
-    void *temp_r4_3226;
+    void *operator new[](unsigned long, const char *, int);
 
     var_r30_3109 = 0;
     var_r29_3114 = 0;
     this->unk38 = 1;
-    this->unk34 = &arg2->__vptr;
+    this->unk34 = (void **) arg2;
     this->unk24 = NULL;
     this->unk30 = NULL;
-loop_2:
-    if (var_r29_3114 < arg3) {
+    while (var_r29_3114 < arg3) {
         temp_r28_3121 = this->unk28;
-        this->unk28 = (MKCollisionModel *) (CreateCollisionModel(*(arg0 + var_r30_3109), arg1));
+        this->unk28 = (MKCollisionModel *) (CreateCollisionModel(*(const char **) ((s8 *) arg0 + var_r30_3109), arg1));
         var_r29_3114 += 1;
         var_r30_3109 += 4;
         M2C_FIELD(this->unk28, MKCollisionModel **, 0x48) = temp_r28_3121;
-        goto loop_2;
     }
     M2C_FIELD(this, f64 *, 0) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 0);
     M2C_FIELD(this, f64 *, 8) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 8);
     M2C_FIELD(this, f64 *, 0x10) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 0);
     M2C_FIELD(this, f64 *, 0x18) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 8);
     var_r3_3141 = this->unk28;
-loop_26:
-    if (var_r3_3141 != NULL) {
+    while (var_r3_3141 != NULL) {
         if (var_r3_3141 == (MKCollisionModel *) this->unk28) {
             M2C_FIELD(this, f64 *, 0) = (f64) M2C_FIELD(var_r3_3141, f64 *, 8);
             M2C_FIELD(this, f64 *, 8) = (f64) M2C_FIELD(var_r3_3141, f64 *, 0x10);
@@ -2048,24 +1991,21 @@ loop_26:
             this->unk8 = var_f0_3202;
         }
         var_r3_3141 = M2C_FIELD(var_r3_3141, MKCollisionModel **, 0x48);
-        goto loop_26;
     }
-    operator new[](0x6000U, NULL, 0);
-    this->unk2C = M2C_ERROR(/* Read from unset register $r3 */);
+    this->unk2C = (MKHeap *) operator new[](0x6000U, NULL, 0);
     var_r3_3222 = 0;
     var_ctr_3223 = 0x400;
     do {
-        temp_r4_3226 = this->unk2C + var_r3_3222;
+        temp_r4_3226 = (s8 *) this->unk2C + var_r3_3222;
         var_r3_3222 += 0x18;
-        M2C_FIELD(temp_r4_3226, void **, 4) = temp_r4_3226;
-        temp_r0_3229 = ((u8 *) temp_r4_3226) + 0xC;
-        M2C_FIELD(temp_r4_3226, void **, 0) = temp_r4_3226;
+        M2C_FIELD(temp_r4_3226, void **, 4) = (void *) temp_r4_3226;
+        temp_r0_3229 = (void *) (temp_r4_3226 + 0xC);
+        M2C_FIELD(temp_r4_3226, void **, 0) = (void *) temp_r4_3226;
         M2C_FIELD(temp_r4_3226, void **, 0x10) = temp_r0_3229;
         M2C_FIELD(temp_r4_3226, void **, 0xC) = temp_r0_3229;
         var_ctr_3223 -= 1;
     } while (var_ctr_3223 != 0);
 }
-#endif
 
 MKCollisionManager::MKCollisionManager() {
     this->unk28 = NULL;
@@ -2081,7 +2021,6 @@ void MKCollisionManager::FindGridOverlap(const MKCollisionAABB &arg0, int *arg1,
     *arg4 = (s32) (0.001f * arg0.unk18);
 }
 
-#if 0 // DRAFT: undefined identifier 'StoreItemInfo'
 s32 MKCollisionManager::UpdateSphereResults(MKCollisionModel *arg0, int arg1, MKCollisionResult *arg2, int arg3, MKCollisionMode arg4, int arg5) {
     MKVector3 sp28;
     MKVector3 sp18;
@@ -2089,11 +2028,9 @@ s32 MKCollisionManager::UpdateSphereResults(MKCollisionModel *arg0, int arg1, MK
     MKCollisionResult *temp_r30_3303;
     s32 var_r29_3299;
     s32 var_r31_3300;
+    void StoreItemInfo(MKCollisionResult *, int, MKCollisionMode, int);
 
-    var_r29_3299 = 0;
-    var_r31_3300 = 0;
-loop_4:
-    if (var_r29_3299 < arg1) {
+    for (var_r29_3299 = 0, var_r31_3300 = 0; var_r29_3299 < arg1; var_r29_3299 += 1, var_r31_3300 += 0x58) {
         temp_r30_3303 = arg2 + var_r31_3300;
         StoreItemInfo(temp_r30_3303, arg3, arg4, arg5);
         temp_r30_3303->unk50 = 1;
@@ -2103,43 +2040,38 @@ loop_4:
             sp8 = GetInterpolatedColorFromPoly(*((MKVector3 *) temp_r30_3303), &sp28);
             M2C_FIELD(temp_r30_3303, MKVector3 *, 0x20) = sp8;
         }
-        var_r29_3299 += 1;
-        var_r31_3300 += 0x58;
-        goto loop_4;
     }
     return arg1;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'StoreItemInfo'
 u8 UpdateBestResult(MKCollisionModel *arg0, bool arg1, const MKCollisionResult &arg2, MKCollisionResult *arg3, MKCollisionModel *&arg4, int arg5, MKCollisionMode arg6, int arg7) {
     f32 temp_f2_3358;
+    void StoreItemInfo(MKCollisionResult *, int, MKCollisionMode, int);
 
     if (arg1 != 0) {
         temp_f2_3358 = arg2.unk40;
         if (temp_f2_3358 <= arg3->unk40) {
-            M2C_FIELD(arg3, f64 *, 0) = (f64) M2C_FIELD(&arg2, f64 *, 0);
-            M2C_FIELD(arg3, f64 *, 8) = (f64) M2C_FIELD(&arg2, f64 *, 8);
-            M2C_FIELD(arg3, f64 *, 0x10) = (f64) M2C_FIELD(&arg2, f64 *, 0x10);
-            M2C_FIELD(arg3, f64 *, 0x18) = (f64) M2C_FIELD(&arg2, f64 *, 0x18);
-            M2C_FIELD(arg3, f64 *, 0x20) = (f64) M2C_FIELD(&arg2, f64 *, 0x20);
-            M2C_FIELD(arg3, f64 *, 0x28) = (f64) M2C_FIELD(&arg2, f64 *, 0x28);
-            arg3->unk30 = arg2.unk30;
-            arg3->unk34 = arg2.unk34;
-            arg3->unk38 = arg2.unk38;
-            arg3->unk3C = arg2.unk3C;
+            M2C_FIELD(arg3, f64 *, 0) = M2C_FIELD(&arg2, f64 *, 0);
+            M2C_FIELD(arg3, f64 *, 8) = M2C_FIELD(&arg2, f64 *, 8);
+            M2C_FIELD(arg3, f64 *, 0x10) = M2C_FIELD(&arg2, f64 *, 0x10);
+            M2C_FIELD(arg3, f64 *, 0x18) = M2C_FIELD(&arg2, f64 *, 0x18);
+            M2C_FIELD(arg3, f64 *, 0x20) = M2C_FIELD(&arg2, f64 *, 0x20);
+            M2C_FIELD(arg3, f64 *, 0x28) = M2C_FIELD(&arg2, f64 *, 0x28);
+            M2C_FIELD(arg3, s32 *, 0x30) = M2C_FIELD(&arg2, s32 *, 0x30);
+            M2C_FIELD(arg3, s32 *, 0x34) = M2C_FIELD(&arg2, s32 *, 0x34);
+            M2C_FIELD(arg3, s32 *, 0x38) = M2C_FIELD(&arg2, s32 *, 0x38);
+            M2C_FIELD(arg3, s32 *, 0x3C) = M2C_FIELD(&arg2, s32 *, 0x3C);
             arg3->unk40 = temp_f2_3358;
-            arg3->unk44 = arg2.unk44;
-            arg3->unk48 = arg2.unk48;
-            arg3->unk4C = arg2.unk4C;
-            arg3->unk50 = arg2.unk50;
-            &arg4 = (MKCollisionModel **) (arg0);
+            M2C_FIELD(arg3, s32 *, 0x44) = M2C_FIELD(&arg2, s32 *, 0x44);
+            M2C_FIELD(arg3, void **, 0x48) = M2C_FIELD(&arg2, void **, 0x48);
+            M2C_FIELD(arg3, s32 *, 0x4C) = M2C_FIELD(&arg2, s32 *, 0x4C);
+            M2C_FIELD(arg3, u8 *, 0x50) = M2C_FIELD(&arg2, u8 *, 0x50);
+            arg4 = arg0;
             StoreItemInfo(arg3, arg5, arg6, arg7);
         }
     }
     return arg1;
 }
-#endif
 
 void StoreItemInfo(MKCollisionResult *arg0, int arg1, MKCollisionMode arg2, int arg3) {
     if (arg0 != NULL) {
@@ -2149,17 +2081,13 @@ void StoreItemInfo(MKCollisionResult *arg0, int arg1, MKCollisionMode arg2, int 
     }
 }
 
-#if 0 // DRAFT: illegal function overloading
-void GetInterpolatedColorFromPoly(const MKVector3 &arg1, const MKVector3 *arg2) {
-    MKVector3 result;
-    MKVector3 *sret = &result;
+MKVector3 GetInterpolatedColorFromPoly(const MKVector3 &arg1, const MKVector3 *arg2) {
     MKVector4 sp8;
+    MKVector3 InterpolateVertexColor(const MKVector3 &, const MKVector3 *, const MKVector4 *);
 
     MKCollision_GetVertexColorFromPoly(arg2, &sp8);
-    InterpolateVertexColor(*sret, &arg1, (MKVector4 *) arg2);
-    return result;
+    return InterpolateVertexColor(arg1, arg2, &sp8);
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void InterpolateVertexColor(const MKVector3 &arg0, const MKVector3 *arg1, const MKVector4 *arg2) {
