@@ -10,7 +10,7 @@ s32 SpyroStateMessages::IsMessageOnList(int arg0) {
         if (temp_r7_362 < 0xAU) {
             var_r0_368 = temp_r7_362;
         }
-        if (arg0 == M2C_FIELD(this, s32 *, ((((var_r8_363 + (temp_r7_362 - var_r0_368)) % 10) * 8) + 4))) {
+        if (arg0 == ((s32 *) this)[((((var_r8_363 + (temp_r7_362 - var_r0_368)) % 10) * 2) + 1)]) {
             return 1;
         }
         var_r8_363 += 1;

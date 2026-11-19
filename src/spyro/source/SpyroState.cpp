@@ -142,14 +142,14 @@ void SpyroStateMachine::Reset(int arg0, SpyroStateMessages &arg1) {
 }
 
 void SpyroStateMachine::Deinit() {
+    void *temp_r31_263;
     s32 temp_r0_223;
-    s32 var_r30_234;
-    s32 var_r30_250;
     s32 var_r31_235;
     s32 var_r31_251;
+    s32 var_r30_234;
+    s32 var_r30_250;
     SpyroState *temp_r3_228;
     SpyroState *temp_r3_239;
-    void *temp_r31_263;
 
     temp_r0_223 = this->unk8;
     if (temp_r0_223 >= 0) {
@@ -239,7 +239,7 @@ s32 SpyroStateMessages::IsMessageOnList(int arg0) {
         if (temp_r7_362 < 0xAU) {
             var_r0_368 = temp_r7_362;
         }
-        if (arg0 == M2C_FIELD(this, s32 *, ((((var_r8_363 + (temp_r7_362 - var_r0_368)) % 10) * 8) + 4))) {
+        if (arg0 == ((s32 *) this)[((((var_r8_363 + (temp_r7_362 - var_r0_368)) % 10) * 2) + 1)]) {
             return 1;
         }
         var_r8_363 += 1;

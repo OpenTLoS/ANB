@@ -1,12 +1,12 @@
 void SpyroStateMachine::Deinit() {
+    void *temp_r31_263;
     s32 temp_r0_223;
-    s32 var_r30_234;
-    s32 var_r30_250;
     s32 var_r31_235;
     s32 var_r31_251;
+    s32 var_r30_234;
+    s32 var_r30_250;
     SpyroState *temp_r3_228;
     SpyroState *temp_r3_239;
-    void *temp_r31_263;
 
     temp_r0_223 = this->unk8;
     if (temp_r0_223 >= 0) {
