@@ -179,7 +179,6 @@ void SpyroAirCombatState::EnableSlowMoCamera(bool arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroAirCombatState::EnableProtoSlowMotion() {
     f32 var_f4_189;
 
@@ -188,12 +187,11 @@ void SpyroAirCombatState::EnableProtoSlowMotion() {
         if ((s32) this->unk2C >= 2) {
             var_f4_189 = 4.0f;
         }
-        this->unk28 = ((TimeDeltaModifier *) (&gb + 0x2CC))->Enable(M2C_FIELD(&gb, f32 *, 0x388), 0.0f, 1.0f, var_f4_189);
+        this->unk28 = ((TimeDeltaModifier *) ((u8 *) &gb + 0x2CC))->Enable(M2C_FIELD(&gb, f32 *, 0x388), 0.0f, 1.0f, var_f4_189);
         KDSound_EnableChronoSoundWarp(1U, 0U);
         EnableSlowMoCamera(1U);
     }
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 u8 SpyroAirCombatState::CanEnableProtoSlowMotion() {
@@ -660,7 +658,6 @@ void SpyroAirCombatState::UpdateAirStrafe() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 s32 SpyroAirCombatState::HornDiveHitTransition() {
     s32 var_r30_1010;
     u8 var_r31_1011;
@@ -675,7 +672,6 @@ s32 SpyroAirCombatState::HornDiveHitTransition() {
     }
     return var_r30_1010;
 }
-#endif
 
 void SpyroAirCombatState::HornDiveHitUpdate() {
     HornDiveHitTransition();
@@ -687,13 +683,11 @@ void SpyroAirCombatState::HornDiveHitExit() {
     this->unk10->unk460.SetTailStrikeEnabled(1U);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroAirCombatState::HornDiveHitEnter() {
     this->unk10->SetAnim(0x2EU, 0.0f, (Spyro::AnimScriptNode) 0, 0U, 1.0f);
     this->unk10->SetDesiredVelocity(MKVector3::zero, 540000.0f);
     this->unk10->unk38C = 0.0f;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk0'
 u8 SpyroAirCombatState::HornDiveAttackTransition() {
@@ -1074,7 +1068,6 @@ void SpyroAirCombatState::HornDiveAttackEnter() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 u8 SpyroAirCombatState::HornDiveChargeUpTransition() {
     s8 var_r3_1738;
 
@@ -1083,25 +1076,22 @@ u8 SpyroAirCombatState::HornDiveChargeUpTransition() {
         var_r3_1738 = this->unk10->SpikyTransition();
     }
     if ((u8) var_r3_1738 == 0) {
-        if ((this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk2C & 1) && ((s32) this->unk14.unk0 != 6)) {
+        if ((this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk2C & 1) && ((s32) M2C_FIELD(&this->unk14, s32 *, 0) != 6)) {
             this->unk14.SetState(this, 6, 0U);
             return 1U;
         }
         var_r3_1738 = 0;
-        /* Duplicate return node #7. Try simplifying control flow for better match */
         return (u8) var_r3_1738;
     }
     return (u8) var_r3_1738;
 }
-#endif
 
 void SpyroAirCombatState::HornDiveChargeUpUpdate() {
     HornDiveChargeUpTransition();
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroAirCombatState::HornDiveChargeUpExit() {
-    s32 spC;
+    volatile s32 spC;
     s32 sp8;
     KDCamera *temp_r3_1795;
 
@@ -1109,13 +1099,11 @@ void SpyroAirCombatState::HornDiveChargeUpExit() {
     temp_r3_1795 = this->unk10->GetCamera();
     spC = 0;
     sp8 = 0x414;
-    M2C_FIELD(temp_r3_1795->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+    M2C_FIELD(M2C_FIELD(temp_r3_1795, void **, 0x44), M2C_UNK (**)(KDCamera *, s32 *), 0x2C)(temp_r3_1795, &sp8);
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroAirCombatState::HornDiveChargeUpEnter() {
-    s32 spC;
+    volatile s32 spC;
     s32 sp8;
     KDCamera *temp_r3_1835;
 
@@ -1125,9 +1113,8 @@ void SpyroAirCombatState::HornDiveChargeUpEnter() {
     temp_r3_1835 = this->unk10->GetCamera();
     spC = 0;
     sp8 = 0x415;
-    M2C_FIELD(temp_r3_1835->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+    M2C_FIELD(M2C_FIELD(temp_r3_1835, void **, 0x44), M2C_UNK (**)(KDCamera *, s32 *), 0x2C)(temp_r3_1835, &sp8);
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 u8 SpyroAirCombatState::KnockdownTransition() {
@@ -1387,7 +1374,6 @@ void SpyroAirCombatState::KnockdownExit() {
     this->unk10->unk460.SetHornDiveEnabled(1U);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroAirCombatState::KnockdownEnter() {
     this->unk2C = 2;
     this->unk10->unk460.SetHitType(0xA);
@@ -1414,7 +1400,6 @@ void SpyroAirCombatState::KnockdownEnter() {
     this->unk10->unk460.SetHornDiveEnabled(0U);
     this->unk10->ClearMeleeButtonState();
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void SpyroAirCombatState::JuggleTransition() {
@@ -1488,14 +1473,13 @@ void SpyroAirCombatState::JuggleTransition() {
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void SpyroAirCombatState::JuggleUpdate() {
     u32 var_r3_2510;
+    void *temp_r3_enemy;
 
-    this->unk10->unk460.GetLastCombatEnemy();
-    if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-        this->unk10->unk460.GetLastCombatEnemy();
-        var_r3_2510 = M2C_FIELD(*M2C_ERROR(/* Read from unset register $r3 */), u32 (**)(), 0xC)();
+    if (this->unk10->unk460.unk20.Get() != NULL) {
+        temp_r3_enemy = this->unk10->unk460.unk20.Get();
+        var_r3_2510 = (u32) M2C_FIELD(*(void ***) temp_r3_enemy, M2C_UNK (**)(void *), 0xC)(temp_r3_enemy);
     } else {
         var_r3_2510 = 0U;
     }
@@ -1506,7 +1490,6 @@ void SpyroAirCombatState::JuggleUpdate() {
     UpdateAirStrafe();
     JuggleTransition();
 }
-#endif
 
 void SpyroAirCombatState::JuggleExit() {
     this->unk10->unk38C = 1900.0f;
@@ -1589,23 +1572,21 @@ void SpyroAirCombatState::LaunchUpdate() {
     LaunchTransition();
 }
 
-#if 0 // DRAFT: pointer/array required
 void SpyroAirCombatState::LaunchExit() {
-    s32 spC;
+    volatile s32 spC;
     s32 sp8;
+    void *temp_r3_enemy;
     void *temp_r3_2765;
 
     this->unk10->unk38C = 1900.0f;
-    this->unk10->unk460.GetLastCombatEnemy();
-    if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-        this->unk10->unk460.GetLastCombatEnemy();
-        temp_r3_2765 = M2C_FIELD(*M2C_ERROR(/* Read from unset register $r3 */), void *(**)(), 8)();
+    if (this->unk10->unk460.unk20.Get() != NULL) {
+        temp_r3_enemy = this->unk10->unk460.unk20.Get();
+        temp_r3_2765 = (void *) M2C_FIELD(*(void ***) temp_r3_enemy, M2C_UNK (**)(void *), 8)(temp_r3_enemy);
         spC = 0;
         sp8 = 0x76;
-        M2C_FIELD(M2C_FIELD(temp_r3_2765, void **, 0x44), M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+        M2C_FIELD(M2C_FIELD(temp_r3_2765, void **, 0x44), M2C_UNK (**)(void *, s32 *), 0x2C)(temp_r3_2765, &sp8);
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::Medium'
 void SpyroAirCombatState::LaunchEnter() {
@@ -2015,7 +1996,6 @@ loop_38:
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void SpyroAirCombatState::TailSweepUpdate() {
     f64 sp30;
     f64 sp28;
@@ -2027,7 +2007,7 @@ void SpyroAirCombatState::TailSweepUpdate() {
 
     sp18 = this->unk10->CalcVelTurnDir(2.3999999f);
     temp_f31_3569 = 750.0f * ((KDInput *) (this->unk10->GetInput()))->GetLeftMag();
-    temp_f0_3571 = M2C_BITWISE(f64, sp18) * (f64) temp_f31_3569;
+    temp_f0_3571 = M2C_FIELD(&sp18, f64 *, 0) * (f64) temp_f31_3569;
     sp8 = temp_f0_3571;
     sp28 = temp_f0_3571;
     sp10 = sp18.unk8 * temp_f31_3569;
@@ -2035,13 +2015,11 @@ void SpyroAirCombatState::TailSweepUpdate() {
     UpdateAirStrafe();
     UpdateTailSweepStickToTarget();
     if (this->unk10->unk460.GetHitTarget() != 0) {
-        this->unk10->unk460.GetLastCombatEnemy();
-        this->unk10->unk460.SetLastTailSweepTarget(M2C_ERROR(/* Read from unset register $r3 */));
+        this->unk10->unk460.SetLastTailSweepTarget(this->unk10->unk460.unk20.Get());
     }
     this->unk10->SetDesiredVelocityHoriz(*((MKVector3 *) &sp28), 3800.0f);
     TailSweepComboTransition();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroAirCombatState::TailSweepExit() {
@@ -2429,9 +2407,8 @@ block_36:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroAirCombatState::Exit() {
-    s32 spC;
+    volatile s32 spC;
     s32 sp8;
     KDCamera *temp_r3_4315;
     Spyro *temp_r3_4300;
@@ -2445,11 +2422,10 @@ void SpyroAirCombatState::Exit() {
     temp_r3_4315 = this->unk10->GetCamera();
     spC = 0;
     sp8 = 0x43A;
-    M2C_FIELD(temp_r3_4315->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+    M2C_FIELD(M2C_FIELD(temp_r3_4315, void **, 0x44), M2C_UNK (**)(KDCamera *, s32 *), 0x2C)(temp_r3_4315, &sp8);
     EnableSlowMoCamera(0U);
     EnableSlowMotion(0U);
 }
-#endif
 
 #if 0 // DRAFT: ambiguous access to overloaded function 'CombatStateData::SetLastCombatEnemy(MKProp *)' 'CombatStateData::SetLastCombatEnemy(Targetable *)'
 void SpyroAirCombatState::Enter(SpyroStateMessages &arg0) {
