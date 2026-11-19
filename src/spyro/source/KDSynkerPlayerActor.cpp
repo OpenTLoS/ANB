@@ -1558,8 +1558,8 @@ void KDSP_Actor::Update(float arg0, const MKVector3 &arg1, bool arg2) {
 #endif
 
 void *KDSP_Actor::FindActorPath(const char *arg0) {
-    s32 var_r30_2607;
     s32 var_r31_2608;
+    s32 var_r30_2607;
 
     for (var_r30_2607 = 0, var_r31_2608 = 0; var_r30_2607 < (s32) this->unk68; var_r30_2607++, var_r31_2608 += 0x30) {
         if (stricmp(*(s8 **) (((u8 *) this->unk6C) + var_r31_2608), (s8 *) arg0) == 0) {
@@ -2732,7 +2732,7 @@ u8 KDSP_Actor::LoadADSBadRef(MKIniLine *arg0) {
 }
 
 u8 KDSP_Actor::LoadADSPropID(MKIniLine *arg0) {
-    if (arg0->IsField("PropID") != 0) {
+    if ((u8) arg0->IsField("PropID") != 0) {
         this->unk64 = (MKSceneManager *) arg0->GetInt(0);
         if ((s32) this->unk64 > 0) {
             this->unk30 = (u32) MKSceneManager::PropResolver_Resolve((s32) this->unk64);
