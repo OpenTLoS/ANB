@@ -13,6 +13,16 @@ void EnemyGoal_FollowGraph::Arbitrate() {
         } else {
             AddGoal_Run();
         }
-        this->unk95 |= 0x40;
+        struct Flags8 {
+            u8 f0 : 1;
+            u8 f1 : 1;
+            u8 f2 : 1;
+            u8 f3 : 1;
+            u8 f4 : 1;
+            u8 f5 : 1;
+            u8 f6 : 1;
+            u8 f7 : 1;
+        };
+        ((Flags8 *) &this->unk95)->f1 = 1;
     }
 }

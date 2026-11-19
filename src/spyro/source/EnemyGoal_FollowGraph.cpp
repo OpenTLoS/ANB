@@ -990,7 +990,7 @@ void EnemyGoal_FollowGraph::AddGoal_Drop() {
 #endif
 
 void EnemyGoal_FollowGraph::AddGoal_PickUp() {
-    if (IsPresent(0x91) == 0) {
+    if ((u8)IsPresent(0x91) == 0) {
         AddSubgoalToFront((Goal<Enemy> *) this->unk7C);
         ((DreadWingGoal_PickUp *) this->unk7C)->SetParams(((Enemy *) this->unkC)->unkA84->unk48);
     }
@@ -1098,7 +1098,7 @@ void EnemyGoal_FollowGraph::AddGoal_Death() {
     Character *temp_r4_2268;
     CharacterGraphNode *temp_r0_2264;
 
-    if ((IsActive(0) == 0) && (IsPresent(0x5B) == 0)) {
+    if ((IsActive(0) == 0) && ((u8)IsPresent(0x5B) == 0)) {
         AddSubgoalToFront((Goal<Enemy> *) this->unk54);
         temp_r4_2262 = this->unkC;
         temp_r0_2264 = temp_r4_2262->unk640->unk448;
@@ -1107,9 +1107,19 @@ void EnemyGoal_FollowGraph::AddGoal_Death() {
             temp_r4_2268 = this->unkC;
             M2C_FIELD(temp_r4_2268, CharacterGraphNode **, 0xA84) = temp_r4_2268->unk640->unk44C;
         }
-        this->unk95 &= ~0x80;
-        this->unk95 &= ~0x20;
-        this->unk95 &= ~0x10;
+        struct Flags8 {
+            u8 f0 : 1;
+            u8 f1 : 1;
+            u8 f2 : 1;
+            u8 f3 : 1;
+            u8 f4 : 1;
+            u8 f5 : 1;
+            u8 f6 : 1;
+            u8 f7 : 1;
+        };
+        ((Flags8 *) &this->unk95)->f0 = 0;
+        ((Flags8 *) &this->unk95)->f2 = 0;
+        ((Flags8 *) &this->unk95)->f3 = 0;
     }
     M2C_FIELD(this->unkC, s32 *, 0xA8C) = 0;
 }
@@ -1738,7 +1748,7 @@ void EnemyGoal_FollowGraph::AddGoal_Barricade() {
     Character *temp_r4_3569;
     CharacterGraphNode *temp_r0_3565;
 
-    if (IsPresent(0x30) == 0) {
+    if ((u8)IsPresent(0x30) == 0) {
         temp_r4_3563 = this->unkC;
         temp_r0_3565 = temp_r4_3563->unk640->unk448;
         if (temp_r0_3565 != NULL) {
@@ -1746,8 +1756,8 @@ void EnemyGoal_FollowGraph::AddGoal_Barricade() {
             temp_r4_3569 = this->unkC;
             M2C_FIELD(temp_r4_3569, CharacterGraphNode **, 0xA84) = temp_r4_3569->unk640->unk44C;
         }
-        ((TargetContext *) (this->unk5C + 0x20))->Set(checked_cast<MKProp *, MKProp>(MKSceneManager::PropResolver_Resolve(M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->unk3C)));
-        if (((TargetContext *) (this->unk5C + 0x20))->Get() != NULL) {
+        ((TargetContext *) ((u8 *) this->unk5C + 0x20))->Set(checked_cast<MKProp *, MKProp>(MKSceneManager::PropResolver_Resolve(M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->unk3C)));
+        if (((TargetContext *) ((u8 *) this->unk5C + 0x20))->Get() != NULL) {
             AddSubgoalToFront((Goal<Enemy> *) this->unk5C);
         }
     }
@@ -1824,7 +1834,7 @@ void EnemyGoal_FollowGraph::AddGoal_Jump() {
     CharacterGraphNode *temp_r0_3725;
     SB2 *temp_r3_3745;
 
-    if (IsPresent(0x29) == 0) {
+    if ((u8)IsPresent(0x29) == 0) {
         temp_r4_3723 = this->unkC;
         temp_r0_3725 = temp_r4_3723->unk640->unk448;
         if (temp_r0_3725 != NULL) {
@@ -1836,7 +1846,17 @@ void EnemyGoal_FollowGraph::AddGoal_Jump() {
         this->unkC->StopMovement(1U);
         this->unkC->unk640->GraphFollowingOff();
         temp_r3_3745 = this->unkC->unk640;
-        temp_r3_3745->unk464 &= ~0x80;
+        struct Flags8 {
+            u8 f0 : 1;
+            u8 f1 : 1;
+            u8 f2 : 1;
+            u8 f3 : 1;
+            u8 f4 : 1;
+            u8 f5 : 1;
+            u8 f6 : 1;
+            u8 f7 : 1;
+        };
+        ((Flags8 *) &temp_r3_3745->unk464)->f0 = 0;
     }
     M2C_FIELD(this->unkC, s32 *, 0xA8C) = 0;
 }
@@ -2691,7 +2711,17 @@ void EnemyGoal_FollowGraph::Arbitrate() {
         } else {
             AddGoal_Run();
         }
-        this->unk95 |= 0x40;
+        struct Flags8 {
+            u8 f0 : 1;
+            u8 f1 : 1;
+            u8 f2 : 1;
+            u8 f3 : 1;
+            u8 f4 : 1;
+            u8 f5 : 1;
+            u8 f6 : 1;
+            u8 f7 : 1;
+        };
+        ((Flags8 *) &this->unk95)->f1 = 1;
     }
 }
 
@@ -6170,7 +6200,17 @@ u8 EnemyGoal_GraphWalk::Update() {
     if ((temp_r3_12295 != NULL) && (((s32) temp_r3_12295->unk6C != 5) || ((s32) temp_r3_12295->unk68 != 0))) {
         if ((u8) M2C_FIELD(temp_r4_12294->unkA38, u8 *, 0x17E) != 0) {
             temp_r3_12309 = temp_r4_12294->unk640;
-            temp_r3_12309->unk464 |= 0x40;
+            struct Flags8 {
+                u8 f0 : 1;
+                u8 f1 : 1;
+                u8 f2 : 1;
+                u8 f3 : 1;
+                u8 f4 : 1;
+                u8 f5 : 1;
+                u8 f6 : 1;
+                u8 f7 : 1;
+            };
+            ((Flags8 *) &temp_r3_12309->unk464)->f1 = 1;
         }
         ((Enemy *) this->unkC)->SetAnim((AnimSequenceType) 5, 0, 0, 0.15f, 0U, 0U);
         ((Enemy *) this->unkC)->SetWalkMovementSpeed(1U);
