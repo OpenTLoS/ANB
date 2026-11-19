@@ -538,24 +538,21 @@ SoundMaterial *GlobalSoundData::GetSoundMatBlock(int arg0) {
     return (SoundMaterial *) (this->unkC + (temp_r0_910 * 0x14));
 }
 
-#if 0 // DRAFT: function call 'stricmp(const char[11], signed char *)' does not match 'stricmp(signed char *, signed char *, long *)'
+extern "C" s32 stricmp(s8 *, const char *);
 u8 GlobalSoundData::CountMaterials(MKIniLine *arg0) {
     MKIniLine *var_r30_927;
-    u8 var_r29_928;
+    s32 var_r29_928;
 
     var_r30_927 = arg0;
     var_r29_928 = 0;
-loop_4:
-    if ((var_r30_927 != NULL) && (var_r30_927->GetFieldName() != NULL) && (stricmp("soundevent", var_r30_927->GetFieldName()) != 0)) {
-        if (stricmp("material", var_r30_927->GetFieldName()) == 0) {
+    while ((var_r30_927 != NULL) && (var_r30_927->GetFieldName() != NULL) && (stricmp((s8 *) "soundevent", (const char *) var_r30_927->GetFieldName()) != 0)) {
+        if (stricmp((s8 *) "material", (const char *) var_r30_927->GetFieldName()) == 0) {
             var_r29_928 += 1;
         }
         var_r30_927 = var_r30_927->unkC->GetNextLine(var_r30_927);
-        goto loop_4;
     }
     return var_r29_928;
 }
-#endif
 
 #if 0 // DRAFT: function call 'stricmp(const char[6], signed char *)' does not match 'stricmp(signed char *, signed char *, long *)'
 MKIniLine *GlobalSoundData::ParseSound(SoundMaterial *arg0, MKIniLine *arg1) {
@@ -736,26 +733,21 @@ loop_5:
 }
 #endif
 
-#if 0 // DRAFT: function call 'stricmp(const char[6], signed char *, const char[8])' does not match 'stricmp(signed char *, signed char *, long *)'
 MKIniLine *GlobalSoundData::SkipSetupSection(MKIni *arg0) {
-    MKIniLine *temp_r3_1485;
-    MKIniLine *var_r31_1486;
+    MKIniLine *var_r31;
 
-    temp_r3_1485 = arg0->GotoLine("setup", NULL);
-    var_r31_1486 = temp_r3_1485;
-    if (stricmp("setup", temp_r3_1485->GetSectionName(), "Default") == 0) {
-        var_r31_1486 = var_r31_1486->unkC->GetNextLine(var_r31_1486);
-loop_4:
-        if (var_r31_1486 != NULL) {
-            if (var_r31_1486->GetSectionName() == NULL) {
-                var_r31_1486 = var_r31_1486->unkC->GetNextLine(var_r31_1486);
-                goto loop_4;
+    var_r31 = arg0->GotoLine("setup", NULL);
+    if (stricmp((s8 *) "setup", (const char *) var_r31->GetSectionName()) == 0) {
+        var_r31 = var_r31->unkC->GetNextLine(var_r31);
+        while (var_r31 != NULL) {
+            if (var_r31->GetSectionName() != NULL) {
+                break;
             }
+            var_r31 = var_r31->unkC->GetNextLine(var_r31);
         }
     }
-    return var_r31_1486;
+    return var_r31;
 }
-#endif
 
 #if 0 // DRAFT: function call 'stricmp(const char[11], signed char *, const char[8])' does not match 'stricmp(signed char *, signed char *, long *)'
 void GlobalSoundData::ParseInSoundEvents(MKIni *arg0) {
@@ -1316,15 +1308,13 @@ loop_1:
 }
 #endif
 
-#if 0 // DRAFT: function call 'KDS_FollowSndPosArraySndEventIsIn(int, long)' does not match 'KDS_FollowSndPosArraySndEventIsIn(int, int &)'
 void KDS_FollowSndPosArrayRemove(int arg0) {
-    s32 sp8;
+    int sp8;
 
     if (KDS_FollowSndPosArraySndEventIsIn(arg0, sp8) != 0) {
         KDS_FollowSndPosArrayShuffleDown(sp8);
     }
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void KDS_FollowSndPosArrayAdd(int arg0, const MKVector3 *arg1) {
@@ -1512,15 +1502,14 @@ void KDSound_SetMasterVolume(float arg0, float arg1) {
     Sound_SetMasterVolume(kdsData.unk3C, kdsData.unk40);
 }
 
-#if 0 // DRAFT: function call 'stricmp(const char *)' does not match 'stricmp(signed char *, signed char *, long *)'
+extern "C" s32 stricmp(s8 *, const char *);
 s32 KDSound_LoadLine(MKIniLine *arg0, const char *arg1, int *arg2) {
-    s8 *sp8;
+    const char *sp8;
 
     if (arg0->GetFieldName() != NULL) {
-        arg0->GetFieldName();
-        if (stricmp(arg1) == 0) {
+        if (stricmp(arg0->GetFieldName(), arg1) == 0) {
             sp8 = NULL;
-            if (arg0->AsString(0, &sp8) != 0) {
+            if ((u8) arg0->AsString(0, &sp8) != 0) {
                 *arg2 = KDSound_ResolveSound(sp8, NULL);
                 return 1;
             }
@@ -1528,7 +1517,6 @@ s32 KDSound_LoadLine(MKIniLine *arg0, const char *arg1, int *arg2) {
     }
     return 0;
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 s32 KDSound_ResolveSound(const char *arg0, int *arg1) {
@@ -2019,25 +2007,21 @@ block_6:
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 u8 KDSound_GetSoundEventVol(int arg0) {
     if (arg0 < 1) {
         return 0U;
     }
-    return M2C_FIELD(M2C_FIELD(*(*gsData + (arg0 * 4)), void **, 0x10), u8 *, 0xC);
+    return M2C_FIELD(M2C_FIELD(((void **) ((u32 *) &gsData)[0])[arg0], void **, 0x10), u8 *, 0xC);
 }
-#endif
 
-#if 0 // DRAFT: function call 'Sound_SetListener(const Matrix *)' does not match 'Sound_SetListener(Matrix *)'
 void KDSound_SetListener(const Matrix *arg0) {
     if (arg0 != NULL) {
-        Sound_SetListener(arg0);
+        Sound_SetListener((Matrix *) arg0);
         kdsData.unk140 = (s32) &arg0->unk30;
         return;
     }
     kdsData.unk140 = 0;
 }
-#endif
 
 void KDSound_Update() {
     if ((u8) kdsData.unkC8 != 0) {
@@ -2065,13 +2049,11 @@ void KDSound_Deinit() {
     kdsData.unk78 = 0;
 }
 
-#if 0 // DRAFT: function call 'strncpy(signed char *, const char *, unsigned int)' does not match 'strncpy(char *, const char *, unsigned int)'
 void KDSound_SetLevelID(const char *arg0) {
     if (arg0 != NULL) {
-        strncpy(&kdsData.unk8, arg0, 0xAU);
+        strncpy((char *) &kdsData.unk8, arg0, 0xAU);
     }
 }
-#endif
 
 s32 KDSound_IsChronoSoundWarpActive() {
     return ((u8) M2C_FIELD(&kdsData, u8 *, 0x150) >> 6U) & 1;
