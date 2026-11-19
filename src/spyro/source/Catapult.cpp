@@ -318,31 +318,29 @@ void Catapult::SetBall(Ball *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: identifier 'Catapult::GetAmmoDir()' redeclared was declared as: 'MKVector3 ()' now declared as: 'void ()'
-void Catapult::GetAmmoDir() {
+MKVector3 Catapult::GetAmmoDir() {
     MKVector3 result;
-    MKVector3 *sret = &result;
     Matrix sp10;
+    CatapultDescriptor *desc;
 
-    MKModel_GetRefPointMatrix(this->unk4, M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x70), &sp10, 1U);
-    M2C_FIELD(sret, f64 *, 0) = (f64) sp10.unk10;
-    M2C_FIELD(sret, f64 *, 8) = (f64) sp10.unk18;
+    desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    MKModel_GetRefPointMatrix(this->unk4, M2C_FIELD(desc, s32 *, 0x70), &sp10, 1U);
+    M2C_FIELD(&result, f64 *, 0) = M2C_FIELD(&sp10, f64 *, 0x10);
+    M2C_FIELD(&result, f64 *, 8) = M2C_FIELD(&sp10, f64 *, 0x18);
     return result;
 }
-#endif
 
-#if 0 // DRAFT: identifier 'Catapult::GetAmmoPos()' redeclared was declared as: 'MKVector3 ()' now declared as: 'void ()'
-void Catapult::GetAmmoPos() {
+MKVector3 Catapult::GetAmmoPos() {
     MKVector3 result;
-    MKVector3 *sret = &result;
     Matrix sp10;
+    CatapultDescriptor *desc;
 
-    MKModel_GetRefPointMatrix(this->unk4, M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x70), &sp10, 1U);
-    M2C_FIELD(sret, f64 *, 0) = (f64) sp10.unk30;
-    M2C_FIELD(sret, f64 *, 8) = (f64) sp10.unk38;
+    desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    MKModel_GetRefPointMatrix(this->unk4, M2C_FIELD(desc, s32 *, 0x70), &sp10, 1U);
+    M2C_FIELD(&result, f64 *, 0) = M2C_FIELD(&sp10, f64 *, 0x30);
+    M2C_FIELD(&result, f64 *, 8) = M2C_FIELD(&sp10, f64 *, 0x38);
     return result;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'Catapult::State'
 void Catapult::Message(MKMessage *arg0) {
@@ -463,25 +461,28 @@ void Catapult::WindBackUpdate() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void Catapult::WindBackEnter() {
+    CatapultDescriptor *desc;
     Catapult *sp10;
     s32 spC;
     s32 sp8;
     void *temp_r3_503;
+    void *temp_r3_vt;
+    s32 (*vfn)(void *, s32 *);
 
     sp10 = NULL;
     spC = 0;
     sp8 = 0x19;
     sp10 = this;
-    gb.GetSpyro();
-    temp_r3_503 = M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), void **, 0xB70);
-    M2C_FIELD(M2C_FIELD(temp_r3_503, void **, 0x44), M2C_UNK (**)(void *, s32 *), 0x2C)(temp_r3_503, &sp8);
-    this->unk80->SetAnim(M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), MKAnim **, 0x74), 1.0f, 0.0f, 0, -1);
+    temp_r3_503 = M2C_FIELD(gb.GetSpyro(), void **, 0xB70);
+    temp_r3_vt = M2C_FIELD(temp_r3_503, void **, 0x44);
+    vfn = *(s32 (**)(void *, s32 *))((s8 *) temp_r3_vt + 0x2C);
+    vfn(temp_r3_503, &sp8);
+    desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    this->unk80->SetAnim(M2C_FIELD(desc, MKAnim **, 0x74), 1.0f, 0.0f, 0, -1);
     this->unk13C = 0.0f;
     this->unk144 = 1.0f;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void Catapult::FireUpdate() {
@@ -553,22 +554,24 @@ void Catapult::FireUpdate() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void Catapult::FireEnter() {
+    CatapultDescriptor *desc;
     MKVector3 *temp_r31_742;
 
     this->unk130 = this->unk130 + 1;
-    this->unk80->SetAnim(M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), MKAnim **, 0x7C), 1.0f, 0.0f, 0, -1);
+    desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    this->unk80->SetAnim(M2C_FIELD(desc, MKAnim **, 0x7C), 1.0f, 0.0f, 0, -1);
     if ((s32) this->unk130 == 1) {
         this->unk110.Send((MKProp *) this);
     }
     this->unk10C.Send((MKProp *) this);
-    if ((s32) M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x80) != 0) {
-        temp_r31_742 = ((u8 *) this->unk8) + 0x30;
-        KDSound_Play3d(M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x80), temp_r31_742, 0U, -1, 0.0f, 0U);
+    desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    if (M2C_FIELD(desc, s32 *, 0x80) != 0) {
+        temp_r31_742 = (MKVector3 *) (((u8 *) this->unk8) + 0x30);
+        desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+        KDSound_Play3d(M2C_FIELD(desc, s32 *, 0x80), temp_r31_742, 0U, -1, 0.0f, 0U);
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'KDUniformSpline' to 'double'
 void Catapult::LoadAmmoUpdate() {
@@ -620,32 +623,32 @@ void Catapult::LoadAmmoUpdate() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void Catapult::IdleEnter() {
+    CatapultDescriptor *desc;
     MKVector3 *temp_r31_870;
 
-    this->unk80->SetAnim(M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), MKAnim **, 0x78), 1.0f, 0.0f, 0, -1);
+    desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    this->unk80->SetAnim(M2C_FIELD(desc, MKAnim **, 0x78), 1.0f, 0.0f, 0, -1);
     if (this->unkF8.GetLastState() == 4) {
         temp_r31_870 = (MKVector3 *) (((u8 *) this->unk8) + 0x30);
-        KDSound_Play3d(M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x88), temp_r31_870, 0U, -1, 0.0f, 0U);
+        desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+        KDSound_Play3d(M2C_FIELD(desc, s32 *, 0x88), temp_r31_870, 0U, -1, 0.0f, 0U);
     }
 }
-#endif
 
-#if 0 // DRAFT: ')' expected
 void *Catapult::Update() {
     MKVector3 sp10;
-    s32 sp8;
+    CatapultDescriptor *desc;
     f32 temp_f1_915;
     f32 var_f1_923;
-    void *temp_r4_933;
 
     sp10 = GetAmmoPos();
     *(MKVector3 *) &this->unk90 = sp10;
     KDProp::Update();
     this->unk14C = 0;
     this->unkF8.Update(this, 0);
-    if ((s32) M2C_FIELD(checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x84) != 0) {
+    desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    if (M2C_FIELD(desc, s32 *, 0x84) != 0) {
         temp_f1_915 = this->unk13C;
         if (temp_f1_915 >= 0.3f) {
             var_f1_923 = (0.714f * (temp_f1_915 - 0.3f)) + 0.7f;
@@ -653,12 +656,10 @@ void *Catapult::Update() {
             var_f1_923 = 0.7f;
         }
         KDSound_SetPitch(this->unkA0, var_f1_923);
-        temp_r4_933 = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-        sp8 = 1;
-        ((KDSoundFader *) &this->unkA0)->Update(M2C_FIELD(temp_r4_933, s32 *, 0x84), 1U, this->unk14C, (MKProp *) this, NULL, 0U, -1, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
+        desc = checked_cast<CatapultDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+        ((KDSoundFader *) &this->unkA0)->Update(M2C_FIELD(desc, s32 *, 0x84), 1, this->unk14C, (MKProp *) this, NULL, 0U, -1, 1);
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'Catapult::State'
 void Catapult::Reset() {
