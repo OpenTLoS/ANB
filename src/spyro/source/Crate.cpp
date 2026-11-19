@@ -958,33 +958,35 @@ loop_3:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 Crate::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1907;
 
     var_r31_1907 = 0;
-    if ((GameProp::LoadLine(arg0) != 0) || (arg0->LoadString("", (s8 **) &this->unk17C, 1) != 0) || (arg0->LoadInt("", (int *) &this->unk180, 0) != 0) || (arg0->LoadInt("", (int *) &this->unk184, 0) != 0) || (this->unkE0.LoadLine(arg0), (((u8) M2C_ERROR(/* Read from unset register $r3 */) == 0) == 0))) {
+    if (((u8) GameProp::LoadLine(arg0) != 0) || ((u8) arg0->LoadString("", (const char **) &this->unk17C, 1) != 0) || ((u8) arg0->LoadInt("", (int *) &this->unk180, 0) != 0) || ((u8) arg0->LoadInt("", (int *) &this->unk184, 0) != 0) || ((u8) (this->unkE0.*((u8 (ShatterObject::*)(MKIniLine *)) &ShatterObject::LoadLine))(arg0) != 0)) {
         var_r31_1907 = 1;
     }
     return var_r31_1907;
 }
-#endif
 
-#if 0 // DRAFT: type mismatch 'Attachment *' and 'Attachment **'
 void Crate::Deinit() {
+    u8 Crate_ParentDestroyed(Attachment *arg0, void *arg1);
     Attachment *temp_r30_1966;
     Attachment *var_r3_1963;
     MKModel *temp_r3_1976;
 
-    var_r3_1963 = this->unk1DC.unk8;
+    var_r3_1963 = this->unk1DC.unk4;
+    goto test_3;
 loop_3:
-    if (var_r3_1963 != &this->unk1DC.unk4) {
-        temp_r30_1966 = var_r3_1963->unk4;
-        if (Crate_ParentDestroyed(var_r3_1963, this) != 0) {
-            var_r3_1963 = temp_r30_1966;
-            goto loop_3;
-        }
+    temp_r30_1966 = var_r3_1963->unk4;
+    if (Crate_ParentDestroyed(var_r3_1963, this) == 0) {
+        goto done_3;
     }
+    var_r3_1963 = temp_r30_1966;
+test_3:
+    if (var_r3_1963 != &this->unk1DC) {
+        goto loop_3;
+    }
+done_3:
     temp_r3_1976 = this->unk188;
     if (temp_r3_1976 != NULL) {
         MKModel_Destroy(temp_r3_1976);
@@ -994,7 +996,6 @@ loop_3:
     this->unkE0.Deinit();
     GameProp::Deinit();
 }
-#endif
 
 u8 Crate_ParentDestroyed(Attachment *arg0, void *arg1) {
     void *spC;
@@ -1024,18 +1025,16 @@ void Crate::Init() {
 }
 #endif
 
-#if 0 // DRAFT: function call 'MKModel_RefPointExists(MKModel *, signed char *, int *)' does not match 'MKModel_RefPointExists(const MKModel *, const char *, int *)'
 void CrateDescriptor::LoadDone() {
     GamePropDescriptor::LoadDone();
-    MKModel_RefPointExists(this->unk2C, CRATE_REF_TARGET, (int *) &this->unk108);
+    MKModel_RefPointExists(this->unk2C, (const char *) CRATE_REF_TARGET, (int *) &this->unk108);
     this->unk114 = ((MKVector3 *) (MKModel_GetBoundingVolume(this->unk2C, (SubObjectType) 0, -1)))->Magnitude();
     this->unk118 = 0.1f * this->unk114;
     if ((u8) this->unk1B8 != 0) {
         this->unkC |= 0x40;
     }
-    this->unk128.LoadDone(this->unk2C, this->unk0);
+    this->unk128.LoadDone(this->unk2C, (const char *) this->unk0);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkE4'
 s32 CrateDescriptor::LoadLine(MKIniLine *arg0) {
