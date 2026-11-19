@@ -234,77 +234,66 @@ s32 MKIniLine::IsField(const char *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
+extern "C" s32 stricmp(s8 *, s8 *);
 s32 MKIniLine::LoadVector4(const char *arg0, MKVector4 *arg1, int arg2) {
     u16 temp_r0_507;
 
     temp_r0_507 = this->unk4;
-    if ((temp_r0_507 != -1U) && (stricmp(*this->unkC + ((temp_r0_507 * 4) & 0x3FFFC)) == 0)) {
+    if ((temp_r0_507 != 0xFFFF) && (stricmp(M2C_FIELD(this->unkC, s8 **, 0) + ((temp_r0_507 * 4) & 0x3FFFC), (s8 *) arg0) == 0)) {
         return AsVector4(arg2, arg1);
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 s32 MKIniLine::LoadVector3(const char *arg0, MKVector3 *arg1, int arg2) {
     u16 temp_r0_542;
 
     temp_r0_542 = this->unk4;
-    if ((temp_r0_542 != -1U) && (stricmp(*this->unkC + ((temp_r0_542 * 4) & 0x3FFFC)) == 0)) {
+    if ((temp_r0_542 != 0xFFFF) && (stricmp(M2C_FIELD(this->unkC, s8 **, 0) + ((temp_r0_542 * 4) & 0x3FFFC), (s8 *) arg0) == 0)) {
         return AsVector3(arg2, arg1);
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 s32 MKIniLine::LoadString(const char *arg0, const char **arg1, int arg2) {
     u16 temp_r0_577;
 
     temp_r0_577 = this->unk4;
-    if ((temp_r0_577 != -1U) && (stricmp(*this->unkC + ((temp_r0_577 * 4) & 0x3FFFC)) == 0)) {
+    if ((temp_r0_577 != 0xFFFF) && (stricmp(M2C_FIELD(this->unkC, s8 **, 0) + ((temp_r0_577 * 4) & 0x3FFFC), (s8 *) arg0) == 0)) {
         return AsString(arg2, arg1);
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 s32 MKIniLine::LoadFloat(const char *arg0, float *arg1, int arg2) {
     u16 temp_r0_612;
 
     temp_r0_612 = this->unk4;
-    if ((temp_r0_612 != -1U) && (stricmp(*this->unkC + ((temp_r0_612 * 4) & 0x3FFFC)) == 0)) {
+    if ((temp_r0_612 != 0xFFFF) && (stricmp(M2C_FIELD(this->unkC, s8 **, 0) + ((temp_r0_612 * 4) & 0x3FFFC), (s8 *) arg0) == 0)) {
         return AsFloat(arg2, arg1);
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 s32 MKIniLine::LoadInt(const char *arg0, int *arg1, int arg2) {
     u16 temp_r0_647;
 
     temp_r0_647 = this->unk4;
-    if ((temp_r0_647 != -1U) && (stricmp(*this->unkC + ((temp_r0_647 * 4) & 0x3FFFC)) == 0)) {
+    if ((temp_r0_647 != 0xFFFF) && (stricmp(M2C_FIELD(this->unkC, s8 **, 0) + ((temp_r0_647 * 4) & 0x3FFFC), (s8 *) arg0) == 0)) {
         return AsInt(arg2, arg1);
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 s32 MKIniLine::LoadBool(const char *arg0, bool *arg1, int arg2) {
     u16 temp_r0_682;
 
     temp_r0_682 = this->unk4;
-    if ((temp_r0_682 != -1U) && (stricmp(*this->unkC + ((temp_r0_682 * 4) & 0x3FFFC)) == 0)) {
+    if ((temp_r0_682 != 0xFFFF) && (stricmp(M2C_FIELD(this->unkC, s8 **, 0) + ((temp_r0_682 * 4) & 0x3FFFC), (s8 *) arg0) == 0)) {
         return AsBool(arg2, arg1);
     }
     return 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 s32 MKIniLine::AsVector4(int arg0, MKVector4 *arg1) {
@@ -366,18 +355,18 @@ s32 MKIniLine::AsVector3(int arg0, MKVector3 *arg1) {
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 s32 MKIniLine::AsString(int arg0, const char **arg1) {
     MKIni *temp_r7_868;
+    u16 *temp_r6_868;
 
     if (arg0 >= (s16) this->unk0) {
         return 0;
     }
     temp_r7_868 = this->unkC;
-    *arg1 = M2C_FIELD(temp_r7_868, s32 *, 0) + (*(temp_r7_868->unk4 + ((this->unk6 + arg0) * 2)) * 4);
+    temp_r6_868 = (u16 *) temp_r7_868->unk4;
+    *arg1 = (const char *) (M2C_FIELD(temp_r7_868, s32 *, 0) + (temp_r6_868[this->unk6 + arg0] * 4));
     return 1;
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 s32 MKIniLine::AsFloat(int arg0, float *arg1) {
@@ -503,53 +492,47 @@ s32 MKIniLine::GetBool(int arg0) {
     return GetFlag(arg0) != 0;
 }
 
-#if 0 // DRAFT: illegal type
 s32 MKIniLine::GetString(int arg0) {
     MKIni *temp_r5_1196;
+    u16 *temp_r3_1196;
 
     if (arg0 >= (s16) this->unk0) {
         return 0;
     }
     temp_r5_1196 = this->unkC;
-    return M2C_FIELD(temp_r5_1196, s32 *, 0) + (*(temp_r5_1196->unk4 + ((this->unk6 + arg0) * 2)) * 4);
+    temp_r3_1196 = (u16 *) temp_r5_1196->unk4;
+    return M2C_FIELD(temp_r5_1196, s32 *, 0) + (temp_r3_1196[this->unk6 + arg0] * 4);
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 u8 *MKIniLine::GetMaskName() {
     u16 temp_r0_1211;
 
     temp_r0_1211 = this->unkA;
-    if (temp_r0_1211 == -1U) {
+    if (temp_r0_1211 == 0xFFFF) {
         return NULL;
     }
-    return *this->unkC + ((temp_r0_1211 * 4) & 0x3FFFC);
+    return M2C_FIELD(this->unkC, u8 **, 0) + ((temp_r0_1211 * 4) & 0x3FFFC);
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 s8 *MKIniLine::GetFieldName() {
     u16 temp_r0_1227;
 
     temp_r0_1227 = this->unk4;
-    if (temp_r0_1227 == -1U) {
+    if (temp_r0_1227 == 0xFFFF) {
         return NULL;
     }
-    return *this->unkC + ((temp_r0_1227 * 4) & 0x3FFFC);
+    return M2C_FIELD(this->unkC, s8 **, 0) + ((temp_r0_1227 * 4) & 0x3FFFC);
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 s8 *MKIniLine::GetSectionName() {
     u16 temp_r0_1243;
 
     temp_r0_1243 = this->unk2;
-    if (temp_r0_1243 == -1U) {
+    if (temp_r0_1243 == 0xFFFF) {
         return NULL;
     }
-    return *this->unkC + ((temp_r0_1243 * 4) & 0x3FFFC);
+    return M2C_FIELD(this->unkC, s8 **, 0) + ((temp_r0_1243 * 4) & 0x3FFFC);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'StringHash'
 MKIniLine *MKIni::GotoLine(const char *arg0, const char *arg1) {
@@ -675,11 +658,10 @@ s32 MKIni::Init(const char *arg0, int arg1, const char *arg2) {
 }
 #endif
 
-#if 0 // DRAFT: illegal operand Too many errors printed, aborting program
+extern "C" s32 stricmp(s8 *, s8 *);
 void iniSectionCompare(const void *arg0, const void *arg1) {
-    stricmp((s8 *) arg0, ((MKIniLine *) (&pIni_CurrentLineArray[*arg1]))->GetSectionName());
+    stricmp((s8 *) arg0, ((MKIniLine *) (&pIni_CurrentLineArray[*(const u16 *) arg1]))->GetSectionName());
 }
-#endif
 
 s32 StringHash(const char *arg0, int arg1) {
     s8 *var_r4_1543;
