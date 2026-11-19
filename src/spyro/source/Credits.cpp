@@ -46,7 +46,7 @@
 #include "unplaced_templates.h"
 #include <m2c_macros.h>
 
-s32 atoi();                                         /* extern */
+extern "C" s32 atoi(const char *); /* extern */
 extern "C" M2C_UNK free(MKIni *);                              /* extern */
 extern "C" MKIni *malloc(M2C_UNK);                             /* extern */
 extern s8 DialogBox_bAllowOverCutscene;

@@ -32,7 +32,7 @@
 #include "spyro/source/UITools.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s32, void *, void *);                   /* extern */
+extern "C" int stricmp(const char *, const char *); /* extern */
 extern s32 GS_MenuSelect;
 #if 0 // DRAFT: identifier 'autosaveCard' redeclared was declared as: 'KDMemoryCard *' now declared as: 'void *'
 extern void *autosaveCard;

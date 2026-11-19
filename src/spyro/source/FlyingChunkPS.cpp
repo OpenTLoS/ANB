@@ -46,8 +46,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(Matrix **);                            /* extern */
-Matrix **malloc(s32);                               /* extern */
+extern "C" void free(void *); /* extern */
+extern "C" void *malloc(u32); /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;

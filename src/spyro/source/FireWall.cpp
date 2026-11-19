@@ -26,7 +26,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKHeap *);                             /* extern */
+extern "C" void free(void *); /* extern */
 extern "C" MKHeap *malloc(s32);                                /* extern */
 extern "C" s32 stricmp(s8 *);                                  /* extern */
 extern f32 *KDSpline_PositionMixer;

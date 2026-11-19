@@ -17,8 +17,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 acos();                                         /* extern */
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" f64 acos(f64); /* extern */
+extern "C" s32 stricmp(s8 *, const char *); /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 extern M2C_UNK gb;

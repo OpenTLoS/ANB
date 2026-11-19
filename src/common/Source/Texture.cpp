@@ -24,8 +24,8 @@
 #include <m2c_macros.h>
 
 extern "C" M2C_UNK free(s8 *);                                 /* extern */
-s8 *malloc(s32);                                    /* extern */
-s32 stricmp(MKResource *, Texture *, MKResource *); /* extern */
+extern "C" void *malloc(u32); /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern s32 lit_520;
 extern s8 MKMat_MK2_Standard_CaptureTextureData;
 extern s8 *Texture_pTextures;

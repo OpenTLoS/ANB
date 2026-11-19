@@ -67,7 +67,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(KDSoundFader **);                      /* extern */
+extern "C" void free(void *); /* extern */
 extern "C" KDSoundFader **malloc(M2C_UNK);                     /* extern */
 extern s32 GS_SpyroBreathConvex1;
 extern s32 GS_SpyroBreathConvexLP;

@@ -19,7 +19,7 @@
 extern "C" f64 atof(void *, s32, MKIni *);                     /* extern */
 extern "C" s32 atoi(s8 *, s32, MKIni *);                       /* extern */
 extern "C" M2C_UNK free(void *);                               /* extern */
-s32 stricmp(s8 *, s8 *, void *, s32);               /* extern */
+extern "C" s32 stricmp(s8 *, s8 *); /* extern */
 extern "C" s32 strnicmp(s8 *, s32);                            /* extern */
 extern MKIniLine *pIni_CurrentLineArray;
 

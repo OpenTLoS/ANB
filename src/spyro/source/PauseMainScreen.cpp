@@ -58,7 +58,7 @@
 #include "spyro/source/UIStringTable.h"
 #include <m2c_macros.h>
 
-s32 stricmp(u32, void *);                           /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern s32 GS_PauseScreen;
 extern void **gMK;
 extern M2C_UNK gb;

@@ -6,7 +6,7 @@
 #include "unplaced_templates.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(s8 *, s8 *); /* extern */
 extern s8 gAssertBool;
 extern f32 gUpdateTimeDelta;
 extern u8 init_515;

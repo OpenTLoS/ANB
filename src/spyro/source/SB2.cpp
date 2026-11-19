@@ -34,7 +34,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 acos(f32, void *, f32, f64, f32, f32, f32, f64, f32, f32, f32, f32, f32, f32, f32); /* extern */
+extern "C" f64 acos(f64); /* extern */
 extern f32 *KDSpline_PositionMixer;
 extern f32 *KDSpline_VelocityMixer;
 extern u32 gAvailableTicksThisUpdate;

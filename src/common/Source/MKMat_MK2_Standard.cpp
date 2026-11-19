@@ -19,7 +19,7 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-f64 fmod(void *, f32, f64, f64, f32, f32, f32, f64, f64, f32); /* extern */
+extern "C" f64 fmod(f64, f64); /* extern */
 extern "C" MKMaterial *malloc(M2C_UNK);                        /* extern */
 extern f32 gUpdateTimeDelta;
 #if 0 // DRAFT: identifier 'gbInitialiseMK2StandardGlow' redeclared was declared as: 'signed char' now declared as: 'unsigned char'

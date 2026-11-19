@@ -24,7 +24,7 @@
 
 extern "C" M2C_UNK free(MatInfo *);                            /* extern */
 extern "C" MKMaterialUpdater *malloc(M2C_UNK);                 /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern s8 bMaterialDeiniting;
 extern s8 bMaterialIniting;
 extern M2C_UNK gMKDefaults;

@@ -24,7 +24,7 @@
 #include "unplaced_enums.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, s8 *, s8 *);                      /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern MKSceneManager *gMK;
 u8 classInfo__24KDParticleSystemProperty[0x10];
 u8 classInfo__25KDParticleEmitterProperty[0x10];

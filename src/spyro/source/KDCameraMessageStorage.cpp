@@ -32,8 +32,8 @@
 #include "spyro/source/TargetManager.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(s32);                                /* extern */
+extern "C" void free(void *); /* extern */
+extern "C" void *malloc(unsigned long); /* extern */
 
 s32 *KDMessageStorage::GetMessageAtIndex(int arg0) {
     return ((s32 **) this->unk0)[arg0];

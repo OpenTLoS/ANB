@@ -19,8 +19,8 @@
 #include <m2c_macros.h>
 
 extern "C" M2C_UNK free(UIObject *);                           /* extern */
-UIObject *malloc(s32);                              /* extern */
-s32 strcmpi(s8 *);                                  /* extern */
+extern "C" UIObject *malloc(u32); /* extern */
+extern "C" s32 strcmpi(s8 *, s8 *); /* extern */
 
 void UIContainer::Remove(UIObject *arg0) {
     UIObject **var_r6_12;

@@ -61,8 +61,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(Explosion4 *);                         /* extern */
-Explosion4 *malloc(M2C_UNK);                        /* extern */
+extern "C" void free(void *); /* extern */
+extern "C" void *malloc(u32); /* extern */
 extern s32 GS_SpyroFuryMissile1;
 extern f32 SPYRO_BOUNCE_Y_SPEED;
 extern f32 SPYRO_MIN_JUMP_Y_VELOCITY;

@@ -15,7 +15,7 @@
 #include "spyro/source/KDSound.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern s32 GS_PLACEHOLDER;
 extern f32 gUpdateTimeDelta;
 extern void **gb;

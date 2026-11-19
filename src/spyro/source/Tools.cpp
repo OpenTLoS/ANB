@@ -50,7 +50,7 @@
 
 extern "C" M2C_UNK free(void *);                               /* extern */
 extern "C" void *malloc(s32);                                  /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern s32 Tools_PropCreator_Count;
 extern s8 *Tools_PropCreator_Name;
 extern MKSceneManager *gMK;

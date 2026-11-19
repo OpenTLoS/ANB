@@ -52,7 +52,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern s32 GS_PLACEHOLDER;
 extern s32 GS_ShipExtra2;
 extern f32 *KDSpline_PositionMixer;

@@ -15,7 +15,7 @@
 #include "common/gc/MKMaterial_GC.h"
 #include <m2c_macros.h>
 
-f64 fmod(f32, f32);                                 /* extern */
+extern "C" f64 fmod(f64, f64); /* extern */
 extern MKFont *gpDebugFont;
 static f32 gFontTabWidth = 100.0f;
 static GeometryTransformationInfo transformInfo_299 = { 1, 0 };

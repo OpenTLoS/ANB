@@ -15,7 +15,7 @@
 
 extern "C" M2C_UNK free(KDPropertyCommand *);                  /* extern */
 extern "C" KDPropertyCommand *malloc(s32);                     /* extern */
-s32 stricmp(s8 *, s8 *, s8 *);                      /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 u8 classInfo__16KDScriptProperty[0x10];
 
 void KDScriptProperty::Command(int arg0) {

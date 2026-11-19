@@ -45,7 +45,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKModel *);                            /* extern */
+extern "C" void free(void *); /* extern */
 extern "C" MKModel *malloc(M2C_UNK);                           /* extern */
 extern s32 GS_SpyroFuryIce3;
 extern s32 GS_SpyroFuryIce4;

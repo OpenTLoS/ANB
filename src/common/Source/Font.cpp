@@ -22,12 +22,12 @@
 #include "common/gc/MKMaterial_GC.h"
 #include <m2c_macros.h>
 
-f64 atof(s8 *, s32, s32, M2C_UNK, s32);             /* extern */
-s32 atoi(s8 *, s8 *, s8 *);                         /* extern */
-M2C_UNK free(M2C_UNK *);                            /* extern */
+extern "C" f64 atof(s8 *); /* extern */
+extern "C" s32 atoi(s8 *); /* extern */
+extern "C" void free(void *); /* extern */
 extern "C" TextCharStrip **malloc(s32);                        /* extern */
-s32 stricmp(s32, MKFont *);                         /* extern */
-s32 strnicmp(s8 *, s32, s32);                       /* extern */
+extern "C" s32 stricmp(s8 *, const char *); /* extern */
+extern "C" s32 strnicmp(s8 *, const char *, s32); /* extern */
 #if 0 // DRAFT: identifier 'drawStringChars' redeclared was declared as: 'MKHeap *' now declared as: 'TextCharStrip **'
 extern TextCharStrip **drawStringChars;
 #endif

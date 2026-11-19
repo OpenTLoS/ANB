@@ -45,7 +45,7 @@ extern "C" f64 fmod(f32, f64);                                 /* extern */
 extern "C" M2C_UNK free(BoundingVolume *);                     /* extern */
 extern "C" BoundingVolume *malloc(s32);                        /* extern */
 extern "C" M2C_UNK qsort(M2C_UNK *, M2C_UNK, s32 (*)(void *, void *)); /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(s8 *, const char *); /* extern */
 extern void *gMK;
 static s32 lit_988 = 8;
 

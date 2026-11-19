@@ -46,7 +46,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(s8 *, s8 *); /* extern */
 extern s32 GS_TurtleSwim;
 extern f32 *KDSpline_PositionMixer;
 extern f32 *KDSpline_VelocityMixer;

@@ -4,7 +4,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 atan2(void *, void *, f32, f32);                /* extern */
+extern "C" double atan2(double, double); /* extern */
 
 void Matrix::SetRotateAroundAxis(const MKVector3 &arg0, float arg1) {
     f32 spC;

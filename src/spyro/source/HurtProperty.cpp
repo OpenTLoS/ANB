@@ -15,7 +15,7 @@
 #include "unplaced_templates.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern M2C_UNK gb;
 
 #if 0 // DRAFT: undefined identifier 'spB0'

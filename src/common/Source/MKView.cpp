@@ -13,7 +13,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 tan(Matrix *, f32, f32);                        /* extern */
+extern "C" f64 tan(f64); /* extern */
 extern s32 MKView_SettingsCounter;
 extern M2C_UNK gDisplay;
 extern u8 init_236;

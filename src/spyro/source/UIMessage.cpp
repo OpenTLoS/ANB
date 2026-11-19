@@ -7,7 +7,7 @@
 #include "spyro/source/UIStringTable.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 #if 0 // DRAFT: identifier 'UIMessageStrings' redeclared was declared as: 'unsigned char[64]' now declared as: 'long'
 static M2C_UNK UIMessageStrings;                    /* unable to generate initializer: unknown type */
 #endif

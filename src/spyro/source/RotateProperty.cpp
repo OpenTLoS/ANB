@@ -19,7 +19,7 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern f32 gUpdateTimeDelta;
 
 void RotateProperty::UpdateDynamicBone(MKDynamicBone *arg0, void *arg1) {

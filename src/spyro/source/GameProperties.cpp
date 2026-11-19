@@ -39,7 +39,7 @@
 #include "spyro/source/KDProp.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern void **gMK;
 extern f32 gUpdateTimeDelta;
 extern M2C_UNK gb;

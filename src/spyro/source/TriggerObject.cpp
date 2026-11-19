@@ -37,7 +37,7 @@
 
 extern "C" M2C_UNK free(MKVector3 *);                          /* extern */
 extern "C" MKVector3 *malloc(s32);                             /* extern */
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern void **gb;
 u8 tempBoxRot__16TriggerBoxObject[0x10] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };

@@ -24,7 +24,7 @@
 #include <m2c_macros.h>
 
 extern "C" M2C_UNK free(Matrix *);                             /* extern */
-Matrix *malloc(u32);                                /* extern */
+extern "C" Matrix *malloc(u32); /* extern */
 extern M2C_UNK MKMat_MK2_Standard_CaptureTextureData;
 extern M2C_UNK gMKDefaults;
 extern MKMaterial *gpMKWhiteMaterial;

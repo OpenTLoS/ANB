@@ -47,7 +47,7 @@
 
 extern "C" M2C_UNK free(MKHeap *);                             /* extern */
 extern "C" MKHeap *malloc(s32);                                /* extern */
-s32 stricmp(s8 *, s8 *, M2C_UNK *);                 /* extern */
+extern "C" s32 stricmp(s8 *, const char *); /* extern */
 extern s32 GS_SlowMoSound;
 extern u8 bMusicDucked;
 extern u8 bSplitScreen;

@@ -45,7 +45,7 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(s8 *, s8 *); /* extern */
 extern void **gMK;
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;

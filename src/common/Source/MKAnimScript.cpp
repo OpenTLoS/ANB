@@ -19,11 +19,11 @@
 #include <m2c_macros.h>
 
 u64 __shl2i(M2C_UNK, M2C_UNK, s32);                 /* extern */
-M2C_UNK free(MKResource *);                         /* extern */
-MKResource *malloc(s32);                            /* extern */
-s32 sscanf(s8 *, void *, f32 *, f32 *, s8 *);       /* extern */
-s32 strcmpi(s8 *, s8 *);                            /* extern */
-s32 stricmp(MKAnim *, s8 *, M2C_UNK);               /* extern */
+extern "C" void free(void *); /* extern */
+extern "C" void *malloc(u32); /* extern */
+extern "C" s32 sscanf(const char *, const char *, ...); /* extern */
+extern "C" s32 strcmpi(const char *, const char *); /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern "C" s8 *strrchr(M2C_UNK);                               /* extern */
 #if 0 // DRAFT: identifier 'gAssertBool' redeclared was declared as: 'signed char' now declared as: 'unsigned char'
 extern u8 gAssertBool;

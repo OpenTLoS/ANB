@@ -14,7 +14,7 @@
 #include "common/Source/system_extras.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern void **gMK;
 extern M2C_UNK gb;
 extern s32 zoneDisableMask;

@@ -43,7 +43,7 @@
 #include "spyro/source/KDParticleEffects.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, s8 *, s8 *);                      /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern f32 *KDSpline_PositionMixer;
 extern u8 bRegistered;
 extern f32 gUpdateTimeDelta;

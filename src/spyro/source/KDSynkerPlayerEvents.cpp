@@ -28,7 +28,7 @@
 #include "common/gc/Sound_GC.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(s8 *, const char *); /* extern */
 KDSynkerPlayerEvent loadInfo__19KDSynkerPlayerEvent;
 KDSynkerPlayerEvent updateData__19KDSynkerPlayerEvent;
 

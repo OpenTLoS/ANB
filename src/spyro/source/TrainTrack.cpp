@@ -34,7 +34,7 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern s8 gAssertBool;
 extern void **gMK;
 

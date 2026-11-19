@@ -3,7 +3,7 @@
 #include "common/Source/MKVector3.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(s8 *, s8 *); /* extern */
 
 s32 DataMap_LoadLineBitfield(MKIniLine *arg0, const char *arg1, const DataMap *arg2, unsigned int *arg3) {
     s16 temp_r31_21;

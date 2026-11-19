@@ -18,7 +18,7 @@
 #include "common/Source/StdMath.h"
 #include <m2c_macros.h>
 
-f64 acos();                                         /* extern */
+extern "C" f64 acos(f64); /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 

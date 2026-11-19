@@ -18,7 +18,7 @@
 #include "spyro/source/UIStringTable.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, M2C_UNK *, M2C_UNK *);            /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern UIStringTable menuStrings;
 
 s32 UIObject::Message(UIMessage *arg0) {

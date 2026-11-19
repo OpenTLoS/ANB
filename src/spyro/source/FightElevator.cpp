@@ -50,7 +50,7 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-s32 stricmp(void *);                                /* extern */
+extern "C" s32 stricmp(s8 *, const char *); /* extern */
 extern f32 FIGHT_ELEVATOR_HERO_DETACH_DIST_SQ;
 extern f32 FIGHT_ELEVATOR_TO_BLOCKER_BLOCK_DISTANCE_SQ;
 extern s32 GS_TowerElevatorSparks;

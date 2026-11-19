@@ -18,8 +18,8 @@
 
 extern "C" M2C_UNK free(s8 *);                                 /* extern */
 extern "C" MKHeap *malloc(s32);                                /* extern */
-s32 strcmpi(s32, s8 *);                             /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 strcmpi(const char *, const char *); /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern "C" M2C_UNK strtok(s8 *, s8 *);                         /* extern */
 extern s8 *Animation_pTemplates;
 static M2C_UNK fixedPointScaleVec;                  /* unable to generate initializer: unknown type */

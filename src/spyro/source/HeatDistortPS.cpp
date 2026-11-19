@@ -25,7 +25,7 @@
 extern "C" M2C_UNK free(MKHeap *);                             /* extern */
 extern "C" MKHeap *malloc(M2C_UNK);                            /* extern */
 extern "C" f64 pow(f64, f32);                                  /* extern */
-M2C_UNK qsort(MKHeap *, M2C_UNK, s32 (*)(void *, void *)); /* extern */
+extern "C" M2C_UNK qsort(void *, M2C_UNK, M2C_UNK, s32 (*)(const void *, const void *)); /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 

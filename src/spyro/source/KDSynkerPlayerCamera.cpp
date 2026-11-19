@@ -30,8 +30,8 @@
 
 extern "C" M2C_UNK free(u32 *);                                /* extern */
 extern "C" f32 strcat(s8 *, s8 *);                             /* extern */
-s32 strcmpi(s8 *, s8 *);                            /* extern */
-s32 stricmp(s32, s8 *);                             /* extern */
+extern "C" int strcmpi(const char *, const char *); /* extern */
+extern "C" int stricmp(const char *, const char *); /* extern */
 extern f32 *KDSpline_PositionMixer;
 
 extern "C" int stricmp(const char *, const char *);

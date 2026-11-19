@@ -23,7 +23,7 @@
 
 extern "C" M2C_UNK free(void *);                               /* extern */
 extern "C" void *malloc(s32);                                  /* extern */
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern s32 gViewSeed;
 
 void AnimProperty::Update() {
