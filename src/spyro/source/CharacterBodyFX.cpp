@@ -66,70 +66,83 @@ loop_5:
     }
 }
 
-#if 0 // DRAFT: pointer/array required
+extern char __vt__15CharacterBodyFX[];
+extern char __vt__19CharacterIceCubesFX[];
+extern char __vt__15CharacterGlowFX[];
+extern char __vt__14CharacterZapFX[];
+extern char __vt__15CharacterFireFX[];
+extern char __vt__15CharacterDojoFX[];
 CharacterBodyFX *CharacterBodyFXManager::CreateInstance(int arg0) {
-    CharacterBodyFX ***temp_r3_217;
-    CharacterBodyFX *var_r30_102;
+    void *operator new(unsigned long, const char *, int);
+    CharacterBodyFX ***pool;
+    CharacterBodyFX *temp_r3;
+    CharacterBodyFX *var_r30;
+    void **vt;
 
     if ((u32) M2C_FIELD(this->unk0, u32 *, -4) == 0U) {
         return NULL;
     }
-    var_r30_102 = NULL;
-    switch (arg0) {                                 /* irregular */
+    var_r30 = NULL;
+    switch (arg0) {
     case 0:
-        operator new(0x28U, NULL, 0);
-        if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
+        temp_r3 = (CharacterBodyFX *) operator new(0x28U, NULL, 0);
+        if (temp_r3 != NULL) {
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__15CharacterBodyFX;
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__19CharacterIceCubesFX;
         }
-        var_r30_102 = M2C_ERROR(/* Read from unset register $r3 */);
-        M2C_FIELD(*M2C_ERROR(/* Read from unset register $r3 */), M2C_UNK (**)(), 8)();
+        var_r30 = temp_r3;
+        vt = *(void ***) temp_r3;
+        ((void (*)(CharacterBodyFX *)) vt[2])(temp_r3);
         break;
     case 1:
-        operator new(0x40U, NULL, 0);
-        if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
+        temp_r3 = (CharacterBodyFX *) operator new(0x40U, NULL, 0);
+        if (temp_r3 != NULL) {
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__15CharacterBodyFX;
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__15CharacterGlowFX;
         }
-        var_r30_102 = M2C_ERROR(/* Read from unset register $r3 */);
-        M2C_FIELD(*M2C_ERROR(/* Read from unset register $r3 */), M2C_UNK (**)(), 8)();
+        var_r30 = temp_r3;
+        vt = *(void ***) temp_r3;
+        ((void (*)(CharacterBodyFX *)) vt[2])(temp_r3);
         break;
     case 2:
-        operator new(0x58U, NULL, 0);
-        if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
+        temp_r3 = (CharacterBodyFX *) operator new(0x58U, NULL, 0);
+        if (temp_r3 != NULL) {
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__15CharacterBodyFX;
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__14CharacterZapFX;
         }
-        var_r30_102 = M2C_ERROR(/* Read from unset register $r3 */);
-        M2C_FIELD(*M2C_ERROR(/* Read from unset register $r3 */), M2C_UNK (**)(), 8)();
+        var_r30 = temp_r3;
+        vt = *(void ***) temp_r3;
+        ((void (*)(CharacterBodyFX *)) vt[2])(temp_r3);
         break;
     case 3:
-        operator new(0x24U, NULL, 0);
-        if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
+        temp_r3 = (CharacterBodyFX *) operator new(0x24U, NULL, 0);
+        if (temp_r3 != NULL) {
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__15CharacterBodyFX;
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__15CharacterFireFX;
         }
-        var_r30_102 = M2C_ERROR(/* Read from unset register $r3 */);
-        M2C_FIELD(*M2C_ERROR(/* Read from unset register $r3 */), M2C_UNK (**)(), 8)();
+        var_r30 = temp_r3;
+        vt = *(void ***) temp_r3;
+        ((void (*)(CharacterBodyFX *)) vt[2])(temp_r3);
         break;
     case 4:
-        operator new(0x30U, NULL, 0);
-        if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
-            *M2C_ERROR(/* Read from unset register $r3 */) = &__vt;
+        temp_r3 = (CharacterBodyFX *) operator new(0x30U, NULL, 0);
+        if (temp_r3 != NULL) {
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__15CharacterBodyFX;
+            M2C_FIELD(temp_r3, void **, 0) = (void *) __vt__15CharacterDojoFX;
         }
-        var_r30_102 = M2C_ERROR(/* Read from unset register $r3 */);
-        M2C_FIELD(*M2C_ERROR(/* Read from unset register $r3 */), M2C_UNK (**)(), 8)();
+        var_r30 = temp_r3;
+        vt = *(void ***) temp_r3;
+        ((void (*)(CharacterBodyFX *)) vt[2])(temp_r3);
         break;
     }
-    if (var_r30_102 != NULL) {
-        temp_r3_217 = this->unk0 - 4;
-        this->unk0 = temp_r3_217;
-        **temp_r3_217 = var_r30_102;
+    if (var_r30 != NULL) {
+        /* One element of CharacterBodyFX*** is 4 bytes: asm subi r3, r3, 4. */
+        pool = this->unk0 - 1;
+        this->unk0 = pool;
+        **pool = var_r30;
     }
-    return var_r30_102;
+    return var_r30;
 }
-#endif
 
 void CharacterBodyFXManager::Deinit() {
     CharacterBodyFX ***var31;
@@ -283,97 +296,67 @@ void CharacterBodyFX::Update() {
     }
 }
 
-#if 0 // DRAFT: pointer/array required
 void CharacterBodyFX::CalculateNodeData(int arg0) {
-    MKVector3 spE0;
-    MKVector3 spD0;
-    M2C_UNK spC0;
-    M2C_UNK spBC;
-    MKVector3 spA8;
-    f64 spA0;
-    f64 sp98;
-    f64 sp90;
-    f64 sp88;
-    f64 sp80;
-    f64 sp78;
-    MKVector3 sp68;
-    MKVector3 sp58;
-    MKVector3 sp48;
-    f32 sp40;
-    f64 sp38;
-    f32 sp30;
-    f64 sp28;
-    f32 sp20;
-    f64 sp18;
-    s16 sp10;
-    Animation *temp_r25_593;
-    CharacterBodyFXData *temp_r3_546;
-    f64 temp_f0_649;
-    f64 temp_f0_661;
-    f64 temp_f0_673;
-    s32 temp_r7_596;
-    s32 var_r0_551;
-    s32 var_r26_556;
-    s32 var_r28_557;
-    s32 var_r29_550;
-    void *temp_r3_679;
-    void *temp_r4_581;
+    MKVector3 operator*(float, const MKVector3 &);
+    CharacterBodyFXData *data;
+    u8 *nodes;
+    u8 *node;
+    void *p;
+    MKVector3 *rows;
+    Matrix mtx;
+    MKVector3 pos;
+    MKVector3 vD;
+    MKVector3 vB;
+    MKVector3 vC;
+    MKVector3 sumA;
+    MKVector3 sumB;
+    MKVector3 sumC;
+    Animation *anim;
+    const Matrix *world;
+    short animIdx;
+    s32 count;
+    s32 idx;
+    s32 off;
 
-    temp_r3_546 = this->unk8;
-    if (temp_r3_546 != NULL) {
-        var_r29_550 = temp_r3_546->unk4;
-        var_r0_551 = 0;
-        if (arg0 != -1) {
-            var_r0_551 = arg0;
-            var_r29_550 = arg0 + 1;
-        }
-        var_r26_556 = var_r0_551 * 0x70;
-        var_r28_557 = var_r0_551;
-loop_10:
-        if (var_r28_557 < var_r29_550) {
-            if ((u32) M2C_FIELD(*(this->unk4 + var_r26_556), u32 *, 8) != -1U) {
-                M2C_STRUCT_COPY((s32) &spBC + 4, (s32) (&Matrix::identity - 4) + 4, 0x40);
-                temp_r4_581 = *(this->unk4 + var_r26_556);
-                if ((s32) M2C_FIELD(temp_r4_581, s32 *, 0) == 0) {
-                    MKModel_CalculateNodeWorldPosition(this->unkC, M2C_FIELD(temp_r4_581, s32 *, 8), &spA8);
-                    temp_r25_593 = MKModel_GetAnimation(this->unkC);
-                    temp_r7_596 = MKModel_GetWorldMatrix(this->unkC);
-                    sp10 = (s16) M2C_FIELD(*(this->unk4 + var_r26_556), s32 *, 8);
-                    temp_r25_593->CalculateMatrices((Matrix *) &spC0, 1, &sp10, (Matrix *) temp_r7_596);
-                } else {
-                    MKModel_CalculateRefPointWorldPosition(this->unkC, M2C_FIELD(temp_r4_581, s32 *, 8), &spA8);
-                }
-                *(this->unk4 + (var_r26_556 + 0x60)) = 1;
-                M2C_STRUCT_COPY((this->unk4 + (var_r26_556 + 0x20)) - 4 + 4, (s32) &spBC + 4, 0x40);
-                sp48 = __ml(M2C_FIELD(*(this->unk4 + var_r26_556), f32 *, 0x28), spE0);
-                sp58 = __ml(M2C_FIELD(*(this->unk4 + var_r26_556), f32 *, 0x24), spD0);
-                sp68 = __ml(M2C_FIELD(*(this->unk4 + var_r26_556), f32 *, 0x20), *((MKVector3 *) &spC0));
-                temp_f0_649 = M2C_BITWISE(f64, spA8) + M2C_BITWISE(f64, sp68);
-                sp28 = temp_f0_649;
-                sp78 = temp_f0_649;
-                sp30 = spA8.unk8 + sp68.unk8;
-                sp80 = (f64) sp30;
-                temp_f0_661 = sp78 + M2C_BITWISE(f64, sp58);
-                sp18 = temp_f0_661;
-                sp88 = temp_f0_661;
-                sp20 = (f32) sp80 + sp58.unk8;
-                sp90 = (f64) sp20;
-                temp_f0_673 = sp88 + M2C_BITWISE(f64, sp48);
-                sp38 = temp_f0_673;
-                temp_r3_679 = (void *) (this->unk4 + (var_r26_556 + 8));
-                sp98 = temp_f0_673;
-                M2C_FIELD(temp_r3_679, f64 *, 0) = temp_f0_673;
-                sp40 = (f32) sp90 + sp48.unk8;
-                spA0 = (f64) sp40;
-                M2C_FIELD(temp_r3_679, f64 *, 8) = (f64) sp40;
+    data = this->unk8;
+    if (data == NULL) {
+        return;
+    }
+    nodes = (u8 *) this->unk4;
+    count = data->unk4;
+    idx = 0;
+    if (arg0 != -1) {
+        idx = arg0;
+        count = arg0 + 1;
+    }
+    off = idx * 0x70;
+    for (; idx < count; idx++, off += 0x70) {
+        node = nodes + off;
+        p = *(void **) node;
+        if (M2C_FIELD(p, s32 *, 8) != 0xFFFF) {
+            mtx = Matrix::identity;
+            if (M2C_FIELD(p, s32 *, 0) == 0) {
+                MKModel_CalculateNodeWorldPosition(this->unkC, M2C_FIELD(p, s32 *, 8), &pos);
+                anim = MKModel_GetAnimation(this->unkC);
+                world = (const Matrix *) MKModel_GetWorldMatrix(this->unkC);
+                animIdx = (short) M2C_FIELD(p, s32 *, 8);
+                anim->CalculateMatrices(&mtx, 1, &animIdx, world);
+            } else {
+                MKModel_CalculateRefPointWorldPosition(this->unkC, M2C_FIELD(p, s32 *, 8), &pos);
             }
-            var_r28_557 += 1;
-            var_r26_556 += 0x70;
-            goto loop_10;
+            node[0x60] = 1;
+            *(Matrix *) (node + 0x20) = mtx;
+            rows = (MKVector3 *) &mtx;
+            vD = M2C_FIELD(p, f32 *, 0x28) * rows[2];
+            vB = M2C_FIELD(p, f32 *, 0x24) * rows[1];
+            vC = M2C_FIELD(p, f32 *, 0x20) * rows[0];
+            sumA = pos + vC;
+            sumB = sumA + vB;
+            sumC = sumB + vD;
+            *(MKVector3 *) (node + 0x8) = sumC;
         }
     }
 }
-#endif
 
 void CharacterBodyFX::InitData(CharacterBodyFXData *arg0, MKModel *arg1, CBFXNode *arg2) {
     s32 size;
