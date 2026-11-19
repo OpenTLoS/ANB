@@ -164,7 +164,6 @@ s32 IceBoss::GetCharacterName() {
     return M2C_FIELD(gpTranslation_StringArray, s32 *, 0x368);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void IceBoss::UpdateWeaponCollisionCapsule() {
     Matrix sp70;
     f64 sp68;
@@ -178,53 +177,48 @@ void IceBoss::UpdateWeaponCollisionCapsule() {
     f32 sp18;
     f64 sp10;
 
-    CalcSubObjWorldMatrix(M2C_FIELD((this + (this->unkB18 * 0x28)), s32 *, 0xE44), &sp70);
-    sp50 = ((MKVector3 *) &sp70.unk20)->operator*(M2C_FIELD((this + (this->unkB18 * 0x28)), f32 *, 0xE64));
-    sp20 = sp70.unk30 + M2C_BITWISE(f64, sp50);
+    CalcSubObjWorldMatrix(M2C_FIELD(((s8 *) this + (this->unkB18 * 0x28)), s32 *, 0xE44), &sp70);
+    sp50 = ((MKVector3 *) &sp70.unk20)->operator*(M2C_FIELD(((s8 *) this + (this->unkB18 * 0x28)), f32 *, 0xE64));
+    *(f32 *) ((u8 *) &sp20 + 0x0) = sp70.unk30 + sp50.unk0;
+    *(f32 *) ((u8 *) &sp20 + 0x4) = sp70.unk34 + sp50.unk4;
     this->unkF60 = sp20;
     sp28 = sp70.unk38 + sp50.unk8;
     sp60 = sp20;
-    this->unkF68 = (f64) sp28;
-    sp68 = (f64) sp28;
-    sp30 = ((MKVector3 *) &sp70.unk20)->operator*(M2C_FIELD((this + (this->unkB18 * 0x28)), f32 *, 0xE68));
-    sp10 = sp70.unk30 - M2C_BITWISE(f64, sp30);
+    *(f32 *) ((u8 *) &sp68 + 0x0) = sp28;
+    this->unkF68 = sp68;
+    sp30 = ((MKVector3 *) &sp70.unk20)->operator*(M2C_FIELD(((s8 *) this + (this->unkB18 * 0x28)), f32 *, 0xE68));
+    *(f32 *) ((u8 *) &sp10 + 0x0) = sp70.unk30 - sp30.unk0;
+    *(f32 *) ((u8 *) &sp10 + 0x4) = sp70.unk34 - sp30.unk4;
     this->unkF70 = sp10;
     sp18 = sp70.unk38 - sp30.unk8;
     sp40 = sp10;
-    sp48 = (f64) sp18;
-    this->unkF78 = (f64) sp18;
+    *(f32 *) ((u8 *) &sp48 + 0x0) = sp18;
+    this->unkF78 = sp48;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'Matrix' to 'float'
 void IceBoss::CalcSubObjWorldMatrix(int arg0, Matrix *arg1) {
     Matrix sp40;
     f64 sp38;
     f64 sp30;
-    f64 sp28;
-    f64 sp20;
     f32 sp18;
     f32 sp14;
     f32 sp10;
     void *temp_r3_185;
 
-    MKModel_CalculateSubObjectLocalToWorldMatrix(this->unk4, (SubObjectType) 0, M2C_FIELD((this + (this->unkB18 * 0x28)), s32 *, 0xE44), &sp40);
-    temp_r3_185 = (void *) (MKModel_GetSubObjectOrigin(this->unk4, (SubObjectType) 0, M2C_FIELD((this + (this->unkB18 * 0x28)), s32 *, 0xE44)));
+    MKModel_CalculateSubObjectLocalToWorldMatrix(this->unk4, (SubObjectType) 0, M2C_FIELD(((s8 *) this + (this->unkB18 * 0x28)), s32 *, 0xE44), &sp40);
+    temp_r3_185 = (void *) (MKModel_GetSubObjectOrigin(this->unk4, (SubObjectType) 0, M2C_FIELD(((s8 *) this + (this->unkB18 * 0x28)), s32 *, 0xE44)));
     sp30 = M2C_FIELD(temp_r3_185, f64 *, 0);
     sp38 = M2C_FIELD(temp_r3_185, f64 *, 8);
-    sp10 = ((f32) sp38 * sp40.unk20) + (((f32) sp30 * M2C_BITWISE(f32, sp40)) + ((*(f32 *) ((u8 *) &sp30 + 0x4)) * sp40.unk10));
+    sp10 = ((f32) sp38 * sp40.unk20) + (((f32) sp30 * sp40.unk0) + ((*(f32 *) ((u8 *) &sp30 + 0x4)) * sp40.unk10));
     sp14 = ((f32) sp38 * sp40.unk24) + (((f32) sp30 * sp40.unk4) + ((*(f32 *) ((u8 *) &sp30 + 0x4)) * sp40.unk14));
     sp18 = ((f32) sp38 * sp40.unk28) + (((f32) sp30 * sp40.unk8) + ((*(f32 *) ((u8 *) &sp30 + 0x4)) * sp40.unk18));
-    sp20 = (f64) sp10;
-    sp28 = (f64) sp18;
-    sp30 = (f64) sp10;
-    sp38 = (f64) sp18;
+    *(f32 *) ((u8 *) &sp30 + 0x0) = sp10;
+    *(f32 *) ((u8 *) &sp30 + 0x4) = sp14;
+    *(f32 *) ((u8 *) &sp38 + 0x0) = sp18;
     sp40.Translate(&sp40, *((MKVector3 *) &sp30));
-    M2C_STRUCT_COPY((s32) (arg1 - 4) + 4, (s32) &unksp3C + 4, 0x40);
+    M2C_STRUCT_COPY(arg1, &sp40, 0x40);
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 s32 IceBoss::GetAimPoint(const MKVector3 &arg0, MKVector3 *arg1) {
     Matrix sp50;
     f64 sp48;
@@ -235,25 +229,25 @@ s32 IceBoss::GetAimPoint(const MKVector3 &arg0, MKVector3 *arg1) {
     f64 sp10;
 
     if (((u8) this->unkFB8 != 0) && (arg1 != NULL)) {
-        CalcSubObjWorldMatrix(M2C_FIELD((this + (this->unkB18 * 0x28)), s32 *, 0xE44), &sp50);
-        M2C_FIELD(arg1, f64 *, 0) = (f64) sp50.unk30;
-        M2C_FIELD(arg1, f64 *, 8) = (f64) sp50.unk38;
+        CalcSubObjWorldMatrix(M2C_FIELD(((s8 *) this + (this->unkB18 * 0x28)), s32 *, 0xE44), &sp50);
+        M2C_FIELD(arg1, f64 *, 0) = M2C_FIELD(&sp50, f64 *, 0x30);
+        M2C_FIELD(arg1, f64 *, 8) = M2C_FIELD(&sp50, f64 *, 0x38);
         return 1;
     }
     if (arg1 != NULL) {
         sp20 = MKVector(0.0f, 0.75f * GetCollisionHeight(), 0.0f);
         sp30 = GetPos();
-        sp10 = sp30 + M2C_BITWISE(f64, sp20);
+        *(f32 *) ((u8 *) &sp10 + 0x0) = sp30.unk0 + sp20.unk0;
+        *(f32 *) ((u8 *) &sp10 + 0x4) = sp30.unk4 + sp20.unk4;
         M2C_FIELD(arg1, f64 *, 0) = sp10;
         sp18 = sp30.unk8 + sp20.unk8;
         sp40 = sp10;
-        sp48 = (f64) sp18;
-        M2C_FIELD(arg1, f64 *, 8) = (f64) sp18;
+        *(f32 *) ((u8 *) &sp48 + 0x0) = sp18;
+        M2C_FIELD(arg1, f64 *, 8) = sp48;
         return 1;
     }
     return 0;
 }
-#endif
 
 s32 IceBoss::GetLookToPoint(const MKVector3 &arg0, MKVector3 *arg1) {
     Matrix sp10;
@@ -403,7 +397,6 @@ void IceBoss::SummonWeapon() {
     this->unkFBB = 0;
 }
 
-#if 0 // DRAFT: illegal type
 void IceBoss::DestroyShield() {
     u32 temp_r5_715;
 
@@ -412,19 +405,18 @@ void IceBoss::DestroyShield() {
     this->unkEC9 = 0;
     ShatterSubObj((s32) this->unkEBC, this->unkED0);
     if (IsIceKing() != 0) {
-        KDSound_Play3d(GS_IceBossShieldSmash, this->unkED0->unk8 + 0x30, 0U, -1, 0.0f, 0U);
+        KDSound_Play3d(GS_IceBossShieldSmash, (const MKVector3 *) ((s8 *) this->unkED0->unk8 + 0x30), 0U, -1, 0.0f, 0U);
     } else {
-        KDSound_Play3d(GS_ElecBossShieldSmash, this->unkED0->unk8 + 0x30, 0U, -1, 0.0f, 0U);
+        KDSound_Play3d(GS_ElecBossShieldSmash, (const MKVector3 *) ((s8 *) this->unkED0->unk8 + 0x30), 0U, -1, 0.0f, 0U);
     }
     MKModel_EnableSubObject(this->unk4, (SubObjectType) 0, (s32) this->unkEBC, 0U, 1U);
     temp_r5_715 = this->unkEC0;
-    if (temp_r5_715 != -1U) {
+    if (temp_r5_715 != 0xFFFFU) {
         MKModel_EnableSubObject(this->unk4, (SubObjectType) 1, (s32) temp_r5_715, 0U, 1U);
     }
-    this->unkED0->unk84 = this->unkFA8;
+    M2C_FIELD(this->unkED0, f32 *, 0x84) = this->unkFA8;
     this->unkFCC = M2C_FIELD(&gb, f32 *, 0x30C) + 5.0f;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 void IceBoss::UpdateFormShield() {
@@ -939,13 +931,10 @@ void IceBoss::UpdateWeapons() {
     this->unkF90->unk4 = 0;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'Matrix' to 'float'
 void IceBoss::ShatterSubObj(int arg0, Shatterable *arg1) {
     Matrix sp40;
     f64 sp38;
     f64 sp30;
-    f64 sp28;
-    f64 sp20;
     f32 sp18;
     f32 sp14;
     f32 sp10;
@@ -955,20 +944,18 @@ void IceBoss::ShatterSubObj(int arg0, Shatterable *arg1) {
     temp_r3_1714 = (void *) (MKModel_GetSubObjectOrigin(this->unk4, (SubObjectType) 0, arg0));
     sp30 = M2C_FIELD(temp_r3_1714, f64 *, 0);
     sp38 = M2C_FIELD(temp_r3_1714, f64 *, 8);
-    sp10 = ((f32) sp38 * sp40.unk20) + (((f32) sp30 * M2C_BITWISE(f32, sp40)) + ((*(f32 *) ((u8 *) &sp30 + 0x4)) * sp40.unk10));
-    sp14 = ((f32) sp38 * sp40.unk24) + (((f32) sp30 * sp40.unk4) + ((*(f32 *) ((u8 *) &sp30 + 0x4)) * sp40.unk14));
-    sp18 = ((f32) sp38 * sp40.unk28) + (((f32) sp30 * sp40.unk8) + ((*(f32 *) ((u8 *) &sp30 + 0x4)) * sp40.unk18));
-    sp20 = (f64) sp10;
-    sp28 = (f64) sp18;
-    sp30 = (f64) sp10;
-    sp38 = (f64) sp18;
+    sp10 = (*(f32 *) ((u8 *) &sp38 + 0x0) * sp40.unk20) + ((*(f32 *) ((u8 *) &sp30 + 0x0) * sp40.unk0) + (*(f32 *) ((u8 *) &sp30 + 0x4) * sp40.unk10));
+    sp14 = (*(f32 *) ((u8 *) &sp38 + 0x0) * sp40.unk24) + ((*(f32 *) ((u8 *) &sp30 + 0x0) * sp40.unk4) + (*(f32 *) ((u8 *) &sp30 + 0x4) * sp40.unk14));
+    sp18 = (*(f32 *) ((u8 *) &sp38 + 0x0) * sp40.unk28) + ((*(f32 *) ((u8 *) &sp30 + 0x0) * sp40.unk8) + (*(f32 *) ((u8 *) &sp30 + 0x4) * sp40.unk18));
+    *(f32 *) ((u8 *) &sp30 + 0x0) = sp10;
+    *(f32 *) ((u8 *) &sp30 + 0x4) = sp14;
+    *(f32 *) ((u8 *) &sp38 + 0x0) = sp18;
     sp40.Translate(&sp40, *((MKVector3 *) &sp30));
     arg1->Enable();
     MKModel_SetWorldMatrix(arg1->unk4, sp40);
     arg1->Reset();
     arg1->Shatter(0, 0, -1, 0, 1, 0);
 }
-#endif
 
 #if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
 void IceBoss::ShatterBodyParts() {
@@ -1581,8 +1568,9 @@ u8 IceBoss::EnableCollision(bool arg0) {
     Enemy::EnableCollision(arg0);
 }
 
-#if 0 // DRAFT: ')' expected
 void IceBoss::SetDefaults() {
+    IceBossDescriptor *temp_r3_desc;
+
     Enemy::SetDefaults();
     this->unkB14 = 0;
     this->unkB18 = 0;
@@ -1603,13 +1591,15 @@ void IceBoss::SetDefaults() {
     this->unkFC4 = 0.0f;
     this->unkFC8 = 0.0f;
     this->unkFCC = 0.0f;
-    this->unkFD4 = M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x2BC);
-    this->unkFD8 = M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x2C0);
-    this->unkFD0 = M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x2C4);
+    temp_r3_desc = checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    this->unkFD4 = M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(temp_r3_desc, f32 *, 0x2BC);
+    temp_r3_desc = checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    this->unkFD8 = M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(temp_r3_desc, f32 *, 0x2C0);
+    temp_r3_desc = checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    this->unkFD0 = M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(temp_r3_desc, f32 *, 0x2C4);
     UpdateBodyParts();
     ResetWeapons();
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'signed char *'
 void IceBoss::SetupCameraSpline(float arg0, float arg1, MKVector3 arg2, MKVector3 arg3) {
@@ -1860,9 +1850,8 @@ void IceBoss::ResetWeapons() {
     this->unkECC = 0.0f;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void IceBoss::InitShield() {
-    s8 *var_r4_3636;
+    const char *var_r4_3636;
 
     this->unkEBC = (u32) Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk4, "shield");
     this->unkEC0 = (u32) Tools_GetMatchingSubObjectIndex((SubObjectType) 1, this->unk4, "shield");
@@ -1870,13 +1859,13 @@ void IceBoss::InitShield() {
     this->unkEC8 = 0;
     this->unkEC9 = 0;
     this->unkECC = 0.0f;
-    var_r4_3636 = (signed char *) ("ElecKingArmour_Shield");
     if (IsIceKing() != 0) {
-        var_r4_3636 = (signed char *) ("IceBossArmour_Shield");
+        var_r4_3636 = "IceBossArmour_Shield";
+    } else {
+        var_r4_3636 = "ElecKingArmour_Shield";
     }
-    this->unkED0 = (const char *) (checked_cast<Shatterable *, MKProp>(gMK->CreateProp(var_r4_3636)));
+    this->unkED0 = checked_cast<Shatterable *, MKProp>(gMK->CreateProp(var_r4_3636));
 }
-#endif
 
 #if 0 // DRAFT: function call 'strlen(signed char *)' does not match 'strlen(const char *)'
 void IceBoss::InitWeapon(int arg0, const char *arg1, int arg2, int arg3) {
@@ -2253,7 +2242,6 @@ void IceBoss::Init() {
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void IceBossDescriptor::LoadDone() {
     s32 temp_r0_4723;
     s32 var_ctr_4721;
@@ -2265,12 +2253,10 @@ void IceBossDescriptor::LoadDone() {
     do {
         temp_r0_4723 = var_r3_4720 + 0x300;
         var_r3_4720 += 0x24;
-        *(this + temp_r0_4723) = *(this + temp_r0_4723) / 100.0f;
-        var_ctr_4721 -= 1;
-    } while (var_ctr_4721 != 0);
+        M2C_FIELD(this, f32 *, temp_r0_4723) = M2C_FIELD(this, f32 *, temp_r0_4723) / 100.0f;
+    } while (--var_ctr_4721 != 0);
     this->unk123 = 0;
 }
-#endif
 
 #if 0 // DRAFT: function call 'strcpy(signed char *, signed char *)' does not match 'strcpy(char *, const char *)'
 s32 IceBossDescriptor::LoadLine(MKIniLine *arg0) {
@@ -2323,7 +2309,6 @@ void IceBossDescriptor::Deinit() {
     pIceBossDesc = NULL;
 }
 
-#if 0 // DRAFT: function call 'strcpy(unsigned char *, const char[1])' does not match 'strcpy(char *, const char *)'
 void IceBossDescriptor::Init() {
     s32 var_r28_4929;
     s32 var_r31_4930;
@@ -2338,14 +2323,13 @@ void IceBossDescriptor::Init() {
     var_r28_4929 = 0;
     var_r31_4930 = 0;
     do {
-        temp_r29_4932 = this + var_r31_4930;
-        strcpy(((u8 *) temp_r29_4932) + 0x2E0, "");
+        temp_r29_4932 = (s8 *) this + var_r31_4930;
+        strcpy((char *) ((s8 *) temp_r29_4932 + 0x2E0), "");
         var_r28_4929 += 1;
         M2C_FIELD(temp_r29_4932, f32 *, 0x300) = 0.0f;
         var_r31_4930 += 0x24;
     } while (var_r28_4929 < 3);
 }
-#endif
 
 void IceBoss_UpdateParams(void *arg0) {
     if ((IceBossDescriptor *) pIceBossDesc != NULL) {
