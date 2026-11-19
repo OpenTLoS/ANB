@@ -278,109 +278,81 @@ u8 DragonStatue::IsDown() {
     return (u8) (this->unk100 == 1);
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 void DragonStatue::Message(MKMessage *arg0) {
-    s8 spE5;
-    s8 spE4;
-    f32 spE0;
-    f64 spD8;
-    f64 spD0;
-    f64 spC8;
-    f64 spC0;
-    s32 spBC;
-    s32 spB8;
-    f64 spB0;
-    f64 spA8;
+    struct DragonStatueMsg {
+        s32 type;
+        s32 pad;
+        f64 a;
+        f64 b;
+        f64 c;
+        f64 d;
+        f32 e;
+        u8 f;
+        u8 g;
+    } msg;
+    union {
+        f64 d;
+        f32 f[2];
+    } xy;
+    union {
+        f64 d;
+        f32 f[2];
+    } zz;
     MKVector3 sp98;
-    f64 sp90;
-    f64 sp88;
-    f64 sp80;
-    f64 sp78;
-    f64 sp70;
-    f64 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f32 sp40;
-    f64 sp38;
-    f32 sp30;
-    f64 sp28;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
-    f32 temp_f1_764;
-    f64 temp_f0_757;
-    f64 temp_f1_750;
-    s32 temp_r0_674;
-    void *temp_r3_749;
+    MKVector3 scaled;
+    MKVector3 *pos;
+    MKVector3 vec;
+    s32 temp_r0;
 
     ((KDSoundPlayer *) &this->unk104)->Message(arg0);
     ((KDSoundPlayer *) &this->unk12C)->Message(arg0);
-    if ((s32) arg0->unk0 != 0xB5) {
-
-    } else {
-        spBC = 0;
-        sp88 = this->unkD8;
-        sp90 = M2C_FIELD(this, f64 *, 0xE0);
+    if ((s32) arg0->unk0 == 0xB5) {
         sp98 = MKVector(0.7f, 0.7f, 0.7f);
-        sp28 = sp98 * 5.398241246e-315;
-        sp30 = sp98.unk8 * 10.0f;
-        spB8 = 0x419;
-        spD0 = sp28;
-        spD8 = (f64) sp30;
-        spE5 = 1;
-        spC0 = sp88;
-        spC8 = sp90;
-        spE4 = 1;
-        spE0 = 6000.0f;
-        spA8 = sp28;
-        spB0 = (f64) sp30;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(&gb, void **, 0x3B8), void **, 0x44), M2C_UNK (**)(void *, s32 *, M2C_UNK, f64, f64, f64, f64), 0x2C)(M2C_FIELD(&gb, void **, 0x3B8), &spB8, 0x419, sp90, sp88, (f64) sp30, sp28);
-        this->unkA0 = gb.unk30C + 0.2f;
-        temp_r0_674 = this->unk100;
-        if (temp_r0_674 == 0) {
+        scaled.unk0 = sp98.unk0 * 10.0f;
+        scaled.unk4 = sp98.unk4 * 10.0f;
+        scaled.unk8 = sp98.unk8 * 10.0f;
+        xy.f[0] = scaled.unk0;
+        xy.f[1] = scaled.unk4;
+        zz.f[0] = scaled.unk8;
+
+        msg.type = 0x419;
+        msg.pad = 0;
+        msg.a = this->unkD8;
+        msg.b = M2C_FIELD(this, f64 *, 0xE0);
+        msg.c = xy.d;
+        msg.d = zz.d;
+        msg.e = 6000.0f;
+        msg.f = 1;
+        msg.g = 1;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(&gb, void **, 0x3B8), void **, 0x44), M2C_UNK (**)(void *, s32 *, M2C_UNK, f64, f64, f64, f64), 0x2C)(M2C_FIELD(&gb, void **, 0x3B8), (s32 *) &msg, 0x419, msg.b, msg.a, msg.d, msg.c);
+        this->unkA0 = M2C_FIELD(&gb, f32 *, 0x30C) + 0.2f;
+        temp_r0 = this->unk100;
+        if (temp_r0 == 0) {
             this->unk100 = 3;
             this->unk90.Send(NULL);
-            KDSound_Play3d(GS_DragonStatueStart, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
-        } else if (temp_r0_674 == 1) {
+            KDSound_Play3d(GS_DragonStatueStart, (const MKVector3 *) ((u8 *) this->unk8 + 0x30), 0U, -1, 0.0f, false);
+        } else if (temp_r0 == 1) {
             this->unk100 = 2;
             this->unk98.Send(NULL);
-            KDSound_Play3d(GS_DragonStatueStart, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
-            sp18 = -this->unkB8;
-            sp1C = -this->unkBC;
-            sp20 = -this->unkC0;
-            M2C_FIELD(this, f32 *, 0xB8) = (f64) sp18;
-            M2C_FIELD(this, f32 *, 0xC0) = (f64) sp20;
-            sp78 = (f64) sp18;
-            sp8 = -this->unkC8;
-            spC = -this->unkCC;
-            sp10 = -this->unkD0;
-            M2C_FIELD(this, f32 *, 0xC8) = (f64) sp8;
-            M2C_FIELD(this, f32 *, 0xD0) = (f64) sp10;
-            sp80 = (f64) sp20;
-            sp68 = (f64) sp8;
+            KDSound_Play3d(GS_DragonStatueStart, (const MKVector3 *) ((u8 *) this->unk8 + 0x30), 0U, -1, 0.0f, false);
+            this->unkB8 = -this->unkB8;
+            this->unkBC = -this->unkBC;
+            this->unkC0 = -this->unkC0;
+            this->unkC8 = -this->unkC8;
+            this->unkCC = -this->unkCC;
+            this->unkD0 = -this->unkD0;
             this->unkE8 = -this->unkE8;
-            sp70 = (f64) sp10;
             this->unkF0 = -this->unkF0;
             this->unkEC = 0.0f;
             this->unkA8 = 0.0f;
             this->unkAC = 2000.0f;
             this->unkB0 = 0.0f;
-            temp_r3_749 = this->unk8;
-            temp_f1_750 = M2C_FIELD(temp_r3_749, f64 *, 0x30);
-            sp48 = temp_f1_750;
-            sp50 = M2C_FIELD(temp_r3_749, f64 *, 0x38);
-            temp_f0_757 = temp_f1_750 + (f64) M2C_FIELD(this, f32 *, 0xA8);
-            sp38 = temp_f0_757;
-            temp_f1_764 = (f32) sp50 + this->unkB0;
-            sp58 = temp_f0_757;
-            sp40 = temp_f1_764;
-            sp60 = (f64) sp40;
-            SetPos(sp58, temp_f1_764, (f32) sp50, (f64) sp10, (f64) sp8, (f64) sp20, (f64) sp18);
+
+            pos = (MKVector3 *) ((u8 *) this->unk8 + 0x30);
+            vec.unk0 = pos->unk0 + this->unkA8;
+            vec.unk4 = pos->unk4 + this->unkAC;
+            vec.unk8 = pos->unk8 + this->unkB0;
+            M2C_FIELD(M2C_FIELD(this, void **, 0x44), void (**)(void *, MKVector3 *), 0x38)(this, &vec);
             this->unkA8 = 0.0f;
             this->unkAC = 0.0f;
             this->unkB0 = 0.0f;
@@ -388,7 +360,6 @@ void DragonStatue::Message(MKMessage *arg0) {
     }
     KDProp::Message(arg0);
 }
-#endif
 
 void DragonStatue::Deinit() {
     KDProp::Deinit();
