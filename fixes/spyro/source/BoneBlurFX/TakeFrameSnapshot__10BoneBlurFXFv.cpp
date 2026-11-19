@@ -1,8 +1,8 @@
 void BoneBlurFX::TakeFrameSnapshot() {
     s32 temp_r3_265;
-    s32 var_r28_216;
-    s32 var_r29_218;
     s32 var_r30_217;
+    s32 var_r29_218;
+    s32 var_r28_216;
 
     if (this->unk58[0] != NULL) {
         var_r28_216 = 0;
@@ -24,8 +24,7 @@ void BoneBlurFX::TakeFrameSnapshot() {
         if ((s32) this->unk4C >= (s32) this->unk54) {
             this->unk4C = 0;
         }
-        temp_r3_265 = this->unk50;
-        if ((s32) this->unk4C == temp_r3_265) {
+        if ((s32) this->unk4C == (temp_r3_265 = this->unk50)) {
             this->unk50 = temp_r3_265 + 1;
             if ((s32) this->unk50 >= (s32) this->unk54) {
                 this->unk50 = 0;

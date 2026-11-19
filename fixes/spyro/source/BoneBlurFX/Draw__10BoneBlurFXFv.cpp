@@ -1,13 +1,12 @@
 void BoneBlurFX::Draw() {
-    MKVector4 col;
     f32 var_f29;
     f32 var_f30_532;
     s32 var_r3_487;
+    s32 var_r28_481;
     s32 var_r22_480;
     s32 var_r25_533;
     s32 var_r26_526;
     s32 var_r27_522;
-    s32 var_r28_481;
     u8 *base;
 
     if (this->unk6C != 0 && this->unk58[0] != NULL) {
@@ -38,15 +37,27 @@ void BoneBlurFX::Draw() {
                     var_f30_532 = 1.0f;
                     var_r25_533 = var_r28_481;
                     while (var_r25_533 != (s32) this->unk50) {
-                        col.unk0 = 1.0f;
-                        col.unk4 = 1.0f;
-                        col.unk8 = 1.0f;
-                        col.unkC = var_f30_532;
-                        MKSetColorV(col);
+                        {
+                            MKVector4 c;
+                            c.unk0 = 1.0f;
+                            c.unk4 = 1.0f;
+                            c.unk8 = 1.0f;
+                            c.unkC = var_f30_532;
+                            MKVector4 d = c;
+                            MKSetColorV(d);
+                        }
                         base = (u8 *) this->unk58[var_r28_481] + (this->unk5C[var_r27_522][var_r26_526] << 5);
                         MKSetTexCoord1F(M2C_FIELD(base, f32 *, 0x10), M2C_FIELD(base, f32 *, 0x14));
                         MKSetPositionV(*(MKVector3 *) ((u8 *) this->unk58[var_r25_533] + (this->unk5C[var_r27_522][var_r26_526] << 5)));
-                        MKSetColorV(col);
+                        {
+                            MKVector4 c;
+                            c.unk0 = 1.0f;
+                            c.unk4 = 1.0f;
+                            c.unk8 = 1.0f;
+                            c.unkC = var_f30_532;
+                            MKVector4 d = c;
+                            MKSetColorV(d);
+                        }
                         base = (u8 *) this->unk58[var_r28_481] + (this->unk5C[var_r27_522][var_r26_526 + 1] << 5);
                         MKSetTexCoord1F(M2C_FIELD(base, f32 *, 0x10), M2C_FIELD(base, f32 *, 0x14));
                         MKSetPositionV(*(MKVector3 *) ((u8 *) this->unk58[var_r25_533] + (this->unk5C[var_r27_522][var_r26_526 + 1] << 5)));
@@ -56,15 +67,27 @@ void BoneBlurFX::Draw() {
                         }
                         var_f30_532 -= var_f29;
                     }
-                    col.unk0 = 1.0f;
-                    col.unk4 = 1.0f;
-                    col.unk8 = 1.0f;
-                    col.unkC = var_f30_532;
-                    MKSetColorV(col);
+                    {
+                        MKVector4 c;
+                        c.unk0 = 1.0f;
+                        c.unk4 = 1.0f;
+                        c.unk8 = 1.0f;
+                        c.unkC = var_f30_532;
+                        MKVector4 d = c;
+                        MKSetColorV(d);
+                    }
                     base = (u8 *) this->unk58[var_r28_481] + (this->unk5C[var_r27_522][var_r26_526] << 5);
                     MKSetTexCoord1F(M2C_FIELD(base, f32 *, 0x10), M2C_FIELD(base, f32 *, 0x14));
                     MKSetPositionV(*(MKVector3 *) ((u8 *) this->unk58[this->unk50] + (this->unk5C[var_r27_522][var_r26_526] << 5)));
-                    MKSetColorV(col);
+                    {
+                        MKVector4 c;
+                        c.unk0 = 1.0f;
+                        c.unk4 = 1.0f;
+                        c.unk8 = 1.0f;
+                        c.unkC = var_f30_532;
+                        MKVector4 d = c;
+                        MKSetColorV(d);
+                    }
                     base = (u8 *) this->unk58[var_r28_481] + (this->unk5C[var_r27_522][var_r26_526 + 1] << 5);
                     MKSetTexCoord1F(M2C_FIELD(base, f32 *, 0x10), M2C_FIELD(base, f32 *, 0x14));
                     MKSetPositionV(*(MKVector3 *) ((u8 *) this->unk58[this->unk50] + (this->unk5C[var_r27_522][var_r26_526 + 1] << 5)));

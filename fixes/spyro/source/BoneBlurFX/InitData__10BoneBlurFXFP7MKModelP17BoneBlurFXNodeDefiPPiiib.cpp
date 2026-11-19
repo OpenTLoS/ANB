@@ -1,12 +1,12 @@
 void BoneBlurFX::InitData(MKModel *arg0, BoneBlurFXNodeDef *arg1, int arg2, int **arg3, int arg4, int arg5, bool arg6) {
-    s32 var_r29_336;
+    s32 temp_r30_381;
     s32 var_r30_337;
+    s32 var_r29_336;
     s32 temp_r0_348;
     u8 *temp_r4_347;
-    s32 temp_r30_381;
     BoneBlurFX::BlurNode **var_r3_389;
-    s32 var_r6_395;
     s32 var_r3_398;
+    s32 var_r6_395;
 
     var_r29_336 = 0;
     var_r30_337 = 0;
@@ -20,9 +20,9 @@ void BoneBlurFX::InitData(MKModel *arg0, BoneBlurFXNodeDef *arg1, int arg2, int 
         temp_r4_347 = (u8 *) this->unk64 + var_r30_337;
         temp_r0_348 = M2C_FIELD(temp_r4_347, s32 *, 8);
         if (temp_r0_348 == 0) {
-            M2C_FIELD(temp_r4_347, s32 *, 4) = (s32) (u16) Tools_GetMatchingNodeIndex(this->unk74, M2C_FIELD(temp_r4_347, const char **, 0));
+            M2C_FIELD((u8 *) this->unk64 + var_r30_337, s32 *, 4) = (s32) (u16) Tools_GetMatchingNodeIndex(this->unk74, M2C_FIELD(temp_r4_347, const char **, 0));
         } else if (temp_r0_348 == 1) {
-            M2C_FIELD(temp_r4_347, s32 *, 4) = (s32) (u16) Tools_GetMatchingRefPointIndex(this->unk74, M2C_FIELD(temp_r4_347, const char **, 0));
+            M2C_FIELD((u8 *) this->unk64 + var_r30_337, s32 *, 4) = (s32) (u16) Tools_GetMatchingRefPointIndex(this->unk74, M2C_FIELD(temp_r4_347, const char **, 0));
         }
         var_r29_336 += 1;
         var_r30_337 += 0xC;

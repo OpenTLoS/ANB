@@ -1,5 +1,5 @@
 void BoneBlurFX::CalcUVs() {
-    Matrix sp20;
+    Matrix sp20 __attribute__((aligned(16)));
     MKVector3 sp10;
     s32 var_r28_170;
     s32 var_r29_153;
@@ -9,7 +9,14 @@ void BoneBlurFX::CalcUVs() {
     if (var_r29_153 < 0) {
         var_r29_153 = this->unk54 - 1;
     }
-    M2C_STRUCT_COPY(&sp20, MKView_GetWorldToScreenMatrix(), 0x40);
+    {
+        u32 *dst = (u32 *) &sp20;
+        u32 *src = (u32 *) MKView_GetWorldToScreenMatrix();
+        s32 i;
+        for (i = 0; i < 0x10; i++) {
+            dst[i] = src[i];
+        }
+    }
     var_r28_170 = 0;
     var_r30_171 = 0;
     while (var_r28_170 < (s32) this->unk68) {
