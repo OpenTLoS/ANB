@@ -214,7 +214,6 @@ void EarthBossGoal_MoveToTarget::Activate() {
     this->unk10 = M2C_FIELD(&gb, f32 *, 0x30C) + 10.0f;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack5::Terminate() {
     AttackerManager *var_r3_364;
     Enemy *temp_r3_324;
@@ -238,21 +237,21 @@ void EarthBossGoal_MeleeAttack5::Terminate() {
         var_r30_343 = 1;
     }
     if (var_r30_343 != 0) {
-        var_r3_364 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_364 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_364 = NULL;
     }
     if (var_r3_364 != NULL) {
         var_r4_371 = this->unkC;
         if (var_r4_371 != NULL) {
-            var_r4_371 += 0x6B8;
+            var_r4_371 = (Enemy *) ((s8 *) var_r4_371 + 0x6B8);
         }
         var_r3_364->Remove((Targetable *) var_r4_371, 2);
     }
     this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
 }
-#endif
 
 u8 EarthBossGoal_MeleeAttack5::Update() {
     Enemy *temp_r3_410;
@@ -268,7 +267,6 @@ u8 EarthBossGoal_MeleeAttack5::Update() {
     return this->unk8;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack5::Activate() {
     AnimSequence *temp_r5_459;
     AttackSweepData *temp_r3_475;
@@ -291,9 +289,11 @@ void EarthBossGoal_MeleeAttack5::Activate() {
     temp_r5_459 = temp_r3_453->unkA20->unk0;
     temp_r3_453->SetAnim((AnimSequenceType) temp_r5_459->unk6C, temp_r5_459->unk68, 0, 0.15f, 4U, 0U);
     temp_r4_463 = this->unkC;
+    goto loop_check;
 loop_2:
+    temp_r4_463->unkA1C += 4;
+loop_check:
     if ((u32) *temp_r4_463->unkA1C != 0) {
-        temp_r4_463->unkA1C += 4;
         goto loop_2;
     }
     temp_r3_475 = this->unkC->unkA30;
@@ -306,23 +306,22 @@ loop_2:
         var_r30_481 = 1;
     }
     if (var_r30_481 != 0) {
-        var_r3_500 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_500 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_500 = NULL;
     }
     if (var_r3_500 != NULL) {
         var_r4_507 = this->unkC;
         if (var_r4_507 != NULL) {
-            var_r4_507 += 0x6B8;
+            var_r4_507 = (Enemy *) ((s8 *) var_r4_507 + 0x6B8);
         }
         var_r3_500->Add((Targetable *) var_r4_507, 2);
     }
     this->unkC->SetInvulnerableToMeleeAttacks(1U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack4::Terminate() {
     AttackerManager *var_r3_579;
     Enemy *temp_r3_539;
@@ -346,21 +345,21 @@ void EarthBossGoal_MeleeAttack4::Terminate() {
         var_r30_558 = 1;
     }
     if (var_r30_558 != 0) {
-        var_r3_579 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_579 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_579 = NULL;
     }
     if (var_r3_579 != NULL) {
         var_r4_586 = this->unkC;
         if (var_r4_586 != NULL) {
-            var_r4_586 += 0x6B8;
+            var_r4_586 = (Enemy *) ((s8 *) var_r4_586 + 0x6B8);
         }
         var_r3_579->Remove((Targetable *) var_r4_586, 2);
     }
     this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
 }
-#endif
 
 u8 EarthBossGoal_MeleeAttack4::Update() {
     AnimSequence *temp_r4_624;
@@ -438,7 +437,6 @@ u8 EarthBossGoal_MeleeAttack4::Update() {
     return this->unk8;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack4::Activate() {
     AnimSequence *temp_r5_770;
     AttackSweepData *temp_r3_786;
@@ -461,9 +459,11 @@ void EarthBossGoal_MeleeAttack4::Activate() {
     temp_r5_770 = temp_r3_764->unkA20->unk0;
     temp_r3_764->SetAnim((AnimSequenceType) temp_r5_770->unk6C, temp_r5_770->unk68, 0, 0.15f, 0U, 0U);
     temp_r4_774 = this->unkC;
+    goto loop_check;
 loop_2:
+    temp_r4_774->unkA1C += 4;
+loop_check:
     if ((u32) *temp_r4_774->unkA1C != 0) {
-        temp_r4_774->unkA1C += 4;
         goto loop_2;
     }
     temp_r3_786 = this->unkC->unkA30;
@@ -476,14 +476,15 @@ loop_2:
         var_r30_792 = 1;
     }
     if (var_r30_792 != 0) {
-        var_r3_811 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_811 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_811 = NULL;
     }
     if (var_r3_811 != NULL) {
         var_r4_818 = this->unkC;
         if (var_r4_818 != NULL) {
-            var_r4_818 += 0x6B8;
+            var_r4_818 = (Enemy *) ((s8 *) var_r4_818 + 0x6B8);
         }
         var_r3_811->Add((Targetable *) var_r4_818, 2);
     }
@@ -491,9 +492,7 @@ loop_2:
     this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
     this->unk10 = 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack3::Terminate() {
     AttackerManager *var_r3_892;
     Enemy *temp_r3_852;
@@ -517,14 +516,15 @@ void EarthBossGoal_MeleeAttack3::Terminate() {
         var_r30_871 = 1;
     }
     if (var_r30_871 != 0) {
-        var_r3_892 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_892 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_892 = NULL;
     }
     if (var_r3_892 != NULL) {
         var_r4_899 = this->unkC;
         if (var_r4_899 != NULL) {
-            var_r4_899 += 0x6B8;
+            var_r4_899 = (Enemy *) ((s8 *) var_r4_899 + 0x6B8);
         }
         var_r3_892->Remove((Targetable *) var_r4_899, 2);
     }
@@ -532,7 +532,6 @@ void EarthBossGoal_MeleeAttack3::Terminate() {
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
     M2C_FIELD(this->unkC, s8 *, 0xB9E) = 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 u8 EarthBossGoal_MeleeAttack3::Update() {
@@ -577,7 +576,6 @@ u8 EarthBossGoal_MeleeAttack3::Update() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack3::Activate() {
     AnimSequence *temp_r5_1056;
     AttackSweepData *temp_r3_1072;
@@ -600,9 +598,11 @@ void EarthBossGoal_MeleeAttack3::Activate() {
     temp_r5_1056 = temp_r3_1050->unkA20->unk0;
     temp_r3_1050->SetAnim((AnimSequenceType) temp_r5_1056->unk6C, temp_r5_1056->unk68, 0, 0.15f, 0U, 0U);
     temp_r4_1060 = this->unkC;
+    goto loop_check;
 loop_2:
+    temp_r4_1060->unkA1C += 4;
+loop_check:
     if ((u32) *temp_r4_1060->unkA1C != 0) {
-        temp_r4_1060->unkA1C += 4;
         goto loop_2;
     }
     temp_r3_1072 = this->unkC->unkA30;
@@ -615,14 +615,15 @@ loop_2:
         var_r30_1078 = 1;
     }
     if (var_r30_1078 != 0) {
-        var_r3_1097 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_1097 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_1097 = NULL;
     }
     if (var_r3_1097 != NULL) {
         var_r4_1104 = this->unkC;
         if (var_r4_1104 != NULL) {
-            var_r4_1104 += 0x6B8;
+            var_r4_1104 = (Enemy *) ((s8 *) var_r4_1104 + 0x6B8);
         }
         var_r3_1097->Add((Targetable *) var_r4_1104, 2);
     }
@@ -630,9 +631,7 @@ loop_2:
     this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
     M2C_FIELD(this->unkC, s8 *, 0xB9E) = 1;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack2::Terminate() {
     AttackerManager *var_r3_1179;
     Enemy *temp_r3_1139;
@@ -656,14 +655,15 @@ void EarthBossGoal_MeleeAttack2::Terminate() {
         var_r30_1158 = 1;
     }
     if (var_r30_1158 != 0) {
-        var_r3_1179 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_1179 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_1179 = NULL;
     }
     if (var_r3_1179 != NULL) {
         var_r4_1186 = this->unkC;
         if (var_r4_1186 != NULL) {
-            var_r4_1186 += 0x6B8;
+            var_r4_1186 = (Enemy *) ((s8 *) var_r4_1186 + 0x6B8);
         }
         var_r3_1179->Remove((Targetable *) var_r4_1186, 2);
     }
@@ -671,7 +671,6 @@ void EarthBossGoal_MeleeAttack2::Terminate() {
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
     M2C_FIELD(this->unkC, s8 *, 0xC2E) = 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 u8 EarthBossGoal_MeleeAttack2::Update() {
@@ -764,7 +763,6 @@ u8 EarthBossGoal_MeleeAttack2::Update() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack2::Activate() {
     AnimSequence *temp_r5_1428;
     AttackSweepData *temp_r3_1444;
@@ -787,9 +785,11 @@ void EarthBossGoal_MeleeAttack2::Activate() {
     temp_r5_1428 = temp_r3_1422->unkA20->unk0;
     temp_r3_1422->SetAnim((AnimSequenceType) temp_r5_1428->unk6C, temp_r5_1428->unk68, 0, 0.15f, 0U, 0U);
     temp_r4_1432 = this->unkC;
+    goto loop_check;
 loop_2:
+    temp_r4_1432->unkA1C += 4;
+loop_check:
     if ((u32) *temp_r4_1432->unkA1C != 0) {
-        temp_r4_1432->unkA1C += 4;
         goto loop_2;
     }
     temp_r3_1444 = this->unkC->unkA30;
@@ -802,14 +802,15 @@ loop_2:
         var_r30_1450 = 1;
     }
     if (var_r30_1450 != 0) {
-        var_r3_1469 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_1469 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_1469 = NULL;
     }
     if (var_r3_1469 != NULL) {
         var_r4_1476 = this->unkC;
         if (var_r4_1476 != NULL) {
-            var_r4_1476 += 0x6B8;
+            var_r4_1476 = (Enemy *) ((s8 *) var_r4_1476 + 0x6B8);
         }
         var_r3_1469->Add((Targetable *) var_r4_1476, 2);
     }
@@ -817,9 +818,7 @@ loop_2:
     this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
     this->unk10 = 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack1::Terminate() {
     AttackerManager *var_r3_1550;
     Enemy *temp_r3_1510;
@@ -843,14 +842,15 @@ void EarthBossGoal_MeleeAttack1::Terminate() {
         var_r30_1529 = 1;
     }
     if (var_r30_1529 != 0) {
-        var_r3_1550 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_1550 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_1550 = NULL;
     }
     if (var_r3_1550 != NULL) {
         var_r4_1557 = this->unkC;
         if (var_r4_1557 != NULL) {
-            var_r4_1557 += 0x6B8;
+            var_r4_1557 = (Enemy *) ((s8 *) var_r4_1557 + 0x6B8);
         }
         var_r3_1550->Remove((Targetable *) var_r4_1557, 2);
     }
@@ -858,7 +858,6 @@ void EarthBossGoal_MeleeAttack1::Terminate() {
     this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk358'
 u8 EarthBossGoal_MeleeAttack1::Update() {
@@ -948,9 +947,7 @@ u8 EarthBossGoal_MeleeAttack1::Update() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBossGoal_MeleeAttack1::Activate() {
-    MKVector3 sp8;
     AnimSequence *temp_r4_1769;
     AttackSweepData *temp_r3_1792;
     AttackerManager *var_r3_1817;
@@ -972,9 +969,11 @@ void EarthBossGoal_MeleeAttack1::Activate() {
     temp_r3_1775->unkA4 = 0.0f;
     temp_r3_1775->unkA8 = 0.0f;
     temp_r4_1780 = this->unkC;
+    goto loop_check;
 loop_2:
+    temp_r4_1780->unkA1C += 4;
+loop_check:
     if ((u32) *temp_r4_1780->unkA1C != 0) {
-        temp_r4_1780->unkA1C += 4;
         goto loop_2;
     }
     temp_r3_1792 = this->unkC->unkA30;
@@ -987,14 +986,15 @@ loop_2:
         var_r30_1798 = 1;
     }
     if (var_r30_1798 != 0) {
-        var_r3_1817 = M2C_FIELD(this->unkC->unk870.unk40.Get()->__vptr, AttackerManager *(**)(), 0x48)();
+        Targetable *tgt = this->unkC->unk870.unk40.Get();
+        var_r3_1817 = M2C_FIELD(*(void **) tgt, AttackerManager *(**)(Targetable *), 0x48)(tgt);
     } else {
         var_r3_1817 = NULL;
     }
     if (var_r3_1817 != NULL) {
         var_r4_1824 = this->unkC;
         if (var_r4_1824 != NULL) {
-            var_r4_1824 += 0x6B8;
+            var_r4_1824 = (Enemy *) ((s8 *) var_r4_1824 + 0x6B8);
         }
         var_r3_1817->Add((Targetable *) var_r4_1824, 2);
     }
@@ -1002,10 +1002,9 @@ loop_2:
     this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
     this->unk10 = 0.0f;
     this->unk14 = 0;
-    sp8 = this->unkC->unk870.GetPos();
+    MKVector3 sp8 = this->unkC->unk870.GetPos();
     ((EarthBossArm *) (M2C_FIELD(this->unkC, EarthBossArm **, 0xCC0)))->Aim(sp8);
 }
-#endif
 
 void EarthBossGoal_AttackPhase3::AddGoal_AttackIdle() {
     Goal<EarthBoss> *temp_r6_1871;
@@ -1773,7 +1772,6 @@ block_16:
     }
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 u8 EarthBossGoal_Think::Update() {
     Enemy *temp_r3_3535;
     Enemy *temp_r3_3553;
@@ -1781,7 +1779,7 @@ u8 EarthBossGoal_Think::Update() {
     Enemy *temp_r4_3528;
     u8 temp_r4_3550;
 
-    if (this->unkC->WasHit() != 0) {
+    if ((u8) this->unkC->WasHit() != 0) {
         this->unk8 = 1;
     }
     temp_r4_3521 = this->unkC;
@@ -1794,7 +1792,7 @@ u8 EarthBossGoal_Think::Update() {
         this->unk8 = 1;
     }
     temp_r3_3535 = this->unkC;
-    if (temp_r3_3535->IsDead() == 0) {
+    if ((u8) temp_r3_3535->IsDead() == 0) {
         this->unkC->SelectTarget();
     }
     ActivateIfInactive();
@@ -1803,7 +1801,7 @@ u8 EarthBossGoal_Think::Update() {
     if (temp_r4_3550 == 2) {
         temp_r3_3553 = this->unkC;
         if (!(((u8) temp_r3_3553->unkB09 >> 7U) & 1)) {
-            M2C_FIELD(temp_r3_3553->__vptr, M2C_UNK (**)(), 0x34)();
+            M2C_FIELD(*(void ***) ((s8 *) temp_r3_3553 + 0x44), M2C_UNK (**)(Enemy *), 0x34)(temp_r3_3553);
             return this->unk8;
         }
     }
@@ -1812,7 +1810,6 @@ u8 EarthBossGoal_Think::Update() {
     }
     return this->unk8;
 }
-#endif
 
 #if 0 // DRAFT: function call 'Spawn(float *, int, MKVector3 *, float, float, float, float, float, float, float, float)' does not match 'Enemy::Spawn(const Matrix *, SpawnPoint
 void EarthBossGoal_Think::Arbitrate() {
