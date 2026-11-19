@@ -1100,32 +1100,8 @@ loop_34:
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'double *' to 'MKVector4'
 s32 DojoTier2::Spawn(SpawnPointObject *arg0) {
-    f64 sp80;
-    f64 sp78;
-    f64 sp70;
-    f64 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f32 sp44;
-    f32 sp40;
-    f32 sp3C;
-    f32 sp38;
-    f32 sp34;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp24;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
+    MKVector4 sp;
     s32 temp_r3_1992;
 
     if (Enemy::Spawn(arg0) == 0) {
@@ -1134,47 +1110,38 @@ s32 DojoTier2::Spawn(SpawnPointObject *arg0) {
     this->unkA44 = checked_cast<EnemySpawnPointData *, SpawnPointData>((SpawnPointData *) arg0->unk4);
     temp_r3_1992 = M2C_FIELD(this->unkA44, s32 *, 4);
     if (temp_r3_1992 & 0x08000000) {
-        sp38 = 1.0f;
-        sp3C = 0.1f;
-        sp40 = 0.0f;
-        sp44 = 1.0f;
+        sp.unk0 = 1.0f;
+        sp.unk4 = 0.1f;
+        sp.unk8 = 0.0f;
+        sp.unkC = 1.0f;
         this->unkB20 = 0x08000000;
-        sp78 = (f64) sp38;
-        sp80 = (f64) sp40;
-        this->unkB10->Enable(1U, (MKVector4) &sp78);
+        this->unkB10->Enable(true, sp);
     } else if (temp_r3_1992 & 0x10000000) {
-        sp28 = 0.5f;
-        sp2C = 0.5f;
-        sp30 = 1.0f;
-        sp34 = 1.0f;
+        sp.unk0 = 0.5f;
+        sp.unk4 = 0.5f;
+        sp.unk8 = 1.0f;
+        sp.unkC = 1.0f;
         this->unkB20 = 0x10000000;
-        sp68 = (f64) sp28;
-        sp70 = (f64) sp30;
-        this->unkB10->Enable(1U, (MKVector4) &sp68);
+        this->unkB10->Enable(true, sp);
     } else if (temp_r3_1992 & 0x20000000) {
-        sp18 = 1.0f;
-        sp1C = 1.0f;
-        sp20 = 0.0f;
-        sp24 = 1.0f;
+        sp.unk0 = 1.0f;
+        sp.unk4 = 1.0f;
+        sp.unk8 = 0.0f;
+        sp.unkC = 1.0f;
         this->unkB20 = 0x20000000;
-        sp58 = (f64) sp18;
-        sp60 = (f64) sp20;
-        this->unkB10->Enable(1U, (MKVector4) &sp58);
+        this->unkB10->Enable(true, sp);
     } else if (temp_r3_1992 & 0x40000000) {
-        sp8 = 0.25f;
-        spC = 1.0f;
-        sp10 = 0.25f;
-        sp14 = 1.0f;
+        sp.unk0 = 0.25f;
+        sp.unk4 = 1.0f;
+        sp.unk8 = 0.25f;
+        sp.unkC = 1.0f;
         this->unkB20 = 0x40000000;
-        sp48 = (f64) sp8;
-        sp50 = (f64) sp10;
-        this->unkB10->Enable(1U, (MKVector4) &sp48);
+        this->unkB10->Enable(true, sp);
     } else {
         this->unkB20 = 0;
     }
     return 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void DojoTier2::Init() {
@@ -1201,12 +1168,10 @@ void DojoTier2::Init() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void DojoTier2Descriptor::Deinit() {
-    this->unk244.Deinit();
+    ((CharacterBodyFXData *) &this->pad244)->Deinit();
     EnemyDescriptor::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk244'
 void DojoTier2Descriptor::LoadDone() {
@@ -2203,32 +2168,8 @@ loop_34:
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'double *' to 'MKVector4'
 s32 DojoTier1::Spawn(SpawnPointObject *arg0) {
-    f64 sp80;
-    f64 sp78;
-    f64 sp70;
-    f64 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f32 sp44;
-    f32 sp40;
-    f32 sp3C;
-    f32 sp38;
-    f32 sp34;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp24;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
+    MKVector4 sp;
     s32 temp_r3_4139;
 
     if (Enemy::Spawn(arg0) == 0) {
@@ -2237,47 +2178,38 @@ s32 DojoTier1::Spawn(SpawnPointObject *arg0) {
     this->unkA44 = checked_cast<EnemySpawnPointData *, SpawnPointData>((SpawnPointData *) arg0->unk4);
     temp_r3_4139 = M2C_FIELD(this->unkA44, s32 *, 4);
     if (temp_r3_4139 & 0x08000000) {
-        sp38 = 1.0f;
-        sp3C = 0.1f;
-        sp40 = 0.0f;
-        sp44 = 1.0f;
+        sp.unk0 = 1.0f;
+        sp.unk4 = 0.1f;
+        sp.unk8 = 0.0f;
+        sp.unkC = 1.0f;
         this->unkB20 = 0x08000000;
-        sp78 = (f64) sp38;
-        sp80 = (f64) sp40;
-        this->unkB10->Enable(1U, (MKVector4) &sp78);
+        this->unkB10->Enable(true, sp);
     } else if (temp_r3_4139 & 0x10000000) {
-        sp28 = 0.5f;
-        sp2C = 0.5f;
-        sp30 = 1.0f;
-        sp34 = 1.0f;
+        sp.unk0 = 0.5f;
+        sp.unk4 = 0.5f;
+        sp.unk8 = 1.0f;
+        sp.unkC = 1.0f;
         this->unkB20 = 0x10000000;
-        sp68 = (f64) sp28;
-        sp70 = (f64) sp30;
-        this->unkB10->Enable(1U, (MKVector4) &sp68);
+        this->unkB10->Enable(true, sp);
     } else if (temp_r3_4139 & 0x20000000) {
-        sp18 = 1.0f;
-        sp1C = 1.0f;
-        sp20 = 0.0f;
-        sp24 = 1.0f;
+        sp.unk0 = 1.0f;
+        sp.unk4 = 1.0f;
+        sp.unk8 = 0.0f;
+        sp.unkC = 1.0f;
         this->unkB20 = 0x20000000;
-        sp58 = (f64) sp18;
-        sp60 = (f64) sp20;
-        this->unkB10->Enable(1U, (MKVector4) &sp58);
+        this->unkB10->Enable(true, sp);
     } else if (temp_r3_4139 & 0x40000000) {
-        sp8 = 0.25f;
-        spC = 1.0f;
-        sp10 = 0.25f;
-        sp14 = 1.0f;
+        sp.unk0 = 0.25f;
+        sp.unk4 = 1.0f;
+        sp.unk8 = 0.25f;
+        sp.unkC = 1.0f;
         this->unkB20 = 0x40000000;
-        sp48 = (f64) sp8;
-        sp50 = (f64) sp10;
-        this->unkB10->Enable(1U, (MKVector4) &sp48);
+        this->unkB10->Enable(true, sp);
     } else {
         this->unkB20 = 0;
     }
     return 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void DojoTier1::Init() {
@@ -2304,12 +2236,10 @@ void DojoTier1::Init() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void DojoTier1Descriptor::Deinit() {
-    this->unk244.Deinit();
+    ((CharacterBodyFXData *) &this->pad244)->Deinit();
     EnemyDescriptor::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk244'
 void DojoTier1Descriptor::LoadDone() {
@@ -2318,17 +2248,13 @@ void DojoTier1Descriptor::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void DojoEnemy::Message(MKMessage *arg0) {
-    f64 sp50;
-    f64 sp48;
     MKVector3 sp38;
     MKVector3 sp28;
     MKVector3 sp18;
-    f32 sp10;
-    f64 sp8;
     s32 temp_r0_4331;
     s32 var_r29_4383;
+    MeleeAttackHitMsg *temp_r3_4347;
     u32 **temp_r3_4350;
     u32 *var_r3_4353;
     u32 temp_r0_4362;
@@ -2340,7 +2266,7 @@ void DojoEnemy::Message(MKMessage *arg0) {
     void *temp_r3_4395;
 
     temp_r0_4331 = arg0->unk0;
-    switch (temp_r0_4331) {                         /* irregular */
+    switch (temp_r0_4331) {
     case 5:
         temp_r3_4340 = checked_cast<BreathHitMessage *, MKMessage>(arg0);
         if ((s32) M2C_FIELD(temp_r3_4340, s32 *, 0x38) == 3) {
@@ -2348,22 +2274,23 @@ void DojoEnemy::Message(MKMessage *arg0) {
         }
         break;
     case 4:
-        temp_r3_4350 = M2C_FIELD(checked_cast<MeleeAttackHitMsg *, MKMessage>(arg0), u32 ***, 0x34);
+        temp_r3_4347 = checked_cast<MeleeAttackHitMsg *, MKMessage>(arg0);
+        temp_r3_4350 = M2C_FIELD(temp_r3_4347, u32 ***, 0x34);
         if (temp_r3_4350 != NULL) {
             var_r3_4353 = *temp_r3_4350;
 loop_11:
             temp_r0_4362 = *var_r3_4353;
             if (temp_r0_4362 == 0U) {
                 var_r3_4353 = NULL;
-            } else if (temp_r0_4362 == this) {
+            } else if (temp_r0_4362 == (u32) this) {
 
             } else {
-                var_r3_4353 += 4;
+                var_r3_4353 = (u32 *) ((u8 *) var_r3_4353 + 4);
                 goto loop_11;
             }
             if ((var_r3_4353 == NULL) && ((void *) this->unkA00 != NULL)) {
                 temp_r30_4375 = checked_cast<DojoEnemyDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-                KDSound_Play3d(GS_DojoDummy01Extra1, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
+                KDSound_Play3d(GS_DojoDummy01Extra1, (MKVector3 *) ((u8 *) this->unk8 + 0x30), 0U, -1, 0.0f, 0U);
                 var_r29_4383 = 0;
                 do {
                     temp_r3_4385 = M2C_FIELD(temp_r30_4375, void **, 0x2C0);
@@ -2378,12 +2305,9 @@ loop_11:
                         sp18 = MKVector(1.0f, 0.5f, 1.0f);
                         sp28 = MKVector(-1.0f, 0.25f, -1.0f);
                         sp38 = KDRand_Vector(sp28, sp18);
-                        sp8 = sp38 * 5.634608575e-315;
-                        M2C_FIELD(temp_r28_4392, f64 *, 0) = sp8;
-                        sp10 = sp38.unk8 * 500.0f;
-                        sp48 = sp8;
-                        sp50 = (f64) sp10;
-                        M2C_FIELD(temp_r28_4392, f64 *, 8) = (f64) sp10;
+                        M2C_FIELD(temp_r28_4392, f32 *, 0) = sp38.unk0 * 500.0f;
+                        M2C_FIELD(temp_r28_4392, f32 *, 4) = sp38.unk4 * 500.0f;
+                        M2C_FIELD(temp_r28_4392, f32 *, 8) = sp38.unk8 * 500.0f;
                         M2C_FIELD(temp_r28_4392, f32 *, 0x18) = MKRand_Float((int *) &gViewSeed, 0.15f, 0.31f);
                         M2C_FIELD(temp_r28_4392, f32 *, 0x10) = MKRand_Float((int *) &gViewSeed, -3.1415927f, 3.1415927f);
                         M2C_FIELD(temp_r28_4392, f32 *, 0x14) = (f32) M2C_FIELD(M2C_FIELD(temp_r30_4375, void **, 0x2C0), f32 *, 0xF4);
@@ -2396,47 +2320,33 @@ loop_11:
     }
     Enemy::Message(arg0);
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'double *' to 'MKVector4'
 void DojoEnemy::Despawn(bool arg0) {
-    f64 sp20;
-    f64 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
+    MKVector4 sp8;
 
     Enemy::Despawn(arg0);
-    sp8 = 1.0f;
-    spC = 1.0f;
-    sp10 = 1.0f;
-    sp14 = 1.0f;
-    sp18 = (f64) sp8;
-    sp20 = (f64) sp10;
-    this->unkB10->Enable(0U, (MKVector4) &sp18);
+    sp8.unk0 = 1.0f;
+    sp8.unk4 = 1.0f;
+    sp8.unk8 = 1.0f;
+    sp8.unkC = 1.0f;
+    this->unkB10->Enable(false, sp8);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk2A8'
 void DojoEnemy::Deinit() {
-    gb.unk2A8.DestroyInstance((CharacterBodyFX *) this->unkB10);
+    ((CharacterBodyFXManager *) &gb.pad2A4[4])->DestroyInstance((CharacterBodyFX *) this->unkB10);
     Enemy::Deinit();
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk2A8'
 s32 DojoEnemy::LoadDone() {
     CharacterDojoFX *temp_r3_4533;
     s32 temp_r31_4530;
 
     Enemy::LoadDone();
-    this->unkB10 = checked_cast<CharacterDojoFX *, CharacterBodyFX>(gb.unk2A8.CreateInstance(4));
+    this->unkB10 = checked_cast<CharacterDojoFX *, CharacterBodyFX>(((CharacterBodyFXManager *) &gb.pad2A4[4])->CreateInstance(4));
     temp_r31_4530 = M2C_FIELD(this->unkA00, s32 *, 4);
     temp_r3_4533 = this->unkB10;
-    temp_r3_4533->InitData(checked_cast<DojoEnemyDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + 0x244, this->unk4, temp_r31_4530);
+    temp_r3_4533->InitData((CharacterBodyFXData *) ((u8 *) checked_cast<DojoEnemyDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + 0x244), this->unk4, (CBFXNode *) temp_r31_4530);
 }
-#endif
 
 void DojoEnemy::SetDefaults() {
     Enemy::SetDefaults();
