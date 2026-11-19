@@ -1,6 +1,6 @@
 s32 UIButtonGroup::Message(UIMessage *arg0) {
-    s32 initial;
     s32 cur;
+    s32 initial;
     UIObject *child;
 
     switch (arg0->unk0) {
