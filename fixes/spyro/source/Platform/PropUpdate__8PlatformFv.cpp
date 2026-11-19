@@ -10,7 +10,7 @@ void Platform::PropUpdate() {
     UpdateBob();
     this->unk108.EndUpdate();
     desc = checked_cast<PlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if ((desc->unkFC > 0.0f) && (this->unk175 != 0)) {
+    if ((M2C_FIELD(desc, f32 *, 0xFC) > 0.0f) && (this->unk175 != 0)) {
         UpdateShadow();
     }
     UpdateScale();

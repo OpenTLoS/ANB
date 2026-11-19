@@ -148,14 +148,12 @@ void Platform::UpdateBob() {
     PlatformDescriptor *desc;
     f64 sp10;
     f64 sp8;
-    f32 temp_f2_237;
 
     desc = checked_cast<PlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if (desc->unk118 != 0) {
+    if (M2C_FIELD(desc, u8 *, 0x118) != 0) {
         sp8 = M2C_FIELD(this->unk8, f64 *, 0x30);
         sp10 = M2C_FIELD(this->unk8, f64 *, 0x38);
-        temp_f2_237 = desc->unk11C;
-        (*(f32 *) ((u8 *) &sp8 + 0x4)) += temp_f2_237 * _table_sinf(6.2831855f * (this->unkB8 * desc->unk120));
+        (*(f32 *) ((u8 *) &sp8 + 0x4)) += M2C_FIELD(desc, f32 *, 0x11C) * _table_sinf(6.2831855f * (this->unkB8 * M2C_FIELD(desc, f32 *, 0x120)));
         SetPos(*(MKVector3 *) &sp8);
     }
 }
@@ -278,7 +276,7 @@ void Platform::Resolve() {
     this->unk150.Resolve();
     this->unk150.Attach((PlatformAttachment *) ((s8 *) this + 0x15C));
     desc = checked_cast<PlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if ((desc->unkFC > 0.0f) && (this->unk175 != 0)) {
+    if ((M2C_FIELD(desc, f32 *, 0xFC) > 0.0f) && (this->unk175 != 0)) {
         UpdateShadow();
     }
 }
@@ -333,7 +331,7 @@ void Platform::PropUpdate() {
     UpdateBob();
     this->unk108.EndUpdate();
     desc = checked_cast<PlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if ((desc->unkFC > 0.0f) && (this->unk175 != 0)) {
+    if ((M2C_FIELD(desc, f32 *, 0xFC) > 0.0f) && (this->unk175 != 0)) {
         UpdateShadow();
     }
     UpdateScale();
@@ -402,7 +400,7 @@ s32 PlatformDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_817;
 
     var_r31_817 = 0;
-    if ((GamePropDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("maxTilt", &M2C_FIELD(this, f32 *, 0xE4), 0) != 0) || (arg0->LoadBool("bUpdateRotationMatrix", (bool *) &this->unkF5, 0) != 0) || (arg0->LoadFloat("rotVel", &this->unkF8, 0) != 0) || (arg0->LoadFloat("maxShadowHeight", &this->unkFC, 0) != 0) || (arg0->LoadBool("enableSway", (bool *) &this->unk104, 0) != 0) || (arg0->LoadBool("enableBob", (bool *) &this->unk118, 0) != 0)) {
+    if (((u8) GamePropDescriptor::LoadLine(arg0) != 0) || ((u8) arg0->LoadFloat("maxTilt", &M2C_FIELD(this, f32 *, 0xE4), 0) != 0) || ((u8) arg0->LoadBool("bUpdateRotationMatrix", (bool *) &M2C_FIELD(this, u8 *, 0xF5), 0) != 0) || ((u8) arg0->LoadFloat("rotVel", &M2C_FIELD(this, f32 *, 0xF8), 0) != 0) || ((u8) arg0->LoadFloat("maxShadowHeight", &M2C_FIELD(this, f32 *, 0xFC), 0) != 0) || ((u8) arg0->LoadBool("enableSway", (bool *) &M2C_FIELD(this, u8 *, 0x104), 0) != 0) || ((u8) arg0->LoadBool("enableBob", (bool *) &M2C_FIELD(this, u8 *, 0x118), 0) != 0)) {
         var_r31_817 = 1;
     }
     return var_r31_817;
@@ -411,19 +409,19 @@ s32 PlatformDescriptor::LoadLine(MKIniLine *arg0) {
 void PlatformDescriptor::Init() {
     GamePropDescriptor::Init();
     M2C_FIELD(this, f32 *, 0xE4) = 0.5f;
-    this->unkE8 = 0.0f;
-    this->unkEC = 0.0f;
-    this->unkF0 = 6.0f;
-    this->unkF4 = 0;
-    this->unkF5 = 1;
-    this->unkFC = 1000.0f;
-    this->unk100 = GS_PLACEHOLDER;
-    this->unk104 = 0;
-    this->unk108 = 0.0f;
-    this->unk10C = 0.0f;
-    this->unk110 = 0.0f;
-    this->unk114 = 0.0f;
-    this->unk118 = 0;
-    this->unk11C = 50.0f;
-    this->unk120 = 0.3f;
+    M2C_FIELD(this, f32 *, 0xE8) = 0.0f;
+    M2C_FIELD(this, f32 *, 0xEC) = 0.0f;
+    M2C_FIELD(this, f32 *, 0xF0) = 6.0f;
+    M2C_FIELD(this, s8 *, 0xF4) = 0;
+    M2C_FIELD(this, u8 *, 0xF5) = 1;
+    M2C_FIELD(this, f32 *, 0xFC) = 1000.0f;
+    M2C_FIELD(this, s32 *, 0x100) = GS_PLACEHOLDER;
+    M2C_FIELD(this, u8 *, 0x104) = 0;
+    M2C_FIELD(this, f32 *, 0x108) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x10C) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x110) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x114) = 0.0f;
+    M2C_FIELD(this, u8 *, 0x118) = 0;
+    M2C_FIELD(this, f32 *, 0x11C) = 50.0f;
+    M2C_FIELD(this, f32 *, 0x120) = 0.3f;
 }
