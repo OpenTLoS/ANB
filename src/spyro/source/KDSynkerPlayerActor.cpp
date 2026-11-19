@@ -1557,25 +1557,17 @@ void KDSP_Actor::Update(float arg0, const MKVector3 &arg1, bool arg2) {
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 void *KDSP_Actor::FindActorPath(const char *arg0) {
     s32 var_r30_2607;
     s32 var_r31_2608;
 
-    var_r30_2607 = 0;
-    var_r31_2608 = 0;
-loop_4:
-    if (var_r30_2607 >= (s32) this->unk68) {
-        return NULL;
+    for (var_r30_2607 = 0, var_r31_2608 = 0; var_r30_2607 < (s32) this->unk68; var_r30_2607++, var_r31_2608 += 0x30) {
+        if (stricmp(*(s8 **) (((u8 *) this->unk6C) + var_r31_2608), (s8 *) arg0) == 0) {
+            return ((u8 *) this->unk6C) + var_r31_2608;
+        }
     }
-    if (stricmp(*(this->unk6C + var_r31_2608), arg0) == 0) {
-        return ((u8 *) this->unk6C) + var_r31_2608;
-    }
-    var_r30_2607 += 1;
-    var_r31_2608 += 0x30;
-    goto loop_4;
+    return NULL;
 }
-#endif
 
 s32 KDSP_Actor::GetMatchingNodeIndex(const char *arg0) {
     s32 temp_r5_2642;
@@ -1661,7 +1653,6 @@ loop_8:
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 void KDSP_Actor::ResolveLookEyesBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int arg2, int arg3) {
     s32 temp_r7_2802;
     s32 temp_r9_2812;
@@ -1680,42 +1671,39 @@ void KDSP_Actor::ResolveLookEyesBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, i
     temp_r8_2809 = this->unk50;
     if (temp_r8_2809 != NULL) {
         temp_r9_2812 = arg2 * 0x14;
-        *(temp_r8_2809 + temp_r9_2812) = arg1->unkC;
+        *(s32 *) (((u8 *) temp_r8_2809) + temp_r9_2812) = (s32) arg1->unkC;
         M2C_FIELD((((u8 *) this->unk50) + temp_r9_2812), s32 *, 4) = (s32) arg1->unk10;
         M2C_FIELD((((u8 *) this->unk50) + temp_r9_2812), s32 *, 0xC) = 0;
-        M2C_FIELD((((u8 *) this->unk50) + temp_r9_2812), s8 **, 8) = (s8 *) arg1->unk0;
+        M2C_FIELD((((u8 *) this->unk50) + temp_r9_2812), s8 **, 8) = arg1->unk0;
         M2C_FIELD((((u8 *) this->unk50) + temp_r9_2812), s32 *, 0x10) = 0xFFFF;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void KDSP_Actor::ResolveLookHeadBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int arg2, int arg3) {
-    s32 temp_r7_2847;
-    s32 temp_r9_2857;
-    void *temp_r8_2854;
-    void *temp_r9_2846;
+    s32 temp_r7_2802;
+    s32 temp_r9_2812;
+    void *temp_r8_2809;
+    void *temp_r9_2801;
 
     if ((void *) this->unk48 == NULL) {
         this->unk44 = arg3;
         if (arg3 != 0) {
-            temp_r9_2846 = arg0->unk18;
-            temp_r7_2847 = arg0->unk20 - 1;
-            arg0->unk18 = ((u8 *) temp_r9_2846) + (((arg3 * 0x14) + temp_r7_2847) & ~temp_r7_2847);
-            this->unk48 = temp_r9_2846;
+            temp_r9_2801 = arg0->unk18;
+            temp_r7_2802 = arg0->unk20 - 1;
+            arg0->unk18 = ((u8 *) temp_r9_2801) + (((arg3 * 0x14) + temp_r7_2802) & ~temp_r7_2802);
+            this->unk48 = temp_r9_2801;
         }
     }
-    temp_r8_2854 = this->unk48;
-    if (temp_r8_2854 != NULL) {
-        temp_r9_2857 = arg2 * 0x14;
-        *(temp_r8_2854 + temp_r9_2857) = arg1->unkC;
-        M2C_FIELD((((u8 *) this->unk48) + temp_r9_2857), s32 *, 4) = (s32) arg1->unk10;
-        M2C_FIELD((((u8 *) this->unk48) + temp_r9_2857), s32 *, 0xC) = 0;
-        M2C_FIELD((((u8 *) this->unk48) + temp_r9_2857), s8 **, 8) = (s8 *) arg1->unk0;
-        M2C_FIELD((((u8 *) this->unk48) + temp_r9_2857), s32 *, 0x10) = 0xFFFF;
+    temp_r8_2809 = this->unk48;
+    if (temp_r8_2809 != NULL) {
+        temp_r9_2812 = arg2 * 0x14;
+        *(s32 *) (((u8 *) temp_r8_2809) + temp_r9_2812) = (s32) arg1->unkC;
+        M2C_FIELD((((u8 *) this->unk48) + temp_r9_2812), s32 *, 4) = (s32) arg1->unk10;
+        M2C_FIELD((((u8 *) this->unk48) + temp_r9_2812), s32 *, 0xC) = 0;
+        M2C_FIELD((((u8 *) this->unk48) + temp_r9_2812), s8 **, 8) = arg1->unk0;
+        M2C_FIELD((((u8 *) this->unk48) + temp_r9_2812), s32 *, 0x10) = 0xFFFF;
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void KDSP_Actor::ResolvePosBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int arg2, int arg3) {
@@ -1744,11 +1732,9 @@ void KDSP_Actor::ResolvePosBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int ar
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'KDSP_AnimBar *'
 void KDSP_Actor::ResolveBodyBarAnim(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int arg2, int arg3) {
-    ResolveAnim(((u8 *) this->unkAC) + (arg2 * 0x18), arg1->unk0);
+    ResolveAnim((KDSP_AnimBar *) (((u8 *) this->unkAC) + (arg2 * 0x18)), (const char *) arg1->unk0);
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void KDSP_Actor::ResolveBodyBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int arg2, int arg3) {
@@ -1789,11 +1775,9 @@ void KDSP_Actor::ResolveBodyBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int a
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'KDSP_AnimBar *'
 void KDSP_Actor::ResolveHeadBarAnim(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int arg2, int arg3) {
-    ResolveAnim(((u8 *) this->unkA4) + (arg2 * 0x18), arg1->unk0);
+    ResolveAnim((KDSP_AnimBar *) (((u8 *) this->unkA4) + (arg2 * 0x18)), (const char *) arg1->unk0);
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void KDSP_Actor::ResolveHeadBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int arg2, int arg3) {
@@ -1834,11 +1818,9 @@ void KDSP_Actor::ResolveHeadBar(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int a
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'KDSP_AnimBar *'
 void KDSP_Actor::ResolveLipsBarAnim(KDSynkerHeap *arg0, KDSP_GenericBar *arg1, int arg2, int arg3) {
-    ResolveAnim(((u8 *) this->unk9C) + (arg2 * 0x18), arg1->unk0);
+    ResolveAnim((KDSP_AnimBar *) (((u8 *) this->unk9C) + (arg2 * 0x18)), (const char *) arg1->unk0);
 }
-#endif
 
 void KDSP_Actor::ResolveAnim(KDSP_AnimBar *arg0, const char *arg1) {
     MKAnimScript *temp_r31_3108;
@@ -2295,7 +2277,7 @@ loop_3:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'HideSpecialSubObjectsInternal'
+void HideSpecialSubObjectsInternal(MKModel *arg0);
 void KDSP_Actor::HideSpecialSubObjects() {
     MKAnimScript *temp_r3_4113;
 
@@ -2307,27 +2289,22 @@ void KDSP_Actor::HideSpecialSubObjects() {
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: function call 'strnicmp(signed char *, const char[5], int)' does not match 'strnicmp(const char *, const char *, int)'
 void HideSpecialSubObjectsInternal(MKModel *arg0) {
-    s16 temp_r30_4138;
-    u16 var_r28_4140;
+    s16 count;
+    s32 i;
+    u16 idx;
 
     if (arg0 != NULL) {
-        temp_r30_4138 = MKModel_GetNmbrOfSubObjects(arg0, (SubObjectType) 0);
-        var_r28_4140 = 0;
-loop_5:
-        if ((s32) var_r28_4140 < temp_r30_4138) {
-            if (strnicmp(MKModel_GetSubObjectName(arg0, (SubObjectType) 0, (s32) var_r28_4140) + 5, "_LOD", 4) == 0) {
-                MKModel_EnableSubObject(arg0, (SubObjectType) 0, (s32) var_r28_4140, 0U, 1U);
+        count = MKModel_GetNmbrOfSubObjects(arg0, (SubObjectType) 0);
+        for (i = 0; (u16) i < count; i++) {
+            idx = (u16) i;
+            if (strnicmp((const char *) (MKModel_GetSubObjectName(arg0, (SubObjectType) 0, idx) + 5), "_LOD", 4) == 0) {
+                MKModel_EnableSubObject(arg0, (SubObjectType) 0, idx, 0U, 1U);
             }
-            var_r28_4140 += 1;
-            goto loop_5;
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: function call 'MKModel_SubObjectExists(MKModel *, SubObjectType, signed char *, int *)' does not match 'MKModel_SubObjectExists(const MKModel *, SubObjectType, 
 void ModelSubObjectHide(MKIniLine *arg0, MKModel *arg1) {
@@ -2754,21 +2731,16 @@ u8 KDSP_Actor::LoadADSBadRef(MKIniLine *arg0) {
     return (u8) (arg0->IsField("BADRef") != 0);
 }
 
-#if 0 // DRAFT: type mismatch 'MKSceneManager *' and 'int'
 u8 KDSP_Actor::LoadADSPropID(MKIniLine *arg0) {
-    MKSceneManager *temp_r3_5181;
-
     if (arg0->IsField("PropID") != 0) {
-        this->unk64 = (MKSceneManager *) (arg0->GetInt(0));
-        temp_r3_5181 = this->unk64;
-        if (temp_r3_5181 > 0) {
-            this->unk30 = (unsigned long) (MKSceneManager::PropResolver_Resolve((s32) temp_r3_5181));
+        this->unk64 = (MKSceneManager *) arg0->GetInt(0);
+        if ((s32) this->unk64 > 0) {
+            this->unk30 = (u32) MKSceneManager::PropResolver_Resolve((s32) this->unk64);
         }
         return 1U;
     }
     return 0U;
 }
-#endif
 
 void KDSP_Actor::LoadActorDataSection(KDSynkerHeap *arg0, MKIniLine *arg1) {
     MKIniLine *var_r31_5220;
