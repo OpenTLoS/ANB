@@ -159,21 +159,21 @@ void KDParticleLineEmitterProperty::Update() {
     }
 }
 
-#if 0 // DRAFT: pointer/array required
 void KDParticleLineEmitterProperty::ResolveInstance() {
+    u8 *mem;
     s32 temp_r4_440;
     void *temp_r3_435;
 
     KDParticleEmitterProperty::ResolveInstance();
-    temp_r3_435 = this->unk28;
+    temp_r3_435 = M2C_FIELD(this, void **, 0x28);
     if (temp_r3_435 != NULL) {
-        temp_r4_440 = *KDProperty::pInstanceMem + M2C_FIELD(temp_r3_435, s32 *, 8);
+        mem = *(u8 **) KDProperty::pInstanceMem;
+        temp_r4_440 = (s32) (mem + M2C_FIELD(temp_r3_435, s32 *, 8));
         if (temp_r4_440 != 0) {
-            *(*KDProperty::pInstanceMem + (this->unk8 + 0x78)) = temp_r4_440;
+            *(s32 *) (mem + (this->unk8 + 0x78)) = temp_r4_440;
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vt'
 void KDParticleLineEmitterProperty::InitInstance() {
@@ -198,29 +198,25 @@ loop_4:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk24'
 void KDParticleLineEmitterProperty::Resolve(KDPropertySet *arg0) {
-    s8 *temp_r4_512;
+    s8 *temp_r4;
 
     KDParticleEmitterProperty::Resolve(arg0);
-    temp_r4_512 = this->unk24;
-    if (temp_r4_512 != NULL) {
-        this->unk28 = (const char *) (property_cast<KDPathProperty *, KDProperty *>(arg0->Find(temp_r4_512)));
+    temp_r4 = M2C_FIELD(this, s8 **, 0x24);
+    if (temp_r4 != NULL) {
+        M2C_FIELD(this, void **, 0x28) = (void *) property_cast<KDPathProperty *, KDProperty *>((KDProperty *) arg0->Find((const char *) temp_r4));
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk24'
 s32 KDParticleLineEmitterProperty::LoadLine(MKIniLine *arg0) {
     s32 var_r31_539;
 
     var_r31_539 = 0;
-    if ((arg0->LoadString("line", &this->unk24, 0) != 0) || (KDParticleEmitterProperty::LoadLine(arg0) != 0)) {
+    if (((u8) arg0->LoadString("line", (const char **) ((s8 *) this + 0x24), 0) != 0) || ((u8) KDParticleEmitterProperty::LoadLine(arg0) != 0)) {
         var_r31_539 = 1;
     }
     return var_r31_539;
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void KDParticleEmitterProperty::Command(int arg0) {
@@ -295,11 +291,14 @@ void KDParticleEmitterProperty::Update() {
     }
 }
 
-#if 0 // DRAFT: pointer/array required
 void KDParticleEmitterProperty::ResolveInstance() {
-    *(*KDProperty::pInstanceMem + (this->unk8 + 0x28)) = *(*KDProperty::pInstanceMem + this->unk18->unk8);
+    u8 *mem;
+    s32 off;
+
+    off = this->unk8 + 0x28;
+    mem = *(u8 **) KDProperty::pInstanceMem;
+    *(s32 *) (mem + off) = *(s32 *) (mem + this->unk18->unk8);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vt'
 void KDParticleEmitterProperty::InitInstance() {
@@ -369,31 +368,31 @@ KDParticleEmitterProperty::KDParticleEmitterProperty() {
     this->unk20 = NULL;
 }
 
-#if 0 // DRAFT: pointer/array required
 void KDParticleSystemProperty::Command(int arg0) {
+    u8 *mem;
+
     if (arg0 != 1) {
-        return;
+    } else {
+        mem = *(u8 **) KDProperty::pInstanceMem;
+        ((MKBaseParticleSystem *) (*(s32 *) (mem + this->unk8)))->DestroyAllParticles();
     }
-    ((MKBaseParticleSystem *) (*(*KDProperty::pInstanceMem + this->unk8)))->DestroyAllParticles();
 }
-#endif
 
-#if 0 // DRAFT: function call 'stricmp(const char *, const char[11], const char[6])' does not match 'stricmp(signed char *, signed char *, signed char *)'
+extern "C" s32 stricmp(const char *, const char *);
 s32 KDParticleSystemProperty::ResolveCommand(const char *arg0) const {
-    return stricmp(arg0, "DestroyAll", "boxv1") == 0;
+    return !stricmp(arg0, "DestroyAll");
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 void KDParticleSystemProperty::Update() {
-    void **temp_r3_957;
+    u8 *mem;
+    void **temp_r3;
 
-    if ((u8) this->unk18 != 0) {
-        temp_r3_957 = this->unk14;
-        M2C_FIELD(*temp_r3_957, M2C_UNK (**)(void **, s32), 0x58)(temp_r3_957, *(*KDProperty::pInstanceMem + this->unk8) + 0x60);
+    if (this->unk18 != 0) {
+        temp_r3 = this->unk14;
+        mem = *(u8 **) KDProperty::pInstanceMem;
+        M2C_FIELD(*temp_r3, M2C_UNK (**)(void **, s32), 0x58)(temp_r3, *(s32 *) (mem + this->unk8) + 0x60);
     }
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void KDParticleSystemProperty::ResolveInstance() {
