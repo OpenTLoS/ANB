@@ -117,30 +117,35 @@ void CutsceneSystem::SetDuckValue(float arg0) {
     this->unkA4 = var_f1_0;
 }
 
-#if 0 // DRAFT: pointer/array required
 void CutsceneSystem::NotifyProps(bool arg0) {
-    u8 sp38;
-    s32 sp34;
-    s32 sp30;
-    f64 sp28;
-    f64 sp20;
-    f64 sp18;
-    f64 sp10;
-    s32 spC;
     s32 sp8;
+    s32 spC;
+    f64 sp10;
+    f64 sp18;
+    f64 sp20;
+    f64 sp28;
+    s32 sp30;
+    s32 sp34;
+    u8 sp38;
     MKVector3 *temp_r4_82;
     MKVector3 *temp_r4_98;
+    void *temp_r3_gb;
+    f64 temp_f1_a;
+    f64 temp_f0_a;
 
     if ((arg0 == 0) && ((u8) this->unk89 != 0)) {
-        M2C_FIELD(*gb, M2C_UNK (**)(void **), 0x20)(gb);
+        (*(void (***)(void *)) M2C_FIELD(&gb, void **, 0x0))[8](M2C_FIELD(&gb, void **, 0x0));
     }
     if (arg0 != 0) {
         temp_r4_82 = this->unk78;
-        sp20 = M2C_FIELD(temp_r4_82, f64 *, 0xB0);
-        sp28 = M2C_FIELD(temp_r4_82, f64 *, 0xB8);
+        temp_f1_a = M2C_FIELD(temp_r4_82, f64 *, 0xB0);
+        temp_f0_a = M2C_FIELD(temp_r4_82, f64 *, 0xB8);
+        sp20 = temp_f1_a;
+        sp28 = temp_f0_a;
         ((PropGroupVolume *) &sp20)->CullGroups(*temp_r4_82);
     } else {
-        temp_r4_98 = M2C_FIELD(M2C_FIELD(*gb, void *(**)(void **), 0xC)(gb), MKVector3 **, 8);
+        temp_r3_gb = (*(void *(***)(void *)) M2C_FIELD(&gb, void **, 0x0))[3](M2C_FIELD(&gb, void **, 0x0));
+        temp_r4_98 = M2C_FIELD(temp_r3_gb, MKVector3 **, 0x8);
         sp10 = M2C_FIELD(temp_r4_98, f64 *, 0x30);
         sp18 = M2C_FIELD(temp_r4_98, f64 *, 0x38);
         ((PropGroupVolume *) &sp10)->CullGroups(*temp_r4_98);
@@ -148,19 +153,19 @@ void CutsceneSystem::NotifyProps(bool arg0) {
     if (arg0 != 0) {
         spC = 0;
         sp8 = 0x1C;
-        M2C_FIELD(*gMK, M2C_UNK (**)(void **, s32 *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32), 0x94)(gMK, &sp8, 0x20, 1, 0, 0, 0.0f);
+        (*(void (***)(void *, s32 *, s32, s32, s32, s32, f32)) gMK)[37](gMK, &sp8, 0x20, 1, 0, 0, 0.0f);
     } else {
         sp34 = 0;
         sp38 = this->unk9F;
         sp30 = 0x1D;
-        M2C_FIELD(*gMK, M2C_UNK (**)(void **, s32 *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32), 0x94)(gMK, &sp30, 0x20, 1, 0, 0, 0.0f);
+        (*(void (***)(void *, s32 *, s32, s32, s32, s32, f32)) gMK)[37](gMK, &sp30, 0x20, 1, 0, 0, 0.0f);
     }
     if (arg0 != 0) {
-        this->unk89 = (M2C_FIELD(M2C_FIELD(*gb, void *(**)(void **), 0xC)(gb), s32 *, 0x18) & 0x80000000) == 0;
-        M2C_FIELD(*gb, M2C_UNK (**)(void **), 0x24)(gb);
+        temp_r3_gb = (*(void *(***)(void *)) M2C_FIELD(&gb, void **, 0x0))[3](M2C_FIELD(&gb, void **, 0x0));
+        this->unk89 = (M2C_FIELD(temp_r3_gb, s32 *, 0x18) & 0x80000000) == 0;
+        (*(void (***)(void *)) M2C_FIELD(&gb, void **, 0x0))[9](M2C_FIELD(&gb, void **, 0x0));
     }
 }
-#endif
 
 void CutsceneSystem::OnStop() {
     s32 spC;
@@ -214,80 +219,70 @@ void CutsceneSystem::OnPlay() {
     MKRumble_Mute(1U);
 }
 
-#if 0 // DRAFT: pointer/array required
 void CutsceneSystem::OnBeginLoad() {
-    s32 sp1C;
-    s32 sp18;
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
+    s32 sp18[2];
+    s32 sp10[2];
+    s32 sp8[2];
     void *temp_r3_300;
     void *temp_r3_316;
 
-    if ((s32) this->unk74 != 1) {
+    if (this->unk74 != 1) {
         Music_Duck(this->unkA4, 1.0f);
-        sp1C = 0;
-        sp18 = 0x1B;
-        M2C_FIELD(*gMK, M2C_UNK (**)(void **, s32 *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32), 0x94)(gMK, &sp18, 0, 0, 0, 1, 0.0f);
-        temp_r3_300 = M2C_FIELD(*gb, void *(**)(void **), 0xC)(gb);
-        sp14 = 0;
-        sp10 = 0xA9;
-        M2C_FIELD(M2C_FIELD(temp_r3_300, void **, 0x44), M2C_UNK (**)(s32 *), 0x2C)(&sp10);
-        temp_r3_316 = M2C_FIELD(*gb, void *(**)(void **), 0xC)(gb);
-        spC = 0;
-        sp8 = 0xAB;
-        M2C_FIELD(M2C_FIELD(temp_r3_316, void **, 0x44), M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+        sp18[1] = 0;
+        sp18[0] = 0x1B;
+        (*(void (***)(void *, s32 *, s32, s32, s32, s32, f32)) gMK)[37](gMK, sp18, 0, 0, 0, 1, 0.0f);
+        temp_r3_300 = (*(void *(***)(void *)) M2C_FIELD(&gb, void **, 0x0))[3](M2C_FIELD(&gb, void **, 0x0));
+        sp10[1] = 0;
+        sp10[0] = 0xA9;
+        M2C_FIELD(M2C_FIELD(temp_r3_300, void **, 0x44), void (**)(void *, s32 *), 0x2C)(temp_r3_300, sp10);
+        temp_r3_316 = (*(void *(***)(void *)) M2C_FIELD(&gb, void **, 0x0))[3](M2C_FIELD(&gb, void **, 0x0));
+        sp8[1] = 0;
+        sp8[0] = 0xAB;
+        M2C_FIELD(M2C_FIELD(temp_r3_316, void **, 0x44), void (**)(void *, s32 *), 0x2C)(temp_r3_316, sp8);
     }
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 void CutsceneSystem::Deactivate() {
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
+    s32 sp10[2];
+    s32 sp8[2];
     void *temp_r3_353;
     void *temp_r3_379;
 
     if ((u8) this->unk20 != 0) {
         if ((s32) this->unk74 != 1) {
-            temp_r3_353 = M2C_FIELD(*gb, void *(**)(void **), 0xC)(gb);
-            sp14 = 0;
-            sp10 = 0xAA;
-            M2C_FIELD(M2C_FIELD(temp_r3_353, void **, 0x44), M2C_UNK (**)(s32 *), 0x2C)(&sp10);
+            temp_r3_353 = (*(void *(***)(void *)) M2C_FIELD(&gb, void **, 0x0))[3](M2C_FIELD(&gb, void **, 0x0));
+            sp10[1] = 0;
+            sp10[0] = 0xAA;
+            M2C_FIELD(M2C_FIELD(temp_r3_353, void **, 0x44), void (**)(void *, s32 *), 0x2C)(temp_r3_353, sp10);
         }
         if ((EventCamera_GetCurrent() != NULL) && ((u8) this->unkA9 != 0)) {
             this->unkA9 = 0;
         }
-        temp_r3_379 = M2C_FIELD(*gb, void *(**)(void **), 0xC)(gb);
-        spC = 0;
-        sp8 = 0xAC;
-        M2C_FIELD(M2C_FIELD(temp_r3_379, void **, 0x44), M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+        temp_r3_379 = (*(void *(***)(void *)) M2C_FIELD(&gb, void **, 0x0))[3](M2C_FIELD(&gb, void **, 0x0));
+        sp8[1] = 0;
+        sp8[0] = 0xAC;
+        M2C_FIELD(M2C_FIELD(temp_r3_379, void **, 0x44), void (**)(void *, s32 *), 0x2C)(temp_r3_379, sp8);
         this->unk68 = NULL;
         this->unk20 = 0;
         this->unk9E = 0;
         this->unk70 = 0;
         this->unk1C = NULL;
-        this->unkA0 = NULL;
+        M2C_FIELD(this, void **, 0xA0) = NULL;
     }
 }
-#endif
 
-#if 0 // DRAFT: function call 'strcpy(signed char *, const char *)' does not match 'strcpy(char *, const char *)'
 s32 CutsceneSystem::Activate(const char *arg0, bool arg1) {
-    s8 sp8;
+    char sp8[0x20];
     CutsceneObject *temp_r3_458;
     CutsceneObject *temp_r3_477;
 
     this->unk74 = 0;
     this->unk88 = 1;
-    strcpy(&this->unk48, arg0);
+    strcpy((char *) &this->unk48, arg0);
     this->unk70 = arg1 == 0;
-    strcpy(&sp8, &this->unk48);
-    strcat(&sp8, ".bni");
-    if (MKArchive_Exists(&sp8, NULL) == 0) {
+    strcpy(sp8, (char *) &this->unk48);
+    strcat((s8 *) sp8, (M2C_UNK *) ".bni");
+    if ((u8) MKArchive_Exists(sp8, NULL) == 0) {
         if ((s32) M2C_FIELD(&gb, s32 *, 0x348) != 0) {
             this->unk24.SetState(this, 3, 0U);
             goto block_8;
@@ -297,7 +292,7 @@ s32 CutsceneSystem::Activate(const char *arg0, bool arg1) {
     }
     this->unk24.SetState(this, 1, 0U);
     temp_r3_458 = this->unk68;
-    if ((temp_r3_458 != NULL) && ((u8) temp_r3_458->unk62 != 0) && ((s32) *gGMState.GetCurrState() != 6)) {
+    if ((temp_r3_458 != NULL) && ((u8) temp_r3_458->unk62 != 0) && ((s32) *(s32 *) gGMState.GetCurrState() != 6)) {
         this->unk70 = 1;
         LoadLevel_Activate(NULL);
         LoadLevel_Deactivate(0U);
@@ -311,7 +306,6 @@ block_8:
     this->unk20 = 1;
     return 1;
 }
-#endif
 
 void CutsceneSystem::Abort(bool arg0) {
     MKVector3 *temp_r3_535;
@@ -439,30 +433,29 @@ s32 CutsceneSystem::Play(CutsceneObject &arg0, float arg1) {
 }
 #endif
 
-#if 0 // DRAFT: identifier 'arg3' redeclared
-s32 CutsceneSystem::Play(const char *arg0, float arg1, void (*arg3)(const char *, MKModel **, MKAnimScript **), bool arg3) {
+s32 CutsceneSystem::Play(const char *arg0, float arg1, void (*arg2)(const char *, MKModel **, MKAnimScript **), bool arg3) {
     u8 temp_r28_859;
     u8 temp_r29_867;
     u8 temp_r3_873;
 
-    temp_r28_859 = (void ***) (M2C_FIELD(*M2C_FIELD(&gb, void ***, 0), u8 (**)(void **, void ***), 0x4C)(M2C_FIELD(&gb, void ***, 0), &gb));
-    temp_r29_867 = (void ***) (M2C_FIELD(*M2C_FIELD(&gb, void ***, 0), u8 (**)(void **, void ***), 0x54)(M2C_FIELD(&gb, void ***, 0), &gb));
-    temp_r3_873 = (void ***) (M2C_FIELD(*M2C_FIELD(&gb, void ***, 0), u8 (**)(void **, void ***), 0x60)(M2C_FIELD(&gb, void ***, 0), &gb));
+    temp_r28_859 = (*(u8 (***)(void *)) M2C_FIELD(&gb, void **, 0x0))[19](M2C_FIELD(&gb, void **, 0x0));
+    temp_r29_867 = (*(u8 (***)(void *)) M2C_FIELD(&gb, void **, 0x0))[21](M2C_FIELD(&gb, void **, 0x0));
+    temp_r3_873 = (*(u8 (***)(void *)) M2C_FIELD(&gb, void **, 0x0))[24](M2C_FIELD(&gb, void **, 0x0));
     if (((s32) M2C_FIELD(&gb, s32 *, 0x340) == 0) && (temp_r28_859 != 0) && ((temp_r29_867 != 0) || (temp_r3_873 != 0))) {
         return 0;
     }
-    this->unkA0 = arg2;
+    M2C_FIELD(this, void (**)(const char *, MKModel **, MKAnimScript **), 0xA0) = arg2;
     PhrasePlayer_StopAnyEvent();
     KDSound_SoundDucking_Deinit();
     if (arg3 != 0) {
-        M2C_FIELD(&gb, s8 *, 0x396) = 1;
+        M2C_FIELD(&gb, u8 *, 0x396) = 1;
         KDSound_StopAll();
         Music_Clear();
-        if ((void **) M2C_FIELD(&gb, void ***, 0) != NULL) {
-            ((SpyroEffects *) (M2C_FIELD(*M2C_FIELD(&gb, void ***, 0), SpyroEffects *(**)(), 0x3C)()))->ResetFury();
+        if (M2C_FIELD(&gb, void **, 0x0) != NULL) {
+            ((SpyroEffects *) ((*(void *(***)(void *)) M2C_FIELD(&gb, void **, 0x0))[15](M2C_FIELD(&gb, void **, 0x0))))->ResetFury();
         }
         this->unk84 = (GameVideo *) (GameVideo_Create(arg0, 1, -1));
-        if ((GameVideo *) this->unk84 != NULL) {
+        if (this->unk84 != NULL) {
             this->unk88 = 1;
             this->unk74 = 2;
             this->unk24.SetState(this, 2, 0U);
@@ -472,7 +465,6 @@ s32 CutsceneSystem::Play(const char *arg0, float arg1, void (*arg3)(const char *
     SetDuckValue(arg1);
     return Activate(arg0, 1U);
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void CutsceneSystem::DrawSubtitles() {
@@ -565,19 +557,15 @@ loop_20:
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void CutsceneSystem::Draw() {
-    Tools_Ortho sp8;
-    MKVector3 *temp_r3_1219;
-
     if ((s32) this->unk74 == 2) {
-        sp8.Tools_Ortho();
-        GameVideo_Draw(this->unk84);
-        sp8.~Tools_Ortho(-1);
+        {
+            Tools_Ortho sp8;
+            GameVideo_Draw(this->unk84);
+        }
         return;
     }
-    temp_r3_1219 = this->unk78;
-    if ((temp_r3_1219 == NULL) || (((KDSynkerPlayer3 *) temp_r3_1219)->IsPlaying() == 0)) {
+    if ((this->unk78 == NULL) || (((u8) ((KDSynkerPlayer3 *) this->unk78)->IsPlaying()) == 0)) {
         if ((this->unk24.GetState() == 4) || ((u8) this->unkA9 != 0)) {
             MKView_Clear(3, this->unk38, 0.0f, 0U);
         }
@@ -585,7 +573,6 @@ void CutsceneSystem::Draw() {
         ((KDSynkerPlayer3 *) this->unk78)->Draw();
     }
 }
-#endif
 
 void CutsceneSystem::Location::SetTextID(int arg1) {
     M2C_FIELD(this, s32 *, 8) = arg1;
@@ -675,21 +662,15 @@ void CutsceneSystem::Location::Init(CutsceneSystem *arg1) {
     M2C_FIELD(this, CutsceneSystem **, 0x18) = arg1;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'float' to 'signed char *'
 void CutsceneSystem::UnloadingDeinit() {
-    MKVector3 *temp_r3_1401;
-    MKVector3 *temp_r3_1407;
-
-    if ((s32) this->unk74 != 2) {
-        temp_r3_1401 = this->unk78;
-        if ((temp_r3_1401 != NULL) && (((KDSynkerPlayer3 *) temp_r3_1401)->IsActive() != 0)) {
-            temp_r3_1407 = this->unk78;
-            M2C_FIELD(temp_r3_1407->unk0, M2C_UNK (**)(MKVector3 *), 0xC)(temp_r3_1407);
+    if (this->unk74 != 2) {
+        if (this->unk78 != NULL && (u8) ((KDSynkerPlayer3 *) this->unk78)->IsActive() != 0) {
+            void (**vtbl)(MKVector3 *) = *(void (***)(MKVector3 *)) this->unk78;
+            vtbl[3](this->unk78);
         }
         Deactivate();
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'GameGlobals' to 'void **'
 void CutsceneSystem::UnloadingUpdate() {
@@ -1022,27 +1003,23 @@ void CutsceneSystem::LoadingUpdate() {
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'float' to 'signed char *'
 void CutsceneSystem::LoadingInit() {
-    MKVector3 *temp_r3_2115;
-    s32 var_r0_2136;
+    s32 var_r0;
 
-    M2C_FIELD(&gb, s8 *, 0x396) = 1;
+    M2C_FIELD(&gb, u8 *, 0x396) = 1;
     OnBeginLoad();
     MKHeap::ActivateTempMemOverride();
-    temp_r3_2115 = this->unk78;
-    M2C_FIELD(temp_r3_2115->unk0, M2C_UNK (**)(MKVector3 *, s8 *, M2C_UNK, M2C_UNK, M2C_UNK), 8)(temp_r3_2115, &this->unk48, 0, 0, 0);
+    (*(void (***)(MKVector3 *, s8 *, s32, s32, s32)) this->unk78)[2](this->unk78, &this->unk48, 0, 0, 0);
     MKHeap::DeactivateTempMemOverride();
-    M2C_FIELD(this->unk78, void (**)(s8 *, MKModel **, MKAnimScript **), 0x108) = (void (*)(s8 *, MKModel **, MKAnimScript **)) this->unkA0;
-    M2C_FIELD(this->unk78, s32 *, 0x238) = (s32) M2C_FIELD(&gb, s32 *, 0x354);
-    if ((s32) this->unk74 == 0) {
-        var_r0_2136 = M2C_FIELD(&gb, s32 *, 0x3B8);
+    M2C_FIELD(this->unk78, s32 *, 0x108) = M2C_FIELD(this, s32 *, 0xA0);
+    M2C_FIELD(this->unk78, s32 *, 0x238) = M2C_FIELD(&gb, s32 *, 0x354);
+    if (this->unk74 == 0) {
+        var_r0 = M2C_FIELD(&gb, s32 *, 0x3B8);
     } else {
-        var_r0_2136 = 0;
+        var_r0 = 0;
     }
-    *KDSynkerPlayer3::pCameraProp = var_r0_2136;
+    *(s32 *) KDSynkerPlayer3::pCameraProp = var_r0;
 }
-#endif
 
 void CutsceneSystem::Update() {
     u8 var_r31_2157;
@@ -1061,28 +1038,25 @@ void CutsceneSystem::Update() {
     ((CutsceneSystem::Location *) this)->Update();
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'float' to 'signed char *'
 void CutsceneSystem::Deinit() {
     MKVector3 *temp_r31_2234;
     MKVector3 *temp_r3_2226;
 
     Deactivate();
-    M2C_FIELD(&gb, s8 *, 0x396) = 0;
-    if (((KDSynkerPlayer3 *) this->unk78)->IsActive() != 0) {
-        if (((KDSynkerPlayer3 *) this->unk78)->IsUnloading() == 0) {
+    M2C_FIELD(&gb, u8 *, 0x396) = 0;
+    if ((u8) ((KDSynkerPlayer3 *) this->unk78)->IsActive() != 0) {
+        if ((u8) ((KDSynkerPlayer3 *) this->unk78)->IsUnloading() == 0) {
             bIgnoreEvent = 1;
             ((KDSynkerPlayer3 *) this->unk78)->SkipToEnd(1U);
             ((KDSynkerPlayer3 *) this->unk78)->Unload();
             MKRumble_Reset();
             bIgnoreEvent = 0;
         }
-loop_4:
-        if (((KDSynkerPlayer3 *) this->unk78)->IsUnloading() != 0) {
+        while ((u8) ((KDSynkerPlayer3 *) this->unk78)->IsUnloading() != 0) {
             ((KDSynkerPlayer3 *) this->unk78)->Update();
-            goto loop_4;
         }
         temp_r3_2226 = this->unk78;
-        M2C_FIELD(temp_r3_2226->unk0, M2C_UNK (**)(MKVector3 *), 0xC)(temp_r3_2226);
+        (*(void (***)(void *)) temp_r3_2226)[3](temp_r3_2226);
     }
     this->unk68 = NULL;
     temp_r31_2234 = this->unk78;
@@ -1090,12 +1064,12 @@ loop_4:
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(temp_r31_2234, NULL, 0);
         } else {
+            void free(void *);
             free(temp_r31_2234);
         }
     }
     this->unk78 = NULL;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vt'
 void CutsceneSystem::Init() {
