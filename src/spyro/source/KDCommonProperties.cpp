@@ -73,11 +73,9 @@ void KDAmbientSoundProperty::Update() {
     temp_r30_44->Update(this->unk10, 1U, (u8) temp_r31_47, NULL, temp_r8_51, 0U, -1, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
 }
 
-#if 0 // DRAFT: function call 'KDSound_Stop(long)' does not match 'KDSound_Stop(int *)'
 void KDAmbientSoundProperty::DeinitInstance() {
-    KDSound_Stop(*KDProperty::pInstanceMem + this->unk8);
+    KDSound_Stop((int *) (*(u8 **) KDProperty::pInstanceMem + this->unk8));
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void KDAmbientSoundProperty::InitInstance() {
@@ -94,17 +92,15 @@ void KDAmbientSoundProperty::InitInstance() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 KDAmbientSoundProperty::LoadLine(MKIniLine *arg0) {
     s32 var_r31_134;
 
     var_r31_134 = 0;
-    if ((KDSoundAttachmentProperty::LoadLine(arg0) != 0) || (arg0->LoadBool("bOnByDefault", &this->unk1C, 0) != 0) || (arg0->LoadFloat("FadeInTime", &this->unk20, 0) != 0) || (arg0->LoadFloat("FadeOutTime", &this->unk24, 0) != 0)) {
+    if (((u8) KDSoundAttachmentProperty::LoadLine(arg0) != 0) || ((u8) arg0->LoadBool("bOnByDefault", (bool *) &this->unk1C, 0) != 0) || ((u8) arg0->LoadFloat("FadeInTime", &this->unk20, 0) != 0) || ((u8) arg0->LoadFloat("FadeOutTime", &this->unk24, 0) != 0)) {
         var_r31_134 = 1;
     }
     return var_r31_134;
 }
-#endif
 
 void KDAmbientSoundProperty::Init(const char *arg0) {
     KDSoundAttachmentProperty::Init(arg0);
@@ -134,11 +130,9 @@ void KDAmbientSoundProperty::Command(int arg0) {
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void KDSoundAttachmentProperty::InitInstance() {
-    *(*KDProperty::pInstanceMem + this->unk8) = 0;
+    *(s32 *) (*(u8 **) KDProperty::pInstanceMem + this->unk8) = 0;
 }
-#endif
 
 #if 0 // DRAFT: function call 'stricmp(signed char *, const char[12], const char[13])' does not match 'stricmp(signed char *, signed char *, signed char *)'
 void KDSoundAttachmentProperty::Resolve(KDPropertySet *arg0) {
@@ -156,17 +150,15 @@ void KDSoundAttachmentProperty::Resolve(KDPropertySet *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 KDSoundAttachmentProperty::LoadLine(MKIniLine *arg0) {
-    u8 var_r31_298;
+    s32 var_r31_298;
 
     var_r31_298 = 0;
-    if ((arg0->LoadString("origin", &this->unk14, 0) != 0) || (arg0->LoadString("soundevent", &this->unk18, 0) != 0)) {
+    if (((u8) arg0->LoadString("origin", (const char **) &this->unk14, 0) != 0) || ((u8) arg0->LoadString("soundevent", (const char **) &this->unk18, 0) != 0)) {
         var_r31_298 = 1;
     }
     return var_r31_298;
 }
-#endif
 
 void KDSoundAttachmentProperty::Init(const char *arg0) {
     this->unk4 = (signed char *) (arg0);
@@ -199,17 +191,13 @@ void KDSoundAttachmentProperty::Command(int arg0) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'stricmp(const char *, const char[5])' does not match 'stricmp(signed char *, signed char *, signed char *)'
+extern "C" s32 stricmp(const char *, const char *);
 s32 KDSoundAttachmentProperty::ResolveCommand(const char *arg0) const {
-    s32 temp_r3_412;
-
     if (stricmp(arg0, "play") == 0) {
         return 1;
     }
-    temp_r3_412 = 0 - stricmp(arg0, "stop");
-    return 2 & ~((temp_r3_412 - temp_r3_412) - !M2C_CARRY);
+    return stricmp(arg0, "stop") == 0 ? 2 : 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'long' to 'Matrix *'
 void KDPathFollowerProperty::UpdateSplinePath() {
@@ -406,9 +394,8 @@ void KDPathFollowerProperty::UpdateNormalPath() {
     M2C_FIELD(temp_r3_715, f32 *, 0x3C) = 1.0f;
 }
 
-#if 0 // DRAFT: pointer/array required
 void KDPathFollowerProperty::Update() {
-    if ((u8) *(*KDProperty::pInstanceMem + this->unk8) != 0) {
+    if ((u8) *(*(u8 **) KDProperty::pInstanceMem + this->unk8) != 0) {
         if ((u8) this->unk10 != 0) {
             UpdateSplinePath();
             return;
@@ -416,7 +403,6 @@ void KDPathFollowerProperty::Update() {
         UpdateNormalPath();
     }
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void KDPathFollowerProperty::ResolveInstance() {
@@ -481,11 +467,12 @@ void KDPathFollowerProperty::Resolve(KDPropertySet *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 KDPathFollowerProperty::LoadLine(MKIniLine *arg0) {
-    return (const char **) ((u8) (arg0->LoadString("path", (s8 **) &this->unk14, 0) != 0));
+    s32 temp_r3;
+
+    temp_r3 = (u8) arg0->LoadString("path", (const char **) &this->unk14, 0);
+    return temp_r3 != 0;
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void KDPathFollowerProperty::Command(int arg0) {
@@ -712,11 +699,9 @@ loop_12:
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void KDMessageHandlerProperty::InitInstance() {
-    *(*KDProperty::pInstanceMem + this->unk8) = 0;
+    *(*(u8 **) KDProperty::pInstanceMem + this->unk8) = 0;
 }
-#endif
 
 void KDMessageHandlerProperty::Resolve(KDPropertySet *arg0) {
     KDProperty *var_r31_1364;
@@ -793,11 +778,10 @@ void KDAnimProperty::Command(int arg0) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'stricmp(const char *, const char[5], const char[13])' does not match 'stricmp(signed char *, signed char *, signed char *)'
+extern "C" s32 stricmp(const char *, const char *);
 s32 KDAnimProperty::ResolveCommand(const char *arg0) const {
-    return stricmp(arg0, "Play", "bOnByDefault") == 0;
+    return stricmp(arg0, "Play") == 0;
 }
-#endif
 
 #if 0 // DRAFT: function call 'property_cast(KDPropertyCommand *)' does not match 'property_cast<...>(T1)'
 void KDAnimProperty::Resolve(KDPropertySet *arg0) {
@@ -832,17 +816,15 @@ void KDAnimProperty::Resolve(KDPropertySet *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 KDAnimProperty::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1567;
 
     var_r31_1567 = 0;
-    if ((arg0->LoadString("anim", (s8 **) &this->unk14, 0) != 0) || (arg0->LoadFloat("tweenTime", &this->unk18, 0) != 0) || (arg0->LoadBool("bKeepRelPos", &this->unk1C, 0) != 0)) {
+    if (((u8) arg0->LoadString("anim", (const char **) &this->unk14, 0) != 0) || ((u8) arg0->LoadFloat("tweenTime", &this->unk18, 0) != 0) || ((u8) arg0->LoadBool("bKeepRelPos", (bool *) &this->unk1C, 0) != 0)) {
         var_r31_1567 = 1;
     }
     return var_r31_1567;
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 void KDAnimEventProperty::Update() {
@@ -924,27 +906,23 @@ loop_9:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 KDAnimEventProperty::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1747;
 
     var_r31_1747 = 1;
-    if ((this->unk10.LoadLine(arg0, "script") == 0) && (arg0->LoadString("event", &this->unk20, 0) == 0)) {
+    if (((u8) this->unk10.LoadLine(arg0, "script") == 0) && ((u8) arg0->LoadString("event", (const char **) &this->unk20, 0) == 0)) {
         var_r31_1747 = 0;
     }
     return var_r31_1747;
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 void KDRefPointProperty::Update() {
     Matrix *temp_r3_1796;
 
-    MKModel_GetRefPointMatrix(*(*KDProperty::pInstanceMem + M2C_FIELD(this->unk10, s32 *, 8)), (s32) this->unk14, *KDProperty::pInstanceMem + this->unk8, 0U);
-    temp_r3_1796 = *KDProperty::pInstanceMem + this->unk8;
-    temp_r3_1796->Multiply4x4(temp_r3_1796, MKModel_GetWorldMatrix(*(*KDProperty::pInstanceMem + M2C_FIELD(this->unk10, s32 *, 8))));
+    MKModel_GetRefPointMatrix(*(MKModel **) ((s8 *) *(u8 **) KDProperty::pInstanceMem + M2C_FIELD(this->unk10, s32 *, 8)), (s32) this->unk14, (Matrix *) (*(u8 **) KDProperty::pInstanceMem + this->unk8), 0U);
+    temp_r3_1796 = (Matrix *) (*(u8 **) KDProperty::pInstanceMem + this->unk8);
+    temp_r3_1796->Multiply4x4(temp_r3_1796, (const Matrix *) MKModel_GetWorldMatrix(*(MKModel **) ((s8 *) *(u8 **) KDProperty::pInstanceMem + M2C_FIELD(this->unk10, s32 *, 8))));
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void KDRefPointProperty::Resolve(KDPropertySet *arg0) {
