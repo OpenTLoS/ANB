@@ -11,8 +11,8 @@ s32 Credits_Update() {
     f32 var_f0_728;
     s32 temp_r0_601;
     s32 temp_r0_621;
-    s32 var_r28_616;
     s32 var_r30_615;
+    s32 var_r28_616;
     s32 var_r3_683;
     s32 var_r5_682;
     u8 var_r31_599;
@@ -31,26 +31,22 @@ s32 Credits_Update() {
         if (temp_f1_612 < 0.0f) {
             var_r30_615 = 0;
             var_r28_616 = 0;
-loop_10:
-            if (var_r28_616 < 0xA) {
+            while ((var_r28_616 < 0xA) && (M2C_FIELD(pCredits, DialogBoxContext **, var_r30_615 + 0xBC) != NULL)) {
                 temp_r3_630 = M2C_FIELD(pCredits, DialogBoxContext **, var_r30_615 + 0xBC);
-                if (temp_r3_630 != NULL) {
-                    DialogBox_ReleaseContext(temp_r3_630);
-                    temp_r0_621 = var_r30_615 + 0xBC;
-                    var_r28_616 += 1;
-                    var_r30_615 += 4;
-                    M2C_FIELD(pCredits, DialogBoxContext **, temp_r0_621) = NULL;
-                    goto loop_10;
-                }
+                DialogBox_ReleaseContext(temp_r3_630);
+                temp_r0_621 = var_r30_615 + 0xBC;
+                var_r28_616 += 1;
+                var_r30_615 += 4;
+                M2C_FIELD(pCredits, DialogBoxContext **, temp_r0_621) = NULL;
             }
             temp_r4_635 = M2C_FIELD(pCredits, MKIniLine **, 0xA0);
             M2C_FIELD(pCredits, MKIniLine **, 0xA0) = temp_r4_635->unkC->GetNextLine(temp_r4_635);
-            if (((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->IsField("page") != 0) {
+            if ((u8) ((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->IsField("page") != 0) {
                 M2C_FIELD(pCredits, f32 *, 0xE4) = 0.0f;
                 M2C_FIELD(pCredits, f32 *, 0xE8) = ((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->GetFloat(0);
                 goto block_21;
             }
-            if (((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->IsField("scroll") != 0) {
+            if ((u8) ((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->IsField("scroll") != 0) {
                 temp_r4_668 = M2C_FIELD(pCredits, MKIniLine **, 0xA0);
                 M2C_FIELD(pCredits, MKIniLine **, 0xA0) = temp_r4_668->unkC->GetNextLine(temp_r4_668);
                 M2C_FIELD(pCredits, s32 *, 0xA8) = 1;
@@ -61,15 +57,11 @@ loop_10:
             if (temp_f1_612 < 0.5f) {
                 var_r5_682 = 0;
                 var_r3_683 = 0;
-loop_19:
-                if (var_r5_682 < 0xA) {
+                while ((var_r5_682 < 0xA) && (M2C_FIELD(pCredits, void **, var_r3_683 + 0xBC) != NULL)) {
                     temp_r4_694 = M2C_FIELD(pCredits, void **, var_r3_683 + 0xBC);
-                    if (temp_r4_694 != NULL) {
-                        M2C_FIELD(temp_r4_694, f32 *, 0x2C) = (f32) (temp_f1_612 / 0.5f);
-                        var_r5_682 += 1;
-                        var_r3_683 += 4;
-                        goto loop_19;
-                    }
+                    M2C_FIELD(temp_r4_694, f32 *, 0x2C) = (f32) (temp_f1_612 / 0.5f);
+                    var_r5_682 += 1;
+                    var_r3_683 += 4;
                 }
             }
 block_21:

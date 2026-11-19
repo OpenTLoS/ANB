@@ -11,8 +11,8 @@ void Credits_Draw() {
     MKIniLine *temp_r3_531;
     MKIniLine *temp_r3_545;
     MKIniLine *var_r29_333;
-    f32 var_f27_363;
     f32 var_f31_362;
+    f32 var_f27_363;
     s8 *var_r28_409;
     s32 temp_cr0_eq_532;
     u8 temp_r0_411;
@@ -31,8 +31,7 @@ void Credits_Draw() {
         vec.unk4 = M2C_FIELD(pCredits, f32 *, 0xEC);
         vec.unk8 = 0.0f;
         sp90.Translate(&sp90, vec);
-loop_31:
-        if ((sp90.unk34 < 512.0f) && (var_r29_333 != NULL)) {
+        while ((sp90.unk34 < 512.0f) && (var_r29_333 != NULL)) {
             var_f31_362 = ((MKFont *) (M2C_FIELD(&gb, MKFont **, 0x318)))->GetHeight();
             var_f27_363 = 1.0f;
             if (var_r29_333->IsField("heading") != 0) {
@@ -84,7 +83,6 @@ loop_31:
                 temp_r3_545 = ((MKIni *) ((s8 *) pCredits + 0x50))->GetFirstLine();
                 var_r29_333 = temp_r3_545->unkC->GetSubLine(temp_r3_545);
             }
-            goto loop_31;
         }
     }
 }

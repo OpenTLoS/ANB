@@ -145,17 +145,13 @@ void Credits_Message(MKMessage *arg0) {
             M2C_FIELD(pCredits, MKIniLine **, 0xA0) = pCredits->GetFirstLine();
             temp_r4_246 = M2C_FIELD(pCredits, MKIniLine **, 0xA0);
             M2C_FIELD(pCredits, MKIniLine **, 0xA0) = temp_r4_246->unkC->GetSubLine(temp_r4_246);
-loop_7:
-            temp_r3_263 = M2C_FIELD(pCredits, MKIniLine **, 0xA0);
-            if ((temp_r3_263 != NULL) && (temp_r3_263->IsField("page") == 0)) {
+            while ((M2C_FIELD(pCredits, MKIniLine **, 0xA0) != NULL) && ((u8) ((MKIniLine *) M2C_FIELD(pCredits, MKIniLine **, 0xA0))->IsField("page") == 0)) {
                 temp_r4_256 = M2C_FIELD(pCredits, MKIniLine **, 0xA0);
                 M2C_FIELD(pCredits, MKIniLine **, 0xA0) = temp_r4_256->unkC->GetNextLine(temp_r4_256);
-                goto loop_7;
             }
             Credits_PopulatePage();
             M2C_FIELD(pCredits, f32 *, 0xEC) = 512.0f;
             M2C_FIELD(pCredits, f32 *, 0xE4) = (f32) (M2C_FIELD(pCredits, f32 *, 0xE4) + gUpdateTimeDelta);
-            return;
         }
         return;
     case 0xB4:
@@ -177,8 +173,8 @@ void Credits_Draw() {
     MKIniLine *temp_r3_531;
     MKIniLine *temp_r3_545;
     MKIniLine *var_r29_333;
-    f32 var_f27_363;
     f32 var_f31_362;
+    f32 var_f27_363;
     s8 *var_r28_409;
     s32 temp_cr0_eq_532;
     u8 temp_r0_411;
@@ -197,8 +193,7 @@ void Credits_Draw() {
         vec.unk4 = M2C_FIELD(pCredits, f32 *, 0xEC);
         vec.unk8 = 0.0f;
         sp90.Translate(&sp90, vec);
-loop_31:
-        if ((sp90.unk34 < 512.0f) && (var_r29_333 != NULL)) {
+        while ((sp90.unk34 < 512.0f) && (var_r29_333 != NULL)) {
             var_f31_362 = ((MKFont *) (M2C_FIELD(&gb, MKFont **, 0x318)))->GetHeight();
             var_f27_363 = 1.0f;
             if (var_r29_333->IsField("heading") != 0) {
@@ -250,7 +245,6 @@ loop_31:
                 temp_r3_545 = ((MKIni *) ((s8 *) pCredits + 0x50))->GetFirstLine();
                 var_r29_333 = temp_r3_545->unkC->GetSubLine(temp_r3_545);
             }
-            goto loop_31;
         }
     }
 }
@@ -272,8 +266,8 @@ s32 Credits_Update() {
     f32 var_f0_728;
     s32 temp_r0_601;
     s32 temp_r0_621;
-    s32 var_r28_616;
     s32 var_r30_615;
+    s32 var_r28_616;
     s32 var_r3_683;
     s32 var_r5_682;
     u8 var_r31_599;
@@ -292,26 +286,22 @@ s32 Credits_Update() {
         if (temp_f1_612 < 0.0f) {
             var_r30_615 = 0;
             var_r28_616 = 0;
-loop_10:
-            if (var_r28_616 < 0xA) {
+            while ((var_r28_616 < 0xA) && (M2C_FIELD(pCredits, DialogBoxContext **, var_r30_615 + 0xBC) != NULL)) {
                 temp_r3_630 = M2C_FIELD(pCredits, DialogBoxContext **, var_r30_615 + 0xBC);
-                if (temp_r3_630 != NULL) {
-                    DialogBox_ReleaseContext(temp_r3_630);
-                    temp_r0_621 = var_r30_615 + 0xBC;
-                    var_r28_616 += 1;
-                    var_r30_615 += 4;
-                    M2C_FIELD(pCredits, DialogBoxContext **, temp_r0_621) = NULL;
-                    goto loop_10;
-                }
+                DialogBox_ReleaseContext(temp_r3_630);
+                temp_r0_621 = var_r30_615 + 0xBC;
+                var_r28_616 += 1;
+                var_r30_615 += 4;
+                M2C_FIELD(pCredits, DialogBoxContext **, temp_r0_621) = NULL;
             }
             temp_r4_635 = M2C_FIELD(pCredits, MKIniLine **, 0xA0);
             M2C_FIELD(pCredits, MKIniLine **, 0xA0) = temp_r4_635->unkC->GetNextLine(temp_r4_635);
-            if (((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->IsField("page") != 0) {
+            if ((u8) ((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->IsField("page") != 0) {
                 M2C_FIELD(pCredits, f32 *, 0xE4) = 0.0f;
                 M2C_FIELD(pCredits, f32 *, 0xE8) = ((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->GetFloat(0);
                 goto block_21;
             }
-            if (((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->IsField("scroll") != 0) {
+            if ((u8) ((MKIniLine *) (M2C_FIELD(pCredits, MKIniLine **, 0xA0)))->IsField("scroll") != 0) {
                 temp_r4_668 = M2C_FIELD(pCredits, MKIniLine **, 0xA0);
                 M2C_FIELD(pCredits, MKIniLine **, 0xA0) = temp_r4_668->unkC->GetNextLine(temp_r4_668);
                 M2C_FIELD(pCredits, s32 *, 0xA8) = 1;
@@ -322,15 +312,11 @@ loop_10:
             if (temp_f1_612 < 0.5f) {
                 var_r5_682 = 0;
                 var_r3_683 = 0;
-loop_19:
-                if (var_r5_682 < 0xA) {
+                while ((var_r5_682 < 0xA) && (M2C_FIELD(pCredits, void **, var_r3_683 + 0xBC) != NULL)) {
                     temp_r4_694 = M2C_FIELD(pCredits, void **, var_r3_683 + 0xBC);
-                    if (temp_r4_694 != NULL) {
-                        M2C_FIELD(temp_r4_694, f32 *, 0x2C) = (f32) (temp_f1_612 / 0.5f);
-                        var_r5_682 += 1;
-                        var_r3_683 += 4;
-                        goto loop_19;
-                    }
+                    M2C_FIELD(temp_r4_694, f32 *, 0x2C) = (f32) (temp_f1_612 / 0.5f);
+                    var_r5_682 += 1;
+                    var_r3_683 += 4;
                 }
             }
 block_21:
@@ -497,24 +483,20 @@ void Credits_Deinit() {
     DialogBoxContext *temp_r3_1128;
     MKIni *temp_r30_1134;
     s32 temp_r0_1119;
-    s32 var_r29_1112;
     s32 var_r31_1114;
+    s32 var_r29_1112;
 
     if ((MKIni *) pCredits != NULL) {
         var_r29_1112 = 0;
         DialogBox_bAllowOverCutscene = 0;
         var_r31_1114 = 0;
-loop_3:
-        if (var_r29_1112 < 0xA) {
+        while ((var_r29_1112 < 0xA) && (M2C_FIELD(pCredits, DialogBoxContext **, var_r31_1114 + 0xBC) != NULL)) {
             temp_r3_1128 = M2C_FIELD(pCredits, DialogBoxContext **, var_r31_1114 + 0xBC);
-            if (temp_r3_1128 != NULL) {
-                DialogBox_ReleaseContext(temp_r3_1128);
-                temp_r0_1119 = var_r31_1114 + 0xBC;
-                var_r29_1112 += 1;
-                var_r31_1114 += 4;
-                M2C_FIELD(pCredits, DialogBoxContext **, temp_r0_1119) = NULL;
-                goto loop_3;
-            }
+            DialogBox_ReleaseContext(temp_r3_1128);
+            temp_r0_1119 = var_r31_1114 + 0xBC;
+            var_r29_1112 += 1;
+            var_r31_1114 += 4;
+            M2C_FIELD(pCredits, DialogBoxContext **, temp_r0_1119) = NULL;
         }
         pCredits->Deinit();
         temp_r30_1134 = pCredits;
