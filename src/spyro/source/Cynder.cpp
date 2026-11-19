@@ -151,10 +151,16 @@ static u8 lit_898 = 0;
 static M2C_UNK lit_780;                                /* unable to generate initializer: unknown type; const */
 static M2C_UNK lit_781;                                /* unable to generate initializer: unknown type; const */
 
-#if 0 // DRAFT: pointer/array required
 void Cynder::ResetFury() {
     Corona *temp_r4_161;
     SuckeyPS *temp_r3_179;
+    void **obj;
+    void **vt;
+    void *(*vfn)(void **);
+    void *res;
+    void *p4;
+    void *p14;
+    FuryFXFire *fire;
 
     this->unkD94 = 0;
     this->unkF74 = 0.0f;
@@ -165,26 +171,42 @@ void Cynder::ResetFury() {
     if (temp_r4_161 != NULL) {
         temp_r4_161->unk31 &= ~0x40;
     }
-    ((FuryFXFire *) (M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(*gb, void *(**)(void **), 0x3C)(gb), void **, 4), void **, 0x14), FuryFXFire **, 0x260)))->ResetFury();
+    obj = M2C_FIELD(&gb, void ***, 0);
+    vt = M2C_FIELD(obj, void ***, 0);
+    vfn = M2C_FIELD(vt, void *(**)(void **), 0x3C);
+    res = vfn(obj);
+    p4 = M2C_FIELD(res, void **, 4);
+    p14 = M2C_FIELD(p4, void **, 0x14);
+    fire = M2C_FIELD(p14, FuryFXFire **, 0x260);
+    fire->ResetFury();
     temp_r3_179 = this->unkF28;
     temp_r3_179->Disable();
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 void Cynder::TriggerFury() {
     f64 sp10;
     f64 sp8;
-    f64 temp_f1_203;
     void *temp_r4_200;
+    void **obj;
+    void **vt;
+    void *(*vfn)(void **, void *, f64);
+    void *res;
+    void *p4;
+    void *p14;
+    FuryFXFire *fire;
 
     temp_r4_200 = this->unk8;
-    temp_f1_203 = M2C_FIELD(temp_r4_200, f64 *, 0x30);
-    sp8 = temp_f1_203;
+    sp8 = M2C_FIELD(temp_r4_200, f64 *, 0x30);
     sp10 = M2C_FIELD(temp_r4_200, f64 *, 0x38);
-    ((FuryFXFire *) (M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(*gb, void *(**)(void **, void *, f64), 0x3C)(gb, temp_r4_200, temp_f1_203), void **, 4), void **, 0x14), FuryFXFire **, 0x260)))->Trigger(*((MKVector3 *) &sp8), 0U, 1U, (HeroHurtReactionType) this->unkF24);
+    obj = M2C_FIELD(&gb, void ***, 0);
+    vt = M2C_FIELD(obj, void ***, 0);
+    vfn = M2C_FIELD(vt, void *(**)(void **, void *, f64), 0x3C);
+    res = vfn(obj, temp_r4_200, sp8);
+    p4 = M2C_FIELD(res, void **, 4);
+    p14 = M2C_FIELD(p4, void **, 0x14);
+    fire = M2C_FIELD(p14, FuryFXFire **, 0x260);
+    fire->Trigger(*((MKVector3 *) &sp8), false, true, (HeroHurtReactionType) this->unkF24);
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void Cynder::UpdateFuryPowerUp() {
@@ -312,14 +334,14 @@ void Cynder::UpdateFuryPowerUp() {
 }
 #endif
 
-#if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
-void Cynder::TriggerFuryPowerUp(float arg0, HeroHurtReactionType arg1) {
+void Cynder::TriggerFuryPowerUp(f32 arg0, HeroHurtReactionType arg1) {
     Corona *temp_r3_490;
-    Corona *temp_r3_500;
-    Corona *temp_r3_505;
     SuckeyPS *temp_r3_470;
-    SuckeyPS *temp_r3_475;
+    Spyro *temp_r3_spyro;
     void *temp_r3_458;
+    void **vt44;
+    void (*vfn20)(void *);
+    void (*vfn30)(void *);
 
     this->unkF74 = arg0;
     this->unkF70 = arg0;
@@ -330,27 +352,31 @@ void Cynder::TriggerFuryPowerUp(float arg0, HeroHurtReactionType arg1) {
     this->unkF64 = M2C_FIELD(temp_r3_458, f32 *, 0x34);
     this->unkF68 = M2C_FIELD(temp_r3_458, f32 *, 0x38);
     this->unkF6C = 1.0f;
-    KDSound_Play3d(GS_CynderFuryBuildUp, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
+    KDSound_Play3d(GS_CynderFuryBuildUp, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, -1, 0.0f, 0U);
+
     temp_r3_470 = this->unkF28;
-    temp_r3_470->Reset();
-    temp_r3_475 = this->unkF28;
-    temp_r3_475->Enable();
+    vt44 = M2C_FIELD(temp_r3_470, void ***, 0x44);
+    vfn20 = M2C_FIELD(vt44, void (**)(void *), 0x20);
+    vfn20(temp_r3_470);
+    temp_r3_470 = this->unkF28;
+    vt44 = M2C_FIELD(temp_r3_470, void ***, 0x44);
+    vfn30 = M2C_FIELD(vt44, void (**)(void *), 0x30);
+    vfn30(temp_r3_470);
+
     if ((s32) this->unkF24 == 8) {
-        ((GameGlobals *) &gb)->GetSpyro();
-        ((Spyro *) (M2C_ERROR(/* Read from unset register $r3 */)))->UseCynderStrafeState(1U, 0U);
+        temp_r3_spyro = ((GameGlobals *) &gb)->GetSpyro();
+        temp_r3_spyro->UseCynderStrafeState(1U, 0U);
     }
     temp_r3_490 = this->unkF2C;
     if (temp_r3_490 != NULL) {
         temp_r3_490->unk31 |= 0x40;
         this->unkF2C->unk24 = 1.0f;
-        temp_r3_500 = this->unkF2C;
-        temp_r3_500->unk0 = (f64) M2C_FIELD(this, f32 *, 0xF60);
-        temp_r3_500->unk8 = (f64) M2C_FIELD(this, f32 *, 0xF68);
-        temp_r3_505 = this->unkF2C;
-        temp_r3_505->unk31 |= 0x10;
+        this->unkF2C->unk0 = M2C_FIELD(this, f64 *, 0xF60);
+        this->unkF2C->unk8 = M2C_FIELD(this, f64 *, 0xF68);
+        temp_r3_490 = this->unkF2C;
+        temp_r3_490->unk31 |= 0x10;
     }
 }
-#endif
 
 #if 0 // DRAFT: function call 'fmod(float, double)' does not match 'fmod(float, double, double, float)'
 void Cynder::CalcLandingFlightPathData() {
@@ -1244,22 +1270,30 @@ u8 Cynder::CalculateRegionEdgeMoveTarget(AITargetData *arg0, MKVector3 *arg1) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 s32 Cynder::ShootFireBomb(const MKVector3 &arg0, const MKVector3 &arg1, const MKVector3 &arg2) {
     FireBombFX *temp_r3_2081;
+    void **vt44;
+    void (*vfn30)();
+    void **obj;
+    void **vtG;
+    s32 (*vfn8)(void **);
 
     temp_r3_2081 = checked_cast<FireBombFX *, MKProp>(this->unkCF0->CreateInstance());
     if (temp_r3_2081 == NULL) {
         return 0;
     }
-    M2C_FIELD(temp_r3_2081->__vptr, M2C_UNK (**)(), 0x30)();
-    temp_r3_2081->Fire(arg0, arg1, 0.4f, (MKProp *) this, 1U, 0U, 2, arg2);
-    if (M2C_FIELD(*gb, s32 (**)(void **), 8)(gb) == 1) {
-        KDSound_Play3d(GS_SWCynderFireball1, &arg0, 0U, -1, 0.0f, 0U);
+    vt44 = M2C_FIELD(temp_r3_2081, void ***, 0x44);
+    vfn30 = M2C_FIELD(vt44, void (**)(), 0x30);
+    vfn30();
+    temp_r3_2081->Fire(arg0, arg1, 0.4f, (MKProp *) this, true, false, 2, arg2);
+    obj = M2C_FIELD(&gb, void ***, 0);
+    vtG = M2C_FIELD(obj, void ***, 0);
+    vfn8 = M2C_FIELD(vtG, s32 (**)(void **), 8);
+    if (vfn8(obj) == 1) {
+        KDSound_Play3d(GS_SWCynderFireball1, &arg0, 0U, -1, 0.0f, false);
     }
     return 1;
 }
-#endif
 
 void Cynder::UpdateEffects() {
     UpdateFuryPowerUp();
@@ -2370,44 +2404,37 @@ loop_3:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unksp3C'
 void Cynder::UpdateMovementCustom() {
     Matrix sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    f64 sp20;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f64 temp_f2_4130;
+    f32 sp10[4];
     f64 temp_f3_4129;
+    f64 temp_f2_4130;
+    void **vt44;
+    void (*vfn68)(void *);
 
     temp_f3_4129 = M2C_FIELD(this, f64 *, 0x598);
     temp_f2_4130 = M2C_FIELD(this, f64 *, 0x5A0);
-    sp30 = temp_f3_4129;
-    sp38 = temp_f2_4130;
-    M2C_FIELD(this, f64 *, 0x588) = (f64) (M2C_FIELD(this, f64 *, 0x588) + sp30);
-    this->unk588.unk8 += (f32) sp38;
+    this->unk588.unk0 += M2C_FIELD(this, f32 *, 0x598);
+    this->unk588.unk4 += M2C_FIELD(this, f32 *, 0x59C);
+    this->unk588.unk8 += M2C_FIELD(this, f32 *, 0x5A0);
     this->unk100 = temp_f3_4129;
     this->unk108 = temp_f2_4130;
-    M2C_STRUCT_COPY((s32) &unksp3C + 4, (s32) (&Matrix::identity - 4) + 4, 0x40);
+
+    sp40 = Matrix::identity;
     if ((u8) this->unkD02 != 0) {
         UpdateFlyingRotation(&sp40);
-        sp10 = -sp40.unk20;
-        sp14 = -sp40.unk24;
-        sp18 = -sp40.unk28;
-        M2C_FIELD(this, f64 *, 0xE0) = (f64) sp10;
-        M2C_FIELD(this, f64 *, 0xE8) = (f64) sp18;
-        sp20 = (f64) sp10;
-        M2C_FIELD(this, f64 *, 0xC0) = (f64) M2C_FIELD(this, f64 *, 0xE0);
-        M2C_FIELD(this, f64 *, 0xC8) = (f64) M2C_FIELD(this, f64 *, 0xE8);
-        sp28 = (f64) sp18;
+        sp10[0] = -sp40.unk20;
+        sp10[1] = -sp40.unk24;
+        sp10[2] = -sp40.unk28;
+        M2C_FIELD(this, f64 *, 0xE0) = M2C_FIELD(sp10, f64 *, 0);
+        M2C_FIELD(this, f64 *, 0xE8) = M2C_FIELD(sp10, f64 *, 8);
+        M2C_FIELD(this, f64 *, 0xC0) = M2C_FIELD(this, f64 *, 0xE0);
+        M2C_FIELD(this, f64 *, 0xC8) = M2C_FIELD(this, f64 *, 0xE8);
         this->unk6B5 &= ~0x40;
-        M2C_FIELD(this, f64 *, 0xF0) = (f64) sp40.unk10;
-        M2C_FIELD(this, f64 *, 0xF8) = (f64) sp40.unk18;
-        M2C_FIELD(this, f64 *, 0xD0) = (f64) M2C_FIELD(this, f64 *, 0xF0);
-        M2C_FIELD(this, f64 *, 0xD8) = (f64) M2C_FIELD(this, f64 *, 0xF8);
+        M2C_FIELD(this, f64 *, 0xF0) = M2C_FIELD(&sp40, f64 *, 0x10);
+        M2C_FIELD(this, f64 *, 0xF8) = M2C_FIELD(&sp40, f64 *, 0x18);
+        M2C_FIELD(this, f64 *, 0xD0) = M2C_FIELD(this, f64 *, 0xF0);
+        M2C_FIELD(this, f64 *, 0xD8) = M2C_FIELD(this, f64 *, 0xF8);
         this->unk6B5 &= ~0x40;
         sp40.unk30 = this->unk588.unk0;
         sp40.unk34 = this->unk588.unk4;
@@ -2416,10 +2443,11 @@ void Cynder::UpdateMovementCustom() {
         MKModel_SetWorldMatrix(this->unk4, sp40);
         return;
     }
-    UpdateRotation();
-    UpdateModel();
+    Character::UpdateRotation();
+    vt44 = M2C_FIELD(this, void ***, 0x44);
+    vfn68 = M2C_FIELD(vt44, void (**)(void *), 0x68);
+    vfn68(this);
 }
-#endif
 
 void Cynder::EnableFlyingRotation(bool arg0) {
     f32 sp8C;
@@ -2909,123 +2937,118 @@ void Cynder::SetDefaults() {
     this->unkF14 = 0.0f;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void Cynder::UpdateCollisionItems() {
-    f64 sp60;
-    f64 sp58;
     MKVector3 sp48;
-    f64 sp40;
-    f64 sp38;
     MKVector3 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
-    f32 temp_f2_5190;
-    f32 temp_f2_5217;
+    MKVector3 sum;
+    MKVector3 diff;
+    void **vt44;
+    f32 (*vfn100)(void *, f32, f32);
+    f32 r;
 
     sp48 = ((MKVector3 *) &this->unkC0)->operator*(300.0f);
-    sp18 = M2C_FIELD(this, f64 *, 0x588) + M2C_BITWISE(f64, sp48);
-    temp_f2_5190 = this->unk588.unk8;
-    this->unk60 = sp18;
-    sp20 = temp_f2_5190 + sp48.unk8;
-    sp58 = sp18;
-    this->unk68 = (f64) sp20;
-    sp60 = (f64) sp20;
-    M2C_FIELD(this, f32 *, 0x64) = (f32) (M2C_FIELD(this, f32 *, 0x64) + GetCollisionRadius(sp18, temp_f2_5190));
+    sum = this->unk588 + sp48;
+    M2C_FIELD(this, MKVector3 *, 0x60) = sum;
+    vt44 = M2C_FIELD(this, void ***, 0x44);
+    vfn100 = M2C_FIELD(vt44, f32 (**)(void *, f32, f32), 0x100);
+    r = vfn100(this, sum.unk0, this->unk588.unk8);
+    M2C_FIELD(this, f32 *, 0x64) = M2C_FIELD(this, f32 *, 0x64) + r;
+
     sp28 = ((MKVector3 *) &this->unkC0)->operator*(300.0f);
-    sp8 = M2C_FIELD(this, f64 *, 0x588) - M2C_BITWISE(f64, sp28);
-    temp_f2_5217 = this->unk588.unk8;
-    this->unk70 = sp8;
-    sp10 = temp_f2_5217 - sp28.unk8;
-    sp38 = sp8;
-    this->unk78 = (f64) sp10;
-    sp40 = (f64) sp10;
-    M2C_FIELD(this, f32 *, 0x74) = (f32) (M2C_FIELD(this, f32 *, 0x74) + GetCollisionRadius(sp8, temp_f2_5217));
+    diff = this->unk588 - sp28;
+    M2C_FIELD(this, MKVector3 *, 0x70) = diff;
+    vt44 = M2C_FIELD(this, void ***, 0x44);
+    vfn100 = M2C_FIELD(vt44, f32 (**)(void *, f32, f32), 0x100);
+    r = vfn100(this, diff.unk0, this->unk588.unk8);
+    M2C_FIELD(this, f32 *, 0x74) = M2C_FIELD(this, f32 *, 0x74) + r;
 }
-#endif
 
-#if 0 // DRAFT: function call 'GetCollisionRadius(Enemy *, double, double, double)' does not match 'Enemy::GetCollisionRadius()'
 void Cynder::SetupCollision() {
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    f32 sp24;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
-    f32 temp_f31_5281;
-    void *temp_r31_5258;
+    MKVector4 sp28;
+    MKVector4 sp38;
+    CynderDescriptor *temp_r31;
+    void **vt44;
+    void (*vfn80)(void *);
+    f32 (*vfn100)(void *, f32, f32, f32);
+    void **obj;
+    void **vtMK;
+    MKCollisionManager *(*vfn84)(void **);
+    MKCollisionManager *mgr;
+    f32 radius;
 
-    UpdateCollisionItems();
-    temp_r31_5258 = checked_cast<CynderDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    sp8 = 1.0f;
-    spC = 1.0f;
-    sp10 = 1.0f;
-    sp14 = 1.0f;
-    sp18 = 1.0f;
-    sp1C = 1.0f;
-    sp20 = 1.0f;
-    sp24 = 1.0f;
-    sp28 = (f64) sp8;
-    sp30 = (f64) sp10;
-    sp38 = (f64) sp18;
-    sp40 = (f64) sp20;
-    temp_f31_5281 = GetCollisionRadius((f64) sp18, (f64) sp10, (f64) sp8);
-    ((MKCollisionManager *) (M2C_FIELD(*gMK, MKCollisionManager *(**)(void **), 0x84)(gMK)))->AddCapsule((MKVector3 *) &this->unk60, (MKVector3 *) &this->unk70, temp_f31_5281, *((MKVector4 *) &sp38), *((MKVector4 *) &sp28), (MKCollisionMode) 2, (MKCollisionInfo *) this->unk634, M2C_FIELD(temp_r31_5258, u32 *, 0x70));
+    vt44 = M2C_FIELD(this, void ***, 0x44);
+    vfn80 = M2C_FIELD(vt44, void (**)(void *), 0x80);
+    vfn80(this);
+    temp_r31 = checked_cast<CynderDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+
+    sp28.unk0 = 1.0f;
+    sp28.unk4 = 1.0f;
+    sp28.unk8 = 1.0f;
+    sp28.unkC = 1.0f;
+    sp38.unk0 = 1.0f;
+    sp38.unk4 = 1.0f;
+    sp38.unk8 = 1.0f;
+    sp38.unkC = 1.0f;
+
+    vt44 = M2C_FIELD(this, void ***, 0x44);
+    vfn100 = M2C_FIELD(vt44, f32 (**)(void *, f32, f32, f32), 0x100);
+    radius = vfn100(this, 1.0f, 1.0f, 1.0f);
+
+    obj = (void **) gMK;
+    vtMK = M2C_FIELD(obj, void ***, 0);
+    vfn84 = M2C_FIELD(vtMK, MKCollisionManager *(**)(void **), 0x84);
+    mgr = vfn84(obj);
+    mgr->AddCapsule((MKVector3 *) &this->unk60, (MKVector3 *) &this->unk70, radius, sp38, sp28, (MKCollisionMode) 2, (MKCollisionInfo *) this->unk634, M2C_FIELD(temp_r31, u32 *, 0x70));
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 f32 Cynder::Resolve() {
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
+    MKVector3 sp38;
+    MKVector4 sp28;
     Corona *temp_r4_5341;
     FireBombFX *temp_r3_5356;
+    MKProp *prop;
+    FireBombFXDescriptor *desc;
+    void **vt44;
+    void (*vfn34)(void *);
+    void **obj;
+    void **vtMK;
+    MKPropDescriptor *(*vfn5C)(void **, const char *);
     s32 var_r30_5350;
 
     Enemy::Resolve();
-    sp20 = 0.0f;
-    sp8 = 1.0f;
-    spC = 0.0f;
-    sp10 = 0.5f;
-    sp14 = 1.0f;
-    sp18 = 0.0f;
-    sp1C = 0.0f;
-    sp28 = (f64) sp8;
-    sp30 = (f64) sp10;
-    sp38 = (f64) sp18;
-    sp40 = (f64) sp20;
-    this->unkF2C = (Corona *) (((Coronas *) (M2C_FIELD(&gb, Coronas **, 0x64)))->Alloc(*((MKVector3 *) &sp38), *((MKVector4 *) &sp28), 1.0f, lit_897, lit_898));
+
+    sp28.unk0 = 1.0f;
+    sp28.unk4 = 0.0f;
+    sp28.unk8 = 0.5f;
+    sp28.unkC = 1.0f;
+    sp38.unk0 = 0.0f;
+    sp38.unk4 = 0.0f;
+    sp38.unk8 = 0.0f;
+
+    this->unkF2C = (Corona *) (((Coronas *) (M2C_FIELD(&gb, Coronas **, 0x64)))->Alloc(sp38, sp28, 1.0f, lit_897, lit_898));
     temp_r4_5341 = this->unkF2C;
     if (temp_r4_5341 != NULL) {
         temp_r4_5341->unk31 &= ~0x40;
     }
+
     var_r30_5350 = 0;
     do {
-        temp_r3_5356 = checked_cast<FireBombFX *, MKProp>(((MKSceneManager *) gMK)->CreateProp("CynderFireBomb"));
+        prop = ((MKSceneManager *) gMK)->CreateProp("CynderFireBomb");
+        temp_r3_5356 = checked_cast<FireBombFX *, MKProp>(prop);
         if (temp_r3_5356 != NULL) {
-            M2C_FIELD(temp_r3_5356->__vptr, M2C_UNK (**)(), 0x34)();
+            vt44 = M2C_FIELD(temp_r3_5356, void ***, 0x44);
+            vfn34 = M2C_FIELD(vt44, void (**)(void *), 0x34);
+            vfn34(temp_r3_5356);
         }
         var_r30_5350 += 1;
     } while (var_r30_5350 < 8);
-    this->unkCF0 = (signed char *) (checked_cast<FireBombFXDescriptor *, MKPropDescriptor>(M2C_FIELD(*gMK, MKPropDescriptor *(**)(void **, s8 *), 0x5C)(gMK, "CynderFireBomb")));
+
+    obj = (void **) gMK;
+    vtMK = M2C_FIELD(obj, void ***, 0);
+    vfn5C = M2C_FIELD(vtMK, MKPropDescriptor *(**)(void **, const char *), 0x5C);
+    desc = checked_cast<FireBombFXDescriptor *, MKPropDescriptor>(vfn5C(obj, "CynderFireBomb"));
+    this->unkCF0 = desc;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 s32 Cynder::LoadDone() {
@@ -3156,33 +3179,26 @@ s32 Cynder::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 Cynder::LoadLine(MKIniLine *arg0) {
-    f32 var_f1_5865;
-    s32 temp_ret_5865;
-    s32 temp_ret_5886;
-    s32 var_r27_5873;
-    s32 var_r29_5875;
+    s8 *temp_r3;
+    s32 var_r27;
+    s32 var_r29;
 
-    if ((Enemy::LoadLine(arg0) != 0) || (arg0->LoadBool("bConcurrentSkies", &this->unkD01, 0) != 0) || (arg0->LoadInt("iNavPathID", (int *) &this->unkF78, 0) != 0) || (arg0->LoadVector3("vStage3StartPos", &this->unkE98, 0) != 0) || (arg0->LoadVector3("vStage3StartRot", (MKVector3 *) &this->unkEA8, 0) != 0) || (this->unkECC.LoadLine(arg0, "OnStage1End") != 0) || (this->unkED0.LoadLine(arg0, "OnStage2End") != 0) || (this->unkED4.LoadLine(arg0, "OnStage3End") != 0) || (this->unk1000.LoadLine(arg0, "OnConcurrentSkiesEnd") != 0) || (this->unkEC8.LoadLine(arg0, "OnReset") != 0) || (this->unkED8.LoadLine(arg0, "Fury1a") != 0) || (this->unkEDC.LoadLine(arg0, "Fury1b") != 0) || (this->unkEE0.LoadLine(arg0, "Fury1c") != 0) || (this->unkEE4.LoadLine(arg0, "Fury1d") != 0) || (this->unkEE8.LoadLine(arg0, "Fury1e") != 0) || (this->unkEEC.LoadLine(arg0, "Fury2a") != 0) || (this->unkEF0.LoadLine(arg0, "Fury2b") != 0) || (this->unkEF4.LoadLine(arg0, "Fury2c") != 0) || (this->unkEF8.LoadLine(arg0, "Fury2d") != 0) || (this->unkEFC.LoadLine(arg0, "Fury2e") != 0) || (this->unkF00.LoadLine(arg0, "SpyroFury1a") != 0) || (this->unkF04.LoadLine(arg0, "SpyroFury1b") != 0) || (this->unkF08.LoadLine(arg0, "SpyroFury1c") != 0) || (this->unkF0C.LoadLine(arg0, "SpyroFury1d") != 0) || (temp_ret_5865 = this->unkF10.LoadLine(arg0, "SpyroFury1e"), var_f1_5865 = M2C_BITWISE(f32, temp_ret_5865), ((temp_ret_5865 == 0) == 0))) {
+    if ((((u8) Enemy::LoadLine(arg0)) != 0) || (((u8) arg0->LoadBool("bConcurrentSkies", (bool *) ((u8 *) this + 0xD01), 0)) != 0) || (((u8) arg0->LoadInt("iNavPathID", (int *) &this->unkF78, 0)) != 0) || (((u8) arg0->LoadVector3("vStage3StartPos", &this->unkE98, 0)) != 0) || (((u8) arg0->LoadVector3("vStage3StartRot", (MKVector3 *) &this->unkEA8, 0)) != 0) || (((u8) this->unkECC.LoadLine(arg0, "OnStage1End")) != 0) || (((u8) this->unkED0.LoadLine(arg0, "OnStage2End")) != 0) || (((u8) this->unkED4.LoadLine(arg0, "OnStage3End")) != 0) || (((u8) this->unk1000.LoadLine(arg0, "OnConcurrentSkiesEnd")) != 0) || (((u8) this->unkEC8.LoadLine(arg0, "OnReset")) != 0) || (((u8) this->unkED8.LoadLine(arg0, "Fury1a")) != 0) || (((u8) this->unkEDC.LoadLine(arg0, "Fury1b")) != 0) || (((u8) this->unkEE0.LoadLine(arg0, "Fury1c")) != 0) || (((u8) this->unkEE4.LoadLine(arg0, "Fury1d")) != 0) || (((u8) this->unkEE8.LoadLine(arg0, "Fury1e")) != 0) || (((u8) this->unkEEC.LoadLine(arg0, "Fury2a")) != 0) || (((u8) this->unkEF0.LoadLine(arg0, "Fury2b")) != 0) || (((u8) this->unkEF4.LoadLine(arg0, "Fury2c")) != 0) || (((u8) this->unkEF8.LoadLine(arg0, "Fury2d")) != 0) || (((u8) this->unkEFC.LoadLine(arg0, "Fury2e")) != 0) || (((u8) this->unkF00.LoadLine(arg0, "SpyroFury1a")) != 0) || (((u8) this->unkF04.LoadLine(arg0, "SpyroFury1b")) != 0) || (((u8) this->unkF08.LoadLine(arg0, "SpyroFury1c")) != 0) || (((u8) this->unkF0C.LoadLine(arg0, "SpyroFury1d")) != 0) || (((u8) this->unkF10.LoadLine(arg0, "SpyroFury1e")) != 0)) {
         return 1;
     }
-    var_r27_5873 = 0;
-    var_r29_5875 = 0;
-loop_27:
-    temp_ret_5886 = (const char *) (arg0->LoadInt(Str_Printf("iRegionID_0%d", var_r27_5873 + 1, var_f1_5865), this + (var_r29_5875 + 0xDA4), 0));
-    var_f1_5865 = M2C_BITWISE(f32, temp_ret_5886);
-    if (temp_ret_5886 != 0) {
-        return 1;
-    }
-    var_r27_5873 += 1;
-    var_r29_5875 += 4;
-    if (var_r27_5873 >= 4) {
-        return 0;
-    }
-    goto loop_27;
+    var_r27 = 0;
+    var_r29 = 0;
+    do {
+        temp_r3 = Str_Printf("iRegionID_0%d", var_r27 + 1);
+        if (arg0->LoadInt((const char *) temp_r3, (int *) ((u8 *) this + (var_r29 + 0xDA4)), 0) != 0) {
+            return 1;
+        }
+        var_r27 += 1;
+        var_r29 += 4;
+    } while (var_r27 < 4);
+    return 0;
 }
-#endif
 
 void Cynder::Deinit() {
     s32 sp14;
@@ -3304,7 +3320,6 @@ void CynderDescriptor::Deinit() {
     EnemyDescriptor::Deinit();
 }
 
-#if 0 // DRAFT: illegal operand
 void CynderDescriptor::LoadDone() {
     s32 temp_r0_6172;
     s32 var_ctr_6170;
@@ -3318,24 +3333,22 @@ void CynderDescriptor::LoadDone() {
     do {
         temp_r0_6172 = var_r3_6169 + 0x2D4;
         var_r3_6169 += 0x24;
-        *(this + temp_r0_6172) = *(this + temp_r0_6172) / 100.0f;
+        *(f32 *) ((u8 *) this + temp_r0_6172) = *(f32 *) ((u8 *) this + temp_r0_6172) / 100.0f;
         var_ctr_6170 -= 1;
     } while (var_ctr_6170 != 0);
     if (MKHeap::Current() != NULL) {
         var_r3_6185 = (unsigned short *) (((MKHeap *) (MKHeap::Current()))->Alloc(4, NULL, 0));
     } else {
-        var_r3_6185 = malloc(4);
+        var_r3_6185 = (u16 *) malloc(4);
     }
     this->unk28C = var_r3_6185;
     M2C_FIELD(this->unk28C, u16 *, 0) = 1;
     M2C_FIELD(this->unk28C, u16 *, 2) = Tools_GetMatchingSubObjectIndex((SubObjectType) 0, this->unk2C, "body");
     M2C_FIELD(this->unk28C, s16 *, 4) = 0xFF;
     this->unk128 = 0.0f;
-    this->unk3B8 = (s32) Tools_GetMatchingNodeIndex(this->unk2C, "spine03");
+    this->unk3B8 = Tools_GetMatchingNodeIndex(this->unk2C, "spine03");
 }
-#endif
 
-#if 0 // DRAFT: function call 'strcpy(signed char *, signed char *)' does not match 'strcpy(char *, const char *)'
 s32 CynderDescriptor::LoadLine(MKIniLine *arg0) {
     s8 sp36;
     s8 sp2C;
@@ -3350,27 +3363,27 @@ s32 CynderDescriptor::LoadLine(MKIniLine *arg0) {
 
     M2C_STRUCT_COPY((s32) &sp28 + 4, (s32) (&lit_780 - 4) + 4, 0x20);
     M2C_STRUCT_COPY((s32) &sp8 + 4, (s32) (&lit_781 - 4) + 4, 0x20);
-    if (EnemyDescriptor::LoadLine(arg0) != 0) {
+    if (((u8) EnemyDescriptor::LoadLine(arg0)) != 0) {
         return 1;
     }
     if (arg0->IsField("HurtPhrases") != 0) {
         var_r29_6274 = arg0->unkC->GetSubLine(arg0);
 loop_11:
         if (var_r29_6274 != NULL) {
-            strcpy(&sp2C, var_r29_6274->GetFieldName());
-            if (strnicmp("hurtPhrase", &sp2C, 0xA) == 0) {
-                strcpy(&spC, &sp36);
+            strcpy((char *) &sp2C, (const char *) var_r29_6274->GetFieldName());
+            if (strnicmp("hurtPhrase", (char *) &sp2C, 0xA) == 0) {
+                strcpy((char *) &spC, (char *) &sp36);
                 temp_ret_6294 = atoi(&spC);
                 if (temp_ret_6294 <= 7) {
-                    var_r29_6274->LoadString(Str_Printf("hurtPhrase%s", &spC, M2C_BITWISE(f32, temp_ret_6294)), &sp8, 0);
-                    strcpy(this + (((atoi(&spC) - 1) * 0x24) + 0x2B4), sp8);
+                    var_r29_6274->LoadString((const char *) Str_Printf("hurtPhrase%s", &spC, M2C_BITWISE(f32, temp_ret_6294)), (const char **) &sp8, 0);
+                    strcpy((char *) ((u8 *) this + (((atoi(&spC) - 1) * 0x24) + 0x2B4)), (char *) sp8);
                 }
-            } else if (strnicmp("Percentage", &sp2C, 0xA) == 0) {
-                strcpy(&spC, &sp36);
+            } else if (strnicmp("Percentage", (char *) &sp2C, 0xA) == 0) {
+                strcpy((char *) &spC, (char *) &sp36);
                 if (atoi(&spC) <= 7) {
                     temp_ret_6334 = atoi(&spC);
                     temp_r5_6337 = (temp_ret_6334 - 1) * 0x24;
-                    var_r29_6274->LoadFloat(Str_Printf("percentage%s", &spC, temp_r5_6337, M2C_BITWISE(f32, temp_ret_6334)), this + (temp_r5_6337 + 0x2D4), 0);
+                    var_r29_6274->LoadFloat((const char *) Str_Printf("percentage%s", &spC, temp_r5_6337, M2C_BITWISE(f32, temp_ret_6334)), (f32 *) ((u8 *) this + (temp_r5_6337 + 0x2D4)), 0);
                 }
             }
             var_r29_6274 = var_r29_6274->unkC->GetNextLine(var_r29_6274);
@@ -3384,9 +3397,7 @@ loop_11:
     }
     return var_r30_6365;
 }
-#endif
 
-#if 0 // DRAFT: function call 'strcpy(unsigned char *, const char[1])' does not match 'strcpy(char *, const char *)'
 void CynderDescriptor::Init() {
     s32 var_r28_6409;
     s32 var_r30_6403;
@@ -3401,14 +3412,13 @@ void CynderDescriptor::Init() {
     this->unk3B4 = 1.0f;
     this->unk3B0 = GS_CynderFlinch1;
     do {
-        temp_r29_6416 = this + var_r30_6403;
-        strcpy(((u8 *) temp_r29_6416) + 0x2B4, "");
+        temp_r29_6416 = (u8 *) this + var_r30_6403;
+        strcpy((char *) ((u8 *) temp_r29_6416 + 0x2B4), "");
         var_r28_6409 += 1;
         M2C_FIELD(temp_r29_6416, f32 *, 0x2D4) = 0.0f;
         var_r30_6403 += 0x24;
     } while (var_r28_6409 < 7);
 }
-#endif
 
 void Cynder_cpp::__sinit() {
     f32 temp_f0_6951;
