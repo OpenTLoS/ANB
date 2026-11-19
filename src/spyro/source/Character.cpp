@@ -107,7 +107,6 @@ u8 Character::IsSteeringEnabled() {
     return 0U;
 }
 
-#if 0 // DRAFT: ')' expected
 void Character::UpdateCollisionItems() {
     f64 sp60;
     f64 sp58;
@@ -116,36 +115,43 @@ void Character::UpdateCollisionItems() {
     f64 sp38;
     MKVector3 sp28;
     f32 sp20;
-    f64 sp18;
+    MKVector3 sp18;
     f32 sp10;
-    f64 sp8;
+    MKVector3 sp8;
+    CharacterDescriptor *temp_r3;
+    CharacterDescriptor *temp_r3_2;
+    CharacterDescriptor *temp_r3_3;
     s32 temp_r0_70;
 
-    temp_r0_70 = M2C_FIELD(checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x6C);
+    temp_r3 = checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    temp_r0_70 = M2C_FIELD(temp_r3, s32 *, 0x6C);
     switch (temp_r0_70) {                           /* irregular */
     case 0:
-        sp48 = ((MKVector3 *) &this->unkD0)->operator*(M2C_FIELD(checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x60));
-        sp18 = M2C_FIELD(this, f64 *, 0x588) + M2C_BITWISE(f64, sp48);
-        this->unk60 = sp18;
+        temp_r3_2 = checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+        sp48 = ((MKVector3 *) &this->unkD0)->operator*(M2C_FIELD(temp_r3_2, f32 *, 0x60));
+        sp18.unk0 = this->unk588.unk0 + sp48.unk0;
+        sp18.unk4 = this->unk588.unk4 + sp48.unk4;
+        this->unk60 = *(f64 *) &sp18;
+        sp58 = *(f64 *) &sp18;
         sp20 = this->unk588.unk8 + sp48.unk8;
-        sp58 = sp18;
-        this->unk68 = (f64) sp20;
-        sp60 = (f64) sp20;
-        sp28 = ((MKVector3 *) &this->unkD0)->operator*(M2C_FIELD(checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x64));
-        sp8 = M2C_FIELD(this, f64 *, 0x588) + M2C_BITWISE(f64, sp28);
-        this->unk70 = sp8;
+        this->unk68 = *(f64 *) &sp20;
+        sp60 = *(f64 *) &sp20;
+        temp_r3_3 = checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+        sp28 = ((MKVector3 *) &this->unkD0)->operator*(M2C_FIELD(temp_r3_3, f32 *, 0x64));
+        sp8.unk0 = this->unk588.unk0 + sp28.unk0;
+        sp8.unk4 = this->unk588.unk4 + sp28.unk4;
+        this->unk70 = *(f64 *) &sp8;
+        sp38 = *(f64 *) &sp8;
         sp10 = this->unk588.unk8 + sp28.unk8;
-        sp38 = sp8;
-        sp40 = (f64) sp10;
-        this->unk78 = (f64) sp10;
+        this->unk78 = *(f64 *) &sp10;
+        sp40 = *(f64 *) &sp10;
         return;
     case 1:
-        this->unk60 = M2C_FIELD(this, f64 *, 0x588);
-        this->unk68 = (f64) M2C_FIELD(this, f32 *, 0x590);
+        this->unk60 = *(f64 *) &this->unk588;
+        this->unk68 = *(f64 *) &this->unk588.unk8;
         return;
     }
 }
-#endif
 
 void Character::GetDesiredHeadingMatrix(Matrix *arg0) {
     f64 sp98;
@@ -261,22 +267,23 @@ void Character::GetDesiredHeadingMatrix(Matrix *arg0) {
     arg0->unk2C = 0.0f;
 }
 
-#if 0 // DRAFT: function call 'operator*(float, MKVector3)' does not match 'MKVector3::operator*(float)const '
 void Character::ClearHorizForces() {
-    MKVector3 sp8;
+    f32 dot;
     f32 temp_f1_346;
 
-    temp_f1_346 = (f32) ((u32) M2C_ERROR(/* unknown instruction: mfcr $r3 */) >> 0x1FU);
+    /* Free operator*(float, const MKVector3 &) (asm: __ml__FfRC9MKVector3). Not declared in headers. */
+    MKVector3 operator*(float, const MKVector3 &);
+
+    dot = this->unkA0 * this->unkD0 + this->unkA4 * this->unkD4 + this->unkA8 * this->unkD8;
+    temp_f1_346 = (f32) ((u32) (dot < 0.0f));
     if (temp_f1_346 < 0.0f) {
         this->unkA0 = 0.0f;
         this->unkA4 = 0.0f;
         this->unkA8 = 0.0f;
         return;
     }
-    sp8 = __ml(temp_f1_346, *((MKVector3 *) &this->unkD0));
-    *(MKVector3 *) &M2C_FIELD(this, f32 *, 0xA0) = sp8;
+    *(MKVector3 *) &this->unkA0 = operator*(temp_f1_346, *((MKVector3 *) &this->unkD0));
 }
-#endif
 
 void Character::SetMovementType(CharacterMoveType arg0) {
     s32 temp_r0_378;
@@ -635,8 +642,9 @@ MKVector3 *Character::UpdateVelocity() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
+class CutsceneSystem;
 void Character::UpdateAnimation() {
+    CharacterDescriptor *temp_r3_desc;
     f64 sp20;
     f64 sp18;
     f32 sp10;
@@ -649,6 +657,7 @@ void Character::UpdateAnimation() {
     s32 temp_r3_1089;
     u32 var_r5_1101;
     u8 var_r30_1073;
+    u8 doSound;
     void *temp_r3_1016;
     void *temp_r3_1029;
     void *var_r3_1096;
@@ -668,22 +677,25 @@ void Character::UpdateAnimation() {
         sp20 = (f64) sp10;
         M2C_FIELD(this, f64 *, 0x98) = (f64) sp10;
     }
-    if (((u8) M2C_FIELD(checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), u8 *, 0x78) == 0) && (temp_cr0_eq_1069 = (void *) M2C_FIELD(&gb, void **, 0xC) == NULL, (temp_cr0_eq_1069 == 0))) {
-        if (temp_cr0_eq_1069 == 0) {
-            var_r30_1073 = 0;
-            if ((((u32) M2C_FIELD(M2C_FIELD(&gb, void **, 0xC), u32 *, 0x78) != 0U) || ((u32) M2C_FIELD(M2C_FIELD(&gb, void **, 0xC), u32 *, 0x84) != 0U)) && (((KDStateMachine<CutsceneSystem> *) (M2C_FIELD(&gb, void **, 0xC) + 0x24))->GetState() != 0)) {
-                var_r30_1073 = 1;
-            }
-            if (var_r30_1073 == 0) {
-                goto block_11;
-            }
+
+    doSound = 1;
+    temp_cr0_eq_1069 = (M2C_FIELD(&gb, void **, 0xC) == NULL);
+    temp_r3_desc = checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    if (((u8) M2C_FIELD(temp_r3_desc, u8 *, 0x78) == 0) && (temp_cr0_eq_1069 == 0)) {
+        var_r30_1073 = 0;
+        if ((((u32) M2C_FIELD(M2C_FIELD(&gb, void **, 0xC), u32 *, 0x78) != 0U) || ((u32) M2C_FIELD(M2C_FIELD(&gb, void **, 0xC), u32 *, 0x84) != 0U)) && (((KDStateMachine<CutsceneSystem> *) (((u8 *) M2C_FIELD(&gb, void **, 0xC)) + 0x24))->GetState() != 0)) {
+            var_r30_1073 = 1;
         }
-    } else {
-block_11:
+        if (var_r30_1073 != 0) {
+            doSound = 0;
+        }
+    }
+
+    if (doSound != 0) {
         temp_r3_1089 = this->unk110.unk16C;
         if (temp_r3_1089 > 0) {
             if (temp_r3_1089 != 0) {
-                var_r3_1096 = this + ((temp_r3_1089 - 1) * 0x58) + 0x118;
+                var_r3_1096 = (void *) ((u8 *) this + ((temp_r3_1089 - 1) * 0x58) + 0x118);
             } else {
                 var_r3_1096 = NULL;
             }
@@ -694,7 +706,6 @@ block_11:
         KDSound_Play3d((MKAnimScript *) this->unk630, &this->unk588, var_r5_1101, 0.0f, 0U);
     }
 }
-#endif
 
 void Character::UpdateModel() {
     f32 spAC;
@@ -777,10 +788,12 @@ void Character::UpdateModel() {
     MKModel_SetWorldMatrix(this->unk4, *((Matrix *) &sp70));
 }
 
-#if 0 // DRAFT: function call 'operator*(float, MKVector3)' does not match 'MKVector3::operator*(float)const '
 void Character::StopMovement(bool arg0) {
     MKVector3 sp8;
     f32 temp_f1_1240;
+
+    /* Free operator*(float, const MKVector3 &) (asm: __ml__FfRC9MKVector3). Not declared in headers. */
+    MKVector3 operator*(float, const MKVector3 &);
 
     this->unk68C = 0.0f;
     if (arg0 != 0) {
@@ -789,7 +802,7 @@ void Character::StopMovement(bool arg0) {
     }
     temp_f1_1240 = (this->unk5A0 * this->unkD8) + ((this->unk598 * this->unkD0) + (this->unk59C * this->unkD4));
     if (temp_f1_1240 < 0.0f) {
-        sp8 = __ml(temp_f1_1240, *((MKVector3 *) &this->unkD0));
+        sp8 = operator*(temp_f1_1240, *((MKVector3 *) &this->unkD0));
         *(MKVector3 *) &M2C_FIELD(this, f32 *, 0x598) = sp8;
     } else {
         this->unk598 = 0.0f;
@@ -798,7 +811,6 @@ void Character::StopMovement(bool arg0) {
     }
     ClearHorizForces();
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 void Character::UpdateMovementArbitrary() {
@@ -1215,14 +1227,14 @@ void Character::UpdateMovementNormal() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void Character::UpdateMovement() {
     s32 temp_r0_2021;
-    s32 temp_r30_2022;
-    void *temp_r31_2055;
+    u8 temp_r30_2022;
+    CharacterDescriptor *temp_r31_2055;
+    CharacterDescriptor *temp_r3;
 
-    temp_r0_2021 = this->unk688;
     temp_r30_2022 = EnableCollision(0);
+    temp_r0_2021 = this->unk688;
     switch (temp_r0_2021) {                         /* irregular */
     case 0:
         UpdateMovementNormal();
@@ -1236,10 +1248,10 @@ void Character::UpdateMovement() {
     }
     UpdateCollisionItems();
     temp_r31_2055 = checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    FindGroundColour(M2C_FIELD(checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), u8 *, 0x74), M2C_FIELD(temp_r31_2055, u8 *, 0x75));
+    temp_r3 = checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    FindGroundColour(M2C_FIELD(temp_r3, u8 *, 0x74), M2C_FIELD(temp_r31_2055, u8 *, 0x75));
     EnableCollision(temp_r30_2022);
 }
-#endif
 
 void Character::BridgeHit(float arg0, float arg1) {
     f64 spD8;
@@ -1374,7 +1386,6 @@ block_19:
     return var_r3_2174;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void Character::PlatformDetach() {
     s32 sp2C;
     s8 sp28;
@@ -1388,6 +1399,9 @@ void Character::PlatformDetach() {
     MKProp *temp_r3_2246;
     void *temp_r3_2266;
 
+    /* Virtual slot 0x2c (index 11) reached through the vtable pointer at object offset 0x44. */
+    typedef void (*VFn)(void *, s32 *, s32, s32);
+
     temp_r3_2246 = this->unk63C;
     if (temp_r3_2246 != NULL) {
         sp20 = 0;
@@ -1395,7 +1409,7 @@ void Character::PlatformDetach() {
         sp24 = &this->unk670;
         sp28 = 0;
         sp2C = 0;
-        M2C_FIELD(temp_r3_2246->__vptr, M2C_UNK (**)(s32 *, M2C_UNK, M2C_UNK), 0x2C)(&sp1C, 0x24, 0);
+        M2C_FIELD(M2C_FIELD(temp_r3_2246, void **, 0x44), VFn *, 0x2c)(temp_r3_2246, &sp1C, 0x24, 0);
         this->unk63C = NULL;
         return;
     }
@@ -1405,19 +1419,17 @@ void Character::PlatformDetach() {
         sp8 = 0x9A;
         sp10 = &this->unk648;
         sp18 = 0;
-        M2C_FIELD(M2C_FIELD(temp_r3_2266, void **, 0x44), M2C_UNK (**)(s32 *, M2C_UNK, M2C_UNK), 0x2C)(&sp8, 0x9A, 0);
+        M2C_FIELD(M2C_FIELD(temp_r3_2266, void **, 0x44), VFn *, 0x2c)(temp_r3_2266, &sp8, 0x9A, 0);
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void Character::PlatformAttach(MKProp *arg0, MKCollisionInfo *arg1) {
     MKCollisionInfo *sp2C;
     u8 sp28;
     u8 *sp24;
     s32 sp20;
     s32 sp1C;
-    s8 sp18;
+    u8 sp18;
     MKCollisionInfo *sp14;
     u8 *sp10;
     s32 spC;
@@ -1435,7 +1447,7 @@ void Character::PlatformAttach(MKProp *arg0, MKCollisionInfo *arg1) {
         sp28 = 0;
         sp2C = arg1;
         temp_r3_2314 = this->unk63C;
-        temp_r3_2314->Message(&sp1C, 0);
+        temp_r3_2314->Message((MKMessage *) &sp1C);
         if (sp28 == 0) {
             this->unk63C = NULL;
         }
@@ -1445,10 +1457,9 @@ void Character::PlatformAttach(MKProp *arg0, MKCollisionInfo *arg1) {
         sp10 = &this->unk648;
         sp14 = arg1;
         sp18 = 0;
-        arg0->Message(&sp8, 0x99, 0);
+        arg0->Message((MKMessage *) &sp8);
     }
 }
-#endif
 
 void Character::PlatformUpdate() {
     MKProp *temp_r0_2387;
@@ -1590,7 +1601,6 @@ s32 Character::HasAnimFinished() {
     return var_r5_2663;
 }
 
-#if 0 // DRAFT: illegal operand
 void Character::SetAnim(MKAnim *arg0, float arg1, float arg2, float arg3, unsigned int arg4) {
     f32 var_f3_0;
     s32 temp_r3_2723;
@@ -1606,8 +1616,8 @@ void Character::SetAnim(MKAnim *arg0, float arg1, float arg2, float arg3, unsign
     if (arg0 != NULL) {
         temp_r3_2696 = this->unk630;
         temp_r6_2697 = M2C_FIELD(temp_r3_2696, u32 *, 0x20);
-        if ((temp_r6_2697 != arg0) || (arg4 & 4)) {
-            if ((temp_r6_2697 == arg0) && (arg4 & 4)) {
+        if ((temp_r6_2697 != (u32) arg0) || (arg4 & 4)) {
+            if ((temp_r6_2697 == (u32) arg0) && (arg4 & 4)) {
                 var_f3_0 = 0.0f;
             }
             ((MKAnimScript *) temp_r3_2696)->SetAnim(arg0, arg2, var_f3_0, (s32) arg4, -1);
@@ -1619,7 +1629,7 @@ void Character::SetAnim(MKAnim *arg0, float arg1, float arg2, float arg3, unsign
             temp_r3_2723 = this->unk110.unk16C;
             if (temp_r3_2723 > 0) {
                 if (temp_r3_2723 != 0) {
-                    var_r3_2730 = this + ((temp_r3_2723 - 1) * 0x58) + 0x118;
+                    var_r3_2730 = (void *) ((u8 *) this + ((temp_r3_2723 - 1) * 0x58) + 0x118);
                 } else {
                     var_r3_2730 = NULL;
                 }
@@ -1637,7 +1647,6 @@ void Character::SetAnim(MKAnim *arg0, float arg1, float arg2, float arg3, unsign
         this->unk6A4 = M2C_FIELD(this->unk630, s32 *, 0x44);
     }
 }
-#endif
 
 void Character::LerpModelColour(const MKVector4 &arg0, float arg1) {
     f64 sp60;
@@ -2319,15 +2328,17 @@ block_88:
 }
 #endif
 
-#if 0 // DRAFT: declaration syntax error
+class CutsceneSystem;
 void Character::Draw() {
     KDSynkerPlayer3 *temp_r3_4127;
     f32 temp_f0_4172;
     u8 var_r30_4124;
     u8 var_r4_4164;
     void *temp_r28_4126;
+    bool skip;
 
     if (this->unk10 & 0x40000) {
+        skip = false;
         if (!(((u8) this->unk6B5 >> 7U) & 1)) {
             var_r30_4124 = 0;
             temp_r28_4126 = M2C_FIELD(&gb, void **, 0xC);
@@ -2335,11 +2346,11 @@ void Character::Draw() {
             if (((temp_r3_4127 != NULL) && (temp_r3_4127->IsPlaying() != 0)) || (((s32) M2C_FIELD(temp_r28_4126, s32 *, 0x74) == 2) && (((KDStateMachine<CutsceneSystem> *) (((u8 *) temp_r28_4126) + 0x24))->GetState() == 2))) {
                 var_r30_4124 = 1;
             }
-            if ((var_r30_4124 == 0) || ((s32) M2C_FIELD(M2C_FIELD(&gb, void **, 0xC), s32 *, 0x74) != 0)) {
-                goto block_9;
+            if ((var_r30_4124 != 0) && ((s32) M2C_FIELD(M2C_FIELD(&gb, void **, 0xC), s32 *, 0x74) == 0)) {
+                skip = true;
             }
-        } else {
-block_9:
+        }
+        if (!skip) {
             MKProp::Draw();
             if ((MKModel *) this->unk4 != NULL) {
                 LerpModelColour(*((MKVector4 *) &this->unk50), 0.1f);
@@ -2357,7 +2368,6 @@ block_9:
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: declaration syntax error
 void *Character::Update() {
@@ -2603,9 +2613,8 @@ s32 Character::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 Character::LoadLine(MKIniLine *arg0) {
-    u8 sp8;
+    bool sp8;
 
     sp8 = 0;
     if ((arg0->IsField("bSynkerLookAt") != 0) && (arg0->GetBool(0) != 0)) {
@@ -2618,14 +2627,13 @@ s32 Character::LoadLine(MKIniLine *arg0) {
         return 1;
     }
     if (arg0->LoadBool("bDrawInCutscenes", &sp8, 0) != 0) {
-        this->unk6B5 = (this->unk6B5 & ~0x80) | ((sp8 << 7) & 0x80);
+        this->unk6B5 = ((sp8 << 7) & 0x80) | (this->unk6B5 & ~0x80);
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
+extern "C" void __dl__FPv(void *);
 void Character::Deinit() {
     MKMaterial *temp_r3_4790;
     SB2 *temp_r3_4766;
@@ -2635,7 +2643,7 @@ void Character::Deinit() {
     temp_r3_4766 = this->unk640;
     if (temp_r3_4766 != NULL) {
         temp_r3_4766->Deinit();
-        operator delete(this->unk640);
+        __dl__FPv(this->unk640);
     }
     PlatformDetach();
     this->unk600.Deinit();
@@ -2660,17 +2668,18 @@ void Character::Deinit() {
         }
     }
     this->unk634 = NULL;
-    if (EnemyHud_GetEnemy() == this) {
+    if ((Character *) EnemyHud_GetEnemy() == this) {
         EnemyHud_Modified(NULL, 0.0f, 0.0f, 0.0f);
     }
     MKProp::Deinit();
 }
-#endif
 
-#if 0 // DRAFT: ')' expected
+extern "C" void *__nw__FUlPCci(unsigned long, const char *, int);
 void Character::Init() {
     void *temp_r4_4861;
     void *var_r3_4851;
+    CharacterDescriptor *temp_r3;
+    SB2 *temp_r3_2;
 
     MKProp::Init();
     this->unk634 = NULL;
@@ -2695,14 +2704,14 @@ void Character::Init() {
     M2C_FIELD(this, f32 *, 0x74) = 0.0f;
     M2C_FIELD(this, f32 *, 0x78) = 0.0f;
     this->unk640 = NULL;
-    if ((u8) M2C_FIELD(checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), u8 *, 0x77) != 0) {
-        operator new(0x468U, NULL, 0);
-        this->unk640 = M2C_ERROR(/* Read from unset register $r3 */);
-        this->unk640->Init();
+    temp_r3 = checked_cast<CharacterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    if (M2C_FIELD(temp_r3, u8 *, 0x77) != 0) {
+        this->unk640 = (SB2 *) __nw__FUlPCci(0x468U, NULL, 0);
+        temp_r3_2 = this->unk640;
+        temp_r3_2->Init();
     }
     this->unk63C = NULL;
     M2C_FIELD(this, Character **, 0x670) = this;
     this->unk660 = this;
     Character::SetDefaults();
 }
-#endif
