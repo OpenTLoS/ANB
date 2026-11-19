@@ -1,2 +1,3 @@
 start	end	region	evidence
 0x80367EC4	0x803A2F64	rvl_bt	Strings L2CAP/RFCOMM/SDP/BTA_HH/HCISU/"USB ERR"/iosAllocAligned (Broadcom BTE stack + IOS USB, RVL SDK). End: 0x803A2ED8 is the last function called from this run; 0x803A2F64 onward is called only by Merkury engine code.
+0x8041EADC	0x804215C4	rvl_platform	Wii-only tail of .text, replaced by the GameCube layer in the port. 0x8041EADC loads "HBMCreate" and 0x8041EDA8/0x8041FB64 load "HomeButtonSe.brsar" (Home Button Menu glue); 0x80420850 RSOStaticLocateObject and 0x80420F1C "OSLink: unknown relocation type" are RVL SDK; 0x80421490 is the ANB-mapped TPL reader. Start: the THP code ends at 0x8041EA98 (its callers are THPPlayer/THPRead).
