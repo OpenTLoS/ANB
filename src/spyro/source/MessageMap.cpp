@@ -6,18 +6,16 @@
 s32 stricmp(s8 *, s32);                             /* extern */
 static MessageMap globalMessageMap = { 0xA8, 0xC4 }; /* extra bytes: 4 */
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 MessageMap_LoadLine(MKIniLine *arg0, char *arg1, int *arg2) {
-    s8 *sp8;
+    const char *sp8;
 
     sp8 = NULL;
-    if (arg0->LoadString(arg1, &sp8, 0) != 0) {
-        *arg2 = (const char *) (globalMessageMap.GetIdFromString(sp8));
+    if ((u8) arg0->LoadString(arg1, &sp8, 0) != 0) {
+        *arg2 = globalMessageMap.GetIdFromString(sp8);
         return 1;
     }
     return 0;
 }
-#endif
 
 s32 MessageMap::GetIdFromString(const char *arg0) const {
     s32 stricmp(s8 *, s8 *);
