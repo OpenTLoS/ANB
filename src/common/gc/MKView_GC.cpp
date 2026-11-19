@@ -22,78 +22,67 @@ static u8 lit_427 = 0xFF;
 static s32 lit_435 = 0xFF;                             /* const */
 static s32 lit_458 = 0xFF;                             /* const */
 
-#if 0 // DRAFT: undefined identifier 'lightDirs'
+static u8 lightDirs[3][0x10];
 void *MKView_GetLightDirection(int arg0) {
     return &lightDirs[arg0];
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'lightColors'
+static u8 lightColors[3][0x10];
 void *MKView_GetLightColor(int arg0) {
     return &lightColors[arg0];
 }
-#endif
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class 'MKVector4'
 void MKView_Clear(int arg0, const MKVector4 &arg1, float arg2, unsigned int arg3) {
-    s32 sp14;                                       /* compiler-managed */
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
-    void *temp_r31_60;
+    s32 color;
+    s32 clearA;
+    s32 clearB;
+    void *viewport;
 
-    sp14 = lit_458;
-    sp14 = (s8) (255.0f * arg1.unk0);
-    (*(u8 *) ((u8 *) &sp10 + 0x5)) = (s8) (255.0f * arg1.unk4);
-    (*(u8 *) ((u8 *) &sp10 + 0x6)) = (s8) (255.0f * arg1.unk8);
-    sp10 = lit_459;
-    MKView_GetViewport();
-    temp_r31_60 = M2C_ERROR(/* Read from unset register $r3 */);
-    GXSetTexCopySrc((u16) (s32) *M2C_ERROR(/* Read from unset register $r3 */), (u16) (s32) M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), f32 *, 4), (u16) (s32) M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), f32 *, 8), (u16) (s32) M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), f32 *, 0xC));
-    GXSetTexCopyDst((u16) (s32) (M2C_FIELD(temp_r31_60, f32 *, 8) * 0.5f), (u16) (s32) (M2C_FIELD(temp_r31_60, f32 *, 0xC) * 0.5f), GX_TF_RGBA8, 1U);
-    spC = (s32) sp14;
-    GXSetCopyClear((GXColor) &spC, 0xFFFFFFU);
+    color = lit_458;
+    M2C_FIELD(&color, u8 *, 0) = (u8)(s32)(255.0f * M2C_FIELD(&arg1, f32 *, 0));
+    M2C_FIELD(&color, u8 *, 1) = (u8)(s32)(255.0f * M2C_FIELD(&arg1, f32 *, 4));
+    M2C_FIELD(&color, u8 *, 2) = (u8)(s32)(255.0f * M2C_FIELD(&arg1, f32 *, 8));
+    clearB = lit_459;
+    viewport = ((void *(*)(void))MKView_GetViewport)();
+    GXSetTexCopySrc((u16)(s32)M2C_FIELD(viewport, f32 *, 0), (u16)(s32)M2C_FIELD(viewport, f32 *, 4),
+                    (u16)(s32)M2C_FIELD(viewport, f32 *, 8), (u16)(s32)M2C_FIELD(viewport, f32 *, 0xC));
+    GXSetTexCopyDst((u16)(s32)(M2C_FIELD(viewport, f32 *, 8) * 0.5f), (u16)(s32)(M2C_FIELD(viewport, f32 *, 0xC) * 0.5f),
+                    GX_TF_RGBA8, 1U);
+    clearA = color;
+    GXSetCopyClear(*(GXColor *)&clearA, 0xFFFFFFU);
     GXSetColorUpdate(arg0 & 1);
     GXSetAlphaUpdate(0U);
     GXSetZMode(1U, GX_ALWAYS, 1U);
-    GXCopyTex(&MKMat_MK2_Standard_CaptureTextureData, ((u32) arg0 >> 1U) & 1);
+    GXCopyTex(&MKMat_MK2_Standard_CaptureTextureData, ((u32)arg0 >> 1U) & 1);
     GXSetAlphaUpdate(1U);
     GXSetColorUpdate(1U);
-    sp8 = sp10;
-    GXSetCopyClear((GXColor) &sp8, 0xFFFFFFU);
+    GXSetCopyClear(*(GXColor *)&clearB, 0xFFFFFFU);
     MKMaterial_SetMaterial(NULL);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'UpdateLighting'
 void MKView_SetAmbientColor(const MKVector4 &arg0) {
-    M2C_FIELD(&ambientColor, f64 *, 0) = (f64) M2C_FIELD(&arg0, f64 *, 0);
-    M2C_FIELD(&ambientColor, f64 *, 8) = (f64) M2C_FIELD(&arg0, f64 *, 8);
+    void UpdateLighting(void);
+
+    M2C_FIELD(&ambientColor, f64 *, 0) = M2C_FIELD(&arg0, f64 *, 0);
+    M2C_FIELD(&ambientColor, f64 *, 8) = M2C_FIELD(&arg0, f64 *, 8);
     UpdateLighting();
 }
-#endif
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class '_struct_lightColors_0x10'
 void MKView_SetLightColor(int arg0, const MKVector4 &arg1) {
-    struct _struct_lightColors_0x10 *temp_r3_157;
+    void UpdateLighting(void);
 
-    temp_r3_157 = (_struct_lightColors_0x10 *) (&lightColors[arg0]);
-    temp_r3_157->unk0 = M2C_FIELD(&arg1, f64 *, 0);
-    temp_r3_157->unk8 = M2C_FIELD(&arg1, f64 *, 8);
+    M2C_FIELD(&lightColors[arg0], f64 *, 0) = M2C_FIELD(&arg1, f64 *, 0);
+    M2C_FIELD(&lightColors[arg0], f64 *, 8) = M2C_FIELD(&arg1, f64 *, 8);
     UpdateLighting();
 }
-#endif
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class '_struct_lightDirs_0x10'
 void MKView_SetLightDirection(int arg0, const MKVector3 &arg1) {
-    struct _struct_lightDirs_0x10 *temp_r3_178;
+    void UpdateLighting(void);
 
-    temp_r3_178 = (_struct_lightDirs_0x10 *) (&lightDirs[arg0]);
-    temp_r3_178->unk0 = M2C_FIELD(&arg1, f64 *, 0);
-    temp_r3_178->unk8 = M2C_FIELD(&arg1, f64 *, 8);
+    M2C_FIELD(&lightDirs[arg0], f64 *, 0) = M2C_FIELD(&arg1, f64 *, 0);
+    M2C_FIELD(&lightDirs[arg0], f64 *, 8) = M2C_FIELD(&arg1, f64 *, 8);
     UpdateLighting();
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'long *' to '_GXColor'
 void UpdateLighting() {
