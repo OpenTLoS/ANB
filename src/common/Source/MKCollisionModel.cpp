@@ -1813,111 +1813,78 @@ loop_51:
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 u8 MKCollision_Scissor(MKVector3 *arg0, MKVector3 *arg1, int &arg2, int arg3, float arg4) {
-    f64 spC8;
     f64 spC0;
-    f64 spB8;
+    f64 spC8;
     f64 spB0;
-    f64 spA8;
-    f64 spA0;
-    MKVector3 sp90;
-    f64 sp88;
-    f64 sp80;
-    f64 sp78;
-    f64 sp70;
-    MKVector3 sp60;
-    f64 sp58;
-    f64 sp50;
-    f32 sp48;
-    f64 sp40;
-    f32 sp38;
-    f64 sp30;
-    f32 sp28;
-    f64 sp20;
-    f32 sp18;
-    f64 sp10;
+    f64 spB8;
     f32 spC;
     f32 sp8;
-    MKVector3 *temp_r5_2543;
-    f32 *var_r28_2548;
-    f32 temp_f29_2559;
-    f32 var_f2_2555;
-    f64 temp_f0_2579;
-    f64 temp_f0_2612;
-    s32 temp_r6_2538;
-    s32 var_r26_2552;
-    s32 var_r27_2550;
-    s32 var_r29_2554;
-    s32 var_r30_2551;
-    void *temp_r3_2558;
-    void *temp_r3_2596;
-    void *temp_r3_2630;
+    f32 temp_f29;
+    f32 var_f2;
+    MKVector3 sp80;
+    MKVector3 sp90;
+    MKVector3 sp50;
+    MKVector3 sp60;
+    MKVector3 *temp_r5;
+    MKVector3 *temp_r3;
+    f32 *var_r28;
+    s32 var_r26;
+    s32 var_r27;
+    s32 var_r29;
+    s32 var_r30;
 
-    temp_r6_2538 = arg3 * 4;
-    temp_r5_2543 = &arg0[&arg2];
-    var_r28_2548 = (float *) (arg0 + temp_r6_2538);
-    spC0 = M2C_FIELD(temp_r5_2543, f64 *, -0x10);
-    var_r27_2550 = 0;
-    var_r30_2551 = 0;
-    var_r26_2552 = 0;
-    spC8 = M2C_FIELD(temp_r5_2543, f64 *, -8);
-    var_r29_2554 = 0;
-    var_f2_2555 = *(&spC0 + temp_r6_2538);
-loop_6:
-    if (var_r26_2552 < (s32) &arg2) {
-        temp_r3_2558 = arg0 + var_r29_2554;
-        temp_f29_2559 = *var_r28_2548;
-        spB0 = M2C_FIELD(temp_r3_2558, f64 *, 0);
-        spB8 = M2C_FIELD(temp_r3_2558, f64 *, 8);
+    var_r27 = 0;
+    var_r30 = 0;
+    var_r26 = 0;
+    var_r29 = 0;
+    var_r28 = (f32 *) ((u8 *) arg0 + arg3 * 4);
+    temp_r5 = &arg0[arg2];
+    spC0 = *(f64 *) ((u8 *) temp_r5 - 0x10);
+    spC8 = *(f64 *) ((u8 *) temp_r5 - 0x8);
+    var_f2 = *(f32 *) ((u8 *) &spC0 + arg3 * 4);
+
+    while (var_r26 < arg2) {
+        temp_r3 = (MKVector3 *) ((u8 *) arg0 + var_r29);
+        temp_f29 = *var_r28;
+        spB0 = *(f64 *) temp_r3;
+        spB8 = *(f64 *) ((u8 *) temp_r3 + 8);
         spC = 0.0f;
         sp8 = 1.0f;
-        if (MKCollision_Clip2(temp_f29_2559 - var_f2_2555, var_f2_2555, arg4, spC, sp8) != 0) {
+        if (MKCollision_Clip2(temp_f29 - var_f2, var_f2, arg4, spC, sp8) != 0) {
             if (spC != 0.0f) {
-                temp_f0_2579 = spB0 - spC0;
-                sp20 = temp_f0_2579;
-                sp80 = temp_f0_2579;
-                sp28 = (f32) spB8 - (f32) spC8;
-                sp88 = (f64) sp28;
-                sp90 = ((MKVector3 *) &sp80)->operator*(spC);
-                sp40 = spC0 + M2C_BITWISE(f64, sp90);
-                temp_r3_2596 = arg1 + var_r30_2551;
-                var_r27_2550 += 1;
-                var_r30_2551 += 0x10;
-                M2C_FIELD(temp_r3_2596, f64 *, 0) = sp40;
-                sp48 = (f32) spC8 + sp90.unk8;
-                spA0 = sp40;
-                spA8 = (f64) sp48;
-                M2C_FIELD(temp_r3_2596, f64 *, 8) = (f64) sp48;
+                sp80.unk0 = ((f32 *) &spB0)[0] - ((f32 *) &spC0)[0];
+                sp80.unk4 = ((f32 *) &spB0)[1] - ((f32 *) &spC0)[1];
+                sp80.unk8 = ((f32 *) &spB8)[0] - ((f32 *) &spC8)[0];
+                sp90 = sp80 * spC;
+                temp_r3 = (MKVector3 *) ((u8 *) arg1 + var_r30);
+                var_r27 += 1;
+                var_r30 += 0x10;
+                temp_r3->unk0 = ((f32 *) &spC0)[0] + sp90.unk0;
+                temp_r3->unk4 = ((f32 *) &spC0)[1] + sp90.unk4;
+                temp_r3->unk8 = ((f32 *) &spC8)[0] + sp90.unk8;
             }
-            temp_f0_2612 = spB0 - spC0;
-            sp10 = temp_f0_2612;
-            sp50 = temp_f0_2612;
-            sp18 = (f32) spB8 - (f32) spC8;
-            sp58 = (f64) sp18;
-            sp60 = ((MKVector3 *) &sp50)->operator*(sp8);
-            sp30 = spC0 + M2C_BITWISE(f64, sp60);
-            temp_r3_2630 = arg1 + var_r30_2551;
-            var_r27_2550 += 1;
-            var_r30_2551 += 0x10;
-            M2C_FIELD(temp_r3_2630, f64 *, 0) = sp30;
-            sp38 = (f32) spC8 + sp60.unk8;
-            sp70 = sp30;
-            sp78 = (f64) sp38;
-            M2C_FIELD(temp_r3_2630, f64 *, 8) = (f64) sp38;
+            sp50.unk0 = ((f32 *) &spB0)[0] - ((f32 *) &spC0)[0];
+            sp50.unk4 = ((f32 *) &spB0)[1] - ((f32 *) &spC0)[1];
+            sp50.unk8 = ((f32 *) &spB8)[0] - ((f32 *) &spC8)[0];
+            sp60 = sp50 * sp8;
+            temp_r3 = (MKVector3 *) ((u8 *) arg1 + var_r30);
+            var_r27 += 1;
+            var_r30 += 0x10;
+            temp_r3->unk0 = ((f32 *) &spC0)[0] + sp60.unk0;
+            temp_r3->unk4 = ((f32 *) &spC0)[1] + sp60.unk4;
+            temp_r3->unk8 = ((f32 *) &spC8)[0] + sp60.unk8;
         }
-        var_f2_2555 = temp_f29_2559;
-        var_r26_2552 += 1;
+        var_f2 = temp_f29;
+        var_r26 += 1;
         spC0 = spB0;
-        var_r29_2554 += 0x10;
-        var_r28_2548 += 0x10;
+        var_r29 += 0x10;
+        var_r28 = (f32 *) ((u8 *) var_r28 + 0x10);
         spC8 = spB8;
-        goto loop_6;
     }
-    &arg2 = (int *) (var_r27_2550);
-    return &arg2 > 0;
+    arg2 = var_r27;
+    return arg2 > 0;
 }
-#endif
 
 void MKCollisionModel::SphereTestTri(const MKCollisionRay &arg0, int arg1, MKVector3 *arg2, MKCollisionResult *arg3) {
     MKCollisionRay *var_r3_2682;
@@ -1931,11 +1898,12 @@ void MKCollisionModel::SphereTestTri(const MKCollisionRay &arg0, int arg1, MKVec
     MKCollision_SweepSphereTest(*var_r3_2682, arg2, arg3, 3, (MKCollisionDirection) 1);
 }
 
-#if 0 // DRAFT: undefined identifier 'SweepTestTri'
 void MKCollisionModel::SweepSphereTest(const MKCollisionRay &arg0, MKCollisionResult *arg1) {
-    IterateGrid(this, arg0, arg1, (u8 (*)(MKCollisionModel *, MKCollisionRay *, s32, MKVector3 *, MKCollisionResult *)) SweepTestTri);
+    u8 IterateGrid(MKCollisionModel *, const MKCollisionRay &, MKCollisionResult *, bool (*)(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *));
+    void SweepTestTri(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *);
+
+    IterateGrid(this, arg0, arg1, (bool (*)(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *)) SweepTestTri);
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'bool (*)(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *)' to 'unsigned char (*)(MKCollision
 u8 IterateGrid(MKCollisionModel *arg0, const MKCollisionRay &arg1, MKCollisionResult *arg2, bool (*arg3)(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *)) {
@@ -2324,11 +2292,12 @@ loop_24:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'RayTestTri'
 void MKCollisionModel::RayTest(const MKCollisionRay &arg0, MKCollisionResult *arg1) {
-    IterateGridAlongLine(this, arg0, arg1, RayTestTri);
+    u8 IterateGridAlongLine(MKCollisionModel *, const MKCollisionRay &, MKCollisionResult *, bool (*)(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *));
+    u8 RayTestTri(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *);
+
+    IterateGridAlongLine(this, arg0, arg1, (bool (*)(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *)) RayTestTri);
 }
-#endif
 
 #if 0 // DRAFT: illegal operand
 u8 IterateGridAlongLine(MKCollisionModel *arg0, const MKCollisionRay &arg1, MKCollisionResult *arg2, bool (*arg3)(MKCollisionModel *, const MKCollisionRay &, int, MKVector3 *, MKCollisionResult *)) {
@@ -3500,7 +3469,6 @@ u8 FindClippedLocalRay(const MKVector3 &arg0, ColGridData *arg1, MKVector3 *arg2
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'float' to 'float *'
 u8 MKCollision_Clip2(float arg0, float arg1, float arg2, float &arg3, float &arg4) {
     f32 temp_f2_5183;
     f32 temp_f2_5209;
@@ -3515,7 +3483,7 @@ u8 MKCollision_Clip2(float arg0, float arg1, float arg2, float &arg3, float &arg
         }
         temp_f2_5183 = temp_f4_5172 + arg2;
         if (temp_f5_5175 > 0.0f) {
-            &arg3 = temp_f5_5175 / arg0;
+            arg3 = temp_f5_5175 / arg0;
             goto block_7;
         }
         if (temp_f2_5183 < 0.0f) {
@@ -3523,7 +3491,7 @@ u8 MKCollision_Clip2(float arg0, float arg1, float arg2, float &arg3, float &arg
         }
 block_7:
         if (temp_f2_5183 < arg0) {
-            &arg4 = temp_f2_5183 / arg0;
+            arg4 = temp_f2_5183 / arg0;
         }
         return 1U;
     }
@@ -3533,7 +3501,7 @@ block_7:
         }
         temp_f2_5209 = temp_f4_5172 + arg2;
         if (temp_f5_5175 > arg0) {
-            &arg4 = temp_f5_5175 / arg0;
+            arg4 = temp_f5_5175 / arg0;
             goto block_17;
         }
         if (temp_f2_5209 < arg0) {
@@ -3541,7 +3509,7 @@ block_7:
         }
 block_17:
         if (temp_f2_5209 < 0.0f) {
-            &arg3 = temp_f2_5209 / arg0;
+            arg3 = temp_f2_5209 / arg0;
         }
         return 1U;
     }
@@ -3550,7 +3518,6 @@ block_17:
     }
     return 0U;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKCollisionAABB' to 'signed char *'
 void MKCollisionModel::EllipsoidsTest(MKCollisionEllipsoid *arg0, int arg1, MKCollisionAABB arg2, MKCollisionResult *arg3) {
@@ -5120,7 +5087,6 @@ block_50:
 }
 #endif
 
-#if 0 // DRAFT: function call 'GetVerts(MKVector3 *, unsigned char *)' does not match 'MKCollisionModel::GetVerts(unsigned int, MKVector3 *)' 'MKCollisionModel::GetVerts(MKVect
 s32 MKCollisionModel::GetVerts(unsigned int arg0, MKVector3 *arg1) {
     MKHeap *temp_r6_7778;
     void *temp_r4_7779;
@@ -5130,14 +5096,12 @@ s32 MKCollisionModel::GetVerts(unsigned int arg0, MKVector3 *arg1) {
     temp_r4_7779 = temp_r6_7778->unkC8;
     temp_r7_7780 = ((u8 *) temp_r4_7779) + (arg0 * 0xE);
     if ((temp_r7_7780 >= temp_r4_7779) && (temp_r7_7780 < (void *) temp_r6_7778->unkCC)) {
-        GetVerts(arg1, ((u8 *) temp_r7_7780) + 6);
+        GetVerts(arg1, (const unsigned short *) (((u8 *) temp_r7_7780) + 6));
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 MKVector3 *MKCollisionModel::GetVerts(MKVector3 *arg0, const unsigned short *arg1) {
     f64 sp90;
     f64 sp88;
@@ -5163,21 +5127,21 @@ MKVector3 *MKCollisionModel::GetVerts(MKVector3 *arg0, const unsigned short *arg
     f32 *temp_r3_7905;
     f32 *temp_r5_7863;
     f32 *temp_r9_7804;
-    void *temp_r3_7970;
-    void *temp_r5_7820;
-    void *temp_r5_7963;
-    void *temp_r6_7816;
-    void *temp_r7_7812;
-    void *temp_r7_7953;
-    void *temp_r8_7809;
+    u8 *temp_r3_7970;
+    u8 *temp_r5_7820;
+    u8 *temp_r5_7963;
+    u8 *temp_r6_7816;
+    u8 *temp_r7_7812;
+    u8 *temp_r7_7953;
+    u8 *temp_r8_7809;
 
     temp_r9_7804 = this->unk28;
     if (temp_r9_7804 != NULL) {
-        temp_r8_7809 = this->unk30->unkCC;
-        temp_r7_7812 = ((u8 *) temp_r8_7809) + (M2C_FIELD(arg1, u16 *, 0) * 0x10);
-        temp_r6_7816 = ((u8 *) temp_r8_7809) + (M2C_FIELD(arg1, u16 *, 2) * 0x10);
+        temp_r8_7809 = (u8 *) this->unk30->unkCC;
+        temp_r7_7812 = temp_r8_7809 + (M2C_FIELD(arg1, u16 *, 0) * 0x10);
+        temp_r6_7816 = temp_r8_7809 + (M2C_FIELD(arg1, u16 *, 2) * 0x10);
         sp68 = M2C_FIELD(temp_r7_7812, f64 *, 0);
-        temp_r5_7820 = ((u8 *) temp_r8_7809) + (M2C_FIELD(arg1, u16 *, 4) * 0x10);
+        temp_r5_7820 = temp_r8_7809 + (M2C_FIELD(arg1, u16 *, 4) * 0x10);
         sp70 = M2C_FIELD(temp_r7_7812, f64 *, 8);
         sp28 = M2C_FIELD(temp_r9_7804, f32 *, 0x30) + (((f32) sp70 * M2C_FIELD(temp_r9_7804, f32 *, 0x20)) + (((f32) sp68 * M2C_FIELD(temp_r9_7804, f32 *, 0)) + ((*(f32 *) ((u8 *) &sp68 + 0x4)) * M2C_FIELD(temp_r9_7804, f32 *, 0x10))));
         sp78 = M2C_FIELD(temp_r6_7816, f64 *, 0);
@@ -5210,44 +5174,40 @@ MKVector3 *MKCollisionModel::GetVerts(MKVector3 *arg0, const unsigned short *arg
         sp40 = (f64) sp10;
         M2C_FIELD(arg0, f32 *, 0x2C) = (*(f32 *) ((u8 *) &sp90 + 0x4));
     } else {
-        temp_r7_7953 = this->unk30->unkCC + (M2C_FIELD(arg1, u16 *, 0) * 0x10);
+        temp_r7_7953 = (u8 *) this->unk30->unkCC + (M2C_FIELD(arg1, u16 *, 0) * 0x10);
         M2C_FIELD(arg0, f64 *, 0) = (f64) M2C_FIELD(temp_r7_7953, f64 *, 0);
         M2C_FIELD(arg0, f64 *, 8) = (f64) M2C_FIELD(temp_r7_7953, f64 *, 8);
-        temp_r5_7963 = this->unk30->unkCC + (M2C_FIELD(arg1, u16 *, 2) * 0x10);
+        temp_r5_7963 = (u8 *) this->unk30->unkCC + (M2C_FIELD(arg1, u16 *, 2) * 0x10);
         M2C_FIELD(arg0, f64 *, 0x10) = (f64) M2C_FIELD(temp_r5_7963, f64 *, 0);
         M2C_FIELD(arg0, f64 *, 0x18) = (f64) M2C_FIELD(temp_r5_7963, f64 *, 8);
-        temp_r3_7970 = this->unk30->unkCC + (M2C_FIELD(arg1, u16 *, 4) * 0x10);
+        temp_r3_7970 = (u8 *) this->unk30->unkCC + (M2C_FIELD(arg1, u16 *, 4) * 0x10);
         M2C_FIELD(arg0, f64 *, 0x20) = (f64) M2C_FIELD(temp_r3_7970, f64 *, 0);
         M2C_FIELD(arg0, f64 *, 0x28) = (f64) M2C_FIELD(temp_r3_7970, f64 *, 8);
     }
     return arg0;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unkC4'
 s32 MKCollisionModel::Load(void *arg0, int arg1) {
-    MKHeap *temp_r28_7990;
+    MKHeap *temp_r28;
     MKHeap *temp_r4_8021;
     MKHeap *temp_r4_8029;
-    s32 temp_r27_8008;
-    s32 var_r30_8005;
-    u32 var_r29_8004;
+    s32 temp_r27;
+    s32 var_r30;
+    u32 var_r29;
 
     this->unk30 = (MKHeap *) arg0;
-    temp_r28_7990 = this->unk30;
-    temp_r28_7990->unkC4 = &temp_r28_7990->unkD0;
-    temp_r28_7990->unkC8 = &temp_r28_7990->unkC4[temp_r28_7990->unkC8];
-    temp_r28_7990->unkCC += temp_r28_7990->unkC8;
-    if ((MKHeap *) temp_r28_7990->unk0 == (MKHeap *)2U) {
-        var_r29_8004 = 0U;
-        var_r30_8005 = 0;
-loop_3:
-        if (var_r29_8004 < (u32) temp_r28_7990->unk40) {
-            temp_r27_8008 = var_r30_8005 + 0x44;
-            *(temp_r28_7990 + temp_r27_8008) = MKCollision_ResolveMaterialNameToID(temp_r28_7990->unkCC + *(temp_r28_7990 + temp_r27_8008));
-            var_r29_8004 += 1;
-            var_r30_8005 += 4;
-            goto loop_3;
+    temp_r28 = this->unk30;
+    M2C_FIELD(temp_r28, void **, 0xC4) = (void *) ((s8 *) temp_r28 + 0xD0);
+    temp_r28->unkC8 = (void *) ((u32) M2C_FIELD(temp_r28, void **, 0xC4) + (u32) temp_r28->unkC8);
+    temp_r28->unkCC = (void *) ((u32) temp_r28->unkC8 + (u32) temp_r28->unkCC);
+    if (temp_r28->unk0 == (MKHeap *) 2U) {
+        var_r29 = 0U;
+        var_r30 = 0;
+        while (var_r29 < (u32) temp_r28->unk40) {
+            temp_r27 = var_r30 + 0x44;
+            M2C_FIELD(temp_r28, s32 *, temp_r27) = MKCollision_ResolveMaterialNameToID((const char *) ((u32) temp_r28->unkCC + (u32) M2C_FIELD(temp_r28, s32 *, temp_r27)));
+            var_r29 += 1;
+            var_r30 += 4;
         }
     }
     temp_r4_8021 = this->unk30;
@@ -5263,21 +5223,14 @@ loop_3:
     this->unk2C = NULL;
     return 1;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 MKCollisionModel *MKCollisionModel::Create(void *arg0, int arg1) {
-    MKCollisionModel *temp_r31_8068;
+    MKCollisionModel *temp_r31;
 
-    operator new(0x50U, NULL, 0);
-    temp_r31_8068 = M2C_ERROR(/* Read from unset register $r3 */);
-    if (temp_r31_8068 != NULL) {
-        temp_r31_8068->__vptr = &__vt;
-    }
-    temp_r31_8068->Load(arg0, arg1);
-    return temp_r31_8068;
+    temp_r31 = new (NULL, 0) MKCollisionModel;
+    temp_r31->Load(arg0, arg1);
+    return temp_r31;
 }
-#endif
 
 #if 0 // DRAFT: function call 'MKArchive_Exists(signed char *, int)' does not match 'MKArchive_Exists(const char *, int *)'
 MKCollisionModel *MKCollisionModel::Create(const char *arg0, MKModel *arg1) {
