@@ -278,7 +278,7 @@ void *MKHeap::ReAlloc(void *arg0, int arg1, const char *arg2, int arg3) {
     void *var_r3_526;
 
     var_r30_478 = arg0;
-    if ((s32) *MKHeap::tempMemOverride != 0) {
+    if (*(s32 *) MKHeap::tempMemOverride != 0) {
         return ((MKHeap **) MKHeap::heapList)[0]->TReAlloc(arg0, arg1, arg2, arg3);
     }
     if (var_r30_478 != NULL) {
@@ -305,7 +305,7 @@ void *MKHeap::Alloc(int arg0, const char *arg1, int arg2) {
     s32 sp8;
     void *var_r30_560;
 
-    if ((s32) *MKHeap::tempMemOverride != 0) {
+    if (*(s32 *) MKHeap::tempMemOverride != 0) {
         var_r30_560 = ((MKHeap **) MKHeap::heapList)[0]->TAlloc(arg0, arg1, arg2, 0);
     } else {
         var_r30_560 = (void *) ((this->unkC + 0x1F) & 0xFFFFFFE0);
@@ -486,7 +486,7 @@ void MKHeap::RemoveHeapFromGlobalList() {
     u32 i;
 
     for (i = 0; i < 0xA; i++) {
-        if ((u32) ((MKHeap **) MKHeap::heapList)[i] == (u32) this) {
+        if (((MKHeap **) MKHeap::heapList)[i] == this) {
             ((MKHeap **) MKHeap::heapList)[i] = NULL;
             return;
         }

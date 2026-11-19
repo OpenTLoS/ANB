@@ -5,7 +5,7 @@ void *MKHeap::ReAlloc(void *arg0, int arg1, const char *arg2, int arg3) {
     void *var_r3_526;
 
     var_r30_478 = arg0;
-    if ((s32) *MKHeap::tempMemOverride != 0) {
+    if (*(s32 *) MKHeap::tempMemOverride != 0) {
         return ((MKHeap **) MKHeap::heapList)[0]->TReAlloc(arg0, arg1, arg2, arg3);
     }
     if (var_r30_478 != NULL) {
