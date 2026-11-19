@@ -122,32 +122,19 @@ extern void *gpTranslation_StringArray;
 static M2C_UNK lit_750;                                /* unable to generate initializer: unknown type; const */
 static M2C_UNK lit_751;                                /* unable to generate initializer: unknown type; const */
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void FireBoss::TriggerExplosion() {
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f64 sp40;
-    MKVector3 sp30;
     MKVector3 sp20;
-    f32 sp18;
-    f64 sp10;
-    s32 sp8;
+    MKVector3 sp30;
+    MKVector3 sp50;
 
     sp20 = MKVector(0.0f, 400.0f, 0.0f);
     sp30 = GetPos();
-    sp10 = sp30 + M2C_BITWISE(f64, sp20);
-    sp50 = sp10;
-    sp18 = sp30.unk8 + sp20.unk8;
-    sp40 = sp10;
-    sp58 = (f64) sp18;
-    sp8 = 1;
-    sp48 = (f64) sp18;
-    ((Explosion4 *) gb.unk2C0)->Trigger(*((MKVector3 *) &sp50), 1.0f, 0U, (MKProp *) this, 0, 0U, 1U, 1U, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
+    sp50.unk0 = sp30.unk0 + sp20.unk0;
+    sp50.unk4 = sp30.unk4 + sp20.unk4;
+    sp50.unk8 = sp30.unk8 + sp20.unk8;
+    ((Explosion4 *) gb.unk2C0)->Trigger(sp50, 1.0f, false, (MKProp *) this, 0, false, true, true, true);
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 void *FireBossGraphNode::GetEdge(FireBossGraphNode *arg0, int arg1) {
     void *var_r3_134;
 
@@ -156,13 +143,12 @@ loop_4:
     if (var_r3_134 == NULL) {
         return NULL;
     }
-    if (((u32) M2C_FIELD(var_r3_134, u32 *, 4) != arg0) || !(M2C_FIELD(var_r3_134, s32 *, 0x18) & arg1)) {
+    if (((u32) M2C_FIELD(var_r3_134, u32 *, 4) != (u32) arg0) || !(M2C_FIELD(var_r3_134, s32 *, 0x18) & arg1)) {
         var_r3_134 = M2C_FIELD(var_r3_134, void **, 8);
         goto loop_4;
     }
     return var_r3_134;
 }
-#endif
 
 void FireBossGraphNode::AddEdges(FireBossGraphNode *arg0, KDUniformSpline *arg1, float arg2, float arg3, int arg4, bool arg5, unsigned char arg6, unsigned char arg7) {
     s32 var_r28_166;
@@ -368,11 +354,10 @@ void FireBossDirectedGraph::Init() {
     this->unk14 = 0;
 }
 
-#if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
 void FireBoss::InsideEdgeChange() {
-    FireBossGraphEdge *temp_r3_541;
-    FireBossGraphEdge *var_r30_538;
     u8 var_r31_509;
+    FireBossGraphEdge *var_r30_538;
+    FireBossGraphEdge *temp_r3_541;
 
     var_r31_509 = 0;
     if (((u8) this->unkC43 != 0) || ((SpyroIsInFront() != 0) && (GetCrashEdgeFromNextBranch() != NULL))) {
@@ -382,7 +367,7 @@ void FireBoss::InsideEdgeChange() {
             RemoveCrashEdgeFromNextBranch();
         }
     }
-    var_r30_538 = M2C_FIELD((this + (MKRand_Int((int *) &gViewSeed, 0, this->unkC24) * 4)), FireBossGraphEdge **, 0xC28);
+    var_r30_538 = *(FireBossGraphEdge **) ((u8 *) this + MKRand_Int((int *) &gViewSeed, 0, this->unkC24) * 4 + 0xC28);
     if ((u8) this->unkC41 != 0) {
         temp_r3_541 = GetCrashEdgeFromNextBranch();
         if (temp_r3_541 != NULL) {
@@ -394,40 +379,33 @@ void FireBoss::InsideEdgeChange() {
     if ((u8) var_r30_538->unk1D == 2) {
         this->unkC41 = 0;
         var_r31_509 = 1;
-        KDSound_Play3d(GS_TrainTurnSqueal2, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
+        KDSound_Play3d(GS_TrainTurnSqueal2, (const MKVector3 *) ((u8 *) this->unk8 + 0x30), 0U, -1, 0.0f, false);
     }
     if ((var_r31_509 != 0) && (this->unkF64->IsCharging() != 0)) {
         this->unkF64->ChargeExit();
     }
     SetCurrentEdge(var_r30_538, CalcEdgeSplineStartTime(var_r30_538));
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'FireBoss' to 'signed char *'
 FireBossGraphEdge *FireBoss::GetCrashEdgeFromNextBranch() {
-    s32 temp_r0_589;
-    s32 var_ctr_591;
-    s32 var_r4_590;
+    s32 count;
+    s32 off;
+    FireBossGraphEdge *edge;
 
-    temp_r0_589 = this->unkC24;
-    var_r4_590 = 0;
-    var_ctr_591 = temp_r0_589;
-    if (temp_r0_589 > 0) {
-loop_1:
-        if ((u8) M2C_FIELD(*(this + (var_r4_590 + 0xC28)), u8 *, 0x1D) == 4) {
-            return M2C_FIELD((this + var_r4_590), FireBossGraphEdge **, 0xC28);
-        }
-        var_r4_590 += 4;
-        var_ctr_591 -= 1;
-        if (var_ctr_591 == 0) {
-            /* Duplicate return node #4. Try simplifying control flow for better match */
-            return NULL;
-        }
-        goto loop_1;
+    count = this->unkC24;
+    off = 0;
+    if (count > 0) {
+        do {
+            edge = *(FireBossGraphEdge **) ((u8 *) this + off + 0xC28);
+            if (edge->unk1D == 4) {
+                return edge;
+            }
+            off += 4;
+            count -= 1;
+        } while (count != 0);
     }
     return NULL;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'FireBoss' to 'signed char *'
 void FireBoss::RemoveCrashEdgeFromNextBranch() {
@@ -846,19 +824,11 @@ void FireBoss::HurtHero() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 u8 FireBoss::SpyroIsInFront() {
-    f64 sp50;
-    f64 sp48;
     MKVector3 sp38;
-    f64 sp30;
-    f64 sp28;
-    f64 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
+    MKVector3 sp18;
+    u8 *temp_r3_1317;
     u8 var_r31_1301;
-    void *temp_r3_1317;
 
     var_r31_1301 = 0;
     if (((u8) M2C_FIELD(this, u8 *, 0x8B8) == 2) || (this->unk870.unk40.Get() != NULL)) {
@@ -866,22 +836,16 @@ u8 FireBoss::SpyroIsInFront() {
     }
     if (var_r31_1301 != 0) {
         sp38 = this->unk870.GetPos();
-        temp_r3_1317 = this->unk8;
-        sp48 = M2C_BITWISE(f64, sp38);
-        sp28 = M2C_FIELD(temp_r3_1317, f64 *, 0x30);
-        sp50 = (f64) sp38.unk8;
-        sp30 = M2C_FIELD(temp_r3_1317, f64 *, 0x38);
-        sp8 = sp48 - sp28;
-        sp18 = sp8;
-        sp10 = (f32) sp50 - (f32) sp30;
-        sp20 = (f64) sp10;
-        if ((((f32) sp20 * this->unkC8) + (((f32) sp18 * this->unkC0) + ((*(f32 *) ((u8 *) &sp18 + 0x4)) * this->unkC4))) > 0.0f) {
+        temp_r3_1317 = (u8 *) this->unk8;
+        sp18.unk0 = sp38.unk0 - *(f32 *) (temp_r3_1317 + 0x30);
+        sp18.unk4 = sp38.unk4 - *(f32 *) (temp_r3_1317 + 0x34);
+        sp18.unk8 = sp38.unk8 - *(f32 *) (temp_r3_1317 + 0x38);
+        if (((sp18.unk8 * this->unkC8) + ((sp18.unk0 * this->unkC0) + (sp18.unk4 * this->unkC4))) > 0.0f) {
             return 1U;
         }
     }
     return 0U;
 }
-#endif
 
 #if 0 // DRAFT: illegal operand
 void FireBoss::CheckFlameThrowerHit() {
@@ -1942,13 +1906,8 @@ void FireBoss::CreateOutsideSpline() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 s32 FireBoss::GetAimPoint(const MKVector3 &arg0, MKVector3 *arg1) {
-    f64 sp30;
-    f64 sp28;
     MKVector3 sp18;
-    f32 sp10;
-    f64 sp8;
     void **temp_r3_3518;
 
     temp_r3_3518 = this->unkA3C;
@@ -1956,24 +1915,15 @@ s32 FireBoss::GetAimPoint(const MKVector3 &arg0, MKVector3 *arg1) {
         MKModel_CalculateRefPointWorldPosition(this->unkD10.unk4, this->unkD10.unk220, arg1);
     } else {
         sp18 = MKVector(0.0f, 0.5f * GetCollisionHeight(), 0.0f);
-        sp8 = M2C_FIELD(this, f64 *, 0x588) + M2C_BITWISE(f64, sp18);
-        M2C_FIELD(arg1, f64 *, 0) = sp8;
-        sp10 = this->unk588.unk8 + sp18.unk8;
-        sp28 = sp8;
-        sp30 = (f64) sp10;
-        M2C_FIELD(arg1, f64 *, 8) = (f64) sp10;
+        arg1->unk0 = this->unk588.unk0 + sp18.unk0;
+        arg1->unk4 = this->unk588.unk4 + sp18.unk4;
+        arg1->unk8 = this->unk588.unk8 + sp18.unk8;
     }
     return 1;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 s32 FireBoss::GetLookToPoint(const MKVector3 &arg0, MKVector3 *arg1) {
-    f64 sp30;
-    f64 sp28;
     MKVector3 sp18;
-    f32 sp10;
-    f64 sp8;
     void **temp_r3_3576;
 
     temp_r3_3576 = this->unkA3C;
@@ -1981,22 +1931,17 @@ s32 FireBoss::GetLookToPoint(const MKVector3 &arg0, MKVector3 *arg1) {
         MKModel_CalculateRefPointWorldPosition(this->unkD10.unk4, this->unkD10.unk220, arg1);
     } else {
         sp18 = MKVector(0.0f, 0.5f * GetCollisionHeight(), 0.0f);
-        sp8 = M2C_FIELD(this, f64 *, 0x588) + M2C_BITWISE(f64, sp18);
-        M2C_FIELD(arg1, f64 *, 0) = sp8;
-        sp10 = this->unk588.unk8 + sp18.unk8;
-        sp28 = sp8;
-        sp30 = (f64) sp10;
-        M2C_FIELD(arg1, f64 *, 8) = (f64) sp10;
+        arg1->unk0 = this->unk588.unk0 + sp18.unk0;
+        arg1->unk4 = this->unk588.unk4 + sp18.unk4;
+        arg1->unk8 = this->unk588.unk8 + sp18.unk8;
     }
     return 1;
 }
-#endif
 
 s32 FireBoss::GetCharacterName() {
     return M2C_FIELD(gpTranslation_StringArray, s32 *, 0x324);
 }
 
-#if 0 // DRAFT: function call 'UpdateModel(Enemy *, int, FireBossDriver *, double, double, double)' does not match 'Enemy::UpdateModel()' Too many errors printed, aborting prog
 void FireBoss::UpdateMovementCustom() {
     FireBossDriver *temp_r3_3662;
     FireBossDriver *temp_r3_3672;
@@ -2027,9 +1972,8 @@ void FireBoss::UpdateMovementCustom() {
     M2C_FIELD(temp_r3_3672, f64 *, 0x588) = temp_f1_3673;
     M2C_FIELD(temp_r3_3672, f64 *, 0x590) = (f64) M2C_FIELD(this, f64 *, 0x590);
     temp_r3_3677 = this->unkF64;
-    temp_r3_3677->UpdateModel(1, temp_r5_3646, temp_f1_3673, temp_f2_3656, temp_f3_3655);
+    temp_r3_3677->UpdateModel();
 }
-#endif
 
 #if 0 // DRAFT: type mismatch 'void **' and 'FireBoss *'
 void FireBoss::Message(MKMessage *arg0) {
@@ -2197,31 +2141,27 @@ loop_56:
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void FireBoss::Draw() {
     s32 var_r29_4006;
     s32 var_r31_4007;
-    void *temp_r3_3993;
-    void *temp_r3_4023;
+    FireBossDescriptor *temp_r30;
+    u8 *temp_r3_4023;
 
-    temp_r3_3993 = checked_cast<FireBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    MKModel_EnableOnlySubObject(this->unk4, (SubObjectType) 0, *M2C_FIELD((M2C_FIELD(temp_r3_3993, s32 *, 0x3DC) + (this->unk108C * 0xC)), s32 **, 4), 0U, 1U);
+    temp_r30 = checked_cast<FireBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    temp_r3_4023 = *(u8 **) ((u8 *) temp_r30 + 0x3DC) + this->unk108C * 0xC;
+    MKModel_EnableOnlySubObject(this->unk4, (SubObjectType) 0, *(s32 *) *(u8 **) (temp_r3_4023 + 4), 0U, 1U);
     var_r29_4006 = 1;
     var_r31_4007 = 4;
-loop_2:
-    temp_r3_4023 = (void *) (M2C_FIELD(temp_r3_3993, s32 *, 0x3DC) + (this->unk108C * 0xC));
-    if (var_r29_4006 < (s32) M2C_FIELD(temp_r3_4023, s32 *, 0)) {
-        MKModel_EnableSubObject(this->unk4, (SubObjectType) 0, *(M2C_FIELD(temp_r3_4023, s32 *, 4) + var_r31_4007), 0U, 1U);
+    while (var_r29_4006 < *(s32 *) temp_r3_4023) {
+        MKModel_EnableSubObject(this->unk4, (SubObjectType) 0, *(s32 *) (*(u8 **) (temp_r3_4023 + 4) + var_r31_4007), 0U, 1U);
         var_r29_4006 += 1;
         var_r31_4007 += 4;
-        goto loop_2;
     }
     if (this->unk750.Draw(NULL) == 0) {
         MKModel_Draw(this->unk4, NULL);
     }
     this->unkD10.Draw();
 }
-#endif
 
 #if 0 // DRAFT: illegal operands 'FireBossDescriptor' != 'float'
 void FireBoss::UpdatePhrasesAndSounds() {
@@ -2371,39 +2311,35 @@ void FireBoss::SetDefaults() {
     this->unkFC8 = 0;
 }
 
-#if 0 // DRAFT: ')' expected
 f32 FireBoss::Resolve() {
-    void **var_r0_4403;
-    void **var_r5_4408;
-    void *temp_r3_4427;
-    void *temp_r4_4414;
+    void **var_r5;
+    void *temp_r3;
+    void *temp_r4;
 
     Enemy::Resolve();
     this->unkD10.Resolve();
     this->unkA40 = this->unkA3C;
-    if ((u32) M2C_FIELD(checked_cast<FireBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), u32 *, 0x228) != 0U) {
-        var_r0_4403 = *M2C_FIELD(checked_cast<FireBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), void ****, 0x228);
+    if (*(u32 *) ((u8 *) checked_cast<FireBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + 0x228) != 0U) {
+        var_r5 = *(void ***) ((u8 *) checked_cast<FireBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + 0x228);
     } else {
-        var_r0_4403 = NULL;
+        var_r5 = NULL;
     }
-    var_r5_4408 = var_r0_4403;
-loop_9:
-    if ((var_r5_4408 == NULL) || (temp_r3_4427 = *var_r5_4408, ((temp_r3_4427 == NULL) != 0))) {
-        return;
-    }
-    if (M2C_FIELD(temp_r3_4427, s32 *, 0x38) & 2) {
-        temp_r4_4414 = M2C_FIELD(temp_r3_4427, void **, 0);
-        if ((temp_r4_4414 != NULL) && ((s32) M2C_FIELD(temp_r4_4414, s32 *, 0x68) == 0x50)) {
-            this->unkF68 = temp_r3_4427;
+    while (var_r5 != NULL) {
+        temp_r3 = *var_r5;
+        if (temp_r3 == NULL) {
             return;
         }
+        if (*(u32 *) ((u8 *) temp_r3 + 0x38) & 2) {
+            temp_r4 = *(void **) temp_r3;
+            if ((temp_r4 != NULL) && (*(s32 *) ((u8 *) temp_r4 + 0x68) == 0x50)) {
+                this->unkF68 = temp_r3;
+                return;
+            }
+        }
+        var_r5 += 1;
     }
-    var_r5_4408 += 4;
-    goto loop_9;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Init(MKHeap *, MKModel *)' does not match 'MKAnimScript::Init(const char *, MKModel *)' 'MKAnimScript::Init(MKAnimScript *, MKModel *)'
 s32 FireBoss::LoadDone() {
     FireBossDriver *temp_r3_4511;
     MKModel *temp_r31_4496;
@@ -2425,7 +2361,7 @@ s32 FireBoss::LoadDone() {
     this->unkC20 = NULL;
     this->unkC24 = 0;
     temp_r31_4496 = this->unk4;
-    this->unkF70.Init(MKModel_GetName(temp_r31_4496), temp_r31_4496);
+    this->unkF70.Init((const char *) MKModel_GetName(temp_r31_4496), temp_r31_4496);
     this->unkFC8 = 0;
     this->unkF64 = checked_cast<FireBossDriver *, MKProp>(gMK->CreateProp("FireBossDriver"));
     temp_r3_4511 = this->unkF64;
@@ -2433,7 +2369,6 @@ s32 FireBoss::LoadDone() {
     Disable();
     SetCurrentEdge(this->unkC18->GetEdge(&this->unkB38, 0.0f, 1), 0.0f);
 }
-#endif
 
 s32 FireBoss::LoadLine(MKIniLine *arg0) {
     s32 var_r31_4546;
@@ -2762,11 +2697,10 @@ loop_29:
 }
 #endif
 
-#if 0 // DRAFT: function call 'strcpy(unsigned char *, const char[1])' does not match 'strcpy(char *, const char *)'
 void FireBossDescriptor::Init() {
-    s32 var_r28_5224;
-    s32 var_r30_5219;
     void *temp_r29_5228;
+    s32 var_r30_5219;
+    s32 var_r28_5224;
 
     EnemyDescriptor::Init();
     var_r30_5219 = 0;
@@ -2774,8 +2708,8 @@ void FireBossDescriptor::Init() {
     var_r28_5224 = 0;
     this->unk3D4 = 1.0f;
     do {
-        temp_r29_5228 = this + var_r30_5219;
-        strcpy(((u8 *) temp_r29_5228) + 0x2B4, "");
+        temp_r29_5228 = (u8 *) this + var_r30_5219;
+        strcpy((char *) temp_r29_5228 + 0x2B4, "");
         var_r28_5224 += 1;
         M2C_FIELD(temp_r29_5228, f32 *, 0x2D4) = 0.0f;
         var_r30_5219 += 0x24;
@@ -2783,7 +2717,6 @@ void FireBossDescriptor::Init() {
     this->unk3D8 = 0;
     this->unk3DC = NULL;
 }
-#endif
 
 void Enemies_FireBoss_cpp::__sinit() {
     f32 temp_f0_5783;
