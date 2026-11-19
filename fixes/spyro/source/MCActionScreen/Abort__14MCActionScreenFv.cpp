@@ -11,27 +11,26 @@ void MCActionScreen::Abort() {
         ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCSelectCard");
         return;
     }
-    switch (*(s32 *) MCActionScreen::action) {
-    case 6:
+    if (*(s32 *) MCActionScreen::action == 6) {
         *(s32 *) MemoryCardScreen::selectedFile = -1;
         ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCSelectFile");
         return;
-    case 1:
+    }
+    if (*(s32 *) MCActionScreen::action == 1) {
         *(s32 *) MCQueryScreen::query = 6;
         ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCQuery");
         return;
-    case 5:
+    }
+    if (*(s32 *) MCActionScreen::action == 5) {
         temp_r5_85 = ui_cast<UISystem *, UIContainer *>(GetRoot())->unk98;
         if (stricmp(M2C_FIELD(temp_r5_85, const char **, 4), "MCSelectFile") == 0) {
             ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCSelectFile");
             return;
         }
-    default:
-        if (*(u32 *) KDMemoryCard::numCardsPresent == 1U) {
-            PopScreen();
-            return;
-        }
-        ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCSelectCard");
+    }
+    if (*(u32 *) KDMemoryCard::numCardsPresent == 1U) {
+        PopScreen();
         return;
     }
+    ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCSelectCard");
 }
