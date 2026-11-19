@@ -790,7 +790,6 @@ void Console_Write(const char *arg0, int arg1) {
 
 }
 
-#if 0 // DRAFT: function call 'ReadString(signed char **, signed char *, int, int)' does not match 'ReadString(char **, char *, int, int)'
 f32 Console_ExecuteBuffer(const char *arg0) {
     s8 spC;
     s8 *sp8;
@@ -798,13 +797,12 @@ f32 Console_ExecuteBuffer(const char *arg0) {
     sp8 = (signed char *) (arg0);
     fLastResult = 1.0f;
 loop_2:
-    if (ReadString(&sp8, &spC, 0x100, 0) == 1) {
-        fLastResult = Console_Execute(&spC);
+    if (ReadString((char **) &sp8, (char *) &spC, 0x100, 0) == 1) {
+        fLastResult = Console_Execute((const char *) &spC);
         goto loop_2;
     }
     return fLastResult;
 }
-#endif
 
 #if 0 // DRAFT: illegal operand
 f32 Console_Execute(const char *arg0) {
@@ -1500,7 +1498,6 @@ void ConCmd::Init(ConVar *arg0) {
     this->unk8 = NULL;
 }
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdPlayMacro(int arg0, char **arg1) {
     ConCmd *temp_r3_2133;
     u8 *temp_r3_2136;
@@ -1509,27 +1506,24 @@ f32 CmdPlayMacro(int arg0, char **arg1) {
     if (temp_r3_2133 != NULL) {
         temp_r3_2136 = temp_r3_2133->unkC;
         if (temp_r3_2136 != NULL) {
-            return Console_Execute((s8 *) temp_r3_2136);
+            return Console_Execute((const char *) temp_r3_2136);
         }
     }
     return 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Console_RemoveMacro(signed char *)' does not match 'Console_RemoveMacro(const char *)'
 f32 CmdMacro(int arg0, char **arg1) {
     if (arg0 == 1) {
         Console_Print("Syntax: %s <<name>> [command]\n", M2C_FIELD(arg1, s8 **, 0));
         return 0.0f;
     }
     if (arg0 == 2) {
-        Console_RemoveMacro(M2C_FIELD(arg1, s8 **, 4));
+        Console_RemoveMacro((const char *) M2C_FIELD(arg1, s8 **, 4));
     } else {
-        Console_AddMacro(M2C_FIELD(arg1, s8 **, 4), M2C_FIELD(arg1, s8 **, 8));
+        Console_AddMacro((const char *) M2C_FIELD(arg1, s8 **, 4), (const char *) M2C_FIELD(arg1, s8 **, 8));
     }
     return 1.0f;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'commandBuffer'
 f32 CmdDelay(int arg0, char **arg1) {
@@ -1561,57 +1555,49 @@ f32 CmdDelay(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdDiv(int arg0, char **arg1) {
     f32 temp_f31_2265;
 
     if (arg0 == 3) {
-        temp_f31_2265 = Console_Execute(M2C_FIELD(arg1, s8 **, 8));
-        return Console_Execute(M2C_FIELD(arg1, s8 **, 4)) / temp_f31_2265;
+        temp_f31_2265 = Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 8));
+        return Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 4)) / temp_f31_2265;
     }
     Console_Print("Syntax: %s <<value>> <<value>>\n", M2C_FIELD(arg1, s8 **, 0));
     return 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdMul(int arg0, char **arg1) {
     f32 temp_f31_2302;
 
     if (arg0 == 3) {
-        temp_f31_2302 = Console_Execute(M2C_FIELD(arg1, s8 **, 8));
-        return Console_Execute(M2C_FIELD(arg1, s8 **, 4)) * temp_f31_2302;
+        temp_f31_2302 = Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 8));
+        return Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 4)) * temp_f31_2302;
     }
     Console_Print("Syntax: %s <<value>> <<value>>\n", M2C_FIELD(arg1, s8 **, 0));
     return 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdSub(int arg0, char **arg1) {
     f32 temp_f31_2339;
 
     if (arg0 == 3) {
-        temp_f31_2339 = Console_Execute(M2C_FIELD(arg1, s8 **, 8));
-        return Console_Execute(M2C_FIELD(arg1, s8 **, 4)) - temp_f31_2339;
+        temp_f31_2339 = Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 8));
+        return Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 4)) - temp_f31_2339;
     }
     Console_Print("Syntax: %s <<value>> <<value>>\n", M2C_FIELD(arg1, s8 **, 0));
     return 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdAdd(int arg0, char **arg1) {
     f32 temp_f31_2376;
 
     if (arg0 == 3) {
-        temp_f31_2376 = Console_Execute(M2C_FIELD(arg1, s8 **, 8));
-        return Console_Execute(M2C_FIELD(arg1, s8 **, 4)) + temp_f31_2376;
+        temp_f31_2376 = Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 8));
+        return Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 4)) + temp_f31_2376;
     }
     Console_Print("Syntax: %s <<value>> <<value>>\n", M2C_FIELD(arg1, s8 **, 0));
     return 0.0f;
 }
-#endif
 
 #if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdOr(int arg0, char **arg1) {
@@ -1651,13 +1637,12 @@ f32 CmdAnd(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdLessEqual(int arg0, char **arg1) {
     f32 temp_f31_2506;
 
     if (arg0 == 3) {
-        temp_f31_2506 = Console_Execute(M2C_FIELD(arg1, s8 **, 8));
-        if (Console_Execute(M2C_FIELD(arg1, s8 **, 4)) <= temp_f31_2506) {
+        temp_f31_2506 = Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 8));
+        if (Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 4)) <= temp_f31_2506) {
             return 1.0f;
         }
         return 0.0f;
@@ -1665,15 +1650,13 @@ f32 CmdLessEqual(int arg0, char **arg1) {
     Console_Print("Syntax: %s <<value>> <<value>>\n", M2C_FIELD(arg1, s8 **, 0));
     return 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdLess(int arg0, char **arg1) {
     f32 temp_f31_2549;
 
     if (arg0 == 3) {
-        temp_f31_2549 = Console_Execute(M2C_FIELD(arg1, s8 **, 8));
-        if (Console_Execute(M2C_FIELD(arg1, s8 **, 4)) < temp_f31_2549) {
+        temp_f31_2549 = Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 8));
+        if (Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 4)) < temp_f31_2549) {
             return 1.0f;
         }
         return 0.0f;
@@ -1681,15 +1664,13 @@ f32 CmdLess(int arg0, char **arg1) {
     Console_Print("Syntax: %s <<value>> <<value>>\n", M2C_FIELD(arg1, s8 **, 0));
     return 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdGreaterEqual(int arg0, char **arg1) {
     f32 temp_f31_2591;
 
     if (arg0 == 3) {
-        temp_f31_2591 = Console_Execute(M2C_FIELD(arg1, s8 **, 8));
-        if (Console_Execute(M2C_FIELD(arg1, s8 **, 4)) >= temp_f31_2591) {
+        temp_f31_2591 = Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 8));
+        if (Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 4)) >= temp_f31_2591) {
             return 1.0f;
         }
         return 0.0f;
@@ -1697,15 +1678,13 @@ f32 CmdGreaterEqual(int arg0, char **arg1) {
     Console_Print("Syntax: %s <<value>> <<value>>\n", M2C_FIELD(arg1, s8 **, 0));
     return 0.0f;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdGreater(int arg0, char **arg1) {
     f32 temp_f31_2634;
 
     if (arg0 == 3) {
-        temp_f31_2634 = Console_Execute(M2C_FIELD(arg1, s8 **, 8));
-        if (Console_Execute(M2C_FIELD(arg1, s8 **, 4)) > temp_f31_2634) {
+        temp_f31_2634 = Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 8));
+        if (Console_Execute((const char *) M2C_FIELD(arg1, s8 **, 4)) > temp_f31_2634) {
             return 1.0f;
         }
         return 0.0f;
@@ -1713,7 +1692,6 @@ f32 CmdGreater(int arg0, char **arg1) {
     Console_Print("Syntax: %s <<value>> <<value>>\n", M2C_FIELD(arg1, s8 **, 0));
     return 0.0f;
 }
-#endif
 
 #if 0 // DRAFT: function call 'Console_Execute(signed char *)' does not match 'Console_Execute(const char *)'
 f32 CmdEqual(int arg0, char **arg1) {
@@ -1853,15 +1831,13 @@ f32 CmdIf(int arg0, char **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Console_Print(signed char *)' does not match 'Console_Print(const char *, ...)'
 f32 CmdEcho(int arg0, char **arg1) {
     if (arg0 > 1) {
-        Console_Print(M2C_FIELD(arg1, s8 **, 4));
+        Console_Print((const char *) M2C_FIELD(arg1, s8 **, 4));
     }
-    Console_Print"\n";
+    Console_Print("\n");
     return 1.0f;
 }
-#endif
 
 #if 0 // DRAFT: function call 'stricmp(signed char *, const char[5])' does not match 'stricmp(signed char *, signed char *, unsigned char **)'
 f32 CmdUnbind(int arg0, char **arg1) {
