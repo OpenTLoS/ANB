@@ -28,7 +28,7 @@
 
 extern "C" M2C_UNK acos(f32, f32, f32, f32);                   /* extern */
 extern "C" M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" void *malloc(u32);                       /* extern */
 extern s32 GS_PLACEHOLDER;
 extern f32 *KDSpline_PositionMixer;
 extern f32 gUpdateTimeDelta;
@@ -388,15 +388,13 @@ void BirdCritter::FindNewFlyParameters(Bird *arg0, bool arg1) {
 #endif
 
 void BirdCritter::SetFlyingExitState(Bird *arg0) {
+    MKVector3 fwd;
     f64 sp48;
     f64 sp40;
     f64 sp38;
     f64 sp30;
     f64 sp28;
     f64 sp20;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
     f32 sp8;
     f32 var_f4_818;
     f32 var_f6_780;
@@ -415,13 +413,11 @@ void BirdCritter::SetFlyingExitState(Bird *arg0) {
     arg0->unk50 = M2C_FIELD(((u8 *) temp_r3_descr) + (temp_r30_774 * 4), void **, 0x70);
     arg0->unk58 = 30.0f / (30.0f * ((f32) M2C_FIELD(arg0->unk50, s16 *, 4) / 30.0f));
     arg0->unk54 = 0.0f;
-    sp10 = -arg0->unk20;
-    sp14 = -arg0->unk24;
-    sp18 = -arg0->unk28;
-    sp40 = (f64) sp10;
-    sp48 = (f64) sp18;
-    (*(f32 *) ((u8 *) &sp38 + 0xc)) = 0.0f;
-    var_f4_818 = ((f32) sp48 * (f32) sp48) + (((f32) sp40 * (f32) sp40) + (0.0f * 0.0f));
+    fwd.unk0 = -arg0->unk20;
+    fwd.unk4 = -arg0->unk24;
+    fwd.unk8 = -arg0->unk28;
+    fwd.unkC = 0.0f;
+    var_f4_818 = (fwd.unk8 * fwd.unk8) + ((fwd.unk0 * fwd.unk0) + (fwd.unk4 * fwd.unk4));
     if (var_f4_818 > 0.000001f) {
         if (var_f4_818 > 0.0f) {
             temp_f1_823 = __frsqrte(var_f4_818);
@@ -458,14 +454,14 @@ void BirdCritter::SetFlyingExitState(Bird *arg0) {
         }
         var_f6_780 = 1.0f / var_f4_818;
     }
-    sp40 = (f32) sp40 * var_f6_780;
-    (*(f32 *) ((u8 *) &sp38 + 0xc)) *= var_f6_780;
-    sp48 = (f32) sp48 * var_f6_780;
+    fwd.unk0 = fwd.unk0 * var_f6_780;
+    fwd.unk4 = fwd.unk4 * var_f6_780;
+    fwd.unk8 = fwd.unk8 * var_f6_780;
     sp30 = M2C_FIELD(arg0, f64 *, 0x30);
     sp38 = M2C_FIELD(arg0, f64 *, 0x38);
     sp20 = M2C_FIELD(&MKVector3::up, f64 *, 0);
     sp28 = M2C_FIELD(&MKVector3::up, f64 *, 8);
-    KDMath_BuildMatrixFromFwd((Matrix *) arg0, *((MKVector3 *) &sp40), (MKVector3 *) &sp20);
+    KDMath_BuildMatrixFromFwd((Matrix *) arg0, fwd, (MKVector3 *) &sp20);
     M2C_FIELD(arg0, f64 *, 0x30) = (f32) sp30;
     arg0->unk34 = (*(f32 *) ((u8 *) &sp30 + 0x4));
     arg0->unk38 = (f32) sp38;
@@ -832,11 +828,12 @@ void BirdCritter::LoadDone() {
 }
 
 extern "C" void *malloc(u32);
+void *malloc(u32);
 s32 BirdCritter::LoadLine(MKIniLine *arg0) {
-    MKIniLine *var_r30_1689;
-    MKVector3 *temp_r5_1690;
     s32 temp_r31_1670;
     s32 var_r31_1688;
+    MKIniLine *var_r30_1689;
+    MKVector3 *temp_r5_1690;
     void *var_r3_1678;
 
     if ((u8) Critters::LoadLine(arg0) != 0) {

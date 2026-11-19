@@ -1,9 +1,9 @@
 extern "C" void *malloc(u32);
 s32 BirdCritter::LoadLine(MKIniLine *arg0) {
-    MKIniLine *var_r30_1689;
-    MKVector3 *temp_r5_1690;
     s32 temp_r31_1670;
     s32 var_r31_1688;
+    MKIniLine *var_r30_1689;
+    MKVector3 *temp_r5_1690;
     void *var_r3_1678;
 
     if ((u8) Critters::LoadLine(arg0) != 0) {
