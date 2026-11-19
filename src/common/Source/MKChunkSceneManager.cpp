@@ -44,28 +44,20 @@ M2C_UNK free(s32);                                  /* extern */
 s32 malloc(s32);                                    /* extern */
 s32 stricmp(s8 *, s8 *);                            /* extern */
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::PostDrawWater() {
     s32 temp_r0_29;
     s32 var_r30_23;
     s32 var_r31_24;
     void *temp_r3_28;
 
-    var_r30_23 = 0;
-    var_r31_24 = 0;
-loop_6:
-    if (var_r30_23 < (MKLevelChunk **) this->unkEC) {
-        temp_r3_28 = *(this->unkE8 + var_r31_24);
+    for (var_r31_24 = 0, var_r30_23 = 0; var_r31_24 < M2C_FIELD(this, s32 *, 0xEC); var_r31_24 += 1, var_r30_23 += 4) {
+        temp_r3_28 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_23);
         temp_r0_29 = M2C_FIELD(temp_r3_28, s32 *, 0x90);
         if (((temp_r0_29 == 9) || (temp_r0_29 == 0xC)) && (M2C_FIELD(temp_r3_28, s32 *, 0x138) & 1)) {
-            M2C_FIELD(M2C_FIELD(temp_r3_28, void **, 8), M2C_UNK (**)(), 0x78)();
+            M2C_FIELD(M2C_FIELD(temp_r3_28, void **, 8), M2C_UNK (**)(void *), 0x78)(temp_r3_28);
         }
-        var_r30_23 += 1;
-        var_r31_24 += 4;
-        goto loop_6;
     }
 }
-#endif
 
 #if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::DrawWater() {
@@ -111,17 +103,15 @@ loop_13:
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_FindChar(signed char *, long)' does not match 'Str_FindChar(const char *, int)'
 MKChunkSceneManager *MKChunkSceneManager::StripExtension(const char *arg0, char arg1) {
-    u8 *temp_r3_135;
+    const char *temp_r3_135;
 
-    temp_r3_135 = Str_FindChar((s8 *) this, (s32) (s8) arg0);
-    if ((temp_r3_135 != NULL) && (temp_r3_135 != this)) {
-        return Str_CopyString((s8 *) this, temp_r3_135 - this);
+    temp_r3_135 = (const char *) Str_FindChar(arg0, arg1);
+    if ((temp_r3_135 != NULL) && (temp_r3_135 != arg0)) {
+        return (MKChunkSceneManager *) Str_CopyString(arg0, temp_r3_135 - arg0);
     }
-    return this;
+    return (MKChunkSceneManager *) arg0;
 }
-#endif
 
 #if 0 // DRAFT: type mismatch 'MKLevelChunk **' and 'int'
 s32 MKChunkSceneManager::IsEnabled(MKProp *arg0, int arg1) {
@@ -286,51 +276,35 @@ MKLevelChunk *MKChunkSceneManager::GetWorkingChunk() {
     return this->unkF4;
 }
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::EnableTerrainModel(const char *arg0, bool arg1) {
     s32 temp_r0_394;
     s32 var_r30_388;
     s32 var_r31_389;
     void *temp_r3_393;
 
-    var_r30_388 = 0;
-    var_r31_389 = 0;
-loop_5:
-    if (var_r30_388 < (MKLevelChunk **) this->unkEC) {
-        temp_r3_393 = *(this->unkE8 + var_r31_389);
+    for (var_r30_388 = 0, var_r31_389 = 0; var_r30_388 < M2C_FIELD(this, s32 *, 0xEC); var_r30_388 += 1, var_r31_389 += 4) {
+        temp_r3_393 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r31_389);
         temp_r0_394 = M2C_FIELD(temp_r3_393, s32 *, 0x90);
         if ((temp_r0_394 == 9) || (temp_r0_394 == 0xC)) {
-            M2C_FIELD(M2C_FIELD(temp_r3_393, void **, 8), M2C_UNK (**)(s8 *, u8), 0x88)(arg0, arg1);
+            M2C_FIELD(M2C_FIELD(temp_r3_393, void **, 8), M2C_UNK (**)(void *, const char *, bool), 0x88)(temp_r3_393, arg0, arg1);
         }
-        var_r30_388 += 1;
-        var_r31_389 += 4;
-        goto loop_5;
     }
 }
-#endif
 
 s32 MKChunkSceneManager::GetCollisionManager() {
     return M2C_BITWISE(s32, this->unkF4->unk14.unk7C);
 }
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::SetActivePoint(const MKVector3 &arg0) {
-    s32 var_r30_437;
-    s32 var_r31_438;
+    s32 var_r30_438;
+    s32 var_r31_437;
     void *temp_r3_443;
 
-    var_r30_437 = 0;
-    var_r31_438 = 0;
-loop_2:
-    if (var_r30_437 < (MKLevelChunk **) this->unkEC) {
-        temp_r3_443 = *(this->unkE8 + var_r31_438);
-        M2C_FIELD(M2C_FIELD(temp_r3_443, void **, 8), M2C_UNK (**)(void *, MKVector3 *), 0x14)(temp_r3_443, &arg0);
-        var_r30_437 += 1;
-        var_r31_438 += 4;
-        goto loop_2;
+    for (var_r31_437 = 0, var_r30_438 = 0; var_r31_437 < M2C_FIELD(this, s32 *, 0xEC); var_r31_437 += 1, var_r30_438 += 4) {
+        temp_r3_443 = *(void **)((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_438);
+        M2C_FIELD(M2C_FIELD(temp_r3_443, void **, 8), M2C_UNK (**)(void *, const MKVector3 *), 0x14)(temp_r3_443, &arg0);
     }
 }
-#endif
 
 #if 0 // DRAFT: type mismatch 'MKLevelChunk **' and 'int'
 void MKChunkSceneManager::SetWorkingChunk(MKLevelChunk *arg0) {
@@ -368,28 +342,20 @@ loop_2:
 }
 #endif
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::EnableAllChunks(bool arg0) {
     MKLevelChunk *temp_r3_526;
-    s32 var_r29_520;
-    s32 var_r31_521;
+    s32 var_r31_520;
+    s32 var_r29_521;
 
-    var_r29_520 = 0;
-    var_r31_521 = 0;
-loop_5:
-    if (var_r29_520 < (MKLevelChunk **) this->unkEC) {
-        temp_r3_526 = *(this->unkE8 + var_r31_521);
+    for (var_r31_520 = 0, var_r29_521 = 0; var_r31_520 < M2C_FIELD(this, s32 *, 0xEC); var_r31_520 += 1, var_r29_521 += 4) {
+        temp_r3_526 = *(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r29_521);
         if (arg0 != 0) {
             temp_r3_526->ApplyFlags(7U);
         } else {
             temp_r3_526->ApplyFlags(0U);
         }
-        var_r29_520 += 1;
-        var_r31_521 += 4;
-        goto loop_5;
     }
 }
-#endif
 
 s32 MKChunkSceneManager::IsLockedChunkReadyForUse(MKLevelChunk *arg0) {
     return ((u32) arg0->unk138 >> 6U) & 1;
@@ -436,67 +402,43 @@ loop_10:
 }
 #endif
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 s32 MKChunkSceneManager::IsChunkLoaded(const char *arg0) {
     s32 var_r30_702;
     s32 var_r31_703;
 
-    var_r30_702 = 0;
-    var_r31_703 = 0;
-loop_5:
-    if (var_r30_702 >= (MKLevelChunk **) this->unkEC) {
-        return 0;
+    for (var_r30_702 = 0, var_r31_703 = 0; var_r30_702 < M2C_FIELD(this, s32 *, 0xEC); var_r30_702 += 1, var_r31_703 += 4) {
+        if ((((MKLevelChunk *) (*(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r31_703)))->GetChunkName() != NULL) && (stricmp((s8 *) arg0, ((MKLevelChunk *) (*(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r31_703)))->GetChunkName()) == 0)) {
+            return M2C_FIELD(*(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r31_703), s32 *, 0x90) == 9;
+        }
     }
-    if ((((MKLevelChunk *) (*(this->unkE8 + var_r31_703)))->GetChunkName() != NULL) && (stricmp(arg0, ((MKLevelChunk *) (*(this->unkE8 + var_r31_703)))->GetChunkName()) == 0)) {
-        return M2C_FIELD(*(this->unkE8 + var_r31_703), s32 *, 0x90) == 9;
-    }
-    var_r30_702 += 1;
-    var_r31_703 += 4;
-    goto loop_5;
+    return 0;
 }
-#endif
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::CalculateUpdateDistances() {
-    s32 var_r30_750;
-    s32 var_r31_751;
+    s32 var_r30_751;
+    s32 var_r31_750;
     void *temp_r3_762;
 
-    var_r30_750 = 0;
-    var_r31_751 = 0;
-loop_2:
-    if (var_r30_750 < (MKLevelChunk **) this->unkEC) {
-        SetWorkingChunk(*(this->unkE8 + var_r31_751));
-        temp_r3_762 = *(this->unkE8 + var_r31_751);
+    for (var_r31_750 = 0, var_r30_751 = 0; var_r31_750 < M2C_FIELD(this, s32 *, 0xEC); var_r31_750 += 1, var_r30_751 += 4) {
+        SetWorkingChunk(*(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_751));
+        temp_r3_762 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_751);
         M2C_FIELD(M2C_FIELD(temp_r3_762, void **, 8), M2C_UNK (**)(void *), 0x28)(temp_r3_762);
         SetWorkingChunk(0);
-        var_r30_750 += 1;
-        var_r31_751 += 4;
-        goto loop_2;
     }
 }
-#endif
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::CalculateVisibility(bool arg0) {
     s32 var_r30_795;
     s32 var_r31_796;
     void *temp_r3_808;
 
-    var_r30_795 = 0;
-    var_r31_796 = 0;
-loop_2:
-    if (var_r30_795 < (MKLevelChunk **) this->unkEC) {
-        SetWorkingChunk(*(this->unkE8 + var_r31_796));
-        temp_r3_808 = *(this->unkE8 + var_r31_796);
-        M2C_FIELD(M2C_FIELD(temp_r3_808, void **, 8), M2C_UNK (**)(void *, u8), 0x24)(temp_r3_808, arg0);
+    for (var_r31_796 = 0, var_r30_795 = 0; var_r31_796 < M2C_FIELD(this, s32 *, 0xEC); var_r31_796 += 1, var_r30_795 += 4) {
+        SetWorkingChunk(*(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_795));
+        temp_r3_808 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_795);
+        M2C_FIELD(M2C_FIELD(temp_r3_808, void **, 8), M2C_UNK (**)(void *, bool), 0x24)(temp_r3_808, arg0);
         SetWorkingChunk(0);
-        var_r30_795 += 1;
-        var_r31_796 += 4;
-        goto loop_2;
     }
 }
-#endif
 
 #if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 s32 MKChunkSceneManager::GetPropsInRange(MKProp **arg0, int arg1, const MKVector3 &arg2, float arg3, int arg4, bool arg5) {
@@ -522,28 +464,20 @@ loop_4:
 }
 #endif
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::SendMessage(MKMessage *arg0, unsigned int arg1, bool arg2, MKVector3 *arg3, float arg4, bool arg5) {
     s32 temp_r0_905;
     s32 var_r30_899;
     s32 var_r31_900;
     void *temp_r3_904;
 
-    var_r30_899 = 0;
-    var_r31_900 = 0;
-loop_5:
-    if (var_r30_899 < (MKLevelChunk **) this->unkEC) {
-        temp_r3_904 = *(this->unkE8 + var_r31_900);
+    for (var_r30_899 = 0, var_r31_900 = 0; var_r30_899 < M2C_FIELD(this, s32 *, 0xEC); var_r30_899 += 1, var_r31_900 += 4) {
+        temp_r3_904 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r31_900);
         temp_r0_905 = M2C_FIELD(temp_r3_904, s32 *, 0x90);
         if ((temp_r0_905 == 9) || (temp_r0_905 == 0xC)) {
-            M2C_FIELD(M2C_FIELD(temp_r3_904, void **, 8), M2C_UNK (**)(MKMessage *, u32, u8, MKVector3 *, u8, f32), 0x3C)(arg0, arg1, arg2, arg3, arg5, arg4);
+            M2C_FIELD(M2C_FIELD(temp_r3_904, void **, 8), M2C_UNK (**)(void *, MKMessage *, u32, bool, MKVector3 *, bool, f32), 0x3C)(temp_r3_904, arg0, arg1, arg2, arg3, arg5, arg4);
         }
-        var_r30_899 += 1;
-        var_r31_900 += 4;
-        goto loop_5;
     }
 }
-#endif
 
 #if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 u32 MKChunkSceneManager::FindTerrainModel(const char *arg0) {
@@ -694,28 +628,20 @@ void MKChunkSceneManager::ResolveAllProps() {
 
 }
 
-#if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::DrawTerrain(int arg0) {
     s32 temp_r0_1196;
     s32 var_r30_1190;
     s32 var_r31_1191;
     void *temp_r3_1195;
 
-    var_r30_1190 = 0;
-    var_r31_1191 = 0;
-loop_5:
-    if (var_r30_1190 < (MKLevelChunk **) this->unkEC) {
-        temp_r3_1195 = *(this->unkD8 + var_r31_1191);
+    for (var_r30_1190 = 0, var_r31_1191 = 0; var_r30_1190 < M2C_FIELD(this, s32 *, 0xEC); var_r30_1190 += 1, var_r31_1191 += 4) {
+        temp_r3_1195 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xD8) + var_r31_1191);
         temp_r0_1196 = M2C_FIELD(temp_r3_1195, s32 *, 0x90);
         if ((temp_r0_1196 == 9) || (temp_r0_1196 == 0xC)) {
-            M2C_FIELD(M2C_FIELD(temp_r3_1195, void **, 8), M2C_UNK (**)(s32), 0x34)(arg0);
+            M2C_FIELD(M2C_FIELD(temp_r3_1195, void **, 8), M2C_UNK (**)(void *, s32), 0x34)(temp_r3_1195, arg0);
         }
-        var_r30_1190 += 1;
-        var_r31_1191 += 4;
-        goto loop_5;
     }
 }
-#endif
 
 #if 0 // DRAFT: type mismatch 'long' and 'MKLevelChunk **'
 void MKChunkSceneManager::DrawProps(int arg0) {
@@ -789,43 +715,33 @@ loop_5:
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void MKChunkSceneManager::SetChunkDrawOrder(MKLevelChunk **arg0) {
+    s32 var_r5_1367;
     MKLevelChunk **var_r4_0;
     MKLevelChunk *temp_r0_1375;
-    s32 var_r5_1367;
 
     var_r4_0 = arg0;
     var_r5_1367 = 0;
-loop_2:
-    temp_r0_1375 = *var_r4_0;
-    if (temp_r0_1375 != NULL) {
-        var_r4_0 += 4;
-        *(this->unkD8 + var_r5_1367) = temp_r0_1375;
+    while ((temp_r0_1375 = *var_r4_0) != NULL) {
+        var_r4_0 += 1;
+        *(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xD8) + var_r5_1367) = temp_r0_1375;
         var_r5_1367 += 4;
-        goto loop_2;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void MKChunkSceneManager::SetChunkUpdateOrder(MKLevelChunk **arg0) {
+    s32 var_r5_1384;
     MKLevelChunk **var_r4_0;
     MKLevelChunk *temp_r0_1392;
-    s32 var_r5_1384;
 
     var_r4_0 = arg0;
     var_r5_1384 = 0;
-loop_2:
-    temp_r0_1392 = *var_r4_0;
-    if (temp_r0_1392 != NULL) {
-        var_r4_0 += 4;
-        *(this->unkDC + var_r5_1384) = temp_r0_1392;
+    while ((temp_r0_1392 = *var_r4_0) != NULL) {
+        var_r4_0 += 1;
+        *(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xDC) + var_r5_1384) = temp_r0_1392;
         var_r5_1384 += 4;
-        goto loop_2;
     }
 }
-#endif
 
 void MKChunkSceneManager::ResetAll() {
 
