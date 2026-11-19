@@ -106,7 +106,6 @@ void FireTier3::Message(MKMessage *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
 void FireTier3::DoDeadFx() {
     f64 sp140;
     f64 sp138;
@@ -169,7 +168,7 @@ void FireTier3::DoDeadFx() {
 
     Enemy::DoDeadFx();
     temp_r29_102 = checked_cast<FireTier3Descriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    KDSound_Play3d(GS_OBHit, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
+    KDSound_Play3d(GS_OBHit, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, -1, 0.0f, 0U);
     var_r28_115 = 0;
     do {
         temp_f19_130 = 6.2831855f * ((f32) var_r28_115 / 39.0f);
@@ -234,42 +233,41 @@ void FireTier3::DoDeadFx() {
         var_r28_115 += 1;
     } while (var_r28_115 < 0x28);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void FireTier3::Init() {
-    EnemyGoal_Think *temp_r31_300;
+    EnemyGoal_Think *var_r31;
+    void *operator new(unsigned long, const char *, int);
+    extern char __vt__12Goal_5Enemy_[];
+    extern char __vt__21CompositeGoal_5Enemy_[];
+    extern char __vt__15EnemyGoal_Think[];
 
     Enemy::Init();
-    operator new(0x74U, NULL, 0);
-    temp_r31_300 = M2C_ERROR(/* Read from unset register $r3 */);
-    if (temp_r31_300 != NULL) {
-        temp_r31_300->__vptr = &__vt__12Goal<5Enemy>;
-        temp_r31_300->unk4 = 0;
-        temp_r31_300->unk8 = 1;
-        temp_r31_300->unk9 = 0;
-        temp_r31_300->unkC = 0;
-        temp_r31_300->__vptr = &__vt__21CompositeGoal<5Enemy>;
-        temp_r31_300->unk1C = 0;
-        temp_r31_300->unk18 = 0;
-        temp_r31_300->unk10 = 0;
-        temp_r31_300->unk14 = 0;
-        temp_r31_300->__vptr = &__vt;
+    var_r31 = (EnemyGoal_Think *) operator new(0x74U, NULL, 0);
+    if (var_r31 != NULL) {
+        M2C_FIELD(var_r31, void **, 0) = (void *) __vt__12Goal_5Enemy_;
+        var_r31->unk4 = 0;
+        var_r31->unk8 = 1;
+        var_r31->unk9 = 0;
+        var_r31->unkC = 0;
+        M2C_FIELD(var_r31, void **, 0) = (void *) __vt__21CompositeGoal_5Enemy_;
+        var_r31->unk1C = 0;
+        var_r31->unk18 = 0;
+        var_r31->unk10 = 0;
+        var_r31->unk14 = 0;
+        M2C_FIELD(var_r31, void **, 0) = (void *) __vt__15EnemyGoal_Think;
     }
-    temp_r31_300->Init((Enemy *) this);
-    this->unkA3C = &temp_r31_300->__vptr;
+    var_r31->Init((Enemy *) this);
+    this->unkA3C = (void **) var_r31;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void FireTier3Descriptor::LoadDone() {
+    extern CharacterBodyFxInit fireTier3BodyFXInit;
+
     EnemyDescriptor::LoadDone();
-    this->unk244.Init(&fireTier3BodyFXInit, 0xD, (MKAnimScript *) this->unk34);
+    M2C_FIELD(this, CharacterBodyFXData *, 0x244).Init(&fireTier3BodyFXInit, 0xD, (MKAnimScript *) this->unk34);
     this->unk2B4 = (long) (checked_cast<GoopFX *, MKProp>(gMK->CreateProp("GoopFX")));
 }
-#endif
 
-#if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
 void FireTier2::DoDeadFx() {
     f64 sp140;
     f64 sp138;
@@ -332,7 +330,7 @@ void FireTier2::DoDeadFx() {
 
     Enemy::DoDeadFx();
     temp_r29_400 = checked_cast<FireTier2Descriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    KDSound_Play3d(GS_OBHit, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
+    KDSound_Play3d(GS_OBHit, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, -1, 0.0f, 0U);
     var_r28_413 = 0;
     do {
         temp_f19_428 = 6.2831855f * ((f32) var_r28_413 / 19.0f);
@@ -397,7 +395,6 @@ void FireTier2::DoDeadFx() {
         var_r28_413 += 1;
     } while (var_r28_413 < 0x14);
 }
-#endif
 
 void FireTier2::UpdateMovementCustom() {
     M2C_FIELD(this, f64 *, 0x598) = (f64) (M2C_FIELD(this, f64 *, 0x598) + M2C_FIELD(this, f64 *, 0x90));
@@ -643,30 +640,27 @@ void FireTier2::Deinit() {
     Enemy::Deinit();
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'FireTier2Goal_Think' to 'FireTier2Goal_Think *'
 void FireTier2::Init() {
     FireTier2Goal_Think *var_r31_1051;
+    void *operator new(unsigned long, const char *, int);
 
     Enemy::Init();
-    operator new(0x80U, NULL, 0);
-    var_r31_1051 = M2C_ERROR(/* Read from unset register $r3 */);
+    var_r31_1051 = (FireTier2Goal_Think *) operator new(0x80U, NULL, 0);
     if (var_r31_1051 != NULL) {
-        var_r31_1051 = ((FireTier2Goal_Think *) (M2C_ERROR(/* Read from unset register $r3 */)))->FireTier2Goal_Think();
+        var_r31_1051->FireTier2Goal_Think();
     }
     var_r31_1051->Init((Enemy *) this);
-    this->unkA3C = &var_r31_1051->__vptr;
+    this->unkA3C = (void **) var_r31_1051;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void FireTier2Descriptor::LoadDone() {
+    extern CharacterBodyFxInit fireTier2BodyFXInit;
+
     EnemyDescriptor::LoadDone();
-    this->unk244.Init(&fireTier2BodyFXInit, 0xE, (MKAnimScript *) this->unk34);
+    M2C_FIELD(this, CharacterBodyFXData *, 0x244).Init(&fireTier2BodyFXInit, 0xE, (MKAnimScript *) this->unk34);
     this->unk2B4 = (long) (checked_cast<GoopFX *, MKProp>(gMK->CreateProp("GoopFX")));
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKCollisionResult' to 'double'
 s32 FireTier1::SelectMoveToWallPos(const MKVector3 &arg0, const MKVector3 &arg1, MKVector3 *arg2) {
     MKCollisionResult sp138;
     f64 sp130;
@@ -768,15 +762,13 @@ s32 FireTier1::SelectMoveToWallPos(const MKVector3 &arg0, const MKVector3 &arg1,
     sp30 = (f32) sp120 - (f32) sp90;
     sp100 = (f64) sp30;
     if (MKCollision_RayCollide(*((MKVector3 *) &sp108), *((MKVector3 *) &spF8), &sp138, (MKCollisionMode) 5, M2C_FIELD(this->unk110.unk460, s32 *, 0x18)) != 0) {
-        M2C_FIELD(arg2, f64 *, 0) = M2C_BITWISE(f64, sp138);
-        M2C_FIELD(arg2, f64 *, 8) = (f64) sp138.unk8;
+        M2C_FIELD(arg2, f64 *, 0) = M2C_FIELD(&sp138, f64 *, 0);
+        M2C_FIELD(arg2, f64 *, 8) = M2C_FIELD(&sp138, f64 *, 8);
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKCollisionResult' to 'double'
 s32 FireTier1::SelectFlyToWallPos(const MKVector3 &arg0, MKVector3 *arg1, MKVector3 *arg2, MKVector3 *arg3) {
     MKCollisionResult sp200;
     Matrix sp1C0;
@@ -892,7 +884,7 @@ loop_1:
     }
     temp_r7_1391 = this->unk110.unk460;
     if (MKCollision_SphereCollide(*((MKVector3 *) &sp1B0), M2C_FIELD(temp_r7_1391, f32 *, 0), &sp200, 1, (MKCollisionMode) 5, M2C_FIELD(temp_r7_1391, s32 *, 0x18)) != 0) {
-        temp_f0_1403 = M2C_BITWISE(f64, sp200) - sp1B0;
+        temp_f0_1403 = M2C_FIELD(&sp200, f64 *, 0) - sp1B0;
         spC0 = temp_f0_1403;
         sp160 = temp_f0_1403;
         spC8 = sp200.unk8 - (f32) sp1B8;
@@ -902,8 +894,8 @@ loop_1:
         temp_f31_1431 = -M2C_BITWISE(f32, sp18);
         sp200.unk10 = (f64) (sp200.unk10 * temp_f31_1431);
         sp200.unk18 *= (f32) temp_f31_1431;
-        M2C_FIELD(arg1, f64 *, 0) = M2C_BITWISE(f64, sp200);
-        M2C_FIELD(arg1, f64 *, 8) = (f64) sp200.unk8;
+        M2C_FIELD(arg1, f64 *, 0) = M2C_FIELD(&sp200, f64 *, 0);
+        M2C_FIELD(arg1, f64 *, 8) = M2C_FIELD(&sp200, f64 *, 8);
         M2C_FIELD(arg2, f64 *, 0) = (f64) sp200.unk10;
         M2C_FIELD(arg2, f64 *, 8) = (f64) sp200.unk18;
         spB0 = M2C_FIELD(arg1, f64 *, 0) - M2C_FIELD(this, f64 *, 0x588);
@@ -981,7 +973,7 @@ loop_1:
         sp64 = -(*(f32 *) ((u8 *) &sp170 + 0x4));
         sp28 = (temp_f30_1625 * (f32) sp138) + ((temp_f13_1619 * (f32) sp148) + (temp_f0_1610 * (f32) sp198));
         sp130 = (f64) sp60;
-        sp1C0 = (f32) sp140;
+        sp1C0.unk0 = (f32) sp140;
         sp1C0.unk4 = (*(f32 *) ((u8 *) &sp140 + 0x4));
         sp20 = (temp_f30_1625 * (f32) sp130) + ((temp_f13_1619 * (f32) sp140) + (temp_f0_1610 * (f32) sp190));
         sp24 = (temp_f30_1625 * (*(f32 *) ((u8 *) &sp130 + 0x4))) + ((temp_f13_1619 * (*(f32 *) ((u8 *) &sp140 + 0x4))) + (temp_f0_1610 * (*(f32 *) ((u8 *) &sp190 + 0x4))));
@@ -1008,9 +1000,7 @@ loop_1:
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
 void FireTier1::DoDeadFx() {
     f64 sp140;
     f64 sp138;
@@ -1073,7 +1063,7 @@ void FireTier1::DoDeadFx() {
 
     Enemy::DoDeadFx();
     temp_r29_1726 = checked_cast<FireTier1Descriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    KDSound_Play3d(GS_OBHit, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
+    KDSound_Play3d(GS_OBHit, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, -1, 0.0f, 0U);
     var_r28_1739 = 0;
     do {
         temp_f19_1754 = 6.2831855f * ((f32) var_r28_1739 / 9.0f);
@@ -1138,7 +1128,6 @@ void FireTier1::DoDeadFx() {
         var_r28_1739 += 1;
     } while (var_r28_1739 < 0xA);
 }
-#endif
 
 void FireTier1::UpdateMovementCustom() {
     M2C_FIELD(this, f64 *, 0x598) = (f64) (M2C_FIELD(this, f64 *, 0x598) + M2C_FIELD(this, f64 *, 0x90));
@@ -1149,7 +1138,6 @@ void FireTier1::UpdateMovementCustom() {
     UpdateModel();
 }
 
-#if 0 // DRAFT: illegal operand
 s32 FireTier1::Spawn(const Matrix *arg0, SpawnPointRef *arg1) {
     u8 spE0;
     s32 spDC;
@@ -1218,7 +1206,7 @@ s32 FireTier1::Spawn(const Matrix *arg0, SpawnPointRef *arg1) {
         sp30 = temp_f0_2010;
         sp28 = MKVector3::up.unk8 * 200.0f;
         sp38 = (f64) sp28;
-        temp_f0_2022 = sp80 + temp_f0_2010;
+        temp_f0_2022 = M2C_FIELD(&sp80, f64 *, 0) + temp_f0_2010;
         sp10 = temp_f0_2022;
         sp40 = temp_f0_2022;
         sp18 = sp80.unk8 + (f32) sp38;
@@ -1241,7 +1229,6 @@ s32 FireTier1::Spawn(const Matrix *arg0, SpawnPointRef *arg1) {
     }
     Enemy::Spawn((Matrix *) &sp50, arg1);
 }
-#endif
 
 void FireTier1::SetDefaults() {
     Enemy::SetDefaults();
@@ -1260,38 +1247,39 @@ s32 FireTier1::GetCharacterName() {
     return M2C_FIELD(gpTranslation_StringArray, s32 *, 0x36C);
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void FireTier1::Init() {
-    FireTier1Goal_Think *temp_r31_2133;
+    FireTier1Goal_Think *var_r31;
+    void *operator new(unsigned long, const char *, int);
+    extern char __vt__12Goal_5Enemy_[];
+    extern char __vt__21CompositeGoal_5Enemy_[];
+    extern char __vt__19FireTier1Goal_Think[];
 
     Enemy::Init();
-    operator new(0x38U, NULL, 0);
-    temp_r31_2133 = M2C_ERROR(/* Read from unset register $r3 */);
-    if (temp_r31_2133 != NULL) {
-        temp_r31_2133->__vptr = &__vt__12Goal<5Enemy>;
-        temp_r31_2133->unk4 = 0;
-        temp_r31_2133->unk8 = 1;
-        temp_r31_2133->unk9 = 0;
-        temp_r31_2133->unkC = NULL;
-        temp_r31_2133->__vptr = &__vt__21CompositeGoal<5Enemy>;
-        temp_r31_2133->unk1C = NULL;
-        temp_r31_2133->unk18 = 0;
-        temp_r31_2133->unk10 = 0;
-        temp_r31_2133->unk14 = 0;
-        temp_r31_2133->__vptr = &__vt;
+    var_r31 = (FireTier1Goal_Think *) operator new(0x38U, NULL, 0);
+    if (var_r31 != NULL) {
+        M2C_FIELD(var_r31, void **, 0) = (void *) __vt__12Goal_5Enemy_;
+        var_r31->unk4 = 0;
+        var_r31->unk8 = 1;
+        var_r31->unk9 = 0;
+        var_r31->unkC = NULL;
+        M2C_FIELD(var_r31, void **, 0) = (void *) __vt__21CompositeGoal_5Enemy_;
+        var_r31->unk1C = NULL;
+        var_r31->unk18 = 0;
+        var_r31->unk10 = 0;
+        var_r31->unk14 = 0;
+        M2C_FIELD(var_r31, void **, 0) = (void *) __vt__19FireTier1Goal_Think;
     }
-    temp_r31_2133->Init((Enemy *) this);
-    this->unkA3C = &temp_r31_2133->__vptr;
+    var_r31->Init((Enemy *) this);
+    this->unkA3C = (void **) var_r31;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void FireTier1Descriptor::LoadDone() {
+    extern CharacterBodyFxInit fireTier1BodyFXInit;
+
     EnemyDescriptor::LoadDone();
-    this->unk244.Init(&fireTier1BodyFXInit, 2, (MKAnimScript *) this->unk34);
+    M2C_FIELD(this, CharacterBodyFXData *, 0x244).Init(&fireTier1BodyFXInit, 2, (MKAnimScript *) this->unk34);
     this->unk2B4 = (long) (checked_cast<GoopFX *, MKProp>(gMK->CreateProp("GoopFX")));
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'fireTier1BodyFXInit'
 void Enemies_Fire_cpp::__sinit() {
