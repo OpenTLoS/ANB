@@ -97,6 +97,7 @@ void ReadThreadStart(void) {
     }
 }
 
+extern "C" s32 CreateReadThread(s32 arg0);
 s32 CreateReadThread(s32 arg0) {
     u8 *base = (u8 *) &FreeReadBufferQueue;
     if (OSCreateThread((OSThread *) (base + 0xD8), (void *(*)(void *)) Reader, NULL, base + 0x3F0 + 0x1000, 0x1000U, arg0, 1U) == 0) {
