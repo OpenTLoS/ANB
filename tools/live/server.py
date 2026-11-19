@@ -67,9 +67,28 @@ def refresh() -> str | None:
         except (OSError, subprocess.TimeoutExpired) as e:
             return f"{cmd[-1]}: {e}"
         if r.returncode and required:
-            lines = [l for l in (r.stdout + r.stderr).strip().splitlines() if not l.startswith("ninja:")]
-            return f"{cmd[-1]}: {lines[-1][:300] if lines else 'failed'}"
+            return f"{cmd[-1]}: {failure(r.stdout + r.stderr)[:300]}"
     return None
+
+
+def failure(log: str) -> str:
+    """The failing target and its first compiler error, from a build log.
+
+    MWCC prints warnings in the same `#`-prefixed blocks as errors, so the log's
+    last line is often a warning (`return value expected`) from another TU,
+    not the reason the step failed.
+    """
+    lines = log.strip().splitlines()
+    target = next((l.split(":", 1)[1].strip() for l in lines if l.startswith("FAILED:")), "")
+    error = ""
+    for i, l in enumerate(lines):
+        if l.lstrip("# ").startswith("Error:"):
+            error = next((m.lstrip("# ").strip() for m in lines[i + 1:] if m.lstrip("# ").strip()), "")
+            break
+    if target:
+        return f"{target}: {error}" if error else target
+    rest = [l for l in lines if not l.startswith("ninja:")]
+    return rest[-1] if rest else "failed"
 
 
 def write_status(pending: str | None) -> None:
