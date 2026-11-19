@@ -1,0 +1,75 @@
+void MKShadow_ApplyAlphaTint(u8, f32);
+
+void MKShadow_EndScene(bool arg0, bool arg1, MKVector4 *arg2) {
+    GXTexObj sp20;
+    Mtx44 sp40;
+    GXRenderModeObj *temp_r3_214;
+
+    if ((s32) shadowsRendered != 0) {
+        MKView_Push();
+        GXSetViewport(0.0f, 0.0f, 640.0f, 400.0f, 0.0f, 1.0f);
+        GXSetScissor(0U, 0U, 0x280U, 0x190U);
+        GXSetChanCtrl(GX_COLOR0A0, 0U, GX_SRC_REG, GX_SRC_VTX, 0U, GX_DF_CLAMP, GX_AF_SPOT);
+        GXSetZMode(0U, GX_ALWAYS, 0U);
+        GXSetClipMode(GX_CLIP_DISABLE);
+        GXSetCullMode(GX_CULL_NONE);
+        GXSetDstAlpha(0U, 0x3FU);
+        GXSetAlphaCompare(GX_ALWAYS, 0U, GX_AOP_AND, GX_ALWAYS, 0xFFU);
+        GXSetColorUpdate(0U);
+        GXSetAlphaUpdate(1U);
+        GXSetBlendMode(GX_BM_LOGIC, GX_BL_ZERO, GX_BL_DSTALPHA, GX_LO_AND);
+        MKShadow_ApplyAlphaTint(0x40U, 100.0f);
+        GXSetColorUpdate(1U);
+        GXSetAlphaUpdate(0U);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_ZERO, GX_BL_INVDSTALPHA, GX_LO_XOR);
+        MKShadow_ApplyAlphaTint(0xFFU, 100.0f);
+        GXSetNumTexGens(1U);
+        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 0x3CU, 0U, 0x7DU);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_ZERO);
+        GXSetTevSwapModeTable(GX_TEV_SWAP1, GX_CH_RED, GX_CH_RED, GX_CH_RED, GX_CH_RED);
+        GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP1, GX_TEV_SWAP1);
+        GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+        GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1U, GX_TEVPREV);
+        GXSetAlphaCompare(GX_ALWAYS, 0U, GX_AOP_AND, GX_ALWAYS, 0xFFU);
+        GXSetBlendMode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_NOOP);
+        GXSetColorUpdate(0U);
+        GXSetAlphaUpdate(1U);
+        GXSetDstAlpha(0U, 0x3FU);
+        GXSetZMode(1U, GX_ALWAYS, 0U);
+        GXPixModeSync();
+        GXInvalidateTexAll();
+        GXInitTexObj(&sp20, &MKMat_MK2_Standard_CaptureTextureData, 0x280U, 0x190U, GX_TF_I8, GX_CLAMP, GX_CLAMP, 0U);
+        GXLoadTexObj(&sp20, GX_TEXMAP0);
+        MK_SetVDMode((MK_VertexDescriptorMode) 2);
+        C_MTXOrtho(sp40, 0.0f, 399.0f, 0.0f, 639.0f, 0.0f, 1.0f);
+        GXSetCurrentMtx(3U);
+        GXSetProjection(sp40, GX_ORTHOGRAPHIC);
+        GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT4, 4U);
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 640.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 1.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 400.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 1.0f;
+        *(f32 *)0xCC008000 = 640.0f;
+        *(f32 *)0xCC008000 = 400.0f;
+        *(f32 *)0xCC008000 = 0.0f;
+        *(f32 *)0xCC008000 = 1.0f;
+        *(f32 *)0xCC008000 = 1.0f;
+        temp_r3_214 = GPGetRenderModeObj();
+        GXSetCopyFilter(temp_r3_214->aa, (const u8 (*)[2])((u8 *)temp_r3_214 + 0x1A), 1U, (const u8 *)((u8 *)temp_r3_214 + 0x32));
+        MKView_Pop();
+        GXSetClipMode(GX_CLIP_ENABLE);
+        GXSetCurrentMtx(0U);
+        MKMaterial_SetMaterial(NULL);
+    }
+}

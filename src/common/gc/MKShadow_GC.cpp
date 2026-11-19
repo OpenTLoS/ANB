@@ -33,9 +33,10 @@ extern void *pShadowVertexBuffer;
 extern s32 shadowsRendered;
 static s32 lit_674 = 0x04040404;                       /* const */
 
-#if 0 // DRAFT: undefined identifier 'MKShadow_ApplyAlphaTint'
+void MKShadow_ApplyAlphaTint(u8, f32);
 void MKShadow_EndScene(bool arg0, bool arg1, MKVector4 *arg2) {
     GXTexObj sp20;
+    Mtx44 sp40;
     GXRenderModeObj *temp_r3_214;
 
     if ((s32) shadowsRendered != 0) {
@@ -74,9 +75,9 @@ void MKShadow_EndScene(bool arg0, bool arg1, MKVector4 *arg2) {
         GXInitTexObj(&sp20, &MKMat_MK2_Standard_CaptureTextureData, 0x280U, 0x190U, GX_TF_I8, GX_CLAMP, GX_CLAMP, 0U);
         GXLoadTexObj(&sp20, GX_TEXMAP0);
         MK_SetVDMode((MK_VertexDescriptorMode) 2);
-        C_MTXOrtho((f32 (*)[4]) &sp40[0], 0.0f, 399.0f, 0.0f, 639.0f, 0.0f, 1.0f);
+        C_MTXOrtho(sp40, 0.0f, 399.0f, 0.0f, 639.0f, 0.0f, 1.0f);
         GXSetCurrentMtx(3U);
-        GXSetProjection((f32 (*)[4]) &sp40[0], GX_ORTHOGRAPHIC);
+        GXSetProjection(sp40, GX_ORTHOGRAPHIC);
         GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT4, 4U);
         *(f32 *)0xCC008000 = 0.0f;
         *(f32 *)0xCC008000 = 0.0f;
@@ -99,14 +100,13 @@ void MKShadow_EndScene(bool arg0, bool arg1, MKVector4 *arg2) {
         *(f32 *)0xCC008000 = 1.0f;
         *(f32 *)0xCC008000 = 1.0f;
         temp_r3_214 = GPGetRenderModeObj();
-        GXSetCopyFilter(temp_r3_214->aa, temp_r3_214 + 0x1A, 1U, temp_r3_214 + 0x32);
+        GXSetCopyFilter(temp_r3_214->aa, (const u8 (*)[2])((u8 *)temp_r3_214 + 0x1A), 1U, (const u8 *)((u8 *)temp_r3_214 + 0x32));
         MKView_Pop();
         GXSetClipMode(GX_CLIP_ENABLE);
         GXSetCurrentMtx(0U);
         MKMaterial_SetMaterial(NULL);
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'MKShadowSubObjectMP'
 void MKShadow_Render(MKModel *arg0, const MKVector3 &arg1, float arg2, const MKVector3 &arg3, const MKVector3 *arg4, bool arg5) {
@@ -520,83 +520,75 @@ void DetectEdges(MKVector3 *arg0, MKShadowSubObjectMP::Edge *arg1, int arg2, int
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
-void MKShadow_ApplyAlphaTint(unsigned char arg0, float arg1) {
-    f32 sp60;
-    f32 sp5C;
-    f32 sp58;
-    f32 sp54;
-    f32 sp50;
-    f32 sp4C;
-    f32 sp48;
-    f32 sp44;
-    f32 sp40;
-    f32 sp3C;
-    f32 sp38;
-    f32 sp34;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp24;
-    f32 sp8;
+void MKShadow_ApplyAlphaTint(u8 arg0, f32 arg1) {
+    f32 sp8[7];
+    f32 sp24[4][4];
 
-    GXGetProjectionv(&sp8);
-    sp24 = 0.02f;
-    sp28 = 0.0f;
-    sp2C = 0.0f;
-    sp30 = -1.0f;
-    sp34 = 0.0f;
-    sp38 = -0.02f;
-    sp3C = 0.0f;
-    sp40 = 1.0f;
-    sp44 = 0.0f;
-    sp48 = 0.0f;
-    sp4C = 1.0f;
-    sp50 = -1.0f;
-    sp54 = 0.0f;
-    sp58 = 0.0f;
-    sp5C = 0.0f;
-    sp60 = 1.0f;
-    GXSetProjection((f32 (*)[4]) &sp24, GX_ORTHOGRAPHIC);
+    GXGetProjectionv(sp8);
+    sp24[0][0] = 0.02f;
+    sp24[0][1] = 0.0f;
+    sp24[0][2] = 0.0f;
+    sp24[0][3] = -1.0f;
+    sp24[1][0] = 0.0f;
+    sp24[1][1] = -0.02f;
+    sp24[1][2] = 0.0f;
+    sp24[1][3] = 1.0f;
+    sp24[2][0] = 0.0f;
+    sp24[2][1] = 0.0f;
+    sp24[2][2] = 1.0f;
+    sp24[2][3] = -1.0f;
+    sp24[3][0] = 0.0f;
+    sp24[3][1] = 0.0f;
+    sp24[3][2] = 0.0f;
+    sp24[3][3] = 1.0f;
+    GXSetProjection(sp24, GX_ORTHOGRAPHIC);
     GXSetCurrentMtx(3U);
     MK_SetVDMode((MK_VertexDescriptorMode) 0);
     GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT1, 4U);
+
     *(f32 *)0xCC008000 = 0.0f;
     *(f32 *)0xCC008000 = 0.0f;
     *(f32 *)0xCC008000 = 0.0f;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = arg0;
-    *(0xCC010000 - 0x8000) = 0.0;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = arg0;
+    *(f32 *)0xCC008000 = 0.0f;
+    *(f32 *)0xCC008000 = 0.0f;
+
     *(f32 *)0xCC008000 = 0.0f;
     *(f32 *)0xCC008000 = arg1;
     *(f32 *)0xCC008000 = 0.0f;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = arg0;
-    *(0xCC010000 - 0x8000) = 0.0;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = arg0;
+    *(f32 *)0xCC008000 = 0.0f;
+    *(f32 *)0xCC008000 = 0.89285713f;
+
     *(f32 *)0xCC008000 = arg1;
     *(f32 *)0xCC008000 = 0.0f;
     *(f32 *)0xCC008000 = 0.0f;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = arg0;
-    *(0xCC010000 - 0x8000) = 5.263544247e-315;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = arg0;
+    *(f32 *)0xCC008000 = 1.0f;
+    *(f32 *)0xCC008000 = 0.0f;
+
     *(f32 *)0xCC008000 = arg1;
     *(f32 *)0xCC008000 = arg1;
     *(f32 *)0xCC008000 = 0.0f;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = 0xFF;
-    *(f32 *)0xCC008000 = arg0;
-    *(0xCC010000 - 0x8000) = 5.263544247e-315;
-    GXSetProjectionv(&sp8);
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = 0xFF;
+    *(u8 *)0xCC008000 = arg0;
+    *(f32 *)0xCC008000 = 1.0f;
+    *(f32 *)0xCC008000 = 0.89285713f;
+
+    GXSetProjectionv(sp8);
     GXSetCurrentMtx(0U);
 }
-#endif
 
 void MKShadow_VolumeRenderStage2() {
     GXSetCullMode(GX_CULL_BACK);
@@ -616,7 +608,6 @@ void MKShadow_VolumeRenderStage1() {
     GXFlush();
 }
 
-#if 0 // DRAFT: function call 'GXSetCopyFilter(unsigned int, _GXRenderModeObj *, unsigned int, _GXRenderModeObj *)' does not match 'GXSetCopyFilter(unsigned char, const unsigne
 void MKShadow_BeginScene() {
     GXRenderModeObj *temp_r3_1121;
 
@@ -625,15 +616,15 @@ void MKShadow_BeginScene() {
     MKMaterial_SetLocalToWorld(NULL, 1.0f);
     GXSetAlphaUpdate(1U);
     temp_r3_1121 = GPGetRenderModeObj();
-    GXSetCopyFilter(0U, temp_r3_1121 + 0x1A, 0U, temp_r3_1121 + 0x32);
+    GXSetCopyFilter(0U, (const u8 (*)[2])((u8 *)temp_r3_1121 + 0x1A), 0U, (const u8 *)((u8 *)temp_r3_1121 + 0x32));
     GXSetTexCopySrc(0U, 0U, 0x280U, 0x190U);
     GXSetTexCopyDst(0x280U, 0x190U, GX_TF_A8, 0U);
     GXCopyTex(&MKMat_MK2_Standard_CaptureTextureData, 0U);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'RoundUp'
+extern "C" Matrix *malloc(u32);
 void MKShadow_InitModule() {
+    u32 RoundUp(int, int);
     Matrix *var_r3_1178;
     u32 temp_r31_1169;
 
@@ -641,13 +632,12 @@ void MKShadow_InitModule() {
     temp_r31_1169 = RoundUp(M2C_FIELD(&gMKDefaults, s32 *, 0x54) * 8, 0x20);
     pShadowVertexBuffer = (void *)0xE0000000;
     if (MKHeap::Current() != NULL) {
-        var_r3_1178 = (Matrix *) (((MKHeap *) (MKHeap::Current()))->Alloc((s32) temp_r31_1169, NULL, 0));
+        var_r3_1178 = (Matrix *)(((MKHeap *)(MKHeap::Current()))->Alloc((s32)temp_r31_1169, NULL, 0));
     } else {
         var_r3_1178 = malloc(temp_r31_1169);
     }
     pShadowEdgeResultBuffer = var_r3_1178;
 }
-#endif
 
 u32 RoundUp(int arg0, int arg1) {
     return ((s32) (arg0 + (arg1 - 1)) / arg1) * arg1;
