@@ -340,47 +340,27 @@ block_31:
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void SoftSweepSphere::GetBoundingBox(MKCollisionAABB *arg0) {
-    f64 sp80;
-    f64 sp78;
-    f64 sp70;
-    f64 sp68;
     MKVector3 sp58;
-    f64 sp50;
-    f64 sp48;
     MKVector3 sp38;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
-    f32 temp_f1_523;
+    MKVector3 sp18;
+    MKVector3 sp8;
+    f32 temp_f31_523;
 
-    temp_f1_523 = this->unk30;
-    sp30 = temp_f1_523;
-    sp28 = temp_f1_523;
-    sp2C = temp_f1_523;
-    sp80 = (f64) sp30;
-    sp78 = (f64) sp28;
+    temp_f31_523 = this->unk30;
     sp58 = Min(*((MKVector3 *) this), *((MKVector3 *) &this->unk10));
-    sp18 = sp58 - sp78;
-    M2C_FIELD(arg0, f64 *, 0) = sp18;
-    sp20 = sp58.unk8 - (f32) sp80;
-    sp68 = sp18;
-    sp70 = (f64) sp20;
-    M2C_FIELD(arg0, f64 *, 8) = (f64) sp20;
+    sp18.unk0 = sp58.unk0 - temp_f31_523;
+    sp18.unk4 = sp58.unk4 - temp_f31_523;
+    sp18.unk8 = sp58.unk8 - temp_f31_523;
+    M2C_FIELD(arg0, f64 *, 0) = M2C_FIELD(&sp18, f64 *, 0);
+    M2C_FIELD(arg0, f64 *, 8) = M2C_FIELD(&sp18, f64 *, 8);
     sp38 = Max(*((MKVector3 *) this), *((MKVector3 *) &this->unk10));
-    sp8 = sp38 + sp78;
-    M2C_FIELD(arg0, f64 *, 0x10) = sp8;
-    sp10 = sp38.unk8 + (f32) sp80;
-    sp48 = sp8;
-    sp50 = (f64) sp10;
-    M2C_FIELD(arg0, f64 *, 0x18) = (f64) sp10;
+    sp8.unk0 = sp38.unk0 + temp_f31_523;
+    sp8.unk4 = sp38.unk4 + temp_f31_523;
+    sp8.unk8 = sp38.unk8 + temp_f31_523;
+    M2C_FIELD(arg0, f64 *, 0x10) = M2C_FIELD(&sp8, f64 *, 0);
+    M2C_FIELD(arg0, f64 *, 0x18) = M2C_FIELD(&sp8, f64 *, 8);
 }
-#endif
 
 void SoftSweepSphere::Init(MKVector4 *arg0) {
     if (arg0 != NULL) {
@@ -2204,79 +2184,59 @@ loop_1:
     goto loop_1;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void MKCloth::SetInternalCollisionCapsule(int arg0, const MKVector3 &arg1, const MKVector3 &arg2, float arg3, float arg4) {
-    f64 sp50;
-    f64 sp48;
     MKVector3 sp38;
-    f64 sp30;
-    f64 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
+    MKVector3 sp18;
+    MKVector3 sp8;
     s32 temp_r31_3431;
-    void *temp_r3_3456;
-    void *temp_r3_3466;
-    void *temp_r3_3480;
-    void *temp_r5_3437;
+    u8 *temp_r5_3437;
 
     temp_r31_3431 = arg0 * 0x50;
-    temp_r5_3437 = this->unkC0 + temp_r31_3431;
-    M2C_FIELD(temp_r5_3437, f64 *, 0) = (f64) M2C_FIELD(&arg1, f64 *, 0);
-    M2C_FIELD(temp_r5_3437, f64 *, 8) = (f64) M2C_FIELD(&arg1, f64 *, 8);
-    sp38 = arg2.operator*(arg3);
-    sp18 = M2C_FIELD(&arg1, f64 *, 0) + M2C_BITWISE(f64, sp38);
-    temp_r3_3456 = this->unkC0 + (temp_r31_3431 + 0x10);
-    M2C_FIELD(temp_r3_3456, f64 *, 0) = sp18;
-    sp20 = arg1.unk8 + sp38.unk8;
-    sp48 = sp18;
-    M2C_FIELD(temp_r3_3456, f64 *, 8) = (f64) sp20;
-    sp50 = (f64) sp20;
-    temp_r3_3466 = this->unkC0 + (temp_r31_3431 + 0x20);
-    M2C_FIELD(temp_r3_3466, f64 *, 0) = (f64) M2C_FIELD(&arg2, f64 *, 0);
-    M2C_FIELD(temp_r3_3466, f64 *, 8) = (f64) M2C_FIELD(&arg2, f64 *, 8);
-    M2C_FIELD((this->unkC0 + temp_r31_3431), f32 *, 0x40) = arg4;
-    sp8 = M2C_FIELD(&arg2, f64 *, 0) * (f64) arg3;
-    temp_r3_3480 = this->unkC0 + (temp_r31_3431 + 0x30);
-    M2C_FIELD(temp_r3_3480, f64 *, 0) = sp8;
-    sp28 = sp8;
-    sp10 = arg2.unk8 * arg3;
-    M2C_FIELD(temp_r3_3480, f64 *, 8) = (f64) sp10;
-    sp30 = (f64) sp10;
-    M2C_FIELD((this->unkC0 + temp_r31_3431), f32 *, 0x44) = arg3;
-    M2C_FIELD((this->unkC0 + temp_r31_3431), f32 *, 0x48) = (f32) -(arg4 / arg3);
+    temp_r5_3437 = (u8 *) M2C_FIELD(this, u8 **, 0xC0) + temp_r31_3431;
+    M2C_FIELD(temp_r5_3437, f64 *, 0) = M2C_FIELD(&arg1, f64 *, 0);
+    M2C_FIELD(temp_r5_3437, f64 *, 8) = M2C_FIELD(&arg1, f64 *, 8);
+    sp38 = arg2 * arg3;
+    sp18 = arg1 + sp38;
+    M2C_FIELD(temp_r5_3437 + 0x10, f64 *, 0) = M2C_FIELD(&sp18, f64 *, 0);
+    M2C_FIELD(temp_r5_3437 + 0x10, f64 *, 8) = M2C_FIELD(&sp18, f64 *, 8);
+    M2C_FIELD(temp_r5_3437 + 0x20, f64 *, 0) = M2C_FIELD(&arg2, f64 *, 0);
+    M2C_FIELD(temp_r5_3437 + 0x20, f64 *, 8) = M2C_FIELD(&arg2, f64 *, 8);
+    M2C_FIELD(temp_r5_3437, f32 *, 0x40) = arg4;
+    sp8.unk0 = arg2.unk0 * arg3;
+    sp8.unk4 = arg2.unk4 * arg3;
+    sp8.unk8 = arg2.unk8 * arg3;
+    M2C_FIELD(temp_r5_3437 + 0x30, f64 *, 0) = M2C_FIELD(&sp8, f64 *, 0);
+    M2C_FIELD(temp_r5_3437 + 0x30, f64 *, 8) = M2C_FIELD(&sp8, f64 *, 8);
+    M2C_FIELD(temp_r5_3437, f32 *, 0x44) = arg3;
+    M2C_FIELD(temp_r5_3437, f32 *, 0x48) = (f32) -(arg4 / arg3);
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 void MKCloth::CreateInternalCollisionCapsules(int arg0) {
-    MKModel **temp_r5_3535;
-    MKModel **var_r3_3522;
-    s32 temp_r3_3536;
-    s32 var_ctr_3531;
-    s32 var_r4_3528;
+    u8 *temp_r5;
+    s32 temp_r3;
+    s32 var_ctr;
+    s32 var_r4;
+    MKModel **var_r3;
 
     if (MKHeap::Current() != NULL) {
-        var_r3_3522 = (MKModel **) (((MKHeap *) (MKHeap::Current()))->Alloc(arg0 * 0x50, NULL, 0));
+        var_r3 = (MKModel **) (((MKHeap *) (MKHeap::Current()))->Alloc(arg0 * 0x50, NULL, 0));
     } else {
-        var_r3_3522 = malloc(arg0 * 0x50);
+        var_r3 = malloc(arg0 * 0x50);
     }
-    var_r4_3528 = 0;
-    this->unkC0 = var_r3_3522;
-    var_ctr_3531 = arg0;
+    var_r4 = 0;
+    this->unkC0 = var_r3;
+    var_ctr = arg0;
     if (arg0 > 0) {
         do {
-            temp_r5_3535 = this->unkC0;
-            temp_r3_3536 = var_r4_3528 + 0x4C;
-            var_r4_3528 += 0x50;
-            *(temp_r5_3535 + temp_r3_3536) = *(temp_r5_3535 + temp_r3_3536) & ~8;
-            var_ctr_3531 -= 1;
-        } while (var_ctr_3531 != 0);
+            temp_r5 = (u8 *) this->unkC0;
+            temp_r3 = var_r4 + 0x4C;
+            var_r4 += 0x50;
+            temp_r5[temp_r3] = temp_r5[temp_r3] & ~8;
+            var_ctr -= 1;
+        } while (var_ctr != 0);
     }
     this->unkC8 = arg0;
 }
-#endif
 
 void MKCloth::SetInternalCollisionSphere(int arg0, const MKVector4 &arg1) {
     void *temp_r3_3558;
@@ -2286,34 +2246,32 @@ void MKCloth::SetInternalCollisionSphere(int arg0, const MKVector4 &arg1) {
     M2C_FIELD(temp_r3_3558, f64 *, 8) = (f64) M2C_FIELD(&arg1, f64 *, 8);
 }
 
-#if 0 // DRAFT: illegal operand
 void MKCloth::CreateInternalCollisionSpheres(int arg0) {
-    MKModel **temp_r5_3593;
-    MKModel **var_r3_3580;
-    s32 temp_r3_3594;
-    s32 var_ctr_3589;
-    s32 var_r4_3586;
+    u8 *temp_r5;
+    s32 temp_r3;
+    s32 var_ctr;
+    s32 var_r4;
+    MKModel **var_r3;
 
     if (MKHeap::Current() != NULL) {
-        var_r3_3580 = (MKModel **) (((MKHeap *) (MKHeap::Current()))->Alloc(arg0 * 0x18, NULL, 0));
+        var_r3 = (MKModel **) (((MKHeap *) (MKHeap::Current()))->Alloc(arg0 * 0x18, NULL, 0));
     } else {
-        var_r3_3580 = malloc(arg0 * 0x18);
+        var_r3 = malloc(arg0 * 0x18);
     }
-    var_r4_3586 = 0;
-    this->unkB4 = var_r3_3580;
-    var_ctr_3589 = arg0;
+    var_r4 = 0;
+    this->unkB4 = var_r3;
+    var_ctr = arg0;
     if (arg0 > 0) {
         do {
-            temp_r5_3593 = this->unkB4;
-            temp_r3_3594 = var_r4_3586 + 0x10;
-            var_r4_3586 += 0x18;
-            *(temp_r5_3593 + temp_r3_3594) = *(temp_r5_3593 + temp_r3_3594) & ~8;
-            var_ctr_3589 -= 1;
-        } while (var_ctr_3589 != 0);
+            temp_r5 = (u8 *) this->unkB4;
+            temp_r3 = var_r4 + 0x10;
+            var_r4 += 0x18;
+            temp_r5[temp_r3] = temp_r5[temp_r3] & ~8;
+            var_ctr -= 1;
+        } while (var_ctr != 0);
     }
     this->unkBC = arg0;
 }
-#endif
 
 void MKCloth::SetInternalCollisionPlane(int arg0, const MKVector3 &arg1, const MKVector3 &arg2, float arg3) {
     s32 temp_r7_3613;
@@ -2331,34 +2289,32 @@ void MKCloth::SetInternalCollisionPlane(int arg0, const MKVector3 &arg1, const M
     M2C_FIELD((this->unkA8 + temp_r7_3613), f32 *, 0x20) = arg3;
 }
 
-#if 0 // DRAFT: illegal operand
 void MKCloth::CreateInternalCollisionPlanes(int arg0) {
-    MKModel **temp_r5_3674;
-    MKModel **var_r3_3661;
-    s32 temp_r3_3675;
-    s32 var_ctr_3670;
-    s32 var_r4_3667;
+    u8 *temp_r5;
+    s32 temp_r3;
+    s32 var_ctr;
+    s32 var_r4;
+    MKModel **var_r3;
 
     if (MKHeap::Current() != NULL) {
-        var_r3_3661 = (MKModel **) (((MKHeap *) (MKHeap::Current()))->Alloc(arg0 * 0x28, NULL, 0));
+        var_r3 = (MKModel **) (((MKHeap *) (MKHeap::Current()))->Alloc(arg0 * 0x28, NULL, 0));
     } else {
-        var_r3_3661 = malloc(arg0 * 0x28);
+        var_r3 = malloc(arg0 * 0x28);
     }
-    var_r4_3667 = 0;
-    this->unkA8 = var_r3_3661;
-    var_ctr_3670 = arg0;
+    var_r4 = 0;
+    this->unkA8 = var_r3;
+    var_ctr = arg0;
     if (arg0 > 0) {
         do {
-            temp_r5_3674 = this->unkA8;
-            temp_r3_3675 = var_r4_3667 + 0x24;
-            var_r4_3667 += 0x28;
-            *(temp_r5_3674 + temp_r3_3675) = *(temp_r5_3674 + temp_r3_3675) & ~8;
-            var_ctr_3670 -= 1;
-        } while (var_ctr_3670 != 0);
+            temp_r5 = (u8 *) this->unkA8;
+            temp_r3 = var_r4 + 0x24;
+            var_r4 += 0x28;
+            temp_r5[temp_r3] = temp_r5[temp_r3] & ~8;
+            var_ctr -= 1;
+        } while (var_ctr != 0);
     }
     this->unkB0 = arg0;
 }
-#endif
 
 void MKCloth::SetForce(int arg0, const MKVector3 &arg1, int arg2) {
     s32 temp_r7_3693;
@@ -2409,22 +2365,18 @@ void MKCloth::CreateForces(int arg0) {
     }
 }
 
-#if 0 // DRAFT: illegal operand
 void MKCloth::SetNode(int arg0, const MKVector3 &arg1, float arg2) {
-    s32 temp_r6_3745;
-    void *temp_r4_3750;
-    void *temp_r4_3756;
+    u8 *base;
+    s32 off;
 
-    temp_r6_3745 = arg0 * 0x38;
-    temp_r4_3750 = *this + (temp_r6_3745 + 0x10);
-    M2C_FIELD(temp_r4_3750, f64 *, 0) = (f64) M2C_FIELD(&arg1, f64 *, 0);
-    M2C_FIELD(temp_r4_3750, f64 *, 8) = (f64) M2C_FIELD(&arg1, f64 *, 8);
-    temp_r4_3756 = *this + temp_r6_3745;
-    M2C_FIELD(temp_r4_3756, f64 *, 0) = (f64) M2C_FIELD(temp_r4_3750, f64 *, 0);
-    M2C_FIELD(temp_r4_3756, f64 *, 8) = (f64) M2C_FIELD(temp_r4_3750, f64 *, 8);
-    M2C_FIELD((*this + temp_r6_3745), f32 *, 0x30) = arg2;
+    off = arg0 * 0x38;
+    base = M2C_FIELD(this, u8 **, 0);
+    M2C_FIELD(base + off + 0x10, f64 *, 0) = M2C_FIELD(&arg1, f64 *, 0);
+    M2C_FIELD(base + off + 0x10, f64 *, 8) = M2C_FIELD(&arg1, f64 *, 8);
+    M2C_FIELD(base + off, f64 *, 0) = M2C_FIELD(base + off + 0x10, f64 *, 0);
+    M2C_FIELD(base + off, f64 *, 8) = M2C_FIELD(base + off + 0x10, f64 *, 8);
+    M2C_FIELD(base + off, f32 *, 0x30) = arg2;
 }
-#endif
 
 void MKCloth::ApplyScale(const MKVector3 &arg0) {
     f64 sp28;                                       /* compiler-managed */
@@ -2630,42 +2582,35 @@ loop_15:
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void MKCloth::Reset() {
-    MKVector3 *temp_r28_4160;
-    Matrix *var_r30_4127;
-    s32 temp_r30_4134;
-    s32 var_r29_4148;
-    s32 var_r31_4149;
-    s8 temp_r31_4138;
-    void *temp_r3_4170;
+    u8 *node;
+    Matrix *var_r30;
+    s32 var_r29;
+    s32 var_r31;
+    s32 idx;
+    s32 nodes;
 
-    var_r30_4127 = NULL;
+    var_r30 = NULL;
     if (MKModel_GetAnimation(this->unkC) != NULL) {
-        temp_r30_4134 = MKModel_GetWorldMatrix(this->unkC);
-        temp_r31_4138 = ((Animation *) (MKModel_GetAnimation(this->unkC)))->GetNmbrOfNodes();
-        var_r30_4127 = ((Animation *) (MKModel_GetAnimation(this->unkC)))->CalculateMatrices(NULL, (s32) temp_r31_4138, NULL, (Matrix *) temp_r30_4134);
+        var_r30 = (Matrix *) MKModel_GetWorldMatrix(this->unkC);
+        nodes = ((Animation *) (MKModel_GetAnimation(this->unkC)))->GetNmbrOfNodes();
+        var_r30 = ((Animation *) (MKModel_GetAnimation(this->unkC)))->CalculateMatrices(NULL, (s32) nodes, NULL, var_r30);
     }
-    var_r29_4148 = 0;
-    var_r31_4149 = 0;
-loop_4:
-    temp_r3_4170 = M2C_FIELD(this, void **, 4);
-    if (var_r29_4148 < (s32) M2C_FIELD(temp_r3_4170, s32 *, 8)) {
-        temp_r28_4160 = M2C_FIELD(this, s32 *, 0) + (*(M2C_FIELD(temp_r3_4170, s32 *, 0xC) + (var_r31_4149 + 0x20)) * 0x38);
-        GetWorldPos(*temp_r28_4160, var_r29_4148, var_r30_4127);
-        var_r29_4148 += 1;
-        var_r31_4149 += 0x40;
-        M2C_FIELD(temp_r28_4160, f64 *, 0x10) = (f64) M2C_FIELD(temp_r28_4160, f64 *, 0);
-        M2C_FIELD(temp_r28_4160, f64 *, 0x18) = (f64) M2C_FIELD(temp_r28_4160, f64 *, 8);
-        goto loop_4;
+    var_r29 = 0;
+    var_r31 = 0;
+    while (var_r29 < M2C_FIELD(M2C_FIELD(this, u8 **, 4), s32 *, 8)) {
+        idx = M2C_FIELD(M2C_FIELD(M2C_FIELD(this, u8 **, 4), u8 **, 0xC) + var_r31 + 0x20, s32 *, 0);
+        node = M2C_FIELD(this, u8 **, 0) + idx * 0x38;
+        this->GetWorldPos(*(MKVector3 *) node, var_r29, var_r30);
+        var_r29 += 1;
+        var_r31 += 0x40;
+        M2C_FIELD(node, f64 *, 0x10) = M2C_FIELD(node, f64 *, 0);
+        M2C_FIELD(node, f64 *, 0x18) = M2C_FIELD(node, f64 *, 8);
     }
 }
-#endif
 
-#if 0 // DRAFT: identifier 'MKCloth::GetWorldBindPos(int)' redeclared was declared as: 'MKVector3 (int)' now declared as: 'void (int)'
-void MKCloth::GetWorldBindPos(int arg2) {
+MKVector3 MKCloth::GetWorldBindPos(int arg2) {
     MKVector3 result;
-    MKVector3 *sret = &result;
     f32 sp10;
     f32 spC;
     f32 sp8;
@@ -2683,11 +2628,11 @@ void MKCloth::GetWorldBindPos(int arg2) {
     sp8 = M2C_FIELD(temp_r3_4192, f32 *, 0x30) + ((temp_f6_4209 * M2C_FIELD(temp_r3_4192, f32 *, 0x20)) + ((temp_f7_4201 * M2C_FIELD(temp_r3_4192, f32 *, 0)) + (temp_f6_4200 * M2C_FIELD(temp_r3_4192, f32 *, 0x10))));
     spC = M2C_FIELD(temp_r3_4192, f32 *, 0x34) + ((temp_f6_4209 * M2C_FIELD(temp_r3_4192, f32 *, 0x24)) + ((temp_f7_4201 * M2C_FIELD(temp_r3_4192, f32 *, 4)) + (temp_f6_4200 * M2C_FIELD(temp_r3_4192, f32 *, 0x14))));
     sp10 = M2C_FIELD(temp_r3_4192, f32 *, 0x38) + ((temp_f6_4209 * M2C_FIELD(temp_r3_4192, f32 *, 0x28)) + ((temp_f7_4201 * M2C_FIELD(temp_r3_4192, f32 *, 8)) + (temp_f6_4200 * M2C_FIELD(temp_r3_4192, f32 *, 0x18))));
-    M2C_FIELD(sret, f64 *, 0) = (f64) sp8;
-    M2C_FIELD(sret, f64 *, 8) = (f64) sp10;
+    result.unk0 = sp8;
+    result.unk4 = spC;
+    result.unk8 = sp10;
     return result;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'long' to 'void *'
 f64 MKCloth::GetWorldPos(MKVector3 &arg0, int arg1, Matrix *arg2) {
@@ -3331,17 +3276,15 @@ void MKCloth::Deinit() {
     }
 }
 
-#if 0 // DRAFT: pointer/array required
 void MKCloth::Create() {
     MKVector3 sp8;
     f64 temp_f30_5455;
     f64 temp_f31_5457;
-    s32 temp_r0_5473;
     s32 var_r28_5454;
     s32 var_r30_5458;
     s32 var_r31_5456;
-    void *temp_r29_5481;
-    void *temp_r3_5476;
+    u8 *temp_r29_5481;
+    u8 *temp_r3_5476;
 
     var_r28_5454 = 0;
     temp_f30_5455 = M2C_FIELD(&MKVector3::zero, f64 *, 0);
@@ -3349,23 +3292,21 @@ void MKCloth::Create() {
     temp_f31_5457 = M2C_FIELD(&MKVector3::zero, f64 *, 8);
     var_r30_5458 = 0;
 loop_2:
-    temp_r29_5481 = M2C_FIELD(this, void **, 4);
-    if (var_r28_5454 < (s32) M2C_FIELD(temp_r29_5481, s32 *, 0)) {
+    temp_r29_5481 = (u8 *) M2C_FIELD(this, u8 **, 4);
+    if (var_r28_5454 < M2C_FIELD(temp_r29_5481, s32 *, 0)) {
         sp8 = GetWorldBindPos(var_r28_5454);
-        SetNode(var_r28_5454, sp8, *(M2C_FIELD(temp_r29_5481, s32 *, 4) + (var_r30_5458 + 0x10)));
-        temp_r0_5473 = var_r31_5456 + 0x20;
+        SetNode(var_r28_5454, sp8, *(f32 *) (M2C_FIELD(temp_r29_5481, u8 **, 4) + var_r30_5458 + 0x10));
+        temp_r3_5476 = M2C_FIELD(this, u8 **, 0) + (var_r31_5456 + 0x20);
         var_r28_5454 += 1;
         var_r31_5456 += 0x38;
-        temp_r3_5476 = M2C_FIELD(this, s32 *, 0) + temp_r0_5473;
         var_r30_5458 += 0x20;
         M2C_FIELD(temp_r3_5476, f64 *, 0) = temp_f30_5455;
         M2C_FIELD(temp_r3_5476, f64 *, 8) = temp_f31_5457;
         goto loop_2;
     }
     LightCloth();
-    this->unk8 = 1;
+    M2C_FIELD(this, u8 *, 8) = 1;
 }
-#endif
 
 void MKCloth::Init() {
     f64 sp40;
@@ -3426,7 +3367,6 @@ void MKCloth::Init() {
     SetIterations(3);
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'MKCloth *'
 void ModelCloth::Draw() {
     MKCloth *temp_r3_5615;
     s32 var_r30_5610;
@@ -3439,7 +3379,7 @@ void ModelCloth::Draw() {
         var_r31_5611 = 0;
 loop_5:
         if (var_r30_5610 < (s32) this->unk4) {
-            temp_r3_5615 = ((u8 *) this->unk8) + var_r31_5611;
+            temp_r3_5615 = (MKCloth *) (((u8 *) this->unk8) + var_r31_5611);
             if ((u8) temp_r3_5615->unk8 == 0) {
                 temp_r3_5615->Create();
             }
@@ -3462,7 +3402,6 @@ loop_11:
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'MKCloth *'
 void ModelCloth::Update() {
@@ -3729,61 +3668,56 @@ void MKClothManager::AddModel(MKModel *arg0) {
     *temp_r5_6069 = arg0;
 }
 
-#if 0 // DRAFT: type mismatch 'MKModel **' and 'long *'
 void MKClothManager::Deinit() {
-    MKModel **temp_r31_6090;
-    MKModel **temp_r3_6085;
+    MKModel **temp_r31;
+    MKModel **temp_r3;
 
     do {
-        temp_r3_6085 = this->unk0 - 4;
-        this->unk0 = temp_r3_6085;
-    } while ((MKModel *) *temp_r3_6085 != NULL);
-    temp_r31_6090 = this->unk0;
-    if (temp_r31_6090 != &gEmptyPtrList) {
+        temp_r3 = (MKModel **) ((s8 *) this->unk0 - 4);
+        this->unk0 = temp_r3;
+    } while ((MKModel *) *temp_r3 != NULL);
+    temp_r31 = this->unk0;
+    if (temp_r31 != (MKModel **) &gEmptyPtrList) {
         if (MKHeap::Current() != NULL) {
-            ((MKHeap *) (MKHeap::Current()))->Free(temp_r31_6090, NULL, 0);
+            ((MKHeap *) (MKHeap::Current()))->Free(temp_r31, NULL, 0);
         } else {
-            free((s8 *) temp_r31_6090);
+            free((s8 *) temp_r31);
         }
     }
     this->unk0 = NULL;
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKModel **'
 void MKClothManager::Init() {
-    MKModel **temp_r3_6159;
-    MKModel **temp_r3_6165;
-    MKModel **var_r3_6142;
-    s32 temp_r30_6126;
-    s32 var_ctr_6155;
+    s8 *temp_r3;
+    MKModel **var_r3;
+    s32 temp_r30;
+    s32 var_ctr;
 
-    temp_r30_6126 = M2C_FIELD(&gMKDefaults, s32 *, 0xA4);
-    if (temp_r30_6126 == 0) {
-        this->unk0 = &gEmptyPtrList + 4;
+    temp_r30 = M2C_FIELD(&gMKDefaults, s32 *, 0xA4);
+    if (temp_r30 == 0) {
+        this->unk0 = (MKModel **) ((s8 *) &gEmptyPtrList + 4);
         return;
     }
     if (MKHeap::Current() != NULL) {
-        var_r3_6142 = ((MKHeap *) (MKHeap::Current()))->Alloc((temp_r30_6126 + 2) * 4, NULL, 0);
+        var_r3 = (MKModel **) (((MKHeap *) (MKHeap::Current()))->Alloc((temp_r30 + 2) * 4, NULL, 0));
     } else {
-        var_r3_6142 = malloc((temp_r30_6126 + 2) * 4);
+        var_r3 = malloc((temp_r30 + 2) * 4);
     }
-    this->unk0 = var_r3_6142;
-    M2C_FIELD(this->unk0, MKModel **, 0) = NULL;
-    var_ctr_6155 = temp_r30_6126;
-    if (temp_r30_6126 > 0) {
+    this->unk0 = var_r3;
+    M2C_FIELD(this->unk0, s32 *, 0) = 0;
+    var_ctr = temp_r30;
+    if (temp_r30 > 0) {
         do {
-            temp_r3_6159 = this->unk0;
-            this->unk0 = temp_r3_6159 + 4;
-            M2C_FIELD(temp_r3_6159, s32 *, 4) = 0xDEADBEEF;
-            var_ctr_6155 -= 1;
-        } while (var_ctr_6155 != 0);
+            temp_r3 = (s8 *) this->unk0 + 4;
+            this->unk0 = (MKModel **) temp_r3;
+            M2C_FIELD(temp_r3, s32 *, 0) = 0xDEADBEEF;
+            var_ctr -= 1;
+        } while (var_ctr != 0);
     }
-    temp_r3_6165 = this->unk0;
-    this->unk0 = temp_r3_6165 + 4;
-    M2C_FIELD(temp_r3_6165, s32 *, 4) = 0;
+    temp_r3 = (s8 *) this->unk0 + 4;
+    this->unk0 = (MKModel **) temp_r3;
+    M2C_FIELD(temp_r3, s32 *, 0) = 0;
 }
-#endif
 
 void SoftBody_Deinit() {
 
