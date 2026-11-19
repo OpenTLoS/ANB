@@ -36,8 +36,8 @@ extern f32 *KDSpline_PositionMixer;
 
 extern "C" int stricmp(const char *, const char *);
 void *KDSP_Camera::FindCameraPath(const char *arg0) {
-    s32 var_r30_17;
     s32 var_r31_18;
+    s32 var_r30_17;
 
     for (var_r30_17 = 0, var_r31_18 = 0; var_r30_17 < (s32) this->unk74; var_r30_17 += 1, var_r31_18 += 0x40) {
         if (stricmp(*(const char **) ((u8 *) this->unk78 + var_r31_18), arg0) == 0) {
@@ -49,8 +49,8 @@ void *KDSP_Camera::FindCameraPath(const char *arg0) {
 
 extern "C" int strcmpi(const char *, const char *);
 void *KDSP_Camera::FindCAD(const char *arg0) {
-    s32 var_r30_55;
     s32 var_r31_56;
+    s32 var_r30_55;
 
     for (var_r30_55 = 0, var_r31_56 = 0; var_r30_55 < (s32) this->unk7C; var_r30_55 += 1, var_r31_56 += 0xC) {
         if (strcmpi(*(const char **) ((u8 *) this->unk84 + var_r31_56 + 8), arg0) == 0) {
@@ -66,15 +66,14 @@ void KDSP_Camera::ParseMCDFile(const char *arg0) {
     this->unk94 = (unsigned long *) (MKArchive_Load(arg0, (int *) &this->unk90, NULL, -1));
     this->unk98 = NULL;
     var_r31_101 = (unsigned int *) this->unk94;
-loop_5:
-    if ((u8 *) var_r31_101 < (u8 *) this->unk94 + this->unk90) {
+    while ((s32) var_r31_101 < (s32) ((u8 *) this->unk94 + this->unk90)) {
         if ((u32) (Endian<unsigned int>(*var_r31_101) + 0xBBB30000) == 0x4143U) {
             this->unk98 = (u32 *) ((u8 *) var_r31_101 + 0xC);
         } else {
             Endian<unsigned int>(*var_r31_101);
         }
-        var_r31_101 = (unsigned int *) ((u8 *) var_r31_101 + Endian<unsigned int>(*(unsigned int *) ((u8 *) var_r31_101 + 4)) + 8);
-        goto loop_5;
+        var_r31_101 = (unsigned int *) ((u8 *) var_r31_101 + Endian<unsigned int>(*(unsigned int *) ((u8 *) var_r31_101 + 4)));
+        var_r31_101 = (unsigned int *) ((u8 *) var_r31_101 + 8);
     }
 }
 
