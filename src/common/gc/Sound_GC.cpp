@@ -467,7 +467,7 @@ u8 Sound_MusicIsPlaying() {
 }
 
 void Sound_MusicPlay(const char *arg0, bool arg1, int arg2) {
-    if (MKArchive_Exists((const char *) Str_Printf("%s.mus", arg0, "%s.mus"), NULL) != 0) {
+    if ((u8) MKArchive_Exists((const char *) Str_Printf("%s.mus", arg0, "%s.mus"), NULL) != 0) {
         if ((s32) M2C_FIELD(&gStreamingMusic, s32 *, 0x90) != 5) {
             if ((s32) M2C_FIELD(&gStreamingMusic, s32 *, 0x90) < 5) {
                 if ((s32) M2C_FIELD(&gStreamingMusic, s32 *, 0x90) != 0) {
