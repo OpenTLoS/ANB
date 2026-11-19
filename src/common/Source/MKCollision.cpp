@@ -74,209 +74,59 @@ void MKCollision_MangleName(const char *arg0, int arg1) {
     Str_Printf("%s%s", sp8, var_r31_93);
 }
 
-#if 0 // DRAFT: undefined identifier '__vt'
 u8 MKCollision_GetGroundPoint(const MKVector3 &arg0, float arg1, MKCollisionResult *arg2, int arg3, int arg4, MKCollisionGroundHint *arg5, MKCollisionMode arg6) {
-    MKCollisionRay sp150;
-    u8 sp148;
-    s32 sp144;
-    void *sp140;
-    s32 sp13C;
-    f32 sp138;
-    s32 sp134;
-    s8 sp133;
-    s8 sp132;
-    s16 sp130;                                      /* compiler-managed */
-    f32 sp12C;
-    f32 sp128;
-    f32 sp124;
-    f32 sp120;                                      /* compiler-managed */
-    f32 sp11C;
-    f32 sp118;                                      /* compiler-managed */
-    f32 sp110;                                      /* compiler-managed */
-    f32 sp10C;
-    f32 sp108;                                      /* compiler-managed */
-    f32 sp100;                                      /* compiler-managed */
-    f32 spFC;
-    f32 spF8;                                       /* compiler-managed */
-    u8 spF0;
-    s32 spEC;
-    void *spE8;
-    s32 spE4;
-    f32 spE0;
-    s32 spDC;
-    s8 spDB;
-    s8 spDA;
-    s16 spD8;
-    f32 spD4;
-    f32 spD0;
-    f32 spCC;
-    f32 spC8;
-    f32 spC4;
-    f32 spC0;
-    f32 spB8;
-    f32 spB4;
-    f32 spB0;
-    f32 spA8;
-    f32 spA4;
-    f32 spA0;
-    s32 sp9C;
-    s32 sp98;
-    s32 sp94;
-    s32 sp90;
-    f32 sp8C;
-    f32 sp88;
-    f32 sp84;
-    f32 sp80;
-    f64 sp78;
-    f64 sp70;
-    M2C_UNK *sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp10;
-    f64 sp8;
-    MKCollisionManager **var_r30_219;
-    MKCollisionManager *temp_r3_364;
-    f64 temp_f0_168;
-    u8 var_r0_282;
-    u8 var_r31_212;
+    MKCollisionRay ray;
+    MKCollisionGroundHint hint;
+    MKCollisionResult hit;
+    MKCollisionResult best;
+    MKCollisionManager **var_r30;
+    MKCollisionManager *temp_r3;
+    MKVector3 end;
+    u8 found;
 
-    sp1C = arg1;
-    sp18 = 0.0f;
-    sp20 = 0.0f;
-    sp28 = (f64) sp18;
-    sp30 = (f64) sp20;
-    temp_f0_168 = M2C_FIELD(&arg0, f64 *, 0) - sp28;
-    sp8 = temp_f0_168;
-    sp38 = temp_f0_168;
-    sp10 = arg0.unk8 - (f32) sp30;
-    sp40 = (f64) sp10;
-    if ((arg5 != NULL) && (arg2 != NULL)) {
-        sp150.Init(arg0, *((MKVector3 *) &sp38), 0.0f, (u32) arg3);
-        if (arg5->Update(sp150, arg2, arg4) != 0) {
-            return 1U;
+    end.unk0 = arg0.unk0 - 0.0f;
+    end.unk4 = arg0.unk4 - arg1;
+    end.unk8 = arg0.unk8 - 0.0f;
+
+    if (arg5 != NULL && arg2 != NULL) {
+        ray.Init(arg0, end, 0.0f, (u32) arg3);
+        if (arg5->Update(ray, arg2, arg4) != 0) {
+            return 1;
         }
     }
-    var_r31_212 = 0;
-    sp58 = M2C_FIELD(&arg0, f64 *, 0);
-    sp48 = sp38;
-    sp50 = sp40;
-    var_r30_219 = managers;
-    sp60 = (f64) M2C_FIELD(&arg0, f32 *, 8);
-    spF8 = 0.0f;
-    spFC = 0.0f;
-    sp100 = 0.0f;
-    sp108 = 0.0f;
-    sp10C = 0.0f;
-    sp110 = 0.0f;
-    sp118 = 0.0f;
-    sp11C = 0.0f;
-    sp120 = 0.0f;
-    sp124 = 1.0f;
-    sp128 = 0.0f;
-    sp12C = 0.0f;
-    sp130 = 0;
-    sp132 = 0;
-    sp133 = 0;
-    sp134 = 0;
-    sp138 = 3.4028235e38f;
-    sp13C = 0;
-    sp140 = NULL;
-    sp144 = -1;
-    sp148 = 0;
-    spA0 = 0.0f;
-    spA4 = 0.0f;
-    spA8 = 0.0f;
-    spB0 = 0.0f;
-    spB4 = 0.0f;
-    spB8 = 0.0f;
-    spC0 = 0.0f;
-    spC4 = 0.0f;
-    spC8 = 0.0f;
-    spCC = 1.0f;
-    spD0 = 0.0f;
-    spD4 = 0.0f;
-    spD8 = 0;
-    spDA = 0;
-    spDB = 0;
-    spDC = 0;
-    spE0 = 3.4028235e38f;
-    spE4 = 0;
-    spE8 = NULL;
-    spEC = -1;
-    spF0 = 0;
-    sp68 = &__vt;
-    sp70 = M2C_FIELD(&MKVector3::up, f64 *, 0);
-    sp78 = M2C_FIELD(&MKVector3::up, f64 *, 8);
-    sp80 = 0.0f;
-    sp84 = 0.0f;
-    sp88 = 0.0f;
-    sp8C = 0.0f;
-    sp90 = 0;
-    sp94 = 0;
-    sp98 = 0;
-    sp9C = 0;
-loop_18:
-    if (var_r30_219 != NULL) {
-        temp_r3_364 = *var_r30_219;
-        if (temp_r3_364 != NULL) {
-            var_r0_282 = 0;
-            if (((f32) sp58 > temp_r3_364->unk0) && ((f32) sp48 < temp_r3_364->unk10) && ((*(f32 *) ((u8 *) &sp58 + 0x4)) > temp_r3_364->unk4) && ((*(f32 *) ((u8 *) &sp48 + 0x4)) < temp_r3_364->unk14) && ((f32) sp60 > temp_r3_364->unk8) && ((f32) sp50 < temp_r3_364->unk18)) {
-                var_r0_282 = 1;
-            }
-            if ((var_r0_282 != 0) && (temp_r3_364->GetGroundPoint(arg0, *((MKVector3 *) &sp38), (MKCollisionResult *) &spA0, arg3, arg4, (MKCollisionGroundHint *) &sp68, arg6) != 0) && (spE0 <= sp138)) {
-                var_r31_212 = 1;
-                spF8 = (f64) spA0;
-                sp100 = (f64) spA8;
-                sp108 = (f64) spB0;
-                sp110 = (f64) spB8;
-                sp118 = (f64) spC0;
-                sp120 = (f64) spC8;
-                sp128 = spD0;
-                sp12C = spD4;
-                sp130 = (s32) spD8;
-                sp134 = spDC;
-                sp138 = spE0;
-                sp13C = spE4;
-                sp140 = spE8;
-                sp144 = spEC;
-                sp148 = spF0;
+
+    found = 0;
+    hit.Init();
+    best.Init();
+    hint.unk8 = M2C_FIELD(&MKVector3::up, f64 *, 0);
+    hint.unk10 = M2C_FIELD(&MKVector3::up, f64 *, 8);
+    hint.unk18 = 0.0;
+    hint.unk20 = 0.0;
+    hint.unk28 = 0;
+    hint.unk2C = 0;
+    hint.unk30 = 0;
+    hint.unk34 = 0;
+
+    var_r30 = managers;
+    while (*var_r30 != NULL) {
+        temp_r3 = *var_r30;
+        if (arg0.unk0 > temp_r3->unk0 && end.unk0 < temp_r3->unk10 && arg0.unk4 > temp_r3->unk4 && end.unk4 < temp_r3->unk14 && arg0.unk8 > temp_r3->unk8 && end.unk8 < temp_r3->unk18) {
+            if (temp_r3->GetGroundPoint(arg0, end, &hit, arg3, arg4, &hint, arg6) != 0 && hit.unk40 <= best.unk40) {
+                found = 1;
+                best = hit;
                 if (arg5 != NULL) {
-                    arg5->Set(&sp68);
+                    arg5->Set(&hint);
                 }
             }
-            var_r30_219 += 4;
-            goto loop_18;
         }
+        var_r30++;
     }
-    if ((var_r31_212 != 0) && (arg2 != NULL)) {
-        M2C_FIELD(arg2, f64 *, 0) = spF8;
-        M2C_FIELD(arg2, f64 *, 8) = sp100;
-        M2C_FIELD(arg2, f64 *, 0x10) = sp108;
-        M2C_FIELD(arg2, f64 *, 0x18) = sp110;
-        M2C_FIELD(arg2, f64 *, 0x20) = sp118;
-        M2C_FIELD(arg2, f64 *, 0x28) = sp120;
-        arg2->unk30 = sp128;
-        arg2->unk34 = sp12C;
-        arg2->unk38 = sp130;
-        arg2->unk3C = sp134;
-        arg2->unk40 = sp138;
-        arg2->unk44 = sp13C;
-        arg2->unk48 = sp140;
-        arg2->unk4C = sp144;
-        arg2->unk50 = sp148;
+
+    if (found != 0 && arg2 != NULL) {
+        *arg2 = best;
     }
-    return var_r31_212;
+    return found;
 }
-#endif
 
 s32 MKCollision_SphereCollide(const MKVector3 &arg0, float arg1, MKCollisionResult *arg2, int arg3, MKCollisionMode arg4, int arg5) {
     s8 spD8;
@@ -428,186 +278,50 @@ loop_18:
     return var_r31_501;
 }
 
-#if 0 // DRAFT: illegal operand
 u8 MKCollision_SweepSphereCollide(const MKVector3 &arg0, const MKVector3 &arg1, float arg2, MKCollisionResult *arg3, MKCollisionMode arg4, int arg5) {
-    u8 sp150;
-    s32 sp14C;
-    void *sp148;
-    s32 sp144;
-    f32 sp140;
-    s32 sp13C;
-    s8 sp13B;
-    s8 sp13A;
-    s16 sp138;                                      /* compiler-managed */
-    f32 sp134;
-    f32 sp130;
-    f32 sp12C;
-    f32 sp128;                                      /* compiler-managed */
-    f32 sp124;
-    f32 sp120;                                      /* compiler-managed */
-    f32 sp118;                                      /* compiler-managed */
-    f32 sp114;
-    f32 sp110;                                      /* compiler-managed */
-    f32 sp108;                                      /* compiler-managed */
-    f32 sp104;
-    f32 sp100;                                      /* compiler-managed */
-    u8 spF8;
-    s32 spF4;
-    void *spF0;
-    s32 spEC;
-    f32 spE8;
-    s32 spE4;
-    s8 spE3;
-    s8 spE2;
-    s16 spE0;
-    f32 spDC;
-    f32 spD8;
-    f32 spD4;
-    f32 spD0;
-    f32 spCC;
-    f32 spC8;
-    f32 spC0;
-    f32 spBC;
-    f32 spB8;
-    f32 spB0;
-    f32 spAC;
-    f32 spA8;
-    f64 spA0;
-    f64 sp98;
-    f64 sp90;
-    f64 sp88;
-    f64 sp80;
-    f64 sp78;
-    f64 sp70;
-    f64 sp68;
-    MKVector3 sp58;
-    f64 sp50;
-    f64 sp48;
-    MKVector3 sp38;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
-    MKCollisionManager **var_r30_754;
-    MKCollisionManager *temp_r3_839;
-    u8 var_r0_768;
-    u8 var_r31_753;
+    MKCollisionResult hit;
+    MKCollisionResult best;
+    MKCollisionManager **var_r30;
+    MKCollisionManager *temp_r3;
+    MKVector3 lo;
+    MKVector3 hi;
+    f32 minX;
+    f32 minY;
+    f32 minZ;
+    f32 maxX;
+    f32 maxY;
+    f32 maxZ;
+    u8 var_r31;
 
-    sp30 = arg2;
-    sp28 = arg2;
-    sp2C = arg2;
-    sp80 = (f64) sp30;
-    sp78 = (f64) sp28;
-    sp58 = Min(arg0, arg1);
-    sp18 = sp58 - sp78;
-    sp68 = sp18;
-    sp20 = sp58.unk8 - (f32) sp80;
-    sp88 = sp18;
-    sp70 = (f64) sp20;
-    sp90 = (f64) sp20;
-    sp38 = Max(arg0, arg1);
-    sp8 = sp38 + sp78;
-    sp10 = sp38.unk8 + (f32) sp80;
-    sp48 = sp8;
-    sp50 = (f64) sp10;
-    sp98 = sp8;
-    spA0 = (f64) sp10;
-    sp100 = 0.0f;
-    sp104 = 0.0f;
-    sp108 = 0.0f;
-    sp110 = 0.0f;
-    sp114 = 0.0f;
-    sp118 = 0.0f;
-    sp120 = 0.0f;
-    sp124 = 0.0f;
-    sp128 = 0.0f;
-    sp12C = 1.0f;
-    sp130 = 0.0f;
-    sp134 = 0.0f;
-    sp138 = 0;
-    sp13A = 0;
-    sp13B = 0;
-    sp13C = 0;
-    sp140 = 3.4028235e38f;
-    sp144 = 0;
-    sp148 = NULL;
-    sp14C = -1;
-    sp150 = 0;
-    spA8 = 0.0f;
-    spAC = 0.0f;
-    spB0 = 0.0f;
-    spB8 = 0.0f;
-    spBC = 0.0f;
-    spC0 = 0.0f;
-    spC8 = 0.0f;
-    spCC = 0.0f;
-    spD0 = 0.0f;
-    spD4 = 1.0f;
-    spD8 = 0.0f;
-    spDC = 0.0f;
-    spE0 = 0;
-    spE2 = 0;
-    spE3 = 0;
-    spE4 = 0;
-    spE8 = 3.4028235e38f;
-    var_r31_753 = 0;
-    var_r30_754 = managers;
-    spEC = 0;
-    spF0 = NULL;
-    spF4 = -1;
-    spF8 = 0;
-    sp140 = 1.0f;
-loop_13:
-    temp_r3_839 = *var_r30_754;
-    if (temp_r3_839 != NULL) {
-        var_r0_768 = 0;
-        if (((f32) sp98 > temp_r3_839->unk0) && ((f32) sp88 < temp_r3_839->unk10) && ((*(f32 *) ((u8 *) &sp98 + 0x4)) > temp_r3_839->unk4) && ((*(f32 *) ((u8 *) &sp88 + 0x4)) < temp_r3_839->unk14) && ((f32) spA0 > temp_r3_839->unk8) && ((f32) sp90 < temp_r3_839->unk18)) {
-            var_r0_768 = 1;
+    lo = Min(arg0, arg1);
+    hi = Max(arg0, arg1);
+    minX = lo.unk0 - arg2;
+    minY = lo.unk4 - arg2;
+    minZ = lo.unk8 - arg2;
+    maxX = hi.unk0 + arg2;
+    maxY = hi.unk4 + arg2;
+    maxZ = hi.unk8 + arg2;
+
+    hit.Init();
+    best.Init();
+    best.unk40 = 1.0f;
+    var_r31 = 0;
+    var_r30 = managers;
+    while (*var_r30 != NULL) {
+        temp_r3 = *var_r30;
+        if (maxX > temp_r3->unk0 && minX < temp_r3->unk10 && maxY > temp_r3->unk4 && minY < temp_r3->unk14 && maxZ > temp_r3->unk8 && minZ < temp_r3->unk18) {
+            if (temp_r3->SweepSphereCollide(arg0, arg1, arg2, &hit, arg4, arg5) != 0 && hit.unk40 <= best.unk40) {
+                var_r31 = 1;
+                best = hit;
+            }
         }
-        if ((var_r0_768 != 0) && (temp_r3_839->SweepSphereCollide(arg0, arg1, arg2, (MKCollisionResult *) &spA8, arg4, arg5) != 0) && (spE8 <= sp140)) {
-            var_r31_753 = 1;
-            sp100 = (f64) spA8;
-            sp108 = (f64) spB0;
-            sp110 = (f64) spB8;
-            sp118 = (f64) spC0;
-            sp120 = (f64) spC8;
-            sp128 = (f64) spD0;
-            sp130 = spD8;
-            sp134 = spDC;
-            sp138 = (s32) spE0;
-            sp13C = spE4;
-            sp140 = spE8;
-            sp144 = spEC;
-            sp148 = spF0;
-            sp14C = spF4;
-            sp150 = spF8;
-        }
-        var_r30_754 += 4;
-        goto loop_13;
+        var_r30++;
     }
-    if ((var_r31_753 != 0) && (arg3 != NULL)) {
-        M2C_FIELD(arg3, f64 *, 0) = sp100;
-        M2C_FIELD(arg3, f64 *, 8) = sp108;
-        M2C_FIELD(arg3, f64 *, 0x10) = sp110;
-        M2C_FIELD(arg3, f64 *, 0x18) = sp118;
-        M2C_FIELD(arg3, f64 *, 0x20) = sp120;
-        M2C_FIELD(arg3, f64 *, 0x28) = sp128;
-        arg3->unk30 = sp130;
-        arg3->unk34 = sp134;
-        arg3->unk38 = sp138;
-        arg3->unk3C = sp13C;
-        arg3->unk40 = sp140;
-        arg3->unk44 = sp144;
-        arg3->unk48 = sp148;
-        arg3->unk4C = sp14C;
-        arg3->unk50 = sp150;
+    if (var_r31 != 0 && arg3 != NULL) {
+        *arg3 = best;
     }
-    return var_r31_753;
+    return var_r31;
 }
-#endif
 
 u8 MKCollision_RayCollide(const MKVector3 &arg0, const MKVector3 &arg1, MKCollisionResult *arg2, MKCollisionMode arg3, int arg4) {
     u8 spF0;
