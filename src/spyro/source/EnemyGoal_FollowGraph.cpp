@@ -125,14 +125,12 @@ void EnemyGoal_GraphBarricade::AddGoal_Attack() {
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'float' to 'Goal<Enemy> *'
 void EnemyGoal_GraphBarricade::AddGoal_Kick() {
     if (IsPresent(0x34) == 0) {
-        AddSubgoal(M2C_BITWISE(Goal<Enemy> *, this->unk20.unkC));
-        this->unk40 |= 0x80;
+        AddSubgoal(M2C_FIELD(this, Goal<Enemy> **, 0x2C));
+        this->unk40 = (this->unk40 & ~0x80) | (1 << 7);
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void EnemyGoal_GraphBarricade::AddGoal_MoveTo() {
@@ -559,7 +557,6 @@ void EnemyGoal_Despawn::Terminate() {
 
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 u8 EnemyGoal_Despawn::Update() {
     MKProp *temp_r4_1064;
     SpawnerObject **temp_r3_1065;
@@ -569,12 +566,11 @@ u8 EnemyGoal_Despawn::Update() {
     if (temp_r3_1065 != NULL) {
         ((SpawnerObject *) (*temp_r3_1065))->DespawnItem(temp_r4_1064, 1U);
     } else {
-        M2C_FIELD(temp_r4_1064->__vptr, M2C_UNK (**)(MKProp *, M2C_UNK), 0x4C)(temp_r4_1064, 1);
+        M2C_FIELD(M2C_FIELD(temp_r4_1064, void **, 0x44), void (**)(MKProp *, M2C_UNK), 0x4C)(temp_r4_1064, 1);
     }
     this->unk8 = 2;
     return this->unk8;
 }
-#endif
 
 void EnemyGoal_Despawn::Activate() {
     this->unk8 = 0;
@@ -658,17 +654,15 @@ void EnemyGoal_GraphTurn::Reset() {
     this->unk20 = 0.0f;
 }
 
-#if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_GraphTurn::Terminate() {
-    Character *temp_r6_1280;
+    Enemy *temp_r6_1280;
     SB2 *temp_r3_1289;
 
-    temp_r6_1280 = this->unkC;
-    temp_r6_1280->unk640->GraphFollowingOn(temp_r6_1280->unkA80, temp_r6_1280->unkA84, (GraphFollowBehaviours) temp_r6_1280->unkA90, &temp_r6_1280->unk870);
+    temp_r6_1280 = (Enemy *) this->unkC;
+    temp_r6_1280->unk640->GraphFollowingOn((CharacterGraphNode *) temp_r6_1280->unkA80, temp_r6_1280->unkA84, (GraphFollowBehaviours) temp_r6_1280->unkA90, &temp_r6_1280->unk870);
     temp_r3_1289 = this->unkC->unk640;
     temp_r3_1289->unk464 |= 0x80;
 }
-#endif
 
 u8 EnemyGoal_GraphTurn::Update() {
     Character *temp_r3_1318;
@@ -995,15 +989,13 @@ void EnemyGoal_FollowGraph::AddGoal_Drop() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA84'
 void EnemyGoal_FollowGraph::AddGoal_PickUp() {
     if (IsPresent(0x91) == 0) {
         AddSubgoalToFront((Goal<Enemy> *) this->unk7C);
-        ((DreadWingGoal_PickUp *) this->unk7C)->SetParams(this->unkC->unkA84->unk48);
+        ((DreadWingGoal_PickUp *) this->unk7C)->SetParams(((Enemy *) this->unkC)->unkA84->unk48);
     }
-    this->unkC->unkA8C = 0;
+    M2C_FIELD(this->unkC, s32 *, 0xA8C) = 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_FollowGraph::AddGoal_GiveOrders() {
@@ -1101,7 +1093,6 @@ void EnemyGoal_FollowGraph::AddGoal_RangeAttackMode() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_FollowGraph::AddGoal_Death() {
     Character *temp_r4_2262;
     Character *temp_r4_2268;
@@ -1112,17 +1103,16 @@ void EnemyGoal_FollowGraph::AddGoal_Death() {
         temp_r4_2262 = this->unkC;
         temp_r0_2264 = temp_r4_2262->unk640->unk448;
         if (temp_r0_2264 != NULL) {
-            temp_r4_2262->unkA80 = temp_r0_2264;
+            M2C_FIELD(temp_r4_2262, CharacterGraphNode **, 0xA80) = temp_r0_2264;
             temp_r4_2268 = this->unkC;
-            temp_r4_2268->unkA84 = temp_r4_2268->unk640->unk44C;
+            M2C_FIELD(temp_r4_2268, CharacterGraphNode **, 0xA84) = temp_r4_2268->unk640->unk44C;
         }
         this->unk95 &= ~0x80;
         this->unk95 &= ~0x20;
         this->unk95 &= ~0x10;
     }
-    this->unkC->unkA8C = 0;
+    M2C_FIELD(this->unkC, s32 *, 0xA8C) = 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_FollowGraph::AddGoal_Cower() {
@@ -1383,7 +1373,6 @@ void EnemyGoal_FollowGraph::AddGoal_Cheer() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_FollowGraph::AddGoal_SpawnUntilTrigger() {
     Character *temp_r4_2845;
     Character *temp_r4_2851;
@@ -1397,14 +1386,13 @@ void EnemyGoal_FollowGraph::AddGoal_SpawnUntilTrigger() {
         temp_r4_2845 = this->unkC;
         temp_r0_2847 = temp_r4_2845->unk640->unk448;
         if (temp_r0_2847 != NULL) {
-            temp_r4_2845->unkA80 = temp_r0_2847;
+            M2C_FIELD(temp_r4_2845, CharacterGraphNode **, 0xA80) = temp_r0_2847;
             temp_r4_2851 = this->unkC;
-            temp_r4_2851->unkA84 = temp_r4_2851->unk640->unk44C;
+            M2C_FIELD(temp_r4_2851, CharacterGraphNode **, 0xA84) = temp_r4_2851->unk640->unk44C;
         }
     }
-    this->unkC->unkA8C = 0;
+    M2C_FIELD(this->unkC, s32 *, 0xA8C) = 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA38'
 void EnemyGoal_FollowGraph::AddGoal_IdleAndAlertOnTrigger(int arg0) {
@@ -1745,7 +1733,6 @@ void EnemyGoal_FollowGraph::AddGoal_Idle() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_FollowGraph::AddGoal_Barricade() {
     Character *temp_r4_3563;
     Character *temp_r4_3569;
@@ -1755,18 +1742,17 @@ void EnemyGoal_FollowGraph::AddGoal_Barricade() {
         temp_r4_3563 = this->unkC;
         temp_r0_3565 = temp_r4_3563->unk640->unk448;
         if (temp_r0_3565 != NULL) {
-            temp_r4_3563->unkA80 = temp_r0_3565;
+            M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80) = temp_r0_3565;
             temp_r4_3569 = this->unkC;
-            temp_r4_3569->unkA84 = temp_r4_3569->unk640->unk44C;
+            M2C_FIELD(temp_r4_3569, CharacterGraphNode **, 0xA84) = temp_r4_3569->unk640->unk44C;
         }
-        ((TargetContext *) (this->unk5C + 0x20))->Set(checked_cast<P6MKProp, 6MKProp>__FP6MKProp(MKSceneManager::PropResolver_Resolve(this->unkC->unkA80->unk3C)));
+        ((TargetContext *) (this->unk5C + 0x20))->Set(checked_cast<MKProp *, MKProp>(MKSceneManager::PropResolver_Resolve(M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->unk3C)));
         if (((TargetContext *) (this->unk5C + 0x20))->Get() != NULL) {
             AddSubgoalToFront((Goal<Enemy> *) this->unk5C);
         }
     }
-    this->unkC->unkA8C = 0;
+    M2C_FIELD(this->unkC, s32 *, 0xA8C) = 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA84'
 void EnemyGoal_FollowGraph::AddGoal_FollowPath() {
@@ -1832,7 +1818,6 @@ void EnemyGoal_FollowGraph::AddGoal_FollowPath() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_FollowGraph::AddGoal_Jump() {
     Character *temp_r4_3723;
     Character *temp_r4_3729;
@@ -1843,9 +1828,9 @@ void EnemyGoal_FollowGraph::AddGoal_Jump() {
         temp_r4_3723 = this->unkC;
         temp_r0_3725 = temp_r4_3723->unk640->unk448;
         if (temp_r0_3725 != NULL) {
-            temp_r4_3723->unkA80 = temp_r0_3725;
+            M2C_FIELD(temp_r4_3723, CharacterGraphNode **, 0xA80) = temp_r0_3725;
             temp_r4_3729 = this->unkC;
-            temp_r4_3729->unkA84 = temp_r4_3729->unk640->unk44C;
+            M2C_FIELD(temp_r4_3729, CharacterGraphNode **, 0xA84) = temp_r4_3729->unk640->unk44C;
         }
         AddSubgoalToFront((Goal<Enemy> *) this->unk2C);
         this->unkC->StopMovement(1U);
@@ -1853,9 +1838,8 @@ void EnemyGoal_FollowGraph::AddGoal_Jump() {
         temp_r3_3745 = this->unkC->unk640;
         temp_r3_3745->unk464 &= ~0x80;
     }
-    this->unkC->unkA8C = 0;
+    M2C_FIELD(this->unkC, s32 *, 0xA8C) = 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_FollowGraph::AddGoal_GlidePath() {
@@ -2692,18 +2676,17 @@ block_190:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA80'
 void EnemyGoal_FollowGraph::Arbitrate() {
     Character *temp_r3_5534;
     Character *temp_r3_5554;
     Character *temp_r3_5574;
 
     if (!(((u8) this->unk95 >> 6U) & 1)) {
-        if ((this->unkC->unkA80->GetLinkInfo(this->unkC->unkA80->GetNextNode()) == 2) && (temp_r3_5534 = this->unkC, ((M2C_FIELD(temp_r3_5534->__vptr, u8 (**)(Character *), 0x158)(temp_r3_5534) == 0) == 0))) {
+        if ((M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->GetLinkInfo(M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->GetNextNode()) == 2) && (temp_r3_5534 = this->unkC, ((M2C_FIELD(M2C_FIELD(temp_r3_5534, void **, 0x44), u8 (**)(Character *), 0x158)(temp_r3_5534) == 0) == 0))) {
             AddGoal_Run();
-        } else if ((this->unkC->unkA80->GetLinkInfo(this->unkC->unkA80->GetNextNode()) == 1) && (temp_r3_5554 = this->unkC, ((M2C_FIELD(temp_r3_5554->__vptr, u8 (**)(Character *), 0x154)(temp_r3_5554) == 0) == 0))) {
+        } else if ((M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->GetLinkInfo(M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->GetNextNode()) == 1) && (temp_r3_5554 = this->unkC, ((M2C_FIELD(M2C_FIELD(temp_r3_5554, void **, 0x44), u8 (**)(Character *), 0x154)(temp_r3_5554) == 0) == 0))) {
             AddGoal_Walk();
-        } else if ((this->unkC->unkA80->GetLinkInfo(this->unkC->unkA80->GetNextNode()) == 9) && (temp_r3_5574 = this->unkC, ((M2C_FIELD(temp_r3_5574->__vptr, u8 (**)(Character *), 0x160)(temp_r3_5574) == 0) == 0))) {
+        } else if ((M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->GetLinkInfo(M2C_FIELD(this->unkC, CharacterGraphNode **, 0xA80)->GetNextNode()) == 9) && (temp_r3_5574 = this->unkC, ((M2C_FIELD(M2C_FIELD(temp_r3_5574, void **, 0x44), u8 (**)(Character *), 0x160)(temp_r3_5574) == 0) == 0))) {
             AddGoal_Fly();
         } else {
             AddGoal_Run();
@@ -2711,20 +2694,17 @@ void EnemyGoal_FollowGraph::Arbitrate() {
         this->unk95 |= 0x40;
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unkA44'
 void EnemyGoal_FollowGraph::Activate() {
     void *temp_r4_5609;
 
     this->unk8 = 0;
-    temp_r4_5609 = this->unkC->unkA44;
+    temp_r4_5609 = ((Enemy *) this->unkC)->unkA44;
     if ((temp_r4_5609 != NULL) && (M2C_FIELD(temp_r4_5609, s32 *, 4) & 0x10000)) {
         this->unk95 &= ~1;
     }
     Arbitrate();
 }
-#endif
 
 void EnemyGoal_FollowGraph::Reset() {
     this->unk95 &= ~0x40;
@@ -6126,13 +6106,11 @@ void EnemyGoal_GraphRun::Terminate() {
     temp_r3_12141->unk464 &= ~0x40;
 }
 
-#if 0 // DRAFT: undefined identifier 'unk9E8'
 u8 EnemyGoal_GraphRun::Update() {
     ActivateIfInactive();
-    this->unkC->unk9E8.Update();
+    ((Enemy *) this->unkC)->unk9E8.Update();
     return this->unk8;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA38'
 void EnemyGoal_GraphRun::Activate() {
@@ -6181,14 +6159,13 @@ void EnemyGoal_GraphWalk::Terminate() {
     temp_r3_12274->unk464 &= ~0x40;
 }
 
-#if 0 // DRAFT: undefined identifier 'unkA50'
 u8 EnemyGoal_GraphWalk::Update() {
     AnimSequence *temp_r3_12295;
-    Character *temp_r4_12294;
+    Enemy *temp_r4_12294;
     SB2 *temp_r3_12309;
 
     ActivateIfInactive();
-    temp_r4_12294 = this->unkC;
+    temp_r4_12294 = (Enemy *) this->unkC;
     temp_r3_12295 = temp_r4_12294->unkA50;
     if ((temp_r3_12295 != NULL) && (((s32) temp_r3_12295->unk6C != 5) || ((s32) temp_r3_12295->unk68 != 0))) {
         if ((u8) M2C_FIELD(temp_r4_12294->unkA38, u8 *, 0x17E) != 0) {
@@ -6199,10 +6176,9 @@ u8 EnemyGoal_GraphWalk::Update() {
         ((Enemy *) this->unkC)->SetWalkMovementSpeed(1U);
         this->unkC->SetMovementType((CharacterMoveType) 0);
     }
-    this->unkC->unk9E8.Update();
+    ((Enemy *) this->unkC)->unk9E8.Update();
     return this->unk8;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk9E8'
 void EnemyGoal_GraphWalk::Activate() {
