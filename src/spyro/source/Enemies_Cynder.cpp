@@ -198,12 +198,10 @@ void EnemyTestDescriptor::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void EnemyTestDescriptor::Deinit() {
-    this->unk244.Deinit();
+    ((CharacterBodyFXData *) ((s8 *) this + 0x244))->Deinit();
     EnemyDescriptor::Deinit();
 }
-#endif
 
 void EnemyTestDescriptor::Init() {
     EnemyDescriptor::Init();
@@ -731,19 +729,17 @@ s32 CynderTier3::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void CynderTier3::Deinit() {
     Goal<Enemy> *temp_r3_1229;
 
     KDSound_Stop((int *) &this->unkB28);
     temp_r3_1229 = this->unkB10;
     if (temp_r3_1229 != NULL) {
-        M2C_FIELD(temp_r3_1229->__vptr, M2C_UNK (**)(), 0xC)();
+        temp_r3_1229->Deinit();
         operator delete(this->unkB10);
     }
     Enemy::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void CynderTier3::Init() {
@@ -797,12 +793,10 @@ void CynderTier3::Init() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void CynderTier3Descriptor::Deinit() {
-    this->unk244.Deinit();
+    ((CharacterBodyFXData *) ((s8 *) this + 0x244))->Deinit();
     EnemyDescriptor::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk244'
 void CynderTier3Descriptor::LoadDone() {
@@ -921,18 +915,16 @@ s32 CynderTier2::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void CynderTier2::Deinit() {
     Goal<Enemy> *temp_r3_1699;
 
     temp_r3_1699 = this->unkB10;
     if (temp_r3_1699 != NULL) {
-        M2C_FIELD(temp_r3_1699->__vptr, M2C_UNK (**)(), 0xC)();
+        temp_r3_1699->Deinit();
         operator delete(this->unkB10);
     }
     Enemy::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void CynderTier2::Init() {
@@ -982,12 +974,10 @@ void CynderTier2::Init() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void CynderTier2Descriptor::Deinit() {
-    this->unk244.Deinit();
+    ((CharacterBodyFXData *) ((s8 *) this + 0x244))->Deinit();
     EnemyDescriptor::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk244'
 void CynderTier2Descriptor::LoadDone() {
@@ -1001,22 +991,15 @@ void CynderTier2Descriptor::Init() {
     this->unk2B4 = 1;
 }
 
-#if 0 // DRAFT: function call 'Message(Ball *)' does not match 'Ball::Message(MKMessage *)'
 void CynderTier1::Message(MKMessage *arg0) {
     Ball *temp_r0_1877;
 
-    if ((s32) arg0->unk0 != 4) {
-        goto block_4;
+    if (((s32) arg0->unk0 == 4) && ((temp_r0_1877 = this->unkB1C) != NULL)) {
+        temp_r0_1877->Message(arg0);
+    } else {
+        Enemy::Message(arg0);
     }
-    temp_r0_1877 = this->unkB1C;
-    if (temp_r0_1877 != NULL) {
-        temp_r0_1877->Message();
-        return;
-    }
-block_4:
-    Enemy::Message(arg0);
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void CynderTier1::DefrostBall() {
@@ -1729,12 +1712,10 @@ void *CynderTier1::Update() {
     TestForSpikes();
 }
 
-#if 0 // DRAFT: function call 'checked_cast(unsigned long)' does not match 'checked_cast<...>(T1 *)'
 f32 CynderTier1::Resolve() {
     Enemy::Resolve();
-    this->unkB18 = checked_cast<BallDescriptor *, MKPropDescriptor>(gMK->FindDescriptor("CynderTier1Ball"));
+    this->unkB18 = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) gMK->FindDescriptor("CynderTier1Ball"));
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'cynderTier1NodeBlurDef'
 s32 CynderTier1::LoadDone() {
@@ -1744,24 +1725,22 @@ s32 CynderTier1::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void CynderTier1::Deinit() {
     Goal<Enemy> *temp_r3_3385;
     Goal<Enemy> *temp_r3_3395;
 
     temp_r3_3385 = this->unkB10;
     if (temp_r3_3385 != NULL) {
-        M2C_FIELD(temp_r3_3385->__vptr, M2C_UNK (**)(), 0xC)();
+        temp_r3_3385->Deinit();
         operator delete(this->unkB10);
     }
     temp_r3_3395 = this->unkB14;
     if (temp_r3_3395 != NULL) {
-        M2C_FIELD(temp_r3_3395->__vptr, M2C_UNK (**)(), 0xC)();
+        temp_r3_3395->Deinit();
         operator delete(this->unkB14);
     }
     Enemy::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void CynderTier1::Init() {
@@ -1826,12 +1805,10 @@ void CynderTier1::Init() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk244'
 void CynderTier1Descriptor::Deinit() {
-    this->unk244.Deinit();
+    ((CharacterBodyFXData *) ((s8 *) this + 0x244))->Deinit();
     EnemyDescriptor::Deinit();
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk244'
 void CynderTier1Descriptor::LoadDone() {
