@@ -4,9 +4,8 @@ void ConsoleProp::LoadDone() {
 
     MKProp::LoadDone();
     off = 0;
-    for (i = 0; i < this->unk50; i++) {
+    for (i = 0; i < this->unk50; i++, off += 0x24) {
         Console_AddMacro((const char *) ((u8 *) this->unk4C + off), *(const char **) ((u8 *) this->unk4C + off + 0x20));
         *(const char **) ((u8 *) this->unk4C + off + 0x20) = NULL;
-        off += 0x24;
     }
 }
