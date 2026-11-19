@@ -20,9 +20,9 @@ void CharacterBodyFX::InitData(CharacterBodyFXData *arg0, MKModel *arg1, CBFXNod
             mem = malloc(size);
         }
         this->unk4 = (s32) mem;
+        src = 0;
         i = 0;
         off = 0;
-        src = 0;
         while (i < this->unk8->unk4) {
             *(s32 *) ((u8 *) this->unk4 + off) = (s32) this->unk8->unk0 + src;
             ((u8 *) this->unk4)[off + 0x60] = 0;

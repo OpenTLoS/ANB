@@ -27,8 +27,8 @@ void CharacterBodyFX::SetDataActive(bool arg0) {
 
     this->unk10 = arg0;
     if (this->unk10 == 0 && this->unk8 != NULL && this->unk4 != 0) {
-        off = 0;
         i = 0;
+        off = 0;
         while (i < this->unk8->unk4) {
             ((u8 *) this->unk4)[off + 0x60] = 0;
             i += 1;
@@ -397,9 +397,9 @@ void CharacterBodyFX::InitData(CharacterBodyFXData *arg0, MKModel *arg1, CBFXNod
             mem = malloc(size);
         }
         this->unk4 = (s32) mem;
+        src = 0;
         i = 0;
         off = 0;
-        src = 0;
         while (i < this->unk8->unk4) {
             *(s32 *) ((u8 *) this->unk4 + off) = (s32) this->unk8->unk0 + src;
             ((u8 *) this->unk4)[off + 0x60] = 0;
@@ -428,8 +428,8 @@ void CharacterBodyFXData::Deinit() {
 }
 
 void CharacterBodyFXData::Init(CharacterBodyFxInit *arg0, int arg1, MKAnimScript *arg2) {
-    s32 i;
     s32 off;
+    s32 i;
     u8 *entry;
 
     i = 0;

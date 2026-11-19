@@ -1,6 +1,6 @@
 void CharacterBodyFXData::Init(CharacterBodyFxInit *arg0, int arg1, MKAnimScript *arg2) {
-    s32 i;
     s32 off;
+    s32 i;
     u8 *entry;
 
     i = 0;
