@@ -1,7 +1,7 @@
 MusicTrack *Music_FindTrack(const char *arg0) {
+    s32 var_r31_410;
     MusicTrack *var_r30_408;
     s32 var_r29_409;
-    s32 var_r31_410;
 
     var_r30_408 = NULL;
     var_r29_409 = 0;

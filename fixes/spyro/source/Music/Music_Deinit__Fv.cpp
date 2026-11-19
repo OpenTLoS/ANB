@@ -1,7 +1,7 @@
 void Music_Deinit() {
-    s32 var_r30_1018;
-    s32 var_r31_1019;
     void *temp_r31_1037;
+    s32 var_r31_1019;
+    s32 var_r30_1018;
 
     if (pTracks != NULL) {
         var_r30_1018 = 0;
