@@ -30,12 +30,12 @@ extern M2C_UNK gb;
 
 u8 SkyClouds::DestroyByOwner(SkyClouds::CloudEmitter *arg1) {
     SkyClouds::CloudEmitter **temp_r6_79;
+    s32 temp_r3_75;
     SkyClouds::CloudEmitter *temp_r3_59;
     SkyClouds::CloudEmitter *temp_r4_69;
     f32 temp_f31_53;
-    s32 temp_r3_75;
-    s32 var_r30_54;
     u8 var_r31_51;
+    s32 var_r30_54;
 
     var_r31_51 = 0;
     temp_f31_53 = (f32) pow(0.5, gUpdateTimeDelta);
@@ -239,27 +239,29 @@ loop_2:
 
 extern "C" void free(void *);
 void SkyClouds::Deinit() {
+    SkyClouds::CloudEmitter **temp;
     u32 lowest;
     u32 *base;
     u32 *walk;
     u32 word;
 
+    temp = this->unk50;
     if (MKHeap::Current() != NULL) {
-        MKHeap::Current()->Free(this->unk50, NULL, 0);
+        MKHeap::Current()->Free(temp, NULL, 0);
     } else {
-        free(this->unk50);
+        free((void *) temp);
     }
+    temp = this->unk54;
     if (MKHeap::Current() != NULL) {
-        MKHeap::Current()->Free(this->unk54, NULL, 0);
+        MKHeap::Current()->Free(temp, NULL, 0);
     } else {
-        free(this->unk54);
+        free((void *) temp);
     }
     MKMaterial_Destroy(this->unk58);
 
     base = (u32 *) this->unkC0;
     lowest = (u32) base;
     walk = base;
-    walk -= 1;
     word = *walk;
     while (word != 0) {
         if (word < lowest) {

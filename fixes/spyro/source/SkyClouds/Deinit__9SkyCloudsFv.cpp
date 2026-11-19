@@ -2,27 +2,29 @@ extern "C" void free(void *);
 extern M2C_UNK gEmptyPtrListDL;
 
 void SkyClouds::Deinit() {
+    SkyClouds::CloudEmitter **temp;
     u32 lowest;
     u32 *base;
     u32 *walk;
     u32 word;
 
+    temp = this->unk50;
     if (MKHeap::Current() != NULL) {
-        MKHeap::Current()->Free(this->unk50, NULL, 0);
+        MKHeap::Current()->Free(temp, NULL, 0);
     } else {
-        free(this->unk50);
+        free((void *) temp);
     }
+    temp = this->unk54;
     if (MKHeap::Current() != NULL) {
-        MKHeap::Current()->Free(this->unk54, NULL, 0);
+        MKHeap::Current()->Free(temp, NULL, 0);
     } else {
-        free(this->unk54);
+        free((void *) temp);
     }
     MKMaterial_Destroy(this->unk58);
 
     base = (u32 *) this->unkC0;
     lowest = (u32) base;
     walk = base;
-    walk -= 1;
     word = *walk;
     while (word != 0) {
         if (word < lowest) {
