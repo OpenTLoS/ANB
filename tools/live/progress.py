@@ -3,8 +3,8 @@
 
 Usage: python3 tools/live/progress.py
 
-The headline counts only code Krome wrote: the Spyro game code and the Krome
-engine (regions "game" and "engine"). Linked-in libraries (Dolphin/RVL SDK,
+The headline counts only code Krome wrote: the Spyro game code and Krome's
+Merkury engine (regions "game" and "engine"). Linked-in libraries (Dolphin/RVL SDK,
 Bluetooth stack, MSL, MetroTRK, PowerPC EABI runtime, debugger SDK) are tracked as
 a separate line, because a byte-identical build still needs them but their
 decompilation is reuse of existing work, not decompilation of the game.

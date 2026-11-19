@@ -1,4 +1,4 @@
-"""Krome engine and Spyro game library definitions (regions "engine" and "game").
+"""Merkury engine and Spyro game library definitions (regions "engine" and "game").
 
 Compiler evidence (tools/srcgen/cc_probe.py against ANB's split objects):
 common/Source/Crc.cpp matches 100% in all three functions with GC/2.0-2.7 and

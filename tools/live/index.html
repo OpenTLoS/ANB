@@ -110,7 +110,7 @@ function paint(game, v, animate) {
   }
   const f = game.functions, b = game.bytes, l = game.libraries.functions;
   v.box.querySelector("h2").innerHTML = `<b></b> <span class="muted"></span>`;
-  v.box.querySelector("h2 b").textContent = `${game.title} — game + Krome engine ${(100 * b.done / Math.max(b.total, 1)).toFixed(2)}%`;
+  v.box.querySelector("h2 b").textContent = `${game.title} — game + Merkury engine ${(100 * b.done / Math.max(b.total, 1)).toFixed(2)}%`;
   v.box.querySelector("h2 span").textContent =
     `of ${b.total} code bytes · ${f.done}/${f.total} functions done, ${f.partial} partial · source: ${game.source} · DOL ${game.build}` +
     ` · not counted: linked libraries ${l.done}/${l.total}`;

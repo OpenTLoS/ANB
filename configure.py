@@ -344,7 +344,7 @@ def link_order_callback(module_id: int, objects: List[str]) -> List[str]:
 # Adjust as desired for your project
 config.progress_categories = [
     ProgressCategory("game", "Spyro Game Code"),
-    ProgressCategory("engine", "Krome Engine"),
+    ProgressCategory("engine", "Merkury engine"),
     ProgressCategory("sdk", "SDK Code"),
 ]
 config.progress_each_module = args.verbose

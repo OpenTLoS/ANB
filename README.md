@@ -7,7 +7,7 @@ An attempt to decompile both "The Legend of Spyro" entries:
 
 ## How It Will Be Done
 
-Using any external tools + decomp.dev objdiff live feedback similar to seen in GodHand repo locally, it attempts a byte-for-byte match, using A New Beginning as a base because ANB and TEN share the same Krome Engine, and the same codebase with minor differences.
+Using any external tools + decomp.dev objdiff live feedback similar to seen in GodHand repo locally, it attempts a byte-for-byte match, using A New Beginning as a base because ANB and TEN share the same Merkury engine, and the same codebase with minor differences.
 
 User's device is a MacBook Pro 2021, M1 Max, so Apple Silicon, and macOS 27.2
 

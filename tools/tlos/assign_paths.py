@@ -5,10 +5,10 @@ The ANB ELF records translation units as basenames (STT_FILE symbols) in link or
 Link order groups objects by library, so each contiguous region maps to one library:
 
   game code -> Dolphin SDK -> Runtime.PPCEABI.H -> MSL_C -> debugger stubs/EXI/SI/THP
-  -> MetroTRK -> Krome engine
+  -> MetroTRK -> Merkury engine
 
 Region boundaries are given as the first TU name of each region. Directory names for
-the Krome engine follow ty-decomp (an earlier Krome GameCube title): platform-neutral
+the Merkury engine follow ty-decomp (an earlier Krome GameCube title): platform-neutral
 files live in common/Source and GameCube ports (*_GC.cpp) in common/gc.
 
 Usage: assign_paths.py <splits.txt in> <splits.txt out> <paths.tsv out>
