@@ -672,7 +672,6 @@ void Spyro::SetRage(int arg0, float arg1) {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 f32 Spyro::SetFuryAnimSpeed(float arg0) {
     f32 temp_f31_1127;
 
@@ -680,7 +679,6 @@ f32 Spyro::SetFuryAnimSpeed(float arg0) {
     GetAnimScript((Spyro::AnimScriptNode) 0)->unk38 = arg0;
     return temp_f31_1127;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 void Spyro::EmitWallHeadbuttEffects(const MKVector3 &arg0) {
@@ -2700,14 +2698,12 @@ block_100:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 u8 Spyro::IsInvincible() {
-    if ((!(gb.unk30C >= this->unk3DC) && ((u8) M2C_FIELD(&gb, u8 *, 0x3B4) == 0)) || (this->unk428 & 0x4000)) {
+    if ((!(M2C_FIELD(&gb, f32 *, 0x30C) >= this->unk3DC) && ((u8) M2C_FIELD(&gb, u8 *, 0x3B4) == 0)) || (this->unk428 & 0x4000)) {
         return 1U;
     }
     return 0U;
 }
-#endif
 
 void Spyro::Show() {
     this->unk1C5 = 1;
@@ -3411,11 +3407,9 @@ void Spyro::Teleport(const MKVector3 &arg0, float arg1, int arg2, bool arg3, boo
 }
 #endif
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class 'Spyro::AnimScriptNode'
 MKAnimScript *Spyro::GetAnimScript(Spyro::AnimScriptNode arg1) {
-    return this + (((s32) arg1 * 0x58) + 0xC0);
+    return (MKAnimScript *) ((char *) this + ((s32) arg1 * 0x58) + 0xC0);
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'long' to 'Spyro::AnimEvents'
 void Spyro::PostSetAnim() {
@@ -3456,36 +3450,27 @@ void Spyro::PreSetAnim() {
 }
 #endif
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class 'Spyro::AnimScriptNode'
 void Spyro::SetAnim(MKAnim *arg1, float farg0, Spyro::AnimScriptNode arg2, unsigned int arg3, float farg1) {
     s32 temp_r31_6201;
 
     temp_r31_6201 = (s32) arg2 * 0x58;
-    if ((arg1 != (u32) M2C_FIELD((this + temp_r31_6201), u32 *, 0xE0)) || (arg3 & 4)) {
+    if (((u32) arg1 != M2C_FIELD(((s8 *) this + temp_r31_6201), u32 *, 0xE0)) || (arg3 & 4)) {
         PreSetAnim();
-        ((MKAnimScript *) (this + (temp_r31_6201 + 0xC0)))->SetAnim(arg1, farg1, farg0, (s32) arg3, M2C_FIELD((this + ((s32) arg2 * 4)), s32 *, 0x170));
+        ((MKAnimScript *) ((s8 *) this + (temp_r31_6201 + 0xC0)))->SetAnim(arg1, farg1, farg0, (s32) arg3, M2C_FIELD(((s8 *) this + ((s32) arg2 * 4)), s32 *, 0x170));
         PostSetAnim();
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class 'Spyro::AnimScriptNode'
 void Spyro::SetAnim(unsigned int arg1, float farg0, Spyro::AnimScriptNode arg2, unsigned int arg3, float farg1) {
     SetAnim(M2C_FIELD((((u8 *) this->unkB4) + (arg1 * 8)), MKAnim **, 4), farg0, arg2, arg3, farg1);
 }
-#endif
 
-#if 0 // DRAFT: identifier 'Spyro::GetRefPos(Spyro::RefPoints)' redeclared was declared as: 'MKVector3 (Spyro::RefPoints)' now declared as: 'void (Spyro::RefPoints)'
-void Spyro::GetRefPos(Spyro::RefPoints arg2) {
-    MKVector3 result;
-    MKVector3 *sret = &result;
+MKVector3 Spyro::GetRefPos(Spyro::RefPoints arg2) {
     MKVector3 sp8;
 
-    MKModel_CalculateRefPointWorldPosition(this->unk4, M2C_FIELD((this + ((s32) arg2 * 4)), s32 *, 0xB0), &sp8);
-    M2C_FIELD(sret, MKVector3 *, 0) = sp8;
-    return result;
+    MKModel_CalculateRefPointWorldPosition(this->unk4, M2C_FIELD(((s8 *) this + ((s32) arg2 * 4)), s32 *, 0xB0), &sp8);
+    return sp8;
 }
-#endif
 
 #if 0 // DRAFT: illegal use of incomplete struct/union/class 'Spyro::Nodes'
 void Spyro::GetNodeMatrix(Spyro::Nodes arg1, Matrix *arg2) {
@@ -3502,17 +3487,12 @@ void Spyro::GetNodeMatrix(Spyro::Nodes arg1, Matrix *arg2) {
 }
 #endif
 
-#if 0 // DRAFT: identifier 'Spyro::GetNodePos(int)' redeclared was declared as: 'MKVector3 (int)' now declared as: 'void (int)'
-void Spyro::GetNodePos(int arg2) {
-    MKVector3 result;
-    MKVector3 *sret = &result;
+MKVector3 Spyro::GetNodePos(int arg2) {
     MKVector3 sp8;
 
-    MKModel_CalculateNodeWorldPosition(this->unk4, M2C_FIELD((this + (arg2 * 4)), s32 *, 0x98), &sp8);
-    M2C_FIELD(sret, MKVector3 *, 0) = sp8;
-    return result;
+    MKModel_CalculateNodeWorldPosition(this->unk4, M2C_FIELD(((s8 *) this + (arg2 * 4)), s32 *, 0x98), &sp8);
+    return sp8;
 }
-#endif
 
 u8 Spyro::SlipTest() {
     f64 sp30;
@@ -4345,14 +4325,12 @@ u8 Spyro::TryChangeState(bool arg0, unsigned int arg1, MKMessage *arg2, bool arg
     return 0U;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'long' to 'Spyro::Medium'
 void Spyro::OnStateChange(int arg0, int arg1) {
     OnStateChange();
     if (this->unk54.GetMedium(arg1) != 0U) {
-        SetMedium((Spyro::Medium) this->unk54.GetMedium(arg1));
+        SetMedium((Spyro::Medium) (s32) this->unk54.GetMedium(arg1));
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void Spyro::OnStateChange() {
@@ -4582,17 +4560,15 @@ void Spyro::SetAutoHealthRegen(bool arg0) {
     this->unk3E4 = 0.0f;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKProp *' to 'float'
 void Spyro::SetForceLookAtTarget(MKProp *arg0) {
     if (arg0 != NULL) {
-        this->unk1B4.unkC = M2C_BITWISE(f32, arg0);
+        M2C_FIELD(this, MKProp **, 0x1C0) = arg0;
         M2C_FIELD(this, s8 *, 0x1BC) = 1;
         return;
     }
-    this->unk1B4.unkC = 0.0f;
+    M2C_FIELD(this, s32 *, 0x1C0) = 0;
     M2C_FIELD(this, s8 *, 0x1BC) = 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'const char[13]' to 'void *'
 void Spyro::UseCynderStrafeState(bool arg0, bool arg1) {
@@ -4678,11 +4654,9 @@ u8 Spyro::CanStrafe() {
     return 1U;
 }
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 void Spyro::SetInvincibilityTimeOut(float arg0) {
-    this->unk3DC = gb.unk30C + arg0;
+    this->unk3DC = M2C_FIELD(&gb, f32 *, 0x30C) + arg0;
 }
-#endif
 
 void Spyro::UpdateInvincibility() {
 
@@ -6873,11 +6847,9 @@ MKProp *Spyro::OnProp() {
     return NULL;
 }
 
-#if 0 // DRAFT: illegal use of incomplete struct/union/class 'Spyro::Medium'
 void Spyro::SetMedium(Spyro::Medium arg1) {
     this->unk7C.SetState(this, (s32) arg1, 0U);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unk340'
 s8 Spyro::Hurt(HurtMessage *arg0) {
@@ -9672,17 +9644,15 @@ void SpyroDescriptor::Init() {
     } while (var_r30_17200 < 0x11);
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 SpyroCombatArcDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_17250;
 
     var_r31_17250 = 0;
-    if ((arg0->LoadString("node", &this->unk0, 0) != 0) || (arg0->LoadFloat("life", &this->unkC, 0) != 0) || (arg0->LoadFloat("radius", &this->unk10, 0) != 0) || (arg0->LoadFloat("arc", &this->unk14, 0) != 0) || (arg0->LoadInt("damage", (int *) &this->unk18, 0) != 0) || (arg0->LoadBool("bStayAtSpawnPos", &this->unk8, 0) != 0) || (arg0->LoadBool("bOffsetFwd", &this->unk9, 0) != 0)) {
+    if ((arg0->LoadString("node", (const char **) &this->unk0, 0) != 0) || (arg0->LoadFloat("life", &this->unkC, 0) != 0) || (arg0->LoadFloat("radius", &this->unk10, 0) != 0) || (arg0->LoadFloat("arc", &this->unk14, 0) != 0) || (arg0->LoadInt("damage", (int *) &this->unk18, 0) != 0) || (arg0->LoadBool("bStayAtSpawnPos", (bool *) &this->unk8, 0) != 0) || (arg0->LoadBool("bOffsetFwd", (bool *) &this->unk9, 0) != 0)) {
         var_r31_17250 = 1;
     }
     return var_r31_17250;
 }
-#endif
 
 void SpyroCombatArcDescriptor::Init() {
     this->unk0 = NULL;
