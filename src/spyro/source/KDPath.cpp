@@ -146,6 +146,7 @@ void KDPathManager::RemovePath(KDPathSegment *arg0) {
     KDPathNode *temp_r3_335;
     KDPathNode *temp_r3_351;
     s32 temp_r3_344;
+    KDPathSegment *temp_r0_entry;
 
     ((KDPathNode *) this)->Unlink();
     ((KDPathNode *) &this->unk8)->Unlink();
@@ -154,7 +155,8 @@ void KDPathManager::RemovePath(KDPathSegment *arg0) {
         temp_r3_335->unk28 = this->unk28;
     } else {
         temp_r3_344 = this->unk18 * 4;
-        if ((u32) *(KDPathSegment **) ((u8 *) *(KDPathSegment ***) KDPathManager::pPathLists + temp_r3_344) == (u32) this) {
+        temp_r0_entry = *(KDPathSegment **) ((u8 *) *(KDPathSegment ***) KDPathManager::pPathLists + temp_r3_344);
+        if ((u32) temp_r0_entry == (u32) this) {
             *(KDPathSegment **) ((u8 *) *(KDPathSegment ***) KDPathManager::pPathLists + temp_r3_344) = (KDPathSegment *) this->unk28;
         }
     }
@@ -581,7 +583,7 @@ u8 KDSplinePathSegment::LoadLine(MKIniLine *arg0) {
     u8 var_r31_1156;
 
     var_r31_1156 = 0;
-    if ((LoadLine(arg0, "waypoints") != 0) || (arg0->LoadBool("bForceLoop", (bool *) &this->unk44, 0) != 0)) {
+    if ((LoadLine(arg0, "waypoints") != 0) || ((u8) arg0->LoadBool("bForceLoop", (bool *) &this->unk44, 0) != 0)) {
         var_r31_1156 = 1;
     }
     return var_r31_1156;
@@ -881,13 +883,13 @@ loop_5:
 }
 
 u8 KDPathSegment::LoadWaypoints(MKIniLine *arg0, const char *arg1) {
-    MKIniLine *var_r29_1815;
     s32 temp_r30_1795;
+    MKIniLine *var_r29_1815;
     s32 temp_r3_1788;
     s32 var_r28_1814;
     void *var_r3_1803;
 
-    if (arg0->IsField(arg1) != 0) {
+    if ((u8) arg0->IsField(arg1) != 0) {
         this->unk20 = arg0->GetNmbrOfSubLines();
         temp_r3_1788 = this->unk20;
         if (temp_r3_1788 == 0) {
@@ -900,19 +902,17 @@ u8 KDPathSegment::LoadWaypoints(MKIniLine *arg0, const char *arg1) {
             var_r3_1803 = malloc(temp_r30_1795);
         }
         this->unk24 = var_r3_1803;
-        var_r28_1814 = 0;
         var_r29_1815 = arg0->unkC->GetSubLine(arg0);
-loop_10:
-        if (var_r29_1815 != NULL) {
-            if (var_r29_1815->LoadVector3("waypoint", (MKVector3 *) (((u8 *) this->unk24) + (var_r28_1814 * this->unk1C)), 0) != 0) {
+        var_r28_1814 = 0;
+        while (var_r29_1815 != NULL) {
+            if ((u8) var_r29_1815->LoadVector3("waypoint", (MKVector3 *) (((u8 *) this->unk24) + (var_r28_1814 * this->unk1C)), 0) != 0) {
                 var_r28_1814 += 1;
             }
             var_r29_1815 = var_r29_1815->unkC->GetNextLine(var_r29_1815);
-            goto loop_10;
         }
         return 1U;
     }
-    if (arg0->LoadVector3("waypoint", &waypointLoadInfo[this->unk20], 0) != 0) {
+    if ((u8) arg0->LoadVector3("waypoint", &waypointLoadInfo[this->unk20], 0) != 0) {
         this->unk20 += 1;
         return 1U;
     }
@@ -1081,35 +1081,36 @@ void KDPathNode::Link(KDPathNode *arg0) {
     u8 var_r0_2166;
 
     var_r7_2130 = arg0;
-loop_9:
-    temp_r6_2160 = var_r7_2130->unk4;
-    if (temp_r6_2160 != 0) {
-        var_r0_2166 = var_r7_2130->unk0 != arg0;
-    } else {
-        var_r0_2166 = (KDPathNode *) &var_r7_2130->unk0->unk8 != arg0;
-    }
-    if (var_r0_2166 == 0) {
-        temp_r4_2177 = var_r7_2130->unk0;
-        var_r7_2130->unk0 = this->unk0;
-        var_r7_2130->unk4 = this->unk4;
-        this->unk0 = temp_r4_2177;
-        this->unk4 = temp_r6_2160;
-        CountBranches();
-    } else {
+    while (1) {
+        temp_r6_2160 = var_r7_2130->unk4;
+        if (temp_r6_2160 != 0) {
+            var_r0_2166 = var_r7_2130->unk0 != arg0;
+        } else {
+            var_r0_2166 = (KDPathNode *) &var_r7_2130->unk0->unk8 != arg0;
+        }
+        if (var_r0_2166 == 0) {
+            temp_r4_2177 = var_r7_2130->unk0;
+            var_r7_2130->unk0 = this->unk0;
+            var_r7_2130->unk4 = this->unk4;
+            this->unk0 = temp_r4_2177;
+            this->unk4 = temp_r6_2160;
+            CountBranches();
+            return;
+        }
         if (temp_r6_2160 != 0) {
             var_r0_2139 = var_r7_2130->unk0 == this;
         } else {
             var_r0_2139 = (KDPathNode *) &var_r7_2130->unk0->unk8 == this;
         }
-        if (var_r0_2139 == 0) {
-            if (temp_r6_2160 != 0) {
-                var_r0_2152 = var_r7_2130->unk0;
-            } else {
-                var_r0_2152 = (KDPathNode *) &var_r7_2130->unk0->unk8;
-            }
-            var_r7_2130 = var_r0_2152;
-            goto loop_9;
+        if (var_r0_2139 != 0) {
+            return;
         }
+        if (temp_r6_2160 != 0) {
+            var_r0_2152 = var_r7_2130->unk0;
+        } else {
+            var_r0_2152 = (KDPathNode *) &var_r7_2130->unk0->unk8;
+        }
+        var_r7_2130 = var_r0_2152;
     }
 }
 
