@@ -48,14 +48,17 @@ extern "C" UIObject *malloc(s32);                              /* extern */
 extern void **gMK;
 
 void UIProp::Draw() {
-    Tools_Ortho sp10;
-    RenderContext sp20;
     UISystem *temp_r3_54;
 
     MKProp::Draw();
-    temp_r3_54 = (UISystem *) this->unk54;
-    if (temp_r3_54 != NULL) {
-        temp_r3_54->Draw(sp20);
+    {
+        Tools_Ortho sp10;
+        RenderContext sp20;
+
+        temp_r3_54 = (UISystem *) this->unk54;
+        if (temp_r3_54 != NULL) {
+            temp_r3_54->Draw(sp20);
+        }
     }
 }
 
@@ -73,13 +76,15 @@ class ScreenMsg;
 void UIProp::Message(MKMessage *arg0) {
     UIMessage sp8;
     ScreenMsg *temp_r3_msg;
+    UIObject *temp_r3_obj;
     s32 temp_r0_107;
 
     temp_r0_107 = M2C_FIELD(arg0, s32 *, 0);
     switch (temp_r0_107) {
     case 0x7E:
+        temp_r3_obj = (UIObject *) this->unk54;
         sp8.unk0 = 0xF;
-        ((UIObject *) this->unk54)->Message(&sp8);
+        temp_r3_obj->Message(&sp8);
         break;
     case 0x7F:
         temp_r3_msg = checked_cast<ScreenMsg *, MKMessage>(arg0);
@@ -88,6 +93,8 @@ void UIProp::Message(MKMessage *arg0) {
     case 0x80:
         temp_r3_msg = checked_cast<ScreenMsg *, MKMessage>(arg0);
         ((UISystem *) this->unk54)->ChangeScreen((const char *) M2C_FIELD(temp_r3_msg, s8 **, 8));
+        break;
+    case 0x81:
         break;
     }
     MKProp::Message(arg0);
@@ -143,9 +150,10 @@ void UIProp::LoadDone() {
 
 s32 UIProp::LoadLine(MKIniLine *arg0) {
     s32 var_r31_271;
-
+    u8 temp;
     var_r31_271 = 0;
-    if ((MKProp::LoadLine(arg0) != 0) || (arg0->LoadInt("stringTableSize", (int *) &this->unk4C, 0) != 0) || (arg0->LoadString("fileName", (const char **) &this->unk50, 0) != 0)) {
+    temp = MKProp::LoadLine(arg0);
+    if ((temp != 0) || ((u8) arg0->LoadInt("stringTableSize", (int *) &this->unk4C, 0) != 0) || ((u8) arg0->LoadString("fileName", (const char **) &this->unk50, 0) != 0)) {
         var_r31_271 = 1;
     }
     return var_r31_271;
