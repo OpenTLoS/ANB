@@ -1,12 +1,10 @@
 void CutsceneSystem::NotifyProps(bool arg0) {
-    s32 sp8;
-    s32 spC;
+    s32 sp8[2];
     f64 sp10;
     f64 sp18;
     f64 sp20;
     f64 sp28;
-    s32 sp30;
-    s32 sp34;
+    s32 sp30[2];
     u8 sp38;
     MKVector3 *temp_r4_82;
     MKVector3 *temp_r4_98;
@@ -32,14 +30,14 @@ void CutsceneSystem::NotifyProps(bool arg0) {
         ((PropGroupVolume *) &sp10)->CullGroups(*temp_r4_98);
     }
     if (arg0 != 0) {
-        spC = 0;
-        sp8 = 0x1C;
-        (*(void (***)(void *, s32 *, s32, s32, s32, s32, f32)) gMK)[37](gMK, &sp8, 0x20, 1, 0, 0, 0.0f);
+        sp8[1] = 0;
+        sp8[0] = 0x1C;
+        (*(void (***)(void *, s32 *, s32, s32, s32, s32, f32)) gMK)[37](gMK, sp8, 0x20, 1, 0, 0, 0.0f);
     } else {
-        sp34 = 0;
+        sp30[1] = 0;
         sp38 = this->unk9F;
-        sp30 = 0x1D;
-        (*(void (***)(void *, s32 *, s32, s32, s32, s32, f32)) gMK)[37](gMK, &sp30, 0x20, 1, 0, 0, 0.0f);
+        sp30[0] = 0x1D;
+        (*(void (***)(void *, s32 *, s32, s32, s32, s32, f32)) gMK)[37](gMK, sp30, 0x20, 1, 0, 0, 0.0f);
     }
     if (arg0 != 0) {
         temp_r3_gb = (*(void *(***)(void *)) M2C_FIELD(&gb, void **, 0x0))[3](M2C_FIELD(&gb, void **, 0x0));
