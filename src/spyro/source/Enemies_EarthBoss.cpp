@@ -742,8 +742,8 @@ void EarthBoss::TempDisableCollision(bool arg0) {
     s32 var_r5_1102;
     void *temp_r5_1119;
 
-    var_r5_1102 = 0;
     var_r4_1104 = 0;
+    var_r5_1102 = 0;
     if (arg0 != 0) {
         for (var_ctr_1107 = 0; var_ctr_1107 < 6; var_ctr_1107++) {
             M2C_FIELD(*(void **) (((u8 *) this) + var_r5_1102 + 0xB10), u8 *, 4) = 0;
@@ -1140,18 +1140,18 @@ void EarthBoss::Deinit() {
     s32 var_r31_1946;
 
     Enemy::Deinit();
-    var_r29_1945 = 0;
     var_r31_1946 = 0;
+    var_r29_1945 = 0;
     do {
-        temp_r30_1949 = *((MKAnimScript **) (((u8 *) this) + var_r31_1946 + 0xB10));
+        temp_r30_1949 = *((MKAnimScript **) (((u8 *) this) + var_r29_1945 + 0xB10));
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(temp_r30_1949, NULL, 0);
         } else {
             free(temp_r30_1949);
         }
-        var_r29_1945 += 1;
-        var_r31_1946 += 0x48;
-    } while (var_r29_1945 < 6);
+        var_r31_1946 += 1;
+        var_r29_1945 += 0x48;
+    } while (var_r31_1946 < 6);
     KDSound_Stop((int *) &this->unkCE0);
     PhrasePlayer_StopEvent(this->unkCE4);
 }
@@ -1281,8 +1281,8 @@ loop_11:
 
 void EarthBossDescriptor::Init() {
     s32 var_r30_2270;
-    s32 var_r28_2276;
     void *temp_r29_2281;
+    s32 var_r28_2276;
 
     EnemyDescriptor::Init();
     var_r30_2270 = 0;

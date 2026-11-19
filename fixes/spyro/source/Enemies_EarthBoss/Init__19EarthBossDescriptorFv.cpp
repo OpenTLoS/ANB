@@ -1,7 +1,7 @@
 void EarthBossDescriptor::Init() {
     s32 var_r30_2270;
-    s32 var_r28_2276;
     void *temp_r29_2281;
+    s32 var_r28_2276;
 
     EnemyDescriptor::Init();
     var_r30_2270 = 0;

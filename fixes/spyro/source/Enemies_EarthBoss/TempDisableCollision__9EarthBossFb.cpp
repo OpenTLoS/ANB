@@ -5,8 +5,8 @@ void EarthBoss::TempDisableCollision(bool arg0) {
     s32 var_r5_1102;
     void *temp_r5_1119;
 
-    var_r5_1102 = 0;
     var_r4_1104 = 0;
+    var_r5_1102 = 0;
     if (arg0 != 0) {
         for (var_ctr_1107 = 0; var_ctr_1107 < 6; var_ctr_1107++) {
             M2C_FIELD(*(void **) (((u8 *) this) + var_r5_1102 + 0xB10), u8 *, 4) = 0;
