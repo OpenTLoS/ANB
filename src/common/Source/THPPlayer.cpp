@@ -204,51 +204,52 @@ s32 THPPlayerSetVolume(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#if 0 // DRAFT: illegal type
 void MixAudio(short *arg0, short *arg1, unsigned long arg2) {
-    s16 *var_r28_115;
-    s16 *var_r29_238;
-    s16 *var_r30_114;
-    s16 var_r0_174;
-    s16 var_r0_188;
-    s32 var_r0_295;
-    s32 var_r0_307;
+    u8 *block_cur;
+    u8 *temp_r3_121;
+    u8 *temp_r3_244;
+    u8 *var_r3_144;
+    u8 *var_r6_267;
+    u8 *var_r28_115;
+    u8 *var_r29_238;
+    u8 *var_r30_114;
     u16 temp_r4_293;
     u16 temp_r8_171;
+    s32 var_r0_174;
+    s32 var_r0_188;
+    s32 var_r0_295;
+    s32 var_r0_307;
     u32 var_ctr_146;
     u32 var_ctr_269;
     u32 var_r29_113;
     u32 var_r30_237;
     u32 var_r5_259;
     u32 var_r7_136;
-    void *temp_r3_121;
-    void *temp_r3_244;
-    void *var_r3_144;
-    void *var_r6_267;
 
     if (arg1 != NULL) {
         if (((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xA0) != 0) && ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA5) == 2) && ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA7) != 0)) {
             var_r29_113 = arg2;
-            var_r30_114 = arg0;
-            var_r28_115 = arg1;
+            var_r30_114 = (u8 *) arg0;
+            var_r28_115 = (u8 *) arg1;
 loop_5:
-            if ((void *) M2C_FIELD(&ActivePlayer, void **, 0xFC) == NULL) {
-                temp_r3_121 = (void *) (PopDecodedAudioBuffer(0));
+            if (M2C_FIELD(&ActivePlayer, void **, 0xFC) == NULL) {
+                temp_r3_121 = (u8 *) PopDecodedAudioBuffer(0);
                 M2C_FIELD(&ActivePlayer, void **, 0xFC) = temp_r3_121;
                 if (temp_r3_121 == NULL) {
                     memcpy(var_r30_114, var_r28_115, var_r29_113 * 4);
                     return;
                 }
-                M2C_FIELD(&ActivePlayer, s32 *, 0xF4) = (s32) (M2C_FIELD(&ActivePlayer, s32 *, 0xF4) + 1);
+                M2C_FIELD(&ActivePlayer, s32 *, 0xF4) = M2C_FIELD(&ActivePlayer, s32 *, 0xF4) + 1;
                 goto block_9;
             }
 block_9:
-            var_r7_136 = M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), u32 *, 8);
+            block_cur = (u8 *) M2C_FIELD(&ActivePlayer, void **, 0xFC);
+            var_r7_136 = M2C_FIELD(block_cur, u32 *, 8);
             if (var_r7_136 != 0) {
                 if (var_r7_136 >= var_r29_113) {
                     var_r7_136 = var_r29_113;
                 }
-                var_r3_144 = M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), void **, 4);
+                var_r3_144 = (u8 *) M2C_FIELD(block_cur, void **, 4);
                 var_ctr_146 = var_r7_136;
                 if (var_r7_136 > 0U) {
                     do {
@@ -259,22 +260,22 @@ block_9:
                             M2C_FIELD(&ActivePlayer, f32 *, 0xDC) = (f32) M2C_FIELD(&ActivePlayer, f32 *, 0xE0);
                         }
                         temp_r8_171 = VolumeTable[(s32) M2C_FIELD(&ActivePlayer, f32 *, 0xDC)];
-                        var_r0_174 = M2C_FIELD(var_r28_115, s16 *, 0) + ((s32) (temp_r8_171 * M2C_FIELD(var_r3_144, s16 *, 0)) >> 0xF);
+                        var_r0_174 = (s32) M2C_FIELD(var_r28_115, s16 *, 0) + (((s32) temp_r8_171 * (s32) M2C_FIELD(var_r3_144, s16 *, 0)) >> 0xF);
                         if (var_r0_174 < -0x8000) {
                             var_r0_174 = -0x8000;
                         }
                         if (var_r0_174 > 0x7FFF) {
                             var_r0_174 = 0x7FFF;
                         }
-                        M2C_FIELD(var_r30_114, s16 *, 0) = var_r0_174;
-                        var_r0_188 = M2C_FIELD(var_r28_115, s16 *, 2) + ((s32) (temp_r8_171 * M2C_FIELD(var_r3_144, s16 *, 2)) >> 0xF);
+                        M2C_FIELD(var_r30_114, s16 *, 0) = (s16) var_r0_174;
+                        var_r0_188 = (s32) M2C_FIELD(var_r28_115, s16 *, 2) + (((s32) temp_r8_171 * (s32) M2C_FIELD(var_r3_144, s16 *, 2)) >> 0xF);
                         if (var_r0_188 < -0x8000) {
                             var_r0_188 = -0x8000;
                         }
                         if (var_r0_188 > 0x7FFF) {
                             var_r0_188 = 0x7FFF;
                         }
-                        M2C_FIELD(var_r30_114, s16 *, 2) = var_r0_188;
+                        M2C_FIELD(var_r30_114, s16 *, 2) = (s16) var_r0_188;
                         var_r30_114 += 4;
                         var_r28_115 += 4;
                         var_r3_144 += 4;
@@ -282,9 +283,9 @@ block_9:
                     } while (var_ctr_146 != 0);
                 }
                 var_r29_113 -= var_r7_136;
-                M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), u32 *, 8) = (u32) (M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), u32 *, 8) - var_r7_136);
-                M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), void **, 4) = var_r3_144;
-                if ((u32) M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), u32 *, 8) == 0) {
+                M2C_FIELD(block_cur, u32 *, 8) = (u32) (M2C_FIELD(block_cur, u32 *, 8) - var_r7_136);
+                M2C_FIELD(block_cur, void **, 4) = var_r3_144;
+                if (M2C_FIELD(block_cur, u32 *, 8) == 0) {
                     PushFreeAudioBuffer(M2C_FIELD(&ActivePlayer, void **, 0xFC));
                     M2C_FIELD(&ActivePlayer, void **, 0xFC) = NULL;
                 }
@@ -299,25 +300,26 @@ block_9:
         }
     } else if (((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xA0) != 0) && ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA5) == 2) && ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA7) != 0)) {
         var_r30_237 = arg2;
-        var_r29_238 = arg0;
+        var_r29_238 = (u8 *) arg0;
 loop_34:
-        if ((void *) M2C_FIELD(&ActivePlayer, void **, 0xFC) == NULL) {
-            temp_r3_244 = (void *) (PopDecodedAudioBuffer(0));
+        if (M2C_FIELD(&ActivePlayer, void **, 0xFC) == NULL) {
+            temp_r3_244 = (u8 *) PopDecodedAudioBuffer(0);
             M2C_FIELD(&ActivePlayer, void **, 0xFC) = temp_r3_244;
             if (temp_r3_244 == NULL) {
-                memset(var_r29_238, 0, var_r30_237 * 4);
+                memset(arg0, 0, var_r30_237 * 4);
                 return;
             }
-            M2C_FIELD(&ActivePlayer, s32 *, 0xF4) = (s32) (M2C_FIELD(&ActivePlayer, s32 *, 0xF4) + 1);
+            M2C_FIELD(&ActivePlayer, s32 *, 0xF4) = M2C_FIELD(&ActivePlayer, s32 *, 0xF4) + 1;
             goto block_38;
         }
 block_38:
-        var_r5_259 = M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), u32 *, 8);
+        block_cur = (u8 *) M2C_FIELD(&ActivePlayer, void **, 0xFC);
+        var_r5_259 = M2C_FIELD(block_cur, u32 *, 8);
         if (var_r5_259 != 0) {
             if (var_r5_259 >= var_r30_237) {
                 var_r5_259 = var_r30_237;
             }
-            var_r6_267 = M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), void **, 4);
+            var_r6_267 = (u8 *) M2C_FIELD(block_cur, void **, 4);
             var_ctr_269 = var_r5_259;
             if (var_r5_259 > 0U) {
                 do {
@@ -328,7 +330,7 @@ block_38:
                         M2C_FIELD(&ActivePlayer, f32 *, 0xDC) = (f32) M2C_FIELD(&ActivePlayer, f32 *, 0xE0);
                     }
                     temp_r4_293 = VolumeTable[(s32) M2C_FIELD(&ActivePlayer, f32 *, 0xDC)];
-                    var_r0_295 = (s32) (temp_r4_293 * M2C_FIELD(var_r6_267, s16 *, 0)) >> 0xF;
+                    var_r0_295 = ((s32) temp_r4_293 * (s32) M2C_FIELD(var_r6_267, s16 *, 0)) >> 0xF;
                     if (var_r0_295 < -0x8000) {
                         var_r0_295 = -0x8000;
                     }
@@ -336,7 +338,7 @@ block_38:
                         var_r0_295 = 0x7FFF;
                     }
                     M2C_FIELD(var_r29_238, s16 *, 0) = (s16) var_r0_295;
-                    var_r0_307 = (s32) (temp_r4_293 * M2C_FIELD(var_r6_267, s16 *, 2)) >> 0xF;
+                    var_r0_307 = ((s32) temp_r4_293 * (s32) M2C_FIELD(var_r6_267, s16 *, 2)) >> 0xF;
                     if (var_r0_307 < -0x8000) {
                         var_r0_307 = -0x8000;
                     }
@@ -350,9 +352,9 @@ block_38:
                 } while (var_ctr_269 != 0);
             }
             var_r30_237 -= var_r5_259;
-            M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), u32 *, 8) = (u32) (M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), u32 *, 8) - var_r5_259);
-            M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), void **, 4) = var_r6_267;
-            if ((u32) M2C_FIELD(M2C_FIELD(&ActivePlayer, void **, 0xFC), u32 *, 8) == 0) {
+            M2C_FIELD(block_cur, u32 *, 8) = (u32) (M2C_FIELD(block_cur, u32 *, 8) - var_r5_259);
+            M2C_FIELD(block_cur, void **, 4) = var_r6_267;
+            if (M2C_FIELD(block_cur, u32 *, 8) == 0) {
                 PushFreeAudioBuffer(M2C_FIELD(&ActivePlayer, void **, 0xFC));
                 M2C_FIELD(&ActivePlayer, void **, 0xFC) = NULL;
             }
@@ -366,7 +368,6 @@ block_38:
         memset(arg0, 0, arg2 * 4);
     }
 }
-#endif
 
 #if 0 // DRAFT: expression syntax error
 void THPAudioMixCallback() {
@@ -408,9 +409,9 @@ void THPAudioMixCallback() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'PopUsedTextureSet'
 void DrawDoneCallback() {
     void *temp_r3_466;
+    void *PopUsedTextureSet(void);
 
     if ((s32) THP_Initialized != 0) {
 loop_1:
@@ -421,7 +422,6 @@ loop_1:
         }
     }
 }
-#endif
 
 void THPPlayerDrawDone(void) {
     if ((s32) THP_Initialized != 0) {
@@ -476,11 +476,9 @@ s32 THPPlayerGetVideoInfo(void *arg0) {
     return 0;
 }
 
-#if 0 // DRAFT: undefined identifier 'MULTU_HI'
-s32 ProperTimingForGettingNextFrame() {
+s32 ProperTimingForGettingNextFrame(void) {
     s32 temp_r31_650;
-    s32 temp_r7_662;
-    s32 temp_r7_681;
+    s64 num;
 
     if (M2C_FIELD(&ActivePlayer, s32 *, 0x88) & 1) {
         if (VIGetNextField() == 0) {
@@ -496,11 +494,11 @@ s32 ProperTimingForGettingNextFrame() {
     }
     temp_r31_650 = (s32) (100.0f * M2C_FIELD(&ActivePlayer, f32 *, 0x4C));
     if (VIGetTvFormat() == 1) {
-        temp_r7_662 = M2C_FIELD(&ActivePlayer, s32 *, 0xC8) * temp_r31_650;
-        M2C_FIELD(&ActivePlayer, u32 *, 0xD4) = (u32) __div2i(MULTU_HI(M2C_FIELD(&ActivePlayer, s32 *, 0xCC), temp_r31_650) + temp_r7_662 + (M2C_FIELD(&ActivePlayer, s32 *, 0xCC) * (temp_r31_650 >> 0x1F)), M2C_FIELD(&ActivePlayer, s32 *, 0xCC) * temp_r31_650, 0, 0x1388, temp_r7_662, M2C_FIELD(&ActivePlayer, s32 *, 0xCC));
+        num = (s64) M2C_FIELD(&ActivePlayer, s32 *, 0xCC) * temp_r31_650 + ((s64) (M2C_FIELD(&ActivePlayer, s32 *, 0xC8) * temp_r31_650) << 32);
+        M2C_FIELD(&ActivePlayer, u32 *, 0xD4) = (u32) (num / 0x1388);
     } else {
-        temp_r7_681 = M2C_FIELD(&ActivePlayer, s32 *, 0xC8) * temp_r31_650;
-        M2C_FIELD(&ActivePlayer, u32 *, 0xD4) = (u32) __div2i(MULTU_HI(M2C_FIELD(&ActivePlayer, s32 *, 0xCC), temp_r31_650) + temp_r7_681 + (M2C_FIELD(&ActivePlayer, s32 *, 0xCC) * (temp_r31_650 >> 0x1F)), M2C_FIELD(&ActivePlayer, s32 *, 0xCC) * temp_r31_650, 0, 0x176A, temp_r7_681, M2C_FIELD(&ActivePlayer, s32 *, 0xCC));
+        num = (s64) M2C_FIELD(&ActivePlayer, s32 *, 0xCC) * temp_r31_650 + ((s64) (M2C_FIELD(&ActivePlayer, s32 *, 0xC8) * temp_r31_650) << 32);
+        M2C_FIELD(&ActivePlayer, u32 *, 0xD4) = (u32) (num / 0x176A);
     }
     if ((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xD0) != (s32) M2C_FIELD(&ActivePlayer, u32 *, 0xD4)) {
         M2C_FIELD(&ActivePlayer, s32 *, 0xD0) = (s32) M2C_FIELD(&ActivePlayer, u32 *, 0xD4);
@@ -509,7 +507,6 @@ s32 ProperTimingForGettingNextFrame() {
 block_11:
     return 0;
 }
-#endif
 
 s32 ProperTimingForStart() {
     if (M2C_FIELD(&ActivePlayer, s32 *, 0x88) & 1) {
@@ -528,7 +525,6 @@ block_7:
     return 1;
 }
 
-#if 0 // DRAFT: undefined identifier 'ProperTimingForGettingNextFrame'
 void PlayControl(unsigned long retraceCount) {
     s32 temp_r4_787;
     s32 temp_r5_786;
@@ -608,9 +604,7 @@ void PlayControl(unsigned long retraceCount) {
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'VideoDecodeThreadCancel__Fv'
 void THPPlayerStop(void) {
     if (((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xA0) != 0) && ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA4) != 0)) {
         M2C_FIELD(&ActivePlayer, s8 *, 0xA5) = 0;
@@ -620,20 +614,19 @@ void THPPlayerStop(void) {
             DVDCancel(&ActivePlayer);
             ReadThreadCancel();
         }
-        VideoDecodeThreadCancel__Fv();
+        VideoDecodeThreadCancel();
         if ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA7) != 0) {
-            AudioDecodeThreadCancel__Fv();
+            AudioDecodeThreadCancel();
         }
         do {
 
-        } while (PopUsedTextureSet__Fv() != NULL);
+        } while (PopUsedTextureSet() != NULL);
         M2C_FIELD(&ActivePlayer, s32 *, 0xE8) = 0;
         M2C_FIELD(&ActivePlayer, f32 *, 0xDC) = (f32) M2C_FIELD(&ActivePlayer, f32 *, 0xE0);
         M2C_FIELD(&ActivePlayer, s32 *, 0xA8) = 0;
         M2C_FIELD(&ActivePlayer, s32 *, 0xAC) = 0;
     }
 }
-#endif
 
 s32 THPPlayerPlay(void) {
     if (((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xA0) != 0) && (((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA4) == 1) || ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA4) == 4))) {
@@ -647,9 +640,11 @@ s32 THPPlayerPlay(void) {
     return 0;
 }
 
-#if 0 // DRAFT: illegal type
 s32 THPPlayerPrepare(s32 arg0, s32 arg1, s32 arg2) {
     u8 *temp_r29_1126;
+    u8 *temp_r4_base;
+    void InitAllMessageQueue(void);
+    s32 WaitUntilPrepare(void);
 
     if (((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xA0) != 0) && ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA4) == 0)) {
         if (arg0 > 0) {
@@ -685,28 +680,29 @@ block_16:
             if (DVDReadPrio((DVDFileInfo *) &ActivePlayer, M2C_FIELD(&ActivePlayer, void **, 0xB4), M2C_FIELD(&ActivePlayer, s32 *, 0x58), M2C_FIELD(&ActivePlayer, s32 *, 0x64), 2) < 0) {
                 return 0;
             }
-            temp_r29_1126 = (M2C_FIELD(&ActivePlayer, void **, 0xB4) + M2C_FIELD(&ActivePlayer, s32 *, 0xB8)) - M2C_FIELD(&ActivePlayer, s32 *, 0x64);
-            CreateVideoDecodeThread__FlPUc(0x14, temp_r29_1126);
+            temp_r4_base = (u8 *) M2C_FIELD(&ActivePlayer, void **, 0xB4);
+            temp_r29_1126 = (temp_r4_base + M2C_FIELD(&ActivePlayer, s32 *, 0xB8)) - M2C_FIELD(&ActivePlayer, s32 *, 0x64);
+            CreateVideoDecodeThread(0x14, temp_r29_1126);
             if ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA7) != 0) {
-                CreateAudioDecodeThread__FlPUc(0xC, temp_r29_1126);
+                CreateAudioDecodeThread(0xC, temp_r29_1126);
             }
             goto block_24;
         }
-        CreateVideoDecodeThread__FlPUc(0x14, NULL);
+        CreateVideoDecodeThread(0x14, NULL);
         if ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA7) != 0) {
-            CreateAudioDecodeThread__FlPUc(0xC, NULL);
+            CreateAudioDecodeThread(0xC, NULL);
         }
         CreateReadThread(8);
 block_24:
-        InitAllMessageQueue__Fv();
-        VideoDecodeThreadStart__Fv();
+        InitAllMessageQueue();
+        VideoDecodeThreadStart();
         if ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA7) != 0) {
-            AudioDecodeThreadStart__Fv();
+            AudioDecodeThreadStart();
         }
         if ((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xB0) == 0) {
             ReadThreadStart();
         }
-        if (WaitUntilPrepare__Fv() == 0) {
+        if (WaitUntilPrepare() == 0) {
             return 0;
         }
         M2C_FIELD(&ActivePlayer, u8 *, 0xA4) = 1U;
@@ -715,12 +711,11 @@ block_24:
         M2C_FIELD(&ActivePlayer, s32 *, 0xFC) = 0;
         M2C_FIELD(&ActivePlayer, s32 *, 0xF0) = 0;
         M2C_FIELD(&ActivePlayer, s32 *, 0xF4) = 0;
-        OldVIPostCallback = VISetPostRetraceCallback(PlayControl__FUl);
+        OldVIPostCallback = VISetPostRetraceCallback(PlayControl);
         return 1;
     }
     return 0;
 }
-#endif
 
 void PrepareReady(int arg0) {
     OSSendMessage(&PrepareReadyQueue, (void *) arg0, 1);
@@ -769,26 +764,25 @@ void InitAllMessageQueue() {
     OSInitMessageQueue(&PrepareReadyQueue, &PrepareReadyMessage, 1);
 }
 
-#if 0 // DRAFT: illegal type
 s32 THPPlayerSetBuffer(void *arg0) {
     s32 var_ctr_1319;
     s32 var_ctr_1371;
-    s32 var_r30_1333;
     s32 var_r3_1318;
     s32 var_r3_1370;
+    s32 var_r30_1333;
     u32 temp_r25_1341;
     u32 temp_r26_1340;
     u32 temp_r4_1336;
     u32 var_r27_1331;
-    void *temp_r28_1343;
-    void *temp_r31_1348;
-    void *temp_r31_1353;
-    void *temp_r4_1321;
-    void *temp_r4_1373;
-    void *var_r31_1309;
+    u8 *temp_r28_1343;
+    u8 *temp_r31_1348;
+    u8 *temp_r31_1353;
+    u8 *temp_r4_1321;
+    u8 *temp_r4_1373;
+    u8 *var_r31_1309;
 
     if (((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xA0) != 0) && ((u8) M2C_FIELD(&ActivePlayer, u8 *, 0xA4) == 0)) {
-        var_r31_1309 = arg0;
+        var_r31_1309 = (u8 *) arg0;
         if ((s32) M2C_FIELD(&ActivePlayer, s32 *, 0xB0) != 0) {
             M2C_FIELD(&ActivePlayer, void **, 0xB4) = arg0;
             var_r31_1309 += M2C_FIELD(&ActivePlayer, s32 *, 0x58);
@@ -796,7 +790,7 @@ s32 THPPlayerSetBuffer(void *arg0) {
             var_r3_1318 = 0;
             var_ctr_1319 = 0xA;
             do {
-                temp_r4_1321 = &ActivePlayer + var_r3_1318;
+                temp_r4_1321 = (u8 *) &ActivePlayer + var_r3_1318;
                 var_r3_1318 += 0xC;
                 M2C_FIELD(temp_r4_1321, void **, 0x100) = var_r31_1309;
                 var_r31_1309 += (M2C_FIELD(&ActivePlayer, s32 *, 0x44) + 0x1F) & 0xFFFFFFE0;
@@ -809,7 +803,7 @@ s32 THPPlayerSetBuffer(void *arg0) {
         temp_r26_1340 = (temp_r4_1336 + 0x1F) & 0xFFFFFFE0;
         temp_r25_1341 = ((temp_r4_1336 >> 2U) + 0x1F) & 0xFFFFFFE0;
         do {
-            temp_r28_1343 = &ActivePlayer + var_r30_1333;
+            temp_r28_1343 = (u8 *) &ActivePlayer + var_r30_1333;
             M2C_FIELD(temp_r28_1343, void **, 0x178) = var_r31_1309;
             DCInvalidateRange(var_r31_1309, temp_r26_1340);
             temp_r31_1348 = var_r31_1309 + temp_r26_1340;
@@ -826,7 +820,7 @@ s32 THPPlayerSetBuffer(void *arg0) {
             var_r3_1370 = 0;
             var_ctr_1371 = 3;
             do {
-                temp_r4_1373 = &ActivePlayer + var_r3_1370;
+                temp_r4_1373 = (u8 *) &ActivePlayer + var_r3_1370;
                 var_r3_1370 += 0xC;
                 M2C_FIELD(temp_r4_1373, void **, 0x1A8) = var_r31_1309;
                 M2C_FIELD(temp_r4_1373, void **, 0x1AC) = var_r31_1309;
@@ -840,7 +834,6 @@ s32 THPPlayerSetBuffer(void *arg0) {
     }
     return 0;
 }
-#endif
 
 s32 THPPlayerCalcNeedMemory(void) {
     s32 temp_r0_1433;
@@ -874,7 +867,6 @@ s32 THPPlayerClose(void) {
     return 0;
 }
 
-#if 0 // DRAFT: function call 'DVDOpen(signed char *, DVDFileInfo *)' does not match 'DVDOpen(const char *, DVDFileInfo *)'
 s32 THPPlayerOpen(s8 *arg0, s32 arg1) {
     s32 temp_r24_1568;
     s32 var_r25_1592;
@@ -894,7 +886,7 @@ s32 THPPlayerOpen(s8 *arg0, s32 arg1) {
     memset(temp_r30_1501, 0, 0xCU);
     temp_r29_1510 = &ActivePlayer + 0x8C;
     memset(temp_r29_1510, 0, 0x10U);
-    if (DVDOpen(arg0, (DVDFileInfo *) &ActivePlayer) == 0) {
+    if (DVDOpen((const char *) arg0, (DVDFileInfo *) &ActivePlayer) == 0) {
         return 0;
     }
     if (DVDReadPrio((DVDFileInfo *) &ActivePlayer, &WorkBuffer, 0x40, 0, 2) < 0) {
@@ -903,7 +895,7 @@ s32 THPPlayerOpen(s8 *arg0, s32 arg1) {
     }
     temp_r24_1542 = (signed char *) (&ActivePlayer + 0x3C);
     memcpy(temp_r24_1542, &WorkBuffer, 0x30U);
-    if (strcmp(temp_r24_1542, "THP") != 0) {
+    if (strcmp((const char *) temp_r24_1542, "THP") != 0) {
         DVDClose((DVDFileInfo *) &ActivePlayer);
         return 0;
     }
@@ -957,7 +949,6 @@ block_26:
         return 0;
     }
 }
-#endif
 
 void THPPlayerQuit(void) {
     s32 temp_r31_1696;
@@ -970,14 +961,14 @@ void THPPlayerQuit(void) {
     THP_Initialized = 0;
 }
 
-#if 0 // DRAFT: undefined identifier 'DrawDoneCallback__Fv'
 s32 THPPlayerInit(s32 arg0) {
     s32 temp_r3_1741;
     void (*temp_r3_1751)();
+    void THPAudioMixCallback(void);
 
-    GXSetDrawDoneCallback(DrawDoneCallback__Fv);
+    GXSetDrawDoneCallback(DrawDoneCallback);
     memset(&ActivePlayer, 0, 0x1D0U);
-    OSInitMessageQueue(&WorkBuffer + 0x60, &WorkBuffer + 0x80, 3);
+    OSInitMessageQueue((OSMessageQueue *) ((u8 *) &WorkBuffer + 0x60), (void *) ((u8 *) &WorkBuffer + 0x80), 3);
     if (THPInit() == 0) {
         return 0;
     }
@@ -986,7 +977,7 @@ s32 THPPlayerInit(s32 arg0) {
     SoundBufferIndex = 0;
     LastAudioBuffer = NULL;
     CurAudioBuffer = NULL;
-    temp_r3_1751 = AIRegisterDMACallback(THPAudioMixCallback__Fv);
+    temp_r3_1751 = AIRegisterDMACallback(THPAudioMixCallback);
     OldAIDCallback = temp_r3_1751;
     if ((temp_r3_1751 == NULL) && ((s32) AudioSystem != 0)) {
         AIRegisterDMACallback(NULL);
@@ -1003,4 +994,3 @@ s32 THPPlayerInit(s32 arg0) {
     THP_Initialized = 1;
     return 1;
 }
-#endif
