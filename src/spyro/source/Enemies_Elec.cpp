@@ -759,18 +759,16 @@ void ElecTier2::LoadDone() {
 
 s32 ElecTier2::LoadLine(MKIniLine *arg0) {
     u8 sp8;
-    s32 var_r31;
 
     sp8 = 0;
-    var_r31 = 1;
-    if (Enemy::LoadLine(arg0) == 0) {
-        if (arg0->LoadBool("bStartGrounded", (bool *) &sp8, 0) != 0) {
-            this->unkB10 = sp8;
-        } else {
-            var_r31 = 0;
-        }
+    if ((u8) Enemy::LoadLine(arg0) != 0) {
+        return 1;
     }
-    return var_r31;
+    if ((u8) arg0->LoadBool("bStartGrounded", (bool *) &sp8, 0) != 0) {
+        this->unkB10 = sp8;
+        return 1;
+    }
+    return 0;
 }
 
 void ElecTier2::Deinit() {
@@ -826,7 +824,7 @@ s32 ElecTier2Descriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1623;
 
     var_r31_1623 = 0;
-    if ((EnemyDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("maxTilt", &this->unk2CC, 0) != 0) || (arg0->LoadBool("bUpdateRotationMatrix", (bool *) &this->unk2DD, 0) != 0)) {
+    if (((u8) EnemyDescriptor::LoadLine(arg0) != 0) || ((u8) arg0->LoadFloat("maxTilt", &this->unk2CC, 0) != 0) || ((u8) arg0->LoadBool("bUpdateRotationMatrix", (bool *) &this->unk2DD, 0) != 0)) {
         var_r31_1623 = 1;
     }
     return var_r31_1623;
