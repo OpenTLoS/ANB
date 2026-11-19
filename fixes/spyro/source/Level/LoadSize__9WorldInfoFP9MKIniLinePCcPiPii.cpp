@@ -1,10 +1,10 @@
 u8 WorldInfo::LoadSize(MKIniLine *arg0, const char *arg1, int *arg2, int *arg3, int arg4) {
     s32 SizeToInt(const char *, int);
     const char *sp8;
-    u8 temp_r3_5256;
+    s32 var_r31;
 
-    temp_r3_5256 = arg0->IsField(arg1);
-    if (temp_r3_5256 != 0) {
+    var_r31 = arg0->IsField(arg1);
+    if ((u8) var_r31 != 0) {
         sp8 = NULL;
         arg0->AsString(0, &sp8);
         *arg2 = SizeToInt(sp8, arg4);
@@ -12,5 +12,5 @@ u8 WorldInfo::LoadSize(MKIniLine *arg0, const char *arg1, int *arg2, int *arg3, 
             *arg3 = *arg2;
         }
     }
-    return temp_r3_5256;
+    return var_r31;
 }

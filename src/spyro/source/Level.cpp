@@ -513,21 +513,23 @@ MKModel *Level::GetEnvDome() {
 }
 
 void *Level::GetLevelByName(const char *arg0) {
-    s32 var_r30_694;
     s32 var_r31_695;
+    s32 var_r30_694;
 
     var_r30_694 = 0;
     var_r31_695 = 0;
+    goto cond_4;
 loop_4:
-    if (var_r30_694 >= *(s32 *) Level::levelInfoCount) {
-        return NULL;
-    }
     if (stricmp((s8 *) arg0, *(s8 **) (*(s8 **) Level::pLevelInfo + (var_r31_695 + 4))) == 0) {
         return (void *) (*(s8 **) Level::pLevelInfo + var_r31_695);
     }
     var_r30_694 += 1;
     var_r31_695 += 0x128;
-    goto loop_4;
+cond_4:
+    if (var_r30_694 < *(s32 *) Level::levelInfoCount) {
+        goto loop_4;
+    }
+    return NULL;
 }
 
 void Level::SwitchTo(ChunkInfo *arg0) {
@@ -808,8 +810,8 @@ Level *Level::GetNextChunk(ChunkInfo *arg0) {
 #endif
 
 void *Level::GetChunkByName(const char *arg0) {
-    s32 var_r30_1175;
     s32 var_r31_1176;
+    s32 var_r30_1175;
 
     var_r30_1175 = 0;
     var_r31_1176 = 0;
@@ -2647,10 +2649,10 @@ void WorldInfo::LoadDone() {
 u8 WorldInfo::LoadSize(MKIniLine *arg0, const char *arg1, int *arg2, int *arg3, int arg4) {
     s32 SizeToInt(const char *, int);
     const char *sp8;
-    u8 temp_r3_5256;
+    s32 var_r31;
 
-    temp_r3_5256 = arg0->IsField(arg1);
-    if (temp_r3_5256 != 0) {
+    var_r31 = arg0->IsField(arg1);
+    if ((u8) var_r31 != 0) {
         sp8 = NULL;
         arg0->AsString(0, &sp8);
         *arg2 = SizeToInt(sp8, arg4);
@@ -2658,7 +2660,7 @@ u8 WorldInfo::LoadSize(MKIniLine *arg0, const char *arg1, int *arg2, int *arg3, 
             *arg3 = *arg2;
         }
     }
-    return temp_r3_5256;
+    return var_r31;
 }
 
 #if 0 // DRAFT: function call 'stricmp(const char[1], const char[14])' does not match 'stricmp(signed char *, signed char *)'

@@ -1,6 +1,6 @@
 void *Level::GetChunkByName(const char *arg0) {
-    s32 var_r30_1175;
     s32 var_r31_1176;
+    s32 var_r30_1175;
 
     var_r30_1175 = 0;
     var_r31_1176 = 0;
