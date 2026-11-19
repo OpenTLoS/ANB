@@ -322,7 +322,6 @@ u8 jumpStates__22SpyroCynderStrafeState[0x6C] = {
     0,
 };
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroCynderStrafeState::Landed(bool arg0) {
     s8 sp32;
     s8 sp31;
@@ -335,6 +334,7 @@ void SpyroCynderStrafeState::Landed(bool arg0) {
     f64 sp8;
     Spyro *temp_r3_54;
     Spyro *temp_r3_73;
+    MKProp *temp_r3_prop;
     f64 temp_f0_57;
     f64 temp_f1_56;
     void *temp_r5_55;
@@ -359,14 +359,14 @@ void SpyroCynderStrafeState::Landed(bool arg0) {
         sp30 = 0;
         sp31 = 0;
         sp32 = 1;
-        M2C_FIELD(temp_r3_54->OnProp()->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp18);
+        temp_r3_prop = temp_r3_54->OnProp();
+        M2C_FIELD(*(void ***) ((s8 *) temp_r3_prop + 0x44), M2C_UNK (**)(MKProp *, s32 *), 0x2C)(temp_r3_prop, &sp18);
     }
     temp_r3_73 = this->unk10;
     if (((s32) M2C_FIELD(temp_r3_73->unk27C, s32 *, 0x16C) > 0) && ((u32) temp_r3_73->unk40C != 0)) {
         temp_r3_73->BridgeHit(0.0f, 1000.0f);
     }
 }
-#endif
 
 s32 SpyroCynderStrafeState::JumpLoftTransition() {
     return 0;
@@ -380,25 +380,19 @@ void SpyroCynderStrafeState::JumpLoftExit() {
 
 }
 
-#if 0 // DRAFT: illegal type
 void SpyroCynderStrafeState::JumpLoftEnter() {
     s16 spA;
     s16 sp8;
     MKAnim *temp_r31_135;
     MKAnim *temp_r31_164;
-    Spyro *temp_r3_129;
-    Spyro *temp_r3_156;
     f32 temp_f31_165;
 
-    temp_r3_129 = this->unk10;
-    temp_r31_135 = M2C_FIELD((temp_r3_129->unkB4 + (M2C_FIELD(this->unk74, s32 *, 4) * 8)), MKAnim **, 4);
-    ((MKAnimScript *) (temp_r3_129->GetAnimScript((Spyro::AnimScriptNode) 0)))->GetStartAndEnd(temp_r31_135, &spA, &sp8);
-    temp_r3_156 = this->unk10;
-    temp_r31_164 = M2C_FIELD((temp_r3_156->unkB4 + (M2C_FIELD(this->unk74, s32 *, 4) * 8)), MKAnim **, 4);
+    temp_r31_135 = M2C_FIELD(((s8 *) this->unk10->unkB4 + (M2C_FIELD(this->unk74, s32 *, 4) * 8)), MKAnim **, 4);
+    ((MKAnimScript *) (this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)))->GetStartAndEnd(temp_r31_135, &spA, &sp8);
+    temp_r31_164 = M2C_FIELD(((s8 *) this->unk10->unkB4 + (M2C_FIELD(this->unk74, s32 *, 4) * 8)), MKAnim **, 4);
     temp_f31_165 = ((f32) (sp8 - ((MKAnimScript *) (this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)))->GetCurrentFrame()) / 30.0f) / 0.3f;
-    ((MKAnimScript *) (temp_r3_156->GetAnimScript((Spyro::AnimScriptNode) 0)))->SetAnim(temp_r31_164, temp_f31_165, 0.0f, 0, -1);
+    ((MKAnimScript *) (this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)))->SetAnim(temp_r31_164, temp_f31_165, 0.0f, 0, -1);
 }
-#endif
 
 s32 SpyroCynderStrafeState::JumpCycleTransition() {
     u8 var_r0_188;
@@ -422,13 +416,10 @@ void SpyroCynderStrafeState::JumpCycleExit() {
 
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroCynderStrafeState::JumpCycleEnter() {
     this->unk10->SetAnim(M2C_FIELD(this->unk74, u32 *, 4), 0.0f, (Spyro::AnimScriptNode) 0, 0U, 1.0f);
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 u8 SpyroCynderStrafeState::JumpStartTransition() {
     u8 var_r0_261;
     u8 var_r3_276;
@@ -449,12 +440,10 @@ u8 SpyroCynderStrafeState::JumpStartTransition() {
             return 1U;
         }
         var_r3_276 = 0;
-        /* Duplicate return node #11. Try simplifying control flow for better match */
         return var_r3_276;
     }
     return var_r3_276;
 }
-#endif
 
 void SpyroCynderStrafeState::JumpStartUpdate() {
     JumpStartTransition();
@@ -464,15 +453,12 @@ void SpyroCynderStrafeState::JumpStartExit() {
 
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroCynderStrafeState::JumpStartEnter() {
     this->unk64 = 0;
     this->unk65 = 0;
     this->unk10->SetAnim(*this->unk74, 0.2f, (Spyro::AnimScriptNode) 0, 0U, 1.0f);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroCynderStrafeState::AnyStateEnter() {
     s32 spC;
     s32 sp8;
@@ -482,10 +468,9 @@ void SpyroCynderStrafeState::AnyStateEnter() {
     temp_r3_362 = this->unk10->GetCamera();
     spC = 0;
     sp8 = 0x42B;
-    M2C_FIELD(temp_r3_362->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+    M2C_FIELD(*(void ***) ((s8 *) temp_r3_362 + 0x44), M2C_UNK (**)(KDCamera *, s32 *), 0x2C)(temp_r3_362, &sp8);
     this->unk10->unk25C = 1;
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 u8 SpyroCynderStrafeState::FallTransition() {
@@ -556,7 +541,6 @@ void SpyroCynderStrafeState::FallUpdate() {
     FallTransition();
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SpyroCynderStrafeState::FallExit() {
     s32 spC;
     s32 sp8;
@@ -567,7 +551,7 @@ void SpyroCynderStrafeState::FallExit() {
     temp_r3_516 = this->unk10->GetCamera();
     spC = 0;
     sp8 = 0x450;
-    M2C_FIELD(temp_r3_516->__vptr, M2C_UNK (**)(s32 *), 0x2C)(&sp8);
+    M2C_FIELD(*(void ***) ((s8 *) temp_r3_516 + 0x44), M2C_UNK (**)(KDCamera *, s32 *), 0x2C)(temp_r3_516, &sp8);
     temp_r3_526 = this->unk10;
     temp_r3_526->unk428 |= 0x80;
     temp_r3_530 = this->unk10;
@@ -575,7 +559,6 @@ void SpyroCynderStrafeState::FallExit() {
     ((LineSegmentTrail *) (M2C_FIELD(M2C_FIELD(this->unk10->unk260, void **, 4), LineSegmentTrail **, 0xC8)))->EndTrail();
     ((LineSegmentTrail *) (M2C_FIELD(M2C_FIELD(this->unk10->unk260, void **, 4), LineSegmentTrail **, 0xCC)))->EndTrail();
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::Medium'
 void SpyroCynderStrafeState::FallEnter() {
@@ -683,13 +666,12 @@ void SpyroCynderStrafeState::FallEnter() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 u8 SpyroCynderStrafeState::JumpTransition() {
     u8 var_r3_705;
 
     var_r3_705 = AnyToDodgeTranstion();
     if (var_r3_705 == 0) {
-        if ((this->unk10->unk33C <= 0.0f) && ((s32) this->unk18.unk0 != 3)) {
+        if ((this->unk10->unk33C <= 0.0f) && (M2C_FIELD(&this->unk18, s32 *, 0) != 3)) {
             this->unk18.SetState(this, 3, 0U);
             return 1U;
         }
@@ -699,7 +681,6 @@ u8 SpyroCynderStrafeState::JumpTransition() {
     }
     return var_r3_705;
 }
-#endif
 
 void SpyroCynderStrafeState::JumpUpdate() {
     f64 sp68;
@@ -921,15 +902,13 @@ void SpyroCynderStrafeState::DodgeLeftRightSetLVEScale() {
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 u8 SpyroCynderStrafeState::DodgeLeftRightTransition() {
     InputModifier *temp_r3_1186;
     s32 var_r3_1194;
     u8 var_r0_1187;
     u8 var_r3_1178;
 
-    this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0);
-    var_r3_1178 = ((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1EU) & 1;
+    var_r3_1178 = this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk24 > 0.5f;
     if (var_r3_1178 != 0) {
         var_r3_1178 = AnyToDodgeTranstion();
     }
@@ -945,10 +924,9 @@ u8 SpyroCynderStrafeState::DodgeLeftRightTransition() {
             var_r3_1194 = MKInput_Pressed(0xE, (MKInputDevices) temp_r3_1186->unk0);
         }
         if ((u8) var_r3_1194 != 0) {
-            this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0);
-            var_r3_1194 = ((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1EU) & 1;
+            var_r3_1194 = this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk24 > 0.5f;
         }
-        if (((u8) var_r3_1194 != 0) && ((s32) this->unk18.unk0 != 2)) {
+        if (((u8) var_r3_1194 != 0) && (M2C_FIELD(&this->unk18, s32 *, 0) != 2)) {
             this->unk18.SetState(this, 2, 0U);
             var_r3_1178 = 1;
         } else {
@@ -956,7 +934,7 @@ u8 SpyroCynderStrafeState::DodgeLeftRightTransition() {
         }
     }
     if (var_r3_1178 == 0) {
-        if ((this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk2C & 1) && ((s32) this->unk18.unk0 != 0)) {
+        if ((this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk2C & 1) && (M2C_FIELD(&this->unk18, s32 *, 0) != 0)) {
             this->unk18.SetState(this, 0, 0U);
             return 1U;
         }
@@ -966,7 +944,6 @@ u8 SpyroCynderStrafeState::DodgeLeftRightTransition() {
     }
     return var_r3_1178;
 }
-#endif
 
 void SpyroCynderStrafeState::DodgeLeftRightUpdate() {
     DodgeLeftRightSetLVEScale();
@@ -979,7 +956,6 @@ void SpyroCynderStrafeState::DodgeLeftRightExit() {
     this->unk10->SetLVEScale(MKVector3::one);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroCynderStrafeState::DodgeLeftRightEnter() {
     Spyro *temp_r4_1303;
     u32 var_r4_1315;
@@ -996,9 +972,7 @@ void SpyroCynderStrafeState::DodgeLeftRightEnter() {
     this->unk10->SetLVEScale(MKVector3::one);
     DodgeLeftRightSetLVEScale();
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 u8 SpyroCynderStrafeState::NoTargetTransition() {
     InputModifier *temp_r3_1351;
     s32 var_r3_1359;
@@ -1017,17 +991,15 @@ u8 SpyroCynderStrafeState::NoTargetTransition() {
         } else {
             var_r3_1359 = MKInput_Pressed(0xE, (MKInputDevices) temp_r3_1351->unk0);
         }
-        if (((u8) var_r3_1359 != 0) && ((s32) this->unk18.unk0 != 2)) {
+        if (((u8) var_r3_1359 != 0) && (M2C_FIELD(&this->unk18, s32 *, 0) != 2)) {
             this->unk18.SetState(this, 2, 0U);
             return 1U;
         }
         var_r3_1347 = 0;
-        /* Duplicate return node #10. Try simplifying control flow for better match */
         return var_r3_1347;
     }
     return var_r3_1347;
 }
-#endif
 
 void SpyroCynderStrafeState::NoTargetUpdate() {
     Spyro *temp_r3_1403;
@@ -1048,7 +1020,6 @@ void SpyroCynderStrafeState::NoTargetExit() {
 
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::Medium'
 void SpyroCynderStrafeState::NoTargetEnter() {
     s32 sp10;
     s32 spC;
@@ -1059,7 +1030,7 @@ void SpyroCynderStrafeState::NoTargetEnter() {
     void *temp_r3_1451;
 
     AnyStateEnter();
-    this->unk10->SetMedium((Spyro::Medium) 1);
+    this->unk10->SetMedium((Spyro::Medium) (s32) 1);
     temp_r8_1437 = this->unk10;
     temp_r7_1441 = temp_r8_1437->unk428;
     temp_r6_1445 = temp_r7_1441 & 0xFFFDF7FF;
@@ -1068,9 +1039,8 @@ void SpyroCynderStrafeState::NoTargetEnter() {
     sp8 = 0x17;
     sp10 = 3;
     temp_r3_1451 = this->unk10->unkB70;
-    M2C_FIELD(M2C_FIELD(temp_r3_1451, void **, 0x44), M2C_UNK (**)(void *, s32 *, M2C_UNK, s32, s32, Spyro *), 0x2C)(temp_r3_1451, &sp8, 0, temp_r6_1445, temp_r7_1441, temp_r8_1437);
+    M2C_FIELD(*(void ***) ((s8 *) temp_r3_1451 + 0x44), M2C_UNK (**)(void *, s32 *, M2C_UNK, s32, s32, Spyro *), 0x2C)(temp_r3_1451, &sp8, 0, temp_r6_1445, temp_r7_1441, temp_r8_1437);
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'Spyro::AnimScriptNode'
 void SpyroCynderStrafeState::SelectAnim() {
