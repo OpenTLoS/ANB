@@ -1397,8 +1397,7 @@ void RopeBridge::HighDetailUpdate() {
     var_r4_2224 = 1;
     temp_f5_2226 = -ROPEBRIDGE_MAXROLL;
     var_r5_2229 = ((u8 *) this->unk184) + 0x50;
-loop_10:
-    if (var_r4_2224 < (s32) (this->unk188 - 1)) {
+    while (var_r4_2224 < (s32) (this->unk188 - 1)) {
         temp_f2_2232 = M2C_FIELD(var_r5_2229, f32 *, 0x4C);
         if (temp_f2_2232 != 0.0f) {
             M2C_FIELD(var_r5_2229, f32 *, 8) = (f32) ((temp_f2_2232 * gUpdateTimeDelta) + M2C_FIELD(var_r5_2229, f32 *, 8));
@@ -1419,7 +1418,6 @@ loop_10:
         var_r4_2224 += 1;
         M2C_FIELD(var_r5_2229, f32 *, 8) = (f32) (0.5f * ((0.5f * (M2C_FIELD(var_r5_2229, f32 *, -0x48) + M2C_FIELD(var_r5_2229, f32 *, 0x58))) + M2C_FIELD(var_r5_2229, f32 *, 8)));
         var_r5_2229 += 0x50;
-        goto loop_10;
     }
 }
 
@@ -1431,13 +1429,11 @@ void RopeBridge::LowDetailUpdate() {
     UpdatePlanks(0xA, 0.018333334f, 8.0f);
     var_r5_2289 = 1;
     var_r3_2290 = 0x50;
-loop_2:
-    if (var_r5_2289 < (s32) (this->unk188 - 1)) {
+    while (var_r5_2289 < (s32) (this->unk188 - 1)) {
         temp_r0_2294 = var_r3_2290 + 8;
         var_r5_2289 += 1;
         var_r3_2290 += 0x50;
         *(f32 *) ((u8 *) this->unk184 + temp_r0_2294) = 0.0f;
-        goto loop_2;
     }
 }
 
@@ -2230,7 +2226,7 @@ s32 RopeBridge::LoadLine(MKIniLine *arg0) {
     s32 var_r31_3702;
 
     var_r31_3702 = 0;
-    if ((MKProp::LoadLine(arg0) != 0) || (LoadStartAndEnd(arg0) != 0) || (arg0->LoadString("plankModel", (const char **) &this->unk198, 1) != 0) || (arg0->LoadFloat("plankSpacing", &this->unk18C, 0) != 0) || (arg0->LoadFloat("sagAmount", &this->unk194, 0) != 0)) {
+    if (((u8) MKProp::LoadLine(arg0) != 0) || ((u8) LoadStartAndEnd(arg0) != 0) || ((u8) arg0->LoadString("plankModel", (const char **) &this->unk198, 1) != 0) || ((u8) arg0->LoadFloat("plankSpacing", &this->unk18C, 0) != 0) || ((u8) arg0->LoadFloat("sagAmount", &this->unk194, 0) != 0)) {
         var_r31_3702 = 1;
     }
     return var_r31_3702;

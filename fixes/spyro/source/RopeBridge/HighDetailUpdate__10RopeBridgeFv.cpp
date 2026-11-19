@@ -9,8 +9,7 @@ void RopeBridge::HighDetailUpdate() {
     var_r4_2224 = 1;
     temp_f5_2226 = -ROPEBRIDGE_MAXROLL;
     var_r5_2229 = ((u8 *) this->unk184) + 0x50;
-loop_10:
-    if (var_r4_2224 < (s32) (this->unk188 - 1)) {
+    while (var_r4_2224 < (s32) (this->unk188 - 1)) {
         temp_f2_2232 = M2C_FIELD(var_r5_2229, f32 *, 0x4C);
         if (temp_f2_2232 != 0.0f) {
             M2C_FIELD(var_r5_2229, f32 *, 8) = (f32) ((temp_f2_2232 * gUpdateTimeDelta) + M2C_FIELD(var_r5_2229, f32 *, 8));
@@ -31,6 +30,5 @@ loop_10:
         var_r4_2224 += 1;
         M2C_FIELD(var_r5_2229, f32 *, 8) = (f32) (0.5f * ((0.5f * (M2C_FIELD(var_r5_2229, f32 *, -0x48) + M2C_FIELD(var_r5_2229, f32 *, 0x58))) + M2C_FIELD(var_r5_2229, f32 *, 8)));
         var_r5_2229 += 0x50;
-        goto loop_10;
     }
 }
