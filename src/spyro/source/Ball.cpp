@@ -235,41 +235,32 @@ void Ball::PlatformAttach(MKProp *arg0, MKCollisionInfo *arg1) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void Ball::PlatformDetach() {
-    s32 sp2C;
-    s8 sp28;
-    MKProp **sp24;
-    s32 sp20;
-    s32 sp1C;
-    s8 sp18;
-    MKProp ***sp10;
-    s32 spC;
-    s32 sp8;
+    u8 msgA[0x14];
+    u8 msgB[0x14];
     MKProp *temp_r3_369;
     void *temp_r3_389;
 
     temp_r3_369 = this->unk234;
     if (temp_r3_369 != NULL) {
-        sp20 = 0;
-        sp1C = 0x24;
-        sp24 = &this->unk238;
-        sp28 = 0;
-        sp2C = 0;
-        M2C_FIELD(temp_r3_369->__vptr, M2C_UNK (**)(s32 *, M2C_UNK, M2C_UNK), 0x2C)(&sp1C, 0x24, 0);
+        M2C_FIELD(msgA, s32 *, 0x4) = 0;
+        M2C_FIELD(msgA, s32 *, 0x0) = 0x24;
+        M2C_FIELD(msgA, MKProp ***, 0x8) = &this->unk238;
+        M2C_FIELD(msgA, u8 *, 0xC) = 0;
+        M2C_FIELD(msgA, s32 *, 0x10) = 0;
+        temp_r3_369->Message((MKMessage *) msgA);
         this->unk234 = NULL;
         return;
     }
     temp_r3_389 = this->unk264;
     if (temp_r3_389 != NULL) {
-        spC = 0;
-        sp8 = 0x9A;
-        sp10 = &this->unk248;
-        sp18 = 0;
-        M2C_FIELD(M2C_FIELD(temp_r3_389, void **, 0x44), M2C_UNK (**)(s32 *, M2C_UNK, M2C_UNK), 0x2C)(&sp8, 0x9A, 0);
+        M2C_FIELD(msgB, s32 *, 0x4) = 0;
+        M2C_FIELD(msgB, s32 *, 0x0) = 0x9A;
+        M2C_FIELD(msgB, MKProp ****, 0x8) = &this->unk248;
+        M2C_FIELD(msgB, u8 *, 0x10) = 0;
+        ((MKProp *) temp_r3_389)->Message((MKMessage *) msgB);
     }
 }
-#endif
 
 void Ball::PlatformUpdate() {
     u8 sp58;
@@ -472,39 +463,37 @@ loop_2:
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 u8 Ball::MeleeHit(MKProp *arg0, float arg1, bool &arg2) {
-    u8 sp1D;
-    u8 sp1C;
-    s32 sp18;
-    f32 sp14;
-    f32 sp10;
-    Ball *spC;
-    s32 sp8;
+    u8 msg[0x18];
     MKVector3 *temp_r31_709;
     s32 temp_r7_680;
+    BallDescriptor *temp_r3_a;
 
     if (arg0 != NULL) {
-        temp_r7_680 = M2C_FIELD(checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x124);
-        spC = NULL;
-        sp10 = arg1;
-        sp14 = 0.0f;
-        sp18 = temp_r7_680;
-        sp8 = 0x5F;
-        sp1C = 1;
-        sp1D = 0;
-        spC = this;
-        arg0->Message(&sp8, 0x5F, 0, temp_r7_680);
-        if ((sp1D != 0) && ((s32) M2C_FIELD(checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x104) != 0)) {
-            temp_r31_709 = ((u8 *) this->unk8) + 0x30;
-            KDSound_Play3d(M2C_FIELD(checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), s32 *, 0x104), temp_r31_709, 0U, -1, 0.0f, 0U);
+        temp_r3_a = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+        temp_r7_680 = M2C_FIELD(temp_r3_a, s32 *, 0x124);
+        M2C_FIELD(msg, Ball **, 0x4) = NULL;
+        M2C_FIELD(msg, f32 *, 0x8) = arg1;
+        M2C_FIELD(msg, f32 *, 0xC) = 0.0f;
+        M2C_FIELD(msg, s32 *, 0x10) = temp_r7_680;
+        M2C_FIELD(msg, s32 *, 0x0) = 0x5F;
+        M2C_FIELD(msg, u8 *, 0x14) = 1;
+        M2C_FIELD(msg, u8 *, 0x15) = 0;
+        M2C_FIELD(msg, Ball **, 0x4) = this;
+        arg0->Message((MKMessage *) msg);
+        if (M2C_FIELD(msg, u8 *, 0x15) != 0) {
+            temp_r3_a = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+            if (M2C_FIELD(temp_r3_a, s32 *, 0x104) != 0) {
+                temp_r31_709 = (MKVector3 *) ((u8 *) this->unk8 + 0x30);
+                temp_r3_a = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+                KDSound_Play3d(M2C_FIELD(temp_r3_a, s32 *, 0x104), temp_r31_709, 0U, -1, 0.0f, 0U);
+            }
         }
-        &arg2 = (bool *) (sp1C);
-        return sp1D;
+        *(u8 *) &arg2 = M2C_FIELD(msg, u8 *, 0x14);
+        return M2C_FIELD(msg, u8 *, 0x15);
     }
     return 0U;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void Ball::SmashHit(MKProp *arg0) {
@@ -3185,21 +3174,23 @@ void Ball::PutInTree() {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 f32 Ball::Resolve() {
-    void *temp_r31_5414;
-    void *temp_r31_5423;
+    BallDescriptor *temp_r31_5414;
+    BallDescriptor *temp_r3_5417;
+    BallDescriptor *temp_r31_5423;
+    BallDescriptor *temp_r3_5425;
 
     KDPropEx::Resolve();
     temp_r31_5414 = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    ((KDSoundFader *) &this->unk1D8)->Init(M2C_FIELD(checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x10C), M2C_FIELD(temp_r31_5414, f32 *, 0x110));
+    temp_r3_5417 = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    ((KDSoundFader *) &this->unk1D8)->Init(M2C_FIELD(temp_r3_5417, f32 *, 0x10C), M2C_FIELD(temp_r31_5414, f32 *, 0x110));
     temp_r31_5423 = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    ((KDSoundFader *) &this->unk200)->Init(M2C_FIELD(checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x114), M2C_FIELD(temp_r31_5423, f32 *, 0x118));
+    temp_r3_5425 = checked_cast<BallDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    ((KDSoundFader *) &this->unk200)->Init(M2C_FIELD(temp_r3_5425, f32 *, 0x114), M2C_FIELD(temp_r31_5423, f32 *, 0x118));
     if (!(((u8) this->unk2AC >> 3U) & 1)) {
         SetGroup(this->unk2A8);
     }
 }
-#endif
 
 #if 0 // DRAFT: pointer/array required
 s32 Ball::LoadDone() {
@@ -3325,26 +3316,24 @@ s32 BallDescriptor::LoadLine(MKIniLine *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkE4'
 void BallDescriptor::Init() {
     GamePropDescriptor::Init();
-    this->unkE4 = 0;
-    this->unkE8 = 0;
-    this->unkEC = 0;
-    this->unkF0 = 0;
-    this->unkF4 = 0;
-    this->unkF8 = 0;
-    this->unk108 = 0;
-    this->unk104 = 0;
-    this->unk100 = 0;
-    this->unkFC = GS_SpyroMeleeHit;
-    this->unk10C = 0.5f;
-    this->unk110 = 1.25f;
-    this->unk114 = 0.5f;
-    this->unk118 = 0.25f;
-    this->unk11C = 0.08f;
+    M2C_FIELD(this, s32 *, 0xE4) = 0;
+    M2C_FIELD(this, s32 *, 0xE8) = 0;
+    M2C_FIELD(this, s32 *, 0xEC) = 0;
+    M2C_FIELD(this, s32 *, 0xF0) = 0;
+    M2C_FIELD(this, s32 *, 0xF4) = 0;
+    M2C_FIELD(this, s32 *, 0xF8) = 0;
+    M2C_FIELD(this, s32 *, 0x108) = 0;
+    M2C_FIELD(this, s32 *, 0x104) = 0;
+    M2C_FIELD(this, s32 *, 0x100) = 0;
+    M2C_FIELD(this, s32 *, 0xFC) = GS_SpyroMeleeHit;
+    M2C_FIELD(this, f32 *, 0x10C) = 0.5f;
+    M2C_FIELD(this, f32 *, 0x110) = 1.25f;
+    M2C_FIELD(this, f32 *, 0x114) = 0.5f;
+    M2C_FIELD(this, f32 *, 0x118) = 0.25f;
+    M2C_FIELD(this, f32 *, 0x11C) = 0.08f;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'groups'
 void Ball_InitModule() {
