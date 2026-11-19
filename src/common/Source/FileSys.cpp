@@ -38,8 +38,8 @@ static M2C_UNK asyncReg;
 static s8 *key_536[6];
 static s8 *gpTempMemFilePatterns = (signed char *) ("*.gsb;*.qsm");
 
-#if 0 // DRAFT: undefined identifier 'FindBestEntry'
 u32 MKArchive_GetOffset(const char *arg0) {
+    RkvFileEntry *FindBestEntry(const char *, int *);
     s32 sp8;
     RkvFileEntry *temp_r3_15;
     u8 var_r6_17;
@@ -54,7 +54,6 @@ u32 MKArchive_GetOffset(const char *arg0) {
     }
     return -1U;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'rkv'
 void MKArchive_Close(int arg0) {
@@ -227,27 +226,23 @@ loop_29:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'const void' to 'void *'
 s32 LanguageSortCompare(const void *arg0, const void *arg1) {
     s32 temp_r3_336;
     void *temp_r4_333;
     void *temp_r5_332;
 
-    temp_r5_332 = *arg0;
-    temp_r4_333 = *arg1;
+    temp_r5_332 = *(void **) arg0;
+    temp_r4_333 = *(void **) arg1;
     temp_r3_336 = M2C_FIELD(temp_r5_332, u8 *, 0x12) - M2C_FIELD(temp_r4_333, u8 *, 0x12);
     if (temp_r3_336 == 0) {
         return M2C_FIELD(temp_r5_332, s16 *, 0x10) - M2C_FIELD(temp_r4_333, s16 *, 0x10);
     }
     return temp_r3_336;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'const void' to 'signed char *'
 s32 FileOrderSortCompare(const void *arg0, const void *arg1) {
-    return M2C_FIELD(*arg0, s16 *, 0x10) - M2C_FIELD(*arg1, s16 *, 0x10);
+    return M2C_FIELD(*(void **) arg0, s16 *, 0x10) - M2C_FIELD(*(void **) arg1, s16 *, 0x10);
 }
-#endif
 
 s32 MKArchive_Save(const char *arg0, bool arg1, void *arg2, int arg3) {
     s32 temp_r3_370;
@@ -319,83 +314,83 @@ s8 *MKArchive_Load(const char *arg0, int *arg1, void *arg2, int arg3) {
 }
 #endif
 
-#if 0 // DRAFT: function call 'Str_Upper(signed char *)' does not match 'Str_Upper(const char *)'
 void MKArchive_SetOrder(RkvFileEntry *arg0) {
-    RkvFileEntry *temp_r3_564;
-    RkvFileEntry *temp_r3_612;
-    s16 temp_r4_572;
-    s16 temp_r4_620;
-    s16 temp_r5_521;
-    s32 temp_r0_534;
-    s8 var_r27_552;
-    s8 var_r28_598;
-    u32 temp_r3_546;
-    u32 temp_r3_592;
+    s8 *upper;
+    s8 *name;
+    s8 *code;
+    s8 *needle;
+    s8 *suffix;
+    RkvFileEntry *entry;
+    u32 match;
+    u32 offset;
+    s32 lang;
+    s16 order;
 
-    if (((RkvTOC *) pMainRkv != NULL) && ((s16) arg0->unk10 <= 0)) {
-        temp_r5_521 = fileOrderId;
-        fileOrderId = temp_r5_521 + 1;
-        arg0->unk10 = temp_r5_521;
-        System_GetCommandLineParameter("languageOrder", 0U);
-        if ((u32) M2C_ERROR(/* Read from unset register $r3 */) != 0U) {
-            Str_Upper(arg0->unk0);
-            temp_r0_534 = M2C_ERROR(/* Read from unset register $r3 */);
-            Translation_GetLanguageName((TranslationLanguage) 0);
-            temp_r3_546 = strstr(temp_r0_534, Str_Printf(".%s", M2C_ERROR(/* Read from unset register $r3 */), "*.gsb;*.qsm"));
-            if (temp_r3_546 != 0U) {
-                var_r27_552 = 2;
+    if ((pMainRkv != NULL) && (arg0->unk10 <= 0)) {
+        order = fileOrderId;
+        fileOrderId = order + 1;
+        arg0->unk10 = order;
+        if (((s8 * (*)(const char *, bool)) System_GetCommandLineParameter)("languageOrder", 0) != NULL) {
+            upper = ((s8 * (*)(const char *)) Str_Upper)((const char *) arg0->unk0);
+            name = ((s8 * (*)(TranslationLanguage)) Translation_GetLanguageName)((TranslationLanguage) 0);
+            needle = Str_Printf(".%s", name);
+            match = strstr((s32) upper, needle);
+            if (match != 0U) {
+                offset = match - (u32) upper;
+                lang = 2;
                 do {
-                    Translation_GetLanguageName((TranslationLanguage) var_r27_552);
-                    temp_r3_564 = (const char *) (pMainRkv->GetEntry(Str_Printf("%.*s.%s", temp_r3_546 - temp_r0_534, arg0->unk0, M2C_ERROR(/* Read from unset register $r3 */))));
-                    if ((temp_r3_564 != NULL) && ((s16) temp_r3_564->unk10 <= 0)) {
+                    name = ((s8 * (*)(TranslationLanguage)) Translation_GetLanguageName)((TranslationLanguage) lang);
+                    entry = pMainRkv->GetEntry((const char *) Str_Printf("%.*s.%s", offset, arg0->unk0, name));
+                    if ((entry != NULL) && (entry->unk10 <= 0)) {
                         arg0->unk12 = 1;
-                        temp_r4_572 = fileOrderId;
-                        fileOrderId = temp_r4_572 + 1;
-                        temp_r3_564->unk10 = temp_r4_572;
-                        temp_r3_564->unk12 = var_r27_552;
+                        order = fileOrderId;
+                        fileOrderId = order + 1;
+                        entry->unk10 = order;
+                        entry->unk12 = (s8) lang;
                     }
-                    var_r27_552 += 1;
-                } while (var_r27_552 < 0xD);
+                    lang += 1;
+                } while (lang < 0xD);
             }
-            Translation_GetLanguageCode((TranslationLanguage) 0);
-            temp_r3_592 = strstr(temp_r0_534, Str_Printf("%s.", M2C_ERROR(/* Read from unset register $r3 */), "*.gsb;*.qsm"));
-            if (temp_r3_592 != 0U) {
-                var_r28_598 = 2;
+            code = ((s8 * (*)(TranslationLanguage)) Translation_GetLanguageCode)((TranslationLanguage) 0);
+            needle = Str_Printf("%s.", code);
+            match = strstr((s32) upper, needle);
+            if (match != 0U) {
+                suffix = (s8 *) (match + 3);
+                offset = match - (u32) upper;
+                lang = 2;
                 do {
-                    Translation_GetLanguageCode((TranslationLanguage) var_r28_598);
-                    temp_r3_612 = (const char *) (pMainRkv->GetEntry(Str_Printf("%.*s%s.%s", temp_r3_592 - temp_r0_534, arg0->unk0, M2C_ERROR(/* Read from unset register $r3 */), temp_r3_592 + 3)));
-                    if ((temp_r3_612 != NULL) && ((s16) temp_r3_612->unk10 <= 0)) {
+                    code = ((s8 * (*)(TranslationLanguage)) Translation_GetLanguageCode)((TranslationLanguage) lang);
+                    entry = pMainRkv->GetEntry((const char *) Str_Printf("%.*s%s.%s", offset, arg0->unk0, code, suffix));
+                    if ((entry != NULL) && (entry->unk10 <= 0)) {
                         arg0->unk12 = 1;
-                        temp_r4_620 = fileOrderId;
-                        fileOrderId = temp_r4_620 + 1;
-                        temp_r3_612->unk10 = temp_r4_620;
-                        temp_r3_612->unk12 = var_r28_598;
+                        order = fileOrderId;
+                        fileOrderId = order + 1;
+                        entry->unk10 = order;
+                        entry->unk12 = (s8) lang;
                     }
-                    var_r28_598 += 1;
-                } while (var_r28_598 < 0xD);
+                    lang += 1;
+                } while (lang < 0xD);
             }
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'FindBestEntry'
 s32 MKArchive_Exists(const char *arg0, int *arg1) {
+    RkvFileEntry *FindBestEntry(const char *, int *);
     RkvFileEntry *temp_r3_659;
 
-    if ((((u8 (*)(M2C_UNK)) pExistInterceptHandler) != NULL) && (pExistInterceptHandler(0) != 0)) {
+    if ((((u8 (*)(M2C_UNK)) pExistInterceptHandler) != NULL) && (((u8 (*)(const char *, int *, s32)) pExistInterceptHandler)(arg0, arg1, 0) != 0)) {
         return 1;
     }
     temp_r3_659 = FindBestEntry(arg0, NULL);
     if ((temp_r3_659 != NULL) && (arg1 != NULL)) {
         *arg1 = (s32) temp_r3_659->unk4;
     }
-    if ((temp_r3_659 != NULL) && ((s16) temp_r3_659->unk10 == 0)) {
+    if ((temp_r3_659 != NULL) && (temp_r3_659->unk10 == 0)) {
         temp_r3_659->unk10 = -1;
     }
-    return temp_r3_659 != NULL;
+    return (s32) (temp_r3_659 != NULL);
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 s8 *(*MKArchive_SetLoadInterceptHandler(void *(*arg0)(const char *, int *, void *, int *)) {
@@ -407,18 +402,16 @@ s8 *(*MKArchive_SetLoadInterceptHandler(void *(*arg0)(const char *, int *, void 
 }
 #endif
 
-#if 0 // DRAFT: function call 'File_Open(signed char *, int)' does not match 'File_Open(const char *, int)'
 s32 RkvTOC::GetAsyncHandle() {
     if ((u8) this->unk70 == 0) {
-        this->unk6C = File_Open(&this->unk0, 1);
+        this->unk6C = File_Open((const char *) &this->unk0, 1);
     }
     this->unk70 = 0;
     return this->unk6C;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'EntryCompare'
 RkvFileEntry *RkvTOC::GetEntry(const char *arg0) {
+    void EntryCompare(const void *, const void *);
     RkvFileEntry *var_r3_725;
     s8 *temp_r0_727;
 
@@ -426,14 +419,13 @@ RkvFileEntry *RkvTOC::GetEntry(const char *arg0) {
     temp_r0_727 = this->unk68;
     if (temp_r0_727 != NULL) {
         *key_536 = (signed char *) (arg0);
-        var_r3_725 = Util_BinarySearch(key_536, temp_r0_727, this->unk64, 0x18, (s32 (*)(void *, void *)) EntryCompare);
+        var_r3_725 = (RkvFileEntry *) Util_BinarySearch(key_536, temp_r0_727, this->unk64, 0x18, (int (*)(const void *, const void *)) EntryCompare);
         if ((var_r3_725 != NULL) && ((s32) var_r3_725->unk8 < 0)) {
             var_r3_725 = NULL;
         }
     }
     return var_r3_725;
 }
-#endif
 
 s32 RkvTOC::Deinit() {
     s8 *temp_r31_771;
@@ -624,19 +616,18 @@ loop_27:
 }
 #endif
 
-#if 0 // DRAFT: function call 'strcpy(signed char *, const char *)' does not match 'strcpy(char *, const char *)'
 s32 RkvTOC::Init(const char *arg0, bool arg1, unsigned int arg2, int arg3, const char *arg4) {
     s32 var_r30_1177;
     s8 *var_r3_1182;
 
     var_r30_1177 = arg3;
-    strcpy(&this->unk0, arg0);
+    strcpy((char *) &this->unk0, arg0);
     if (arg4 != NULL) {
         var_r3_1182 = (signed char *) (arg4);
     } else {
         var_r3_1182 = Str_GetFilenameFromPath(arg0);
     }
-    strcpy(&this->unk40, var_r3_1182);
+    strcpy((char *) &this->unk40, (char *) var_r3_1182);
     this->unk60 = -1;
     this->unk64 = -1;
     this->unk68 = NULL;
@@ -656,13 +647,10 @@ s32 RkvTOC::Init(const char *arg0, bool arg1, unsigned int arg2, int arg3, const
     M2C_FIELD(&asyncReg, s32 *, 0x80) = 1;
     return 1;
 }
-#endif
 
-#if 0 // DRAFT: function call 'Str_CompareIgnoreCase(const void, const void)' does not match 'Str_CompareIgnoreCase(const char *, const char *)'
 void EntryCompare(const void *arg0, const void *arg1) {
-    Str_CompareIgnoreCase(*arg0, *arg1);
+    Str_CompareIgnoreCase(*(const char **) arg0, *(const char **) arg1);
 }
-#endif
 
 void MKArchive_Update() {
 
