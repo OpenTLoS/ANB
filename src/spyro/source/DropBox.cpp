@@ -406,6 +406,7 @@ void DropBox::Message(MKMessage *arg0) {
 
 void DropBox::SpawnEnemies() {
     u8 sp1C[0x40];
+    s32 var_i_1;
     MKVector3 sp10;
     f32 sp5C;
     SpawnerObject *temp_r4_724;
@@ -425,14 +426,18 @@ void DropBox::SpawnEnemies() {
     var_r29_670 = 0;
 loop_2:
     if ((var_r31_668 < 4) && (var_r31_668 < (s32) this->unk210)) {
-        M2C_STRUCT_COPY(sp1C, &Matrix::identity, 0x40);
+        for (var_i_1 = 0; var_i_1 < 0x10; var_i_1++) {
+            ((u32 *) sp1C)[var_i_1] = ((u32 *) &Matrix::identity)[var_i_1];
+        }
         temp_r27_683 = (u8 *) this + var_r29_670;
         MKModel_CalculateRefPointWorldPosition(this->unk4, M2C_FIELD(temp_r27_683, s32 *, 0x1E0), &sp10);
         *(f32 *) (sp1C + 0x34) = sp10.unk0;
         *(f32 *) (sp1C + 0x38) = sp10.unk4;
         *(f32 *) (sp1C + 0x3C) = sp10.unk8;
         sp5C = 1.0f;
-        M2C_STRUCT_COPY((u8 *) M2C_FIELD(temp_r27_683, SpawnPointObject **, 0x1DC) + 0xC, sp1C, 0x40);
+        for (var_i_1 = 0; var_i_1 < 0x10; var_i_1++) {
+            ((u32 *) ((u8 *) M2C_FIELD(temp_r27_683, SpawnPointObject **, 0x1DC) + 0xC))[var_i_1] = ((u32 *) sp1C)[var_i_1];
+        }
         M2C_FIELD(M2C_FIELD(temp_r27_683, SpawnPointObject **, 0x1DC)->unk4, s32 *, 4) = 0x4000;
         this->unk1D4->AddSpawnPoint(M2C_FIELD(temp_r27_683, SpawnPointObject **, 0x1DC));
         var_r31_668 += 1;
@@ -928,6 +933,6 @@ s32 DropBoxDescriptor::LoadLine(MKIniLine *arg0) {
 
 void DropBoxDescriptor::Init() {
     ShatterableDescriptor::Init();
-    this->unk174 = 0;
+    M2C_FIELD(this, s32 *, 0x174) = 0;
     M2C_FIELD(this, Explosion4 **, 0x16C) = 0;
 }
