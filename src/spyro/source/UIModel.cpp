@@ -64,20 +64,24 @@ void UIAnimatedModel::Update() {
 }
 
 void UIModel::UpdateMatrix(RenderContext *arg0) {
-    Matrix sp40;
+    Matrix sp40 __attribute__((aligned(16)));
     MKVector3 sp30;
 
     /* Lazily initialise the two static camera vectors on first use. */
     if ((s8) init_577 == 0) {
-        camera_576.unk0 = 0.0f;
-        camera_576.unk4 = 0.0f;
-        camera_576.unk8 = 0.0f;
+        MKVector3 zero;
+        zero.unk0 = 0.0f;
+        zero.unk4 = 0.0f;
+        zero.unk8 = 0.0f;
+        camera_576 = zero;
         init_577 = 1;
     }
     if ((s8) init_580 == 0) {
-        lookat_579.unk0 = 0.0f;
-        lookat_579.unk4 = 0.0f;
-        lookat_579.unk8 = 1.0f;
+        MKVector3 aim;
+        aim.unk0 = 0.0f;
+        aim.unk4 = 0.0f;
+        aim.unk8 = 1.0f;
+        lookat_579 = aim;
         init_580 = 1;
     }
     MKView_SetCameraLookAt(camera_576, lookat_579, 0.0f);
