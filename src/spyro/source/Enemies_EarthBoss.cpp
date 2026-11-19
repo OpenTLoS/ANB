@@ -578,7 +578,6 @@ void EarthBoss::ShowFist(bool arg0) {
     }
 }
 
-#if 0 // DRAFT: illegal operands 'EarthBossDescriptor' != 'float'
 void EarthBoss::UpdatePhrasesAndSounds() {
     EnemyDescriptor *temp_r3_749;
     f32 temp_f1_851;
@@ -599,10 +598,10 @@ void EarthBoss::UpdatePhrasesAndSounds() {
     var_r29_781 = 0;
     var_r30_782 = 0;
 loop_3:
-    if ((temp_f30_775 != 0.0f) && (*(checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + (var_r30_782 + 0x2D4)) != 0.0f) && (this->unkCEC > *(checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + (var_r30_782 + 0x2D4))) && (temp_f30_775 <= *(checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + (var_r30_782 + 0x2D4)))) {
-        temp_f31_812 = 2.0f * M2C_FIELD(checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x2FC);
-        this->unkCF0 = MKRand_Float((int *) &gViewSeed, M2C_FIELD(checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x2FC), temp_f31_812);
-        this->unkCE8 = (signed char *) (checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + (var_r30_782 + 0x2B4));
+    if ((temp_f30_775 != 0.0f) && (*(f32 *) (((u8 *) checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)) + (var_r30_782 + 0x2D4)) != 0.0f) && (this->unkCEC > *(f32 *) (((u8 *) checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)) + (var_r30_782 + 0x2D4))) && (temp_f30_775 <= *(f32 *) (((u8 *) checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)) + (var_r30_782 + 0x2D4)))) {
+        temp_f31_812 = 2.0f * (*(f32 *) (((u8 *) checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)) + 0x2FC));
+        this->unkCF0 = MKRand_Float((int *) &gViewSeed, (*(f32 *) (((u8 *) checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)) + 0x2FC)), temp_f31_812);
+        this->unkCE8 = (signed char *) (((u8 *) checked_cast<EarthBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)) + (var_r30_782 + 0x2B4));
     } else {
         var_r29_781 += 1;
         var_r30_782 += 0x24;
@@ -611,7 +610,7 @@ loop_3:
         }
     }
     if ((this->unkCF0 < 0.0f) && ((s8 *) this->unkCE8 != NULL) && (PhrasePlayer_IsAnyEventPlaying() == 0)) {
-        this->unkCE4 = PhrasePlayer_PlayEvent(this->unkCE8);
+        this->unkCE4 = PhrasePlayer_PlayEvent((const char *) this->unkCE8);
         this->unkCF0 = 0.0f;
         this->unkCE8 = NULL;
     }
@@ -621,7 +620,6 @@ loop_3:
         this->unkCF0 = temp_f1_851 - gUpdateTimeDelta;
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'Matrix' to 'float'
 void EarthBoss::UpdateCollisionItems() {
@@ -737,9 +735,7 @@ void EarthBoss::UpdateCollisionItems() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'EarthBoss' to 'signed char *'
 void EarthBoss::TempDisableCollision(bool arg0) {
-    s32 temp_r0_1109;
     s32 var_ctr_1107;
     s32 var_ctr_1117;
     s32 var_r4_1104;
@@ -749,24 +745,18 @@ void EarthBoss::TempDisableCollision(bool arg0) {
     var_r5_1102 = 0;
     var_r4_1104 = 0;
     if (arg0 != 0) {
-        var_ctr_1107 = 6;
-        do {
-            temp_r0_1109 = var_r5_1102 + 0xB10;
+        for (var_ctr_1107 = 0; var_ctr_1107 < 6; var_ctr_1107++) {
+            M2C_FIELD(*(void **) (((u8 *) this) + var_r5_1102 + 0xB10), u8 *, 4) = 0;
             var_r5_1102 += 0x48;
-            M2C_FIELD(*(this + temp_r0_1109), s8 *, 4) = 0;
-            var_ctr_1107 -= 1;
-        } while (var_ctr_1107 != 0);
+        }
         return;
     }
-    var_ctr_1117 = 6;
-    do {
-        temp_r5_1119 = this + var_r4_1104;
+    for (var_ctr_1117 = 0; var_ctr_1117 < 6; var_ctr_1117++) {
+        temp_r5_1119 = (void *) (((u8 *) this) + var_r4_1104);
         var_r4_1104 += 0x48;
         M2C_FIELD(M2C_FIELD(temp_r5_1119, void **, 0xB10), u8 *, 4) = (u8) M2C_FIELD(temp_r5_1119, u8 *, 0xB54);
-        var_ctr_1117 -= 1;
-    } while (var_ctr_1117 != 0);
+    }
 }
-#endif
 
 void EarthBoss::UpdateEnemyHud() {
     EnemyHudData sp8;
@@ -781,7 +771,6 @@ void EarthBoss::UpdateEnemyHud() {
     }
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBoss::Despawn(bool arg0) {
     EarthBossArm *temp_r3_1176;
 
@@ -789,11 +778,10 @@ void EarthBoss::Despawn(bool arg0) {
     M2C_FIELD(&gb, s32 *, 0x360) = 0;
     temp_r3_1176 = this->unkCC0;
     if (temp_r3_1176 != NULL) {
-        M2C_FIELD(temp_r3_1176->__vptr, M2C_UNK (**)(), 0x34)();
+        M2C_FIELD(M2C_FIELD(temp_r3_1176, void ***, 0x44), void (**)(void *), 0x34)(temp_r3_1176);
     }
     UpdateEnemyHud();
 }
-#endif
 
 s32 EarthBoss::Spawn(const Matrix *arg0, SpawnPointRef *arg1) {
     if (Enemy::Spawn(arg0, arg1) != 0) {
@@ -1146,17 +1134,16 @@ s32 EarthBoss::LoadLine(MKIniLine *arg0) {
     return var_r31_1913;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'EarthBoss' to 'MKAnimScript *'
 void EarthBoss::Deinit() {
-    MKAnimScript *temp_r30_1949;
     s32 var_r29_1945;
+    MKAnimScript *temp_r30_1949;
     s32 var_r31_1946;
 
     Enemy::Deinit();
     var_r29_1945 = 0;
     var_r31_1946 = 0;
     do {
-        temp_r30_1949 = *(this + (var_r31_1946 + 0xB10));
+        temp_r30_1949 = *((MKAnimScript **) (((u8 *) this) + var_r31_1946 + 0xB10));
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(temp_r30_1949, NULL, 0);
         } else {
@@ -1168,7 +1155,6 @@ void EarthBoss::Deinit() {
     KDSound_Stop((int *) &this->unkCE0);
     PhrasePlayer_StopEvent(this->unkCE4);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void EarthBoss::Init() {
@@ -1249,7 +1235,6 @@ void EarthBossDescriptor::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: function call 'strcpy(signed char *, signed char *)' does not match 'strcpy(char *, const char *)'
 s32 EarthBossDescriptor::LoadLine(MKIniLine *arg0) {
     s8 sp36;
     s8 sp2C;
@@ -1270,20 +1255,20 @@ s32 EarthBossDescriptor::LoadLine(MKIniLine *arg0) {
         var_r29_2156 = arg0->unkC->GetSubLine(arg0);
 loop_11:
         if (var_r29_2156 != NULL) {
-            strcpy(&sp2C, var_r29_2156->GetFieldName());
-            if (strnicmp("hurtPhrase", &sp2C, 0xA) == 0) {
-                strcpy(&spC, &sp36);
+            strcpy((char *) &sp2C, (const char *) var_r29_2156->GetFieldName());
+            if (strnicmp("hurtPhrase", (const char *) &sp2C, 0xA) == 0) {
+                strcpy((char *) &spC, (const char *) &sp36);
                 temp_ret_2176 = atoi(&spC);
                 if (temp_ret_2176 <= 2) {
-                    var_r29_2156->LoadString(Str_Printf("hurtPhrase%s", &spC, M2C_BITWISE(f32, temp_ret_2176)), &sp8, 0);
-                    strcpy(this + (((atoi(&spC) - 1) * 0x24) + 0x2B4), sp8);
+                    var_r29_2156->LoadString((const char *) Str_Printf("hurtPhrase%s", &spC, M2C_BITWISE(f32, temp_ret_2176)), (const char **) &sp8, 0);
+                    strcpy((char *) (((u8 *) this) + ((atoi(&spC) - 1) * 0x24) + 0x2B4), (const char *) sp8);
                 }
-            } else if (strnicmp("Percentage", &sp2C, 0xA) == 0) {
-                strcpy(&spC, &sp36);
+            } else if (strnicmp("Percentage", (const char *) &sp2C, 0xA) == 0) {
+                strcpy((char *) &spC, (const char *) &sp36);
                 if (atoi(&spC) <= 2) {
                     temp_ret_2216 = atoi(&spC);
                     temp_r5_2219 = (temp_ret_2216 - 1) * 0x24;
-                    var_r29_2156->LoadFloat(Str_Printf("percentage%s", &spC, temp_r5_2219, M2C_BITWISE(f32, temp_ret_2216)), this + (temp_r5_2219 + 0x2D4), 0);
+                    var_r29_2156->LoadFloat((const char *) Str_Printf("percentage%s", &spC, temp_r5_2219, M2C_BITWISE(f32, temp_ret_2216)), (f32 *) (((u8 *) this) + temp_r5_2219 + 0x2D4), 0);
                 }
             }
             var_r29_2156 = var_r29_2156->unkC->GetNextLine(var_r29_2156);
@@ -1293,12 +1278,10 @@ loop_11:
     }
     return arg0->LoadFloat("phraseDelay", &this->unk2FC, 0);
 }
-#endif
 
-#if 0 // DRAFT: function call 'strcpy(unsigned char *, const char[1])' does not match 'strcpy(char *, const char *)'
 void EarthBossDescriptor::Init() {
-    s32 var_r28_2276;
     s32 var_r30_2270;
+    s32 var_r28_2276;
     void *temp_r29_2281;
 
     EnemyDescriptor::Init();
@@ -1309,14 +1292,13 @@ void EarthBossDescriptor::Init() {
     this->unk1D4 = 0;
     this->unk2FC = 1.0f;
     do {
-        temp_r29_2281 = this + var_r30_2270;
-        strcpy(((u8 *) temp_r29_2281) + 0x2B4, "");
+        temp_r29_2281 = (void *) (((u8 *) this) + var_r30_2270);
+        strcpy((char *) (((u8 *) temp_r29_2281) + 0x2B4), "");
         var_r28_2276 += 1;
         M2C_FIELD(temp_r29_2281, f32 *, 0x2D4) = 0.0f;
         var_r30_2270 += 0x24;
     } while (var_r28_2276 < 2);
 }
-#endif
 
 f32 EarthBossArm::GetCollisionHeight() {
     return 400.0f;
@@ -1388,24 +1370,20 @@ void EarthBossArm::Message(MKMessage *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk4C'
 void EarthBossArm::Disable() {
     Enemy *temp_r31_2456;
 
     this->unk18 = this->unk18 | 0x80000000;
-    this->unk4C.UnregisterTargetable();
+    ((Targetable *) &this->pad4C)->UnregisterTargetable();
     temp_r31_2456 = this->unk370;
     M2C_FIELD(GetCollisionInfo(), Enemy **, 8) = temp_r31_2456;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk4C'
 void EarthBossArm::Enable() {
     this->unk18 = this->unk18 & 0x7FFFFFFF;
-    this->unk4C.RegisterTargetable();
+    ((Targetable *) &this->pad4C)->RegisterTargetable();
     M2C_FIELD(GetCollisionInfo(), EarthBossArm **, 8) = this;
 }
-#endif
 
 void EarthBossArm::Reset() {
     MKProp::Reset();
@@ -1972,7 +1950,6 @@ void EarthBossArm::SetRetracted() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'float' to 'MKModel *'
 void EarthBossArm::UpdateExtensionBone(MKDynamicBone *arg0, void *arg1) {
     Matrix sp30;
     M2C_UNK sp2C;
@@ -1983,9 +1960,9 @@ void EarthBossArm::UpdateExtensionBone(MKDynamicBone *arg0, void *arg1) {
     f32 sp10;
     Animation *temp_r3_3437;
 
-    temp_r3_3437 = MKModel_GetAnimation(M2C_BITWISE(MKModel *, this->unk24));
+    temp_r3_3437 = MKModel_GetAnimation(M2C_FIELD(this, MKModel **, 0x24));
     sp18 = 0.0f;
-    sp10 = arg0->unk68;
+    sp10 = M2C_FIELD(arg0, f32 *, 0x68);
     sp14 = 0.0f;
     sp28 = (f64) sp18;
     sp20 = (f64) sp10;
@@ -1994,9 +1971,8 @@ void EarthBossArm::UpdateExtensionBone(MKDynamicBone *arg0, void *arg1) {
     sp30.unk34 = (*(f32 *) ((u8 *) &sp20 + 0x4));
     sp30.unk38 = (f32) sp28;
     sp30.unk3C = 1.0f;
-    temp_r3_3437->SetCustomMatrix(arg0->unk64, &sp30, (AnimationMatrixPosition) 4, 0U);
+    temp_r3_3437->SetCustomMatrix(M2C_FIELD(arg0, s32 *, 0x64), &sp30, (AnimationMatrixPosition) 4, 0U);
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'float' to 'MKModel *'
 void EarthBossArm::UpdateElbowBone(MKDynamicBone *arg0, void *arg1) {
@@ -2197,19 +2173,19 @@ void EarthBossArm::UpdateShoulderBone(MKDynamicBone *arg0, void *arg1) {
 
 }
 
-#if 0 // DRAFT: undefined identifier 'fabs'
+extern "C" f64 fabs(f64);
 void EarthBossArm::UpdateRetraction() {
     f32 temp_f0_3865;
     f32 temp_f3_3874;
     f32 var_f3_3864;
+    f32 temp_f1_diff;
     s32 var_ctr_3855;
     s32 var_r4_3854;
     void *temp_r5_3857;
 
     var_r4_3854 = 0x100;
-    var_ctr_3855 = 4;
-    do {
-        temp_r5_3857 = this + var_r4_3854;
+    for (var_ctr_3855 = 0; var_ctr_3855 < 4; var_ctr_3855++) {
+        temp_r5_3857 = (void *) (((u8 *) this) + var_r4_3854);
         if ((u8) M2C_FIELD(temp_r5_3857, u8 *, 0xD8) == 0) {
             var_f3_3864 = 1.0f;
             temp_f0_3865 = (gUpdateTimeDelta * 1.0f) + M2C_FIELD(temp_r5_3857, f32 *, 0xD4);
@@ -2221,7 +2197,8 @@ void EarthBossArm::UpdateRetraction() {
             M2C_FIELD(temp_r5_3857, f32 *, 0xD4) = var_f3_3864;
             temp_f3_3874 = M2C_FIELD(temp_r5_3857, f32 *, 0xD0);
             M2C_FIELD(temp_r5_3857, f32 *, 0xC8) = (f32) ((M2C_FIELD(temp_r5_3857, f32 *, 0xD4) * (M2C_FIELD(temp_r5_3857, f32 *, 0xCC) - temp_f3_3874)) + temp_f3_3874);
-            if ((M2C_FIELD(temp_r5_3857, f32 *, 0xD4) >= 1.0f) || ((f32) fabs(M2C_FIELD(temp_r5_3857, f32 *, 0xCC) - M2C_FIELD(temp_r5_3857, f32 *, 0xC8)) < 0.01f)) {
+            temp_f1_diff = M2C_FIELD(temp_r5_3857, f32 *, 0xCC) - M2C_FIELD(temp_r5_3857, f32 *, 0xC8);
+            if ((M2C_FIELD(temp_r5_3857, f32 *, 0xD4) >= 1.0f) || (((temp_f1_diff < 0.0f) ? -temp_f1_diff : temp_f1_diff) < 0.01f)) {
                 if ((s32) this->unk38C == 1) {
                     this->unk38C = 2;
                 }
@@ -2229,10 +2206,8 @@ void EarthBossArm::UpdateRetraction() {
             }
         }
         var_r4_3854 += 0x80;
-        var_ctr_3855 -= 1;
-    } while (var_ctr_3855 != 0);
+    }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'fabs'
 void EarthBossArm::UpdateExtension() {
@@ -3193,14 +3168,13 @@ void EarthBossArm::Init2(EarthBoss *arg0) {
     SetRetracted();
 }
 
-#if 0 // DRAFT: function call 'MKModel_Create(MKHeap *, signed char *, int, int)' does not match 'MKModel_Create(const char *, const char *, int, MKModelSLW *)'
 s32 EarthBossArm::LoadDone() {
     MKCollisionInfo *var_r3_5565;
     MKHeap *temp_r31_5547;
 
     MKProp::LoadDone();
     temp_r31_5547 = ((Animation *) (M2C_FIELD(this->unk0, Animation **, 0x30)))->GetName();
-    this->unk4 = MKModel_Create(MKModel_GetName(M2C_FIELD(this->unk0, MKModel **, 0x2C)), (s8 *) temp_r31_5547, 2, NULL);
+    this->unk4 = MKModel_Create((const char *) MKModel_GetName(M2C_FIELD(this->unk0, MKModel **, 0x2C)), (const char *) temp_r31_5547, 2, (MKModelSLW *) NULL);
     this->unk8 = (void *) (MKModel_GetWorldMatrix(this->unk4));
     if (MKHeap::Current() != NULL) {
         var_r3_5565 = (MKCollisionInfo *) (((MKHeap *) (MKHeap::Current()))->Alloc(0x58, NULL, 0));
@@ -3213,7 +3187,6 @@ s32 EarthBossArm::LoadDone() {
     this->unk38C = 0;
     this->unk3A0.Init(this->unk4, 0.75f, 0.25f);
 }
-#endif
 
 void EarthBossArm::Init() {
     MKCollisionInfo *var_r3_5620;
@@ -3236,19 +3209,15 @@ void EarthBossArm::Init() {
     this->unk450 = 0.0f;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'void (EarthBossArm::*)(MKDynamicBone *, void *)const ' to 'void (*)(MKDynamicBone *, void *)'
 void EarthBossArmDescriptor::LoadDone() {
     s32 var_r29_5657;
     s8 temp_r30_5655;
+    void (EarthBossArm::*mp_r31)(MKDynamicBone *, void *);
 
     MKPropDescriptor::LoadDone();
     temp_r30_5655 = ((Animation *) this->unk30)->GetNmbrOfNodes();
-    var_r29_5657 = 0;
-loop_2:
-    if (var_r29_5657 < temp_r30_5655) {
-        MKDynamicBone_SetUpdater(MKDynamicBone_GetDynamicBone(this->unk2C, var_r29_5657), (void (*)(MKDynamicBone *, void *)) &EarthBossArm::UpdateShoulderBone, NULL);
-        var_r29_5657 += 1;
-        goto loop_2;
+    mp_r31 = &EarthBossArm::UpdateShoulderBone;
+    for (var_r29_5657 = 0; var_r29_5657 < temp_r30_5655; var_r29_5657 += 1) {
+        MKDynamicBone_SetUpdater((MKDynamicBone *) MKDynamicBone_GetDynamicBone(this->unk2C, var_r29_5657), *(void (**)(MKDynamicBone *, void *)) &mp_r31, NULL);
     }
 }
-#endif
