@@ -3191,7 +3191,7 @@ s32 Cynder::LoadLine(MKIniLine *arg0) {
     var_r29 = 0;
     do {
         temp_r3 = Str_Printf("iRegionID_0%d", var_r27 + 1);
-        if (arg0->LoadInt((const char *) temp_r3, (int *) ((u8 *) this + (var_r29 + 0xDA4)), 0) != 0) {
+        if (((u8) arg0->LoadInt((const char *) temp_r3, (int *) ((u8 *) this + (var_r29 + 0xDA4)), 0)) != 0) {
             return 1;
         }
         var_r27 += 1;
@@ -3399,8 +3399,8 @@ loop_11:
 }
 
 void CynderDescriptor::Init() {
-    s32 var_r28_6409;
     s32 var_r30_6403;
+    s32 var_r28_6409;
     void *temp_r29_6416;
 
     EnemyDescriptor::Init();

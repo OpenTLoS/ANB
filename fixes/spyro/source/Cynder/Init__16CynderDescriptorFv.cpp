@@ -1,6 +1,6 @@
 void CynderDescriptor::Init() {
-    s32 var_r28_6409;
     s32 var_r30_6403;
+    s32 var_r28_6409;
     void *temp_r29_6416;
 
     EnemyDescriptor::Init();
