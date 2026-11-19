@@ -120,124 +120,48 @@ loop_2:
     return temp_r7_190;
 }
 
-#if 0 // DRAFT: ')' expected
-s32 Str_snPrintf(char *arg0, int arg1, const char *arg2, ... arg3) {
-    s8 **sp70;
-    M2C_UNK *sp6C;
-    s32 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    s32 sp24;
-    s32 sp20;
-    s32 sp1C;
-    s32 sp18;
-    s32 sp14;
-    s8 *sp10;
-    s32 spC;
-    s8 *sp8;
-    s32 temp_r4_276;
-    s8 *temp_r29_262;
-    u32 temp_r3_272;
+s32 Str_snPrintf(char *arg0, int arg1, const char *arg2, ...) {
+    va_list args;
+    s8 *dst;
+    s32 newIndex;
+    u32 len;
 
-    if (M2C_ERROR(/* Read from unset register $cr0_eq */)) {
-        sp28 = farg0;
-        sp30 = farg1;
-        sp38 = farg2;
-        sp40 = farg3;
-        sp48 = farg4;
-        sp50 = farg5;
-        sp58 = farg6;
-        sp60 = farg7;
-    }
-    sp8 = arg0;
-    spC = arg1;
-    sp10 = arg2;
-    sp14 = arg3;
-    sp18 = arg4;
-    sp1C = arg5;
-    sp20 = arg6;
-    sp24 = arg7;
     if ((arg0 == NULL) || (arg1 == 0)) {
         return 0;
     }
-    temp_r29_262 = &buffer + bufferIndex;
-    sp68 = 0x03000000;
-    sp6C = &arg_sp8;
-    sp70 = &sp8;
-    vsprintf(temp_r29_262, arg2, (struct _anonymous *) &sp68);
-    temp_r3_272 = strlen(temp_r29_262);
-    temp_r4_276 = bufferIndex + ((temp_r3_272 + 0x10) & 0xFFFFFFF0);
-    bufferIndex = temp_r4_276;
-    if ((s32) (temp_r4_276 + 0x400) > 0x4000) {
+    dst = (s8 *) ((u8 *) &buffer + bufferIndex);
+    va_start(args, arg2);
+    vsprintf((char *) dst, arg2, args);
+    va_end(args);
+    len = strlen((char *) dst);
+    newIndex = bufferIndex + ((len + 0x10) & 0xFFFFFFF0);
+    bufferIndex = newIndex;
+    if ((s32) (newIndex + 0x400) > 0x4000) {
         bufferIndex = 0;
     }
-    if ((s32) temp_r3_272 >= arg1) {
-        strncpy(arg0, temp_r29_262, (u32) arg1);
+    if ((s32) len >= arg1) {
+        strncpy(arg0, (char *) dst, (u32) arg1);
         return -1;
     }
-    strcpy(arg0, temp_r29_262);
+    strcpy(arg0, (char *) dst);
     return 4;
 }
-#endif
 
-#if 0 // DRAFT: ')' expected
-s8 *Str_Printf(const char *arg0, ... arg1) {
-    s8 **sp70;
-    M2C_UNK *sp6C;
-    s32 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    s32 sp24;
-    s32 sp20;
-    s32 sp1C;
-    s32 sp18;
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s8 *sp8;
-    s32 temp_r3_350;
-    s8 *temp_r30_329;
+s8 *Str_Printf(const char *arg0, ...) {
+    va_list args;
+    s8 *dst;
+    s32 newIndex;
+    u32 len;
 
-    if (M2C_ERROR(/* Read from unset register $cr0_eq */)) {
-        sp28 = farg0;
-        sp30 = farg1;
-        sp38 = farg2;
-        sp40 = farg3;
-        sp48 = farg4;
-        sp50 = farg5;
-        sp58 = farg6;
-        sp60 = farg7;
-    }
-    spC = arg1;
-    temp_r30_329 = &buffer + bufferIndex;
-    sp8 = arg0;
-    sp10 = arg2;
-    sp14 = arg3;
-    sp18 = arg4;
-    sp1C = arg5;
-    sp20 = arg6;
-    sp24 = arg7;
-    sp68 = 0x01000000;
-    sp6C = &arg_sp8;
-    sp70 = &sp8;
-    vsprintf(temp_r30_329, arg0, (struct _anonymous *) &sp68);
-    temp_r3_350 = bufferIndex + ((strlen(temp_r30_329) + 0x10) & 0xFFFFFFF0);
-    bufferIndex = temp_r3_350;
-    if ((s32) (temp_r3_350 + 0x400) > 0x4000) {
+    dst = (s8 *) ((u8 *) &buffer + bufferIndex);
+    va_start(args, arg0);
+    vsprintf((char *) dst, arg0, args);
+    va_end(args);
+    len = strlen((char *) dst);
+    newIndex = bufferIndex + ((len + 0x10) & 0xFFFFFFF0);
+    bufferIndex = newIndex;
+    if ((s32) (newIndex + 0x400) > 0x4000) {
         bufferIndex = 0;
     }
-    return temp_r30_329;
+    return dst;
 }
-#endif
