@@ -75,7 +75,7 @@ static M2C_UNK lit_779;                                /* unable to generate ini
 SpyroDeathState states__15SpyroDeathState;          /* unable to generate initializer: confusing struct layout */
 
 s32 SpyroDeathState::SpawnTransition() {
-    if (((u32) *CheckPoint::pCurrentCheckPoint != 0U) && ((s32) M2C_FIELD(&this->unk14, s32 *, 0) != 3)) {
+    if (((*(u32 *) CheckPoint::pCurrentCheckPoint) != 0U) &&((s32) M2C_FIELD(&this->unk14, s32 *, 0) != 3)) {
         this->unk14.SetState(this, 3, 0U);
         return 1;
     }
@@ -229,7 +229,7 @@ u8 SpyroDeathState::AirTransition() {
     if (var_r3_390 == 0) {
         var_r3_398 = var_r31_358;
         if (var_r31_358 != 0) {
-            var_r3_398 = *CheckPoint::pCurrentCheckPoint != 0;
+            var_r3_398 = *(u32 *) CheckPoint::pCurrentCheckPoint != 0;
         }
         if ((var_r3_398 != 0) && ((s32) M2C_FIELD(&this->unk14, s32 *, 0) != 4)) {
             this->unk14.SetState(this, 4, 0U);
@@ -240,7 +240,7 @@ u8 SpyroDeathState::AirTransition() {
     }
     if (var_r3_390 == 0) {
         if (var_r31_358 != 0) {
-            var_r31_358 = *CheckPoint::pCurrentCheckPoint == 0;
+            var_r31_358 = *(u32 *) CheckPoint::pCurrentCheckPoint == 0;
         }
         if ((var_r31_358 != 0) && ((s32) M2C_FIELD(&this->unk14, s32 *, 0) != 3)) {
             this->unk14.SetState(this, 3, 0U);
