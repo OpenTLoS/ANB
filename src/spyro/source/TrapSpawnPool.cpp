@@ -221,8 +221,8 @@ loop_28:
 
 void TrapSpawnPool::LoadDone() {
     s32 temp_r31_411;
-    s32 var_r30_426;
     s32 var_r31_427;
+    s32 var_r30_426;
     void **var_r3_419;
     TrapSpawnPoolDescriptor *temp_r4_desc;
 
@@ -242,7 +242,7 @@ void TrapSpawnPool::LoadDone() {
         var_r30_426 += 1;
         var_r31_427 += 4;
     }
-    this->unkB4.LoadDone();
+    ((KDPathSegment *) ((s8 *) this + 0xB4))->LoadDone();
 }
 
 s32 TrapSpawnPool::LoadLine(MKIniLine *arg0) {
@@ -274,30 +274,30 @@ void TrapSpawnPool::Init() {
     this->unk90 = 0;
     this->unk94 = 0.0f;
     this->unk98 = 0.0f;
-    this->unkB4.Init();
+    ((KDPathSegment *) ((s8 *) this + 0xB4))->Init();
     this->unk50.SetIdentity();
-    this->unkFC = 0.0f;
-    this->unk100 = 0.0f;
-    this->unkF8 = 0.0f;
-    this->unk104 = 1.0f;
-    this->unk10C = 0.0f;
-    this->unk108 = 0.0f;
-    this->unk110 = 0;
-    this->unkB4.unk34 = 0.0f;
-    this->unkEC = 0.0f;
-    this->unkF0 = 0.0f;
+    *(f32 *) ((s8 *) this + 0xFC) = 0.0f;
+    *(f32 *) ((s8 *) this + 0x100) = 0.0f;
+    *(f32 *) ((s8 *) this + 0xF8) = 0.0f;
+    *(f32 *) ((s8 *) this + 0x104) = 1.0f;
+    *(f32 *) ((s8 *) this + 0x10C) = 0.0f;
+    *(f32 *) ((s8 *) this + 0x108) = 0.0f;
+    *(s8 *) ((s8 *) this + 0x110) = 0;
+    *(f32 *) ((s8 *) this + 0xE8) = 0.0f;
+    *(f32 *) ((s8 *) this + 0xEC) = 0.0f;
+    *(f32 *) ((s8 *) this + 0xF0) = 0.0f;
     PropFlagsInit((unsigned int *) &this->unk10, 0x160000U);
     this->unk8 = &this->unk50;
-    this->unk114 = 0xA;
-    this->unk118 = 600.0f;
-    this->unk11C = 0.0f;
+    *(s32 *) ((s8 *) this + 0x114) = 0xA;
+    *(f32 *) ((s8 *) this + 0x118) = 600.0f;
+    *(f32 *) ((s8 *) this + 0x11C) = 0.0f;
 }
 
 s32 TrapSpawnPoolDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_669;
 
     var_r31_669 = 0;
-    if ((MKPropDescriptor::LoadLine(arg0) != 0) || (arg0->LoadBool("bRoll", (bool *) &this->unk64, 0) != 0) || (arg0->LoadString("propName", (const char **) &this->unk60, 0) != 0)) {
+    if (((u8) MKPropDescriptor::LoadLine(arg0) != 0) || ((u8) arg0->LoadBool("bRoll", (bool *) &this->unk64, 0) != 0) || ((u8) arg0->LoadString("propName", (const char **) &this->unk60, 0) != 0)) {
         var_r31_669 = 1;
     }
     return var_r31_669;

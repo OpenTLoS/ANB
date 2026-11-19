@@ -1,7 +1,7 @@
 void TrapSpawnPool::LoadDone() {
     s32 temp_r31_411;
-    s32 var_r30_426;
     s32 var_r31_427;
+    s32 var_r30_426;
     void **var_r3_419;
     TrapSpawnPoolDescriptor *temp_r4_desc;
 
@@ -21,5 +21,5 @@ void TrapSpawnPool::LoadDone() {
         var_r30_426 += 1;
         var_r31_427 += 4;
     }
-    this->unkB4.LoadDone();
+    ((KDPathSegment *) ((s8 *) this + 0xB4))->LoadDone();
 }
