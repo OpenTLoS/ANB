@@ -423,7 +423,6 @@ u8 Sound_MusicGetVolume() {
     return musicVolume;
 }
 
-#if 0 // DRAFT: function call 'MIXSetFader(void *, long)' does not match 'MIXSetFader(_AXVPB *, int)' 'MIXSetFader(void *, long, short *, float, float)'
 void Sound_MusicSetVolume(unsigned char arg0) {
     f32 temp_f1_57;
     s32 temp_r31_68;
@@ -431,12 +430,12 @@ void Sound_MusicSetVolume(unsigned char arg0) {
     temp_f1_57 = (f32) arg0;
     musicVolume = arg0;
     temp_r31_68 = (s16) *(decibelTable2D + (((s32) (musicFadeVolumeMultiplier * (temp_f1_57 * musicMasterVolumeMultiplier)) * 2) & 0x1FE)) / 10;
-    MIXSetFader(M2C_FIELD(&gStreamingMusic, void **, 0x88), temp_r31_68, decibelTable2D, temp_f1_57, musicFadeVolumeMultiplier);
-    MIXSetFader(M2C_FIELD(&gStreamingMusic, void **, 0x8C), temp_r31_68);
+    MIXSetFader((AXVPB *) M2C_FIELD(&gStreamingMusic, void **, 0x88), temp_r31_68);
+    MIXSetFader((AXVPB *) M2C_FIELD(&gStreamingMusic, void **, 0x8C), temp_r31_68);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'StreamingBuffer_IsActive'
+u8 StreamingBuffer_IsActive(void);
+void StreamingBuffer_Stop(void);
 void Sound_MusicStop() {
     if ((s32) M2C_FIELD(&gStreamingMusic, s32 *, 0x90) != 5) {
         if ((s32) M2C_FIELD(&gStreamingMusic, s32 *, 0x90) == 0) {
@@ -449,13 +448,12 @@ void Sound_MusicStop() {
         M2C_FIELD(&gStreamingMusic, s8 *, 0x94) = 0;
         MIXSetInput(M2C_FIELD(&gStreamingMusic, void **, 0x88), -0x3C0);
         MIXSetInput(M2C_FIELD(&gStreamingMusic, void **, 0x8C), -0x3C0);
-        AXSetVoiceState(M2C_FIELD(&gStreamingMusic, void **, 0x88), 0);
-        AXSetVoiceState(M2C_FIELD(&gStreamingMusic, void **, 0x8C), 0);
+        AXSetVoiceState((AXVPB *) M2C_FIELD(&gStreamingMusic, void **, 0x88), 0);
+        AXSetVoiceState((AXVPB *) M2C_FIELD(&gStreamingMusic, void **, 0x8C), 0);
         MKArchive_Close(M2C_FIELD(&gStreamingMusic, s32 *, 0x80));
         M2C_FIELD(&gStreamingMusic, s32 *, 0x90) = 5;
     }
 }
-#endif
 
 void Sound_MusicPause(bool arg0) {
     M2C_FIELD(&gStreamingMusic, u8 *, 0x94) = arg0;
@@ -468,9 +466,8 @@ u8 Sound_MusicIsPlaying() {
     return 0;
 }
 
-#if 0 // DRAFT: function call 'MKArchive_Exists(signed char *, int)' does not match 'MKArchive_Exists(const char *, int *)'
 void Sound_MusicPlay(const char *arg0, bool arg1, int arg2) {
-    if (MKArchive_Exists(Str_Printf("%s.mus", arg0, "%s.mus"), NULL) != 0) {
+    if (MKArchive_Exists((const char *) Str_Printf("%s.mus", arg0, "%s.mus"), NULL) != 0) {
         if ((s32) M2C_FIELD(&gStreamingMusic, s32 *, 0x90) != 5) {
             if ((s32) M2C_FIELD(&gStreamingMusic, s32 *, 0x90) < 5) {
                 if ((s32) M2C_FIELD(&gStreamingMusic, s32 *, 0x90) != 0) {
@@ -488,13 +485,12 @@ void Sound_MusicPlay(const char *arg0, bool arg1, int arg2) {
 block_7:
             M2C_FIELD(&gStreamingMusic, s8 *, 0x95) = 1;
         }
-        strncpy(&gStreamingMusic + 0x96, arg0, 0x80U);
+        strncpy((char *) &gStreamingMusic + 0x96, arg0, 0x80U);
         M2C_FIELD(&gStreamingMusic, s8 *, 0x115) = 0;
         M2C_FIELD(&gStreamingMusic, u8 *, 0x116) = arg1;
         M2C_FIELD(&gStreamingMusic, s32 *, 0x118) = arg2;
     }
 }
-#endif
 
 u8 StreamingBuffer_IsActive() {
     return gStreamingBuffer[0x8001] != -1;
@@ -1031,27 +1027,29 @@ void Sound_Update3d(int arg0, int arg1, MKVector3 *arg2) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'StartSound'
+s32 StartSound(int, unsigned char, unsigned char, _3DSoundInfo *);
 void Sound_Play3d(int arg0, unsigned char arg1, MKVector3 *arg2, float arg3, float arg4) {
+    f64 temp_f1;
+    f64 temp_f0;
+
     info_1186.unk0 = arg3;
     info_1186.unk4 = arg4;
-    info_1186.unk8 = M2C_FIELD(arg2, f64 *, 0);
-    info_1186.unk10 = M2C_FIELD(arg2, f64 *, 8);
+    temp_f1 = M2C_FIELD(arg2, f64 *, 0);
+    temp_f0 = M2C_FIELD(arg2, f64 *, 8);
+    info_1186.unk8 = temp_f1;
+    info_1186.unk10 = temp_f0;
     StartSound(arg0, arg1, arg1, &info_1186);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'StartSound'
+s32 StartSound(int, unsigned char, unsigned char, _3DSoundInfo *);
 void Sound_PlayV(int arg0, unsigned char arg1, unsigned char arg2) {
     StartSound(arg0, arg1, arg2, NULL);
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'StartSound'
+s32 StartSound(int, unsigned char, unsigned char, _3DSoundInfo *);
 void Sound_Play(int arg0) {
     StartSound(arg0, 0xFFU, 0xFFU, NULL);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'voiceList'
 void Sound_SetListener(Matrix *arg0) {
@@ -1511,14 +1509,14 @@ loop_59:
 }
 #endif
 
-#if 0 // DRAFT: function call 'MKArchive_Open(signed char *, int *, unsigned int)' does not match 'MKArchive_Open(const char *, int *, bool)'
+void Sound_LoadBankAsyncUpdate(bool, int);
 s32 Sound_LoadBank(const char *arg0, bool arg1, int arg2) {
     s32 sp8;
     SoundBankHeader *temp_r3_2310;
     s32 temp_r3_2288;
 
     if (arg1 != 0) {
-        temp_r3_2288 = MKArchive_Open(Str_Printf("%s.gsb", arg0, "%s.mus"), (int *) &soundBankFileSize, 1U);
+        temp_r3_2288 = MKArchive_Open((const char *) Str_Printf("%s.gsb", arg0, "%s.mus"), (int *) &soundBankFileSize, 1U);
         soundBankFileHandle = temp_r3_2288;
         if (temp_r3_2288 < 0) {
             return 0;
@@ -1526,7 +1524,7 @@ s32 Sound_LoadBank(const char *arg0, bool arg1, int arg2) {
         Sound_LoadBankAsyncUpdate(1U, arg2);
         return 0;
     }
-    temp_r3_2310 = MKArchive_Load(Str_Printf("%s.gsb", arg0, "%s.mus"), (int *) &sp8, NULL, -1);
+    temp_r3_2310 = (SoundBankHeader *) MKArchive_Load((const char *) Str_Printf("%s.gsb", arg0, "%s.mus"), (int *) &sp8, NULL, -1);
     soundLastBankId = Sound_LoadBankFromMemory(temp_r3_2310, arg1, arg2);
     if (MKHeap::Current() != NULL) {
         ((MKHeap *) (MKHeap::Current()))->Free(temp_r3_2310, NULL, 0);
@@ -1535,7 +1533,6 @@ s32 Sound_LoadBank(const char *arg0, bool arg1, int arg2) {
     }
     return soundLastBankId;
 }
-#endif
 
 s32 Sound_ReserveMemory(int arg0, int arg1) {
     s32 temp_r31_2348;
@@ -1640,7 +1637,6 @@ s32 Sound_GetAcousticProperty() {
     return 0;
 }
 
-#if 0 // DRAFT: ambiguous access to overloaded function 'AXSetMode(long)' 'AXSetMode(unsigned long)'
 void Sound_SetSystemAudioMode(int arg0) {
     u32 temp_r3_2549;
 
@@ -1649,20 +1645,19 @@ void Sound_SetSystemAudioMode(int arg0) {
     switch (arg0) {                                 /* irregular */
     case 1:
         if (temp_r3_2549 == 1U) {
-            AXSetMode(0);
+            AXSetMode((u32) 0);
         }
-        MIXSetSoundMode(1);
+        MIXSetSoundMode((u32) 1);
         break;
     case 2:
         if (temp_r3_2549 == 0U) {
-            AXSetMode(1);
+            AXSetMode((u32) 1);
         }
-        MIXSetSoundMode(2);
+        MIXSetSoundMode((u32) 2);
         break;
     }
     currentAudioMode = arg0;
 }
-#endif
 
 s32 Sound_GetSystemAudioMode() {
     return currentAudioMode;
@@ -2459,9 +2454,9 @@ void *CreateStreamingVoice(unsigned long arg0, unsigned long arg1, bool arg2) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'ARAMTransferCallback'
+void ARAMTransferCallback(unsigned long);
 void ARAMTransfer(unsigned long arg0, unsigned long arg1, unsigned long arg2) {
-    ARQRequest sp20;
+    ARQRequest sp20 __attribute__((aligned(32)));
 
     if (arg0 >= 0x80000000U) {
         DCStoreRange((void *) arg0, arg2);
@@ -2472,7 +2467,6 @@ void ARAMTransfer(unsigned long arg0, unsigned long arg1, unsigned long arg2) {
 
     } while ((u8) transferComplete == 0);
 }
-#endif
 
 void ARAMTransferCallback(unsigned long arg0) {
     transferComplete = 1;
@@ -2505,11 +2499,9 @@ loop_6:
     goto loop_6;
 }
 
-#if 0 // DRAFT: function call 'Str_CompareIgnoreCase(unsigned char *, unsigned char *)' does not match 'Str_CompareIgnoreCase(const char *, const char *)'
 void EntryCompare(const void *arg0, const void *arg1) {
-    Str_CompareIgnoreCase(((u8 *) arg0) + 0xC, ((u8 *) arg1) + 0xC);
+    Str_CompareIgnoreCase((const char *) (((u8 *) arg0) + 0xC), (const char *) (((u8 *) arg1) + 0xC));
 }
-#endif
 
 void Sound_GC_cpp::__sinit() {
     gMaxSounds = M2C_FIELD(&gMKDefaults, s32 *, 0xDC);
