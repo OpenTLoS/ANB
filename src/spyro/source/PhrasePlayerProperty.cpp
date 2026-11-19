@@ -6,8 +6,8 @@
 extern "C" s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
 
 void PhrasePlayerProperty::Command(int arg0) {
-    u8 *temp_r30_51;
     s32 temp_r31_52;
+    u8 *temp_r30_51;
 
     switch (arg0) {
     case 1:
@@ -25,15 +25,14 @@ void PhrasePlayerProperty::Command(int arg0) {
 }
 
 s32 PhrasePlayerProperty::ResolveCommand(const char *arg0) const {
-    s32 stricmp(const char *, const char *);
     s32 temp_r3_108;
 
-    if (stricmp(arg0, "Activate") == 0) {
+    if (stricmp((s8 *) arg0, (M2C_UNK *) "Activate") == 0) {
         return 1;
     }
-    if (stricmp(arg0, "Deactivate") == 0) {
+    if (stricmp((s8 *) arg0, (M2C_UNK *) "Deactivate") == 0) {
         return 2;
     }
-    temp_r3_108 = stricmp(arg0, "Reset");
+    temp_r3_108 = stricmp((s8 *) arg0, (M2C_UNK *) "Reset");
     return (temp_r3_108 == 0) ? 3 : 0;
 }

@@ -1,6 +1,6 @@
 void PhrasePlayerProperty::Command(int arg0) {
-    u8 *temp_r30_51;
     s32 temp_r31_52;
+    u8 *temp_r30_51;
 
     switch (arg0) {
     case 1:
