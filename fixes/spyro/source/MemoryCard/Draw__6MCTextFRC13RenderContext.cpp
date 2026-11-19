@@ -1,8 +1,8 @@
 s8 *MemoryCard_String(char *arg0, int arg1);
 
 void MCText::Draw(const RenderContext &arg0) {
-    char spF0[0x20];
-    Matrix sp60;
+    char spF0[0x140];
+    Matrix sp60 __attribute__((aligned(16)));
     f64 sp58;
     f64 sp50;
     f64 sp40;

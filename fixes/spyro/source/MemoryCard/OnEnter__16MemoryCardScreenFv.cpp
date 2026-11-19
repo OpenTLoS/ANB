@@ -9,10 +9,7 @@ void MemoryCardScreen::OnEnter() {
     temp_r3_426 = this->unkC8;
     if (temp_r3_426 != NULL) {
         var_r30_429 = temp_r3_426->unk60;
-loop_11:
-        if (var_r30_429 == NULL) {
-
-        } else {
+        while (var_r30_429 != NULL) {
             temp_r3_433 = ui_cast<UIText *, UIObject *>(var_r30_429);
             if (temp_r3_433 != NULL) {
                 if (*(s32 *) MemoryCardScreen::operation == 1) {
@@ -33,7 +30,6 @@ loop_11:
                 return;
             }
             var_r30_429 = var_r30_429->unk10;
-            goto loop_11;
         }
     }
 }

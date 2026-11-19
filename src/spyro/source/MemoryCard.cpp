@@ -46,8 +46,8 @@ u8 operation__16MemoryCardScreen[4] = { 0xFF, 0xFF, 0xFF, 0xFF };
 
 s8 *MemoryCard_String(char *arg0, int arg1);
 void MCText::Draw(const RenderContext &arg0) {
-    char spF0[0x20];
-    Matrix sp60;
+    char spF0[0x140];
+    Matrix sp60 __attribute__((aligned(16)));
     f64 sp58;
     f64 sp50;
     f64 sp40;
@@ -129,8 +129,8 @@ void MCText::Draw(const RenderContext &arg0) {
 
 void MemoryCardScreen::ExamineCard() {
     s32 temp_r30_344;
-    s32 var_ctr_319;
     s32 var_r3_318;
+    s32 i;
 
     if ((u8) M2C_FIELD(*(void **) MemoryCardScreen::selectedCard, u8 *, 0xC) != 0) {
         *(s32 *) MCQueryScreen::query = 5;
@@ -168,27 +168,23 @@ void MemoryCardScreen::ExamineCard() {
         return;
     }
     var_r3_318 = 0;
-    var_ctr_319 = 3;
-loop_15:
-    if ((s8) M2C_FIELD(*(void **) MemoryCardScreen::selectedCard, u8 *, var_r3_318 + 0xE5) != 0) {
-        *(s32 *) MCActionScreen::action = 5;
-        ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCAction");
-        return;
+    for (i = 0; i < 3; i++) {
+        if ((s8) M2C_FIELD(*(void **) MemoryCardScreen::selectedCard, u8 *, var_r3_318 + 0xE5) != 0) {
+            *(s32 *) MCActionScreen::action = 5;
+            ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCAction");
+            return;
+        }
+        var_r3_318 += 0xC0;
     }
-    var_r3_318 += 0xC0;
-    var_ctr_319 -= 1;
-    if (var_ctr_319 == 0) {
+    if (*(s32 *) MemoryCardScreen::operation == 1 && (s32) M2C_FIELD(*(void **) MemoryCardScreen::selectedCard, s32 *, 0x24) == 0) {
         temp_r30_344 = M2C_FIELD(*(void **) MemoryCardScreen::selectedCard, s32 *, 0x18);
-        if (*(s32 *) MemoryCardScreen::operation == 1 && (s32) M2C_FIELD(*(void **) MemoryCardScreen::selectedCard, s32 *, 0x24) == 0
-                && ((temp_r30_344 < MemoryCard_GetSaveGameBlockSize()) || (s32) M2C_FIELD(*(void **) MemoryCardScreen::selectedCard, s32 *, 0x14) < 1)) {
+        if (temp_r30_344 < MemoryCard_GetSaveGameBlockSize() || (s32) M2C_FIELD(*(void **) MemoryCardScreen::selectedCard, s32 *, 0x14) < 1) {
             *(s32 *) MCQueryScreen::query = 6;
             ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCQuery");
             return;
         }
-        ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCSelectFile");
-        return;
     }
-    goto loop_15;
+    ui_cast<UISystem *, UIContainer *>(GetRoot())->ChangeScreen("MCSelectFile");
 }
 
 void MemoryCardScreen::OnExit() {
@@ -216,10 +212,7 @@ void MemoryCardScreen::OnEnter() {
     temp_r3_426 = this->unkC8;
     if (temp_r3_426 != NULL) {
         var_r30_429 = temp_r3_426->unk60;
-loop_11:
-        if (var_r30_429 == NULL) {
-
-        } else {
+        while (var_r30_429 != NULL) {
             temp_r3_433 = ui_cast<UIText *, UIObject *>(var_r30_429);
             if (temp_r3_433 != NULL) {
                 if (*(s32 *) MemoryCardScreen::operation == 1) {
@@ -240,7 +233,6 @@ loop_11:
                 return;
             }
             var_r30_429 = var_r30_429->unk10;
-            goto loop_11;
         }
     }
 }
