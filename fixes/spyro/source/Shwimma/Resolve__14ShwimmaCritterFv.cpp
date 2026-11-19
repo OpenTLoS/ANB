@@ -1,11 +1,11 @@
 void ShwimmaCritter::Resolve() {
-    s32 i;
     s32 off;
+    s32 i;
     s32 slot;
 
     MKProp::Resolve();
-    i = 0;
     off = 0;
+    i = 0;
     while (i < (s32) this->unk90) {
         slot = off + 0x60;
         i += 1;
