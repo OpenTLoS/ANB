@@ -176,8 +176,8 @@ void LevelSelectScreen::LoadDone() {
 }
 
 void LevelSelectScreen::Deinit() {
-    UIContainer *var_r30_468;
     UIObject *temp_r31_443;
+    UIContainer *var_r30_468;
     DSText *text;
 
     temp_r31_443 = pMenuRoot;
@@ -200,10 +200,12 @@ void LevelSelectScreen::Deinit() {
 }
 
 void LevelSelectScreen::Init() {
-    s32 temp_r27_503;
-    s8 *root;
+    s32 var_r31_522;
     s8 *var_r30_523;
     s8 *var_r29_560;
+    s32 var_r28_524;
+    s32 temp_r27_503;
+    s32 var_r27_561;
     s8 *temp_r26_562;
     s8 *temp_r3_538;
     s8 *temp_r5_537;
@@ -214,30 +216,26 @@ void LevelSelectScreen::Init() {
     s8 *var_r4_585;
     s8 *temp_r0_590;
     s8 *var_r0_612;
-    s32 var_r31_522;
-    s32 var_r28_524;
-    s32 var_r27_561;
 
     UIContainer::Init();
-    temp_r27_503 = (*(s32 *) Level::levelInfoCount + (*(s32 *) Level::chunkInfoCount + 1)) << 6;
+    temp_r27_503 = ((*(s32 *) Level::chunkInfoCount + 1) + *(s32 *) Level::levelInfoCount) << 6;
     if (MKHeap::Current() != NULL) {
-        root = (s8 *) (((MKHeap *) (MKHeap::Current()))->Alloc(temp_r27_503, NULL, 0));
+        pMenuRoot = (UIObject *) (((MKHeap *) (MKHeap::Current()))->Alloc(temp_r27_503, NULL, 0));
     } else {
-        root = (s8 *) malloc(temp_r27_503);
+        pMenuRoot = (UIObject *) malloc(temp_r27_503);
     }
-    pMenuRoot = (UIObject *) root;
-    memset(root, 0, (u32) temp_r27_503);
+    memset(pMenuRoot, 0, (u32) temp_r27_503);
     var_r31_522 = 1;
     var_r30_523 = *(s8 **) Level::pLevelInfo;
     var_r28_524 = 0x40;
     pMenuCurrent = pMenuRoot;
 loop_26:
     if (var_r30_523 != NULL) {
-        strncpy((char *) (root + var_r28_524),
+        strncpy((char *) ((s8 *) pMenuRoot + var_r28_524),
                 (const char *) M2C_FIELD(gpTranslation_StringArray, s8 **, M2C_FIELD(var_r30_523, s32 *, 0x10) * 4),
                 0x28U);
-        temp_r5_537 = M2C_FIELD(root, s8 **, 0x34);
-        temp_r3_538 = root + var_r28_524;
+        temp_r5_537 = M2C_FIELD(pMenuRoot, s8 **, 0x34);
+        temp_r3_538 = (s8 *) pMenuRoot + var_r28_524;
         if (temp_r5_537 != NULL) {
             var_r4_541 = temp_r5_537;
 loop_7:
@@ -249,21 +247,21 @@ loop_7:
             M2C_FIELD(var_r4_541, s8 **, 0x30) = temp_r3_538;
             M2C_FIELD(temp_r3_538, s8 **, 0x38) = M2C_FIELD(temp_r5_537, s8 **, 0x38);
         } else {
-            M2C_FIELD(root, s8 **, 0x34) = temp_r3_538;
-            M2C_FIELD(temp_r3_538, s8 **, 0x38) = root;
+            M2C_FIELD(pMenuRoot, s8 **, 0x34) = temp_r3_538;
+            M2C_FIELD(temp_r3_538, s8 **, 0x38) = (s8 *) pMenuRoot;
         }
         var_r31_522 += 1;
         var_r29_560 = M2C_FIELD(var_r30_523, s8 **, 0x11C);
         var_r27_561 = var_r31_522 << 6;
-        temp_r26_562 = root + var_r28_524;
+        temp_r26_562 = (s8 *) pMenuRoot + var_r28_524;
         var_r28_524 += 0x40;
 loop_21:
         if (var_r29_560 != NULL) {
             if ((var_r29_560 != M2C_FIELD(var_r30_523, s8 **, 0x118)) && (M2C_FIELD(var_r29_560, u8 *, 0x36) != 0)) {
-                strncpy((char *) (root + var_r27_561), (const char *) M2C_FIELD(var_r29_560, s8 **, 0), 0x28U);
-                M2C_FIELD(root, s8 **, var_r27_561 + 0x2C) = var_r29_560;
+                strncpy((char *) ((s8 *) pMenuRoot + var_r27_561), (const char *) M2C_FIELD(var_r29_560, s8 **, 0), 0x28U);
+                M2C_FIELD(pMenuRoot, s8 **, var_r27_561 + 0x2C) = var_r29_560;
                 temp_r5_580 = M2C_FIELD(temp_r26_562, s8 **, 0x34);
-                temp_r3_583 = root + var_r27_561;
+                temp_r3_583 = (s8 *) pMenuRoot + var_r27_561;
                 if (temp_r5_580 != NULL) {
                     var_r4_585 = temp_r5_580;
 loop_16:

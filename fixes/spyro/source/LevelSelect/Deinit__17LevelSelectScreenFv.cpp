@@ -1,6 +1,6 @@
 void LevelSelectScreen::Deinit() {
-    UIContainer *var_r30_468;
     UIObject *temp_r31_443;
+    UIContainer *var_r30_468;
     DSText *text;
 
     temp_r31_443 = pMenuRoot;
