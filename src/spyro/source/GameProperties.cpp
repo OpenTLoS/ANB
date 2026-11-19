@@ -51,26 +51,27 @@ u8 classInfo__26MessageBroadcasterProperty[0x10];
 u8 classInfo__23CollisionSphereProperty[0x10];
 u8 classInfo__20EventMessageProperty[0x10];
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char' to 'MKProp *'
 void EventMessageProperty::Command(int arg0) {
-    if (arg0 != 1) {
-        return;
-    }
-    ((EventMessage *) (*KDProperty::pInstanceMem + this->unk8))->Send(*KDProperty::pInstanceMem);
-}
-#endif
+    u8 *temp_r4;
 
-#if 0 // DRAFT: function call 'stricmp(const char *, const char[5])' does not match 'stricmp(signed char *, long *)'
+    if (arg0 == 1) {
+        temp_r4 = *(u8 **) KDProperty::pInstanceMem;
+        ((EventMessage *) (temp_r4 + this->unk8))->Send((MKProp *) temp_r4);
+    } else {
+    }
+}
+
+extern "C" s32 stricmp(const char *, const char *);
 s32 EventMessageProperty::ResolveCommand(const char *arg0) const {
     return stricmp(arg0, "Send") == 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 s32 EventMessageProperty::LoadLineInstance(MKIniLine *arg0) {
-    return (const char *) ((u8) (((EventMessage *) (*KDProperty::pInstanceMem + this->unk8))->LoadLine(arg0, this->unk10) != 0));
+    s32 temp_r3;
+
+    temp_r3 = ((EventMessage *) (*(u8 **) KDProperty::pInstanceMem + this->unk8))->LoadLine(arg0, (const char *) this->unk10);
+    return (u8) temp_r3 != 0;
 }
-#endif
 
 void EventMessageProperty::DeinitInstance() {
     ((EventMessage *) (*KDProperty::pInstanceMem + this->unk8))->Deinit();
@@ -94,31 +95,36 @@ void EventMessageProperty::LoadDone() {
     }
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 EventMessageProperty::LoadLine(MKIniLine *arg0) {
-    return (const char **) ((u8) (arg0->LoadString("eventName", &this->unk10, 0) != 0));
+    s32 temp_r3;
+
+    temp_r3 = arg0->LoadString("eventName", (const char **) &this->unk10, 0);
+    return (u8) temp_r3 != 0;
 }
-#endif
 
 void EventMessageProperty::Init(const char *arg0) {
     this->unk4 = (signed char *) (arg0);
     this->unk10 = NULL;
 }
 
-#if 0 // DRAFT: pointer/array required
 void CollisionSphereProperty::Command(int arg0) {
-    switch (arg0) {                                 /* irregular */
+    u8 *temp_r4;
+    u8 *temp_r3;
+
+    switch (arg0) {
     case 1:
-        M2C_FIELD(*(*KDProperty::pInstanceMem + this->unk8), s8 *, 4) = 1;
+        temp_r4 = *(u8 **) KDProperty::pInstanceMem;
+        temp_r3 = *(u8 **) (temp_r4 + this->unk8);
+        M2C_FIELD(temp_r3, s8 *, 4) = 1;
         return;
     case 2:
-        M2C_FIELD(*(*KDProperty::pInstanceMem + this->unk8), s8 *, 4) = 0;
+        temp_r4 = *(u8 **) KDProperty::pInstanceMem;
+        temp_r3 = *(u8 **) (temp_r4 + this->unk8);
+        M2C_FIELD(temp_r3, s8 *, 4) = 0;
         return;
     }
 }
-#endif
 
-#if 0 // DRAFT: function call 'stricmp(const char *, const char[9])' does not match 'stricmp(signed char *, long *)'
 s32 CollisionSphereProperty::ResolveCommand(const char *arg0) const {
     s32 temp_r3_213;
 
@@ -128,30 +134,25 @@ s32 CollisionSphereProperty::ResolveCommand(const char *arg0) const {
     temp_r3_213 = stricmp(arg0, "Deactivate") - 1;
     return 2 & ((temp_r3_213 - temp_r3_213) - !M2C_CARRY);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char *' to 'const char *'
 void CollisionSphereProperty::Resolve(KDPropertySet *arg0) {
     s8 *temp_r0_233;
 
     temp_r0_233 = this->unk10;
     if (temp_r0_233 != NULL) {
-        this->unk10 = (const char *) (property_cast<KDPositionProperty *, KDProperty *>(arg0->Find(temp_r0_233)));
+        this->unk10 = (s8 *) property_cast<KDPositionProperty *, KDProperty *>((KDProperty *) arg0->Find((const char *) temp_r0_233));
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 CollisionSphereProperty::LoadLine(MKIniLine *arg0) {
     s32 var_r31_261;
 
     var_r31_261 = 0;
-    if ((arg0->LoadFloat("CollisionRadius", &this->unk14, 0) != 0) || (arg0->LoadFloat("YOffset", &this->unk18, 0) != 0) || (KDProp_LoadMaterialID(arg0, "MaterialID", (int *) &this->unk1C) != 0) || (arg0->LoadString("origin", &this->unk10, 0) != 0)) {
+    if (((u8) arg0->LoadFloat("CollisionRadius", &this->unk14, 0) != 0) || ((u8) arg0->LoadFloat("YOffset", &this->unk18, 0) != 0) || ((u8) KDProp_LoadMaterialID(arg0, "MaterialID", (int *) &this->unk1C) != 0) || ((u8) arg0->LoadString("origin", (const char **) &this->unk10, 0) != 0)) {
         var_r31_261 = 1;
     }
     return var_r31_261;
 }
-#endif
 
 void CollisionSphereProperty::Init(const char *arg0) {
     this->unk4 = (signed char *) (arg0);
@@ -211,17 +212,19 @@ void MessageBroadcasterProperty::Update() {
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void MessageBroadcasterProperty::Command(int arg0) {
     s32 spC;
     s8 *sp8;
+    u8 *temp_r3;
 
-    switch (arg0) {                                 /* irregular */
+    switch (arg0) {
     case 1:
-        *(*KDProperty::pInstanceMem + this->unk8) = 1;
+        temp_r3 = *(u8 **) KDProperty::pInstanceMem;
+        *(temp_r3 + this->unk8) = 1;
         return;
     case 2:
-        *(*KDProperty::pInstanceMem + this->unk8) = 0;
+        temp_r3 = *(u8 **) KDProperty::pInstanceMem;
+        *(temp_r3 + this->unk8) = 0;
         return;
     case 3:
         spC = 0;
@@ -230,9 +233,7 @@ void MessageBroadcasterProperty::Command(int arg0) {
         return;
     }
 }
-#endif
 
-#if 0 // DRAFT: function call 'stricmp(const char *, const char[9])' does not match 'stricmp(signed char *, long *)'
 s32 MessageBroadcasterProperty::ResolveCommand(const char *arg0) const {
     s32 temp_r3_503;
 
@@ -245,26 +246,24 @@ s32 MessageBroadcasterProperty::ResolveCommand(const char *arg0) const {
     temp_r3_503 = stricmp(arg0, "Send") - 1;
     return 3 & ((temp_r3_503 - temp_r3_503) - !M2C_CARRY);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long' to 'const char *'
 s32 MessageBroadcasterProperty::LoadLine(MKIniLine *arg0) {
-    if ((PropTypes_LoadLine(arg0, "MessageMask", (int *) &this->unk18) != 0) || (arg0->LoadFloat("Radius", &this->unk10, 0) != 0)) {
+    if (((u8) PropTypes_LoadLine(arg0, "MessageMask", (int *) &this->unk18) != 0) || ((u8) arg0->LoadFloat("Radius", &this->unk10, 0) != 0)) {
         return 1;
     }
-    if (arg0->IsField("MessageID") != 0) {
-        this->unk14 = (const char *) (globalMessageMap.GetIdFromString(arg0->GetString(0)));
+    if ((u8) arg0->IsField("MessageID") != 0) {
+        this->unk14 = (s8 *) globalMessageMap.GetIdFromString((const char *) arg0->GetString(0));
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 void MessageBroadcasterProperty::ResolveInstance() {
-    *(*KDProperty::pInstanceMem + this->unk8) = 0;
+    u8 *temp_r4;
+
+    temp_r4 = *(u8 **) KDProperty::pInstanceMem;
+    *(temp_r4 + this->unk8) = 0;
 }
-#endif
 
 void MessageBroadcasterProperty::Init(const char *arg0) {
     this->unk4 = (signed char *) (arg0);
