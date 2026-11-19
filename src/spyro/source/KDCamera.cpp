@@ -73,13 +73,12 @@ extern f32 gUpdateTimeDelta;
 static s32 cameraCollPushOut = 2;
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA4'
 void KDCamera::UpdateCamera() {
     u8 spC;
     void *sp8;
     void *temp_r4_36;
 
-    temp_r4_36 = this->unk50->unkA4;
+    temp_r4_36 = M2C_FIELD(this->unk50, void **, 0xA4);
     sp8 = temp_r4_36;
     if (temp_r4_36 != NULL) {
         spC = M2C_FIELD(temp_r4_36, u8 *, 4);
@@ -94,7 +93,6 @@ void KDCamera::UpdateCamera() {
         M2C_FIELD(sp8, u8 *, 4) = spC;
     }
 }
-#endif
 
 f32 KDCamera::GetSafePitch(float farg0, float farg1) {
     f32 temp_f0_78;
@@ -553,15 +551,12 @@ loop_21:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'void' to 'void *'
 void KDCamera::SetCameraCollisionInfoItems(bool arg0) {
     u8 temp_r5_972;
     void *temp_r6_1009;
-    void *var_r7_969;
+    void **var_r7_969;
 
-    var_r7_969 = this->unk210;
-loop_10:
-    if (var_r7_969 != NULL) {
+    for (var_r7_969 = (void **) this->unk210; var_r7_969 != NULL; var_r7_969 += 1) {
         temp_r6_1009 = *var_r7_969;
         if (temp_r6_1009 == NULL) {
             return;
@@ -581,11 +576,8 @@ loop_10:
                 M2C_FIELD(M2C_FIELD(temp_r6_1009, void **, 0), u8 *, 4) = 0U;
             }
         }
-        var_r7_969 += 4;
-        goto loop_10;
     }
 }
-#endif
 
 s32 KDCamera::SnapToDirectionForce(const MKVector3 &arg0) {
     MKVector3 sp8;
@@ -810,18 +802,12 @@ u8 KDCamera::IsPointSafe(const MKVector3 &arg0, MKCollisionResult *arg1) {
     return SphereCollide(arg0, M2C_FIELD(temp_r8_1554, f32 *, 0), arg1, 1, (MKCollisionMode) M2C_FIELD(temp_r8_1554, s32 *, 8), M2C_FIELD(temp_r8_1554, s32 *, 0x18), 1U) == 0;
 }
 
-#if 0 // DRAFT: identifier 'KDCamera::GetCollisionObjectPos()' redeclared was declared as: 'MKVector3 ()' now declared as: 'void ()'
-void KDCamera::GetCollisionObjectPos() {
-    MKVector3 result;
-    MKVector3 *sret = &result;
+MKVector3 KDCamera::GetCollisionObjectPos() {
     KDCollisionObject *temp_r4_1570;
 
     temp_r4_1570 = this->unk200;
-    M2C_FIELD(sret, f64 *, 0) = (f64) temp_r4_1570->unk240;
-    M2C_FIELD(sret, f64 *, 8) = (f64) temp_r4_1570->unk248;
-    return result;
+    return *(MKVector3 *) &temp_r4_1570->unk240;
 }
-#endif
 
 void KDCamera::CameraWasTeleported(bool arg0) {
     f64 sp10;
@@ -1029,7 +1015,6 @@ void KDCamera::CollisionObjectUpdate() {
     CollisionObjectUpdate(*((MKVector3 *) &sp8));
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'double' to 'const MKVector3 &'
 void KDCamera::CollisionUpdate() {
     f64 sp30;
     f64 sp28;
@@ -1046,18 +1031,17 @@ void KDCamera::CollisionUpdate() {
         sp28 = M2C_FIELD(temp_r4_1908, f64 *, 0x30);
         sp30 = M2C_FIELD(temp_r4_1908, f64 *, 0x38);
         CollisionObjectUpdate();
-        SnapToSafetyUpdate(*((MKVector3 *) &sp28));
-        CollSlideUpdate(sp28);
+        SnapToSafetyUpdate(*(MKVector3 *) &sp28);
+        this->CollSlideUpdate(*(MKVector3 *) &sp28);
     }
     temp_r6_1925 = this->unk50;
-    sp8 = temp_r6_1925->unk70;
-    sp10 = temp_r6_1925->unk78;
+    sp8 = M2C_FIELD(temp_r6_1925, f64 *, 0x70);
+    sp10 = M2C_FIELD(temp_r6_1925, f64 *, 0x78);
     temp_r6_1933 = this->unk8;
     sp18 = M2C_FIELD(temp_r6_1933, f64 *, 0x30);
     sp20 = M2C_FIELD(temp_r6_1933, f64 *, 0x38);
-    UpdateStoredCollisionData(FadeOutPropsUpdate(*((MKVector3 *) &sp18), *((MKVector3 *) &sp8)) == 0);
+    UpdateStoredCollisionData(FadeOutPropsUpdate(*(MKVector3 *) &sp18, *(MKVector3 *) &sp8) == 0);
 }
-#endif
 
 void KDCamera::TestFloor(const MKVector3 &arg0, MKCollisionResult *arg1, float arg2) {
     void *temp_r7_1959;
@@ -1142,27 +1126,27 @@ u8 KDCamera::RayCollide(const MKVector3 &arg0, const MKVector3 &arg1, MKCollisio
     return temp_r31_2125;
 }
 
-#if 0 // DRAFT: ')' expected
 void KDCamera::CutSceneUpdate() {
     Matrix sp10;
-    M2C_UNK spC;
+    KDS_Message_SetCamera *temp_r3;
+    KDS_Message_SetCameraSimple *temp_r3_2;
 
     if ((this->unk58->IsMessageStored(0x800) != 0) || (this->unk58->IsMessageStored(0x801) != 0)) {
         if (this->unk58->IsMessageStored(0x800) != 0) {
-            M2C_STRUCT_COPY((s32) &spC + 4, M2C_FIELD(checked_cast<KDS_Message_SetCamera *, MKMessage>(this->unk58->GetMessage(0x800)), s32 *, 8) - 4 + 4, 0x40);
+            temp_r3 = checked_cast<KDS_Message_SetCamera *, MKMessage>((MKMessage *) this->unk58->GetMessage(0x800));
+            M2C_STRUCT_COPY(&sp10, temp_r3->unk8, 0x40);
         } else {
-            M2C_STRUCT_COPY((s32) &spC + 4, checked_cast<KDS_Message_SetCameraSimple *, MKMessage>(this->unk58->GetMessage(0x801)) + 0xC + 4, 0x40);
+            temp_r3_2 = checked_cast<KDS_Message_SetCameraSimple *, MKMessage>((MKMessage *) this->unk58->GetMessage(0x801));
+            M2C_STRUCT_COPY(&sp10, (s8 *) temp_r3_2 + 0xC + 4, 0x40);
         }
         SetLTW(sp10);
     }
 }
-#endif
 
 void KDCamera::CutSceneExit() {
     this->unkA8 = 0.0f;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'float *' to 'const MKVector3 *'
 void KDCamera::ChaseUpdate() {
     MKVector3 sp38;
     MKVector3 sp28;
@@ -1187,13 +1171,12 @@ void KDCamera::ChaseUpdate() {
     temp_r4_2246 = this->unk8;
     sp18 = M2C_FIELD(temp_r4_2246, f64 *, 0x30);
     sp20 = M2C_FIELD(temp_r4_2246, f64 *, 0x38);
-    sp28 = (const MKVector3 *) (GetUpdatedSource(*((MKVector3 *) &sp18), *((MKVector3 *) &sp8), GetForceDirectionPtr(), temp_f31_2241));
+    sp28 = GetUpdatedSource(*(MKVector3 *) &sp18, *(MKVector3 *) &sp8, (const MKVector3 *) GetForceDirectionPtr(), temp_f31_2241);
     temp_r4_2259 = this->unkA0;
     *(MKVector3 *) &temp_r4_2259->unk0 = sp28;
     UpdateLTW();
     DeltaUpdate();
 }
-#endif
 
 void KDCamera::ChaseEnter() {
     this->unk13D = 1;
@@ -1203,7 +1186,6 @@ u8 KDCamera::ProcessCameraStateRequest(int arg0) {
     this->unk15C->HandleStateMessage(arg0);
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'KDCameraStateChangeRequest' to 'int'
 void KDCamera::UpdateCameraStateRequests() {
     KDCameraStateChangeRequest *temp_r5_2344;
     s32 var_ctr_2353;
@@ -1211,26 +1193,19 @@ void KDCamera::UpdateCameraStateRequests() {
     s32 var_r31_2332;
     s32 var_r3_2352;
 
-    var_r30_2331 = 0;
-    var_r31_2332 = 0;
-loop_2:
-    temp_r5_2344 = this->unk160;
-    if (var_r30_2331 < (s32) (temp_r5_2344->unk7C + 1)) {
-        ProcessCameraStateRequest(*(temp_r5_2344 + var_r31_2332));
-        var_r30_2331 += 1;
-        var_r31_2332 += 4;
-        goto loop_2;
+    for (var_r30_2331 = 0, var_r31_2332 = 0; var_r30_2331 < (s32) (this->unk160->unk7C + 1); var_r30_2331 += 1, var_r31_2332 += 4) {
+        ProcessCameraStateRequest(*(s32 *) ((u8 *) this->unk160 + var_r31_2332));
     }
+    temp_r5_2344 = this->unk160;
     temp_r5_2344->unk7C = -1;
     var_r3_2352 = 0;
     var_ctr_2353 = 0x1F;
     do {
-        *(temp_r5_2344 + var_r3_2352) = -1;
+        *(s32 *) ((u8 *) temp_r5_2344 + var_r3_2352) = -1;
         var_r3_2352 += 4;
         var_ctr_2353 -= 1;
     } while (var_ctr_2353 != 0);
 }
-#endif
 
 void KDCamera::PreStateEnter() {
     KDCameraStateStack *temp_r3_2373;
@@ -1654,10 +1629,9 @@ u32 KDCamera::CameraEffectsUpdate() {
     return (u32) var_r3_2512;
 }
 
-#if 0 // DRAFT: ')' expected
 void KDCamera::CameraEffectsMessage(MKMessage *arg0) {
     s32 temp_r3_3101;
-    void *temp_r3_3116;
+    ShakeCameraMessage *temp_r3_3116;
     void *temp_r3_3131;
     void *temp_r3_3141;
     void *temp_r3_3161;
@@ -1670,24 +1644,28 @@ void KDCamera::CameraEffectsMessage(MKMessage *arg0) {
         temp_r3_3116 = checked_cast<ShakeCameraMessage *, MKMessage>(arg0);
         M2C_FIELD(this, f64 *, 0x1C8) = (f64) M2C_FIELD(temp_r3_3116, f64 *, 8);
         M2C_FIELD(this, f64 *, 0x1D0) = (f64) M2C_FIELD(temp_r3_3116, f64 *, 0x10);
-        this->unk1ED = M2C_FIELD(checked_cast<ShakeCameraMessage *, MKMessage>(arg0), u8 *, 0x18);
+        temp_r3_3116 = checked_cast<ShakeCameraMessage *, MKMessage>(arg0);
+        this->unk1ED = M2C_FIELD(temp_r3_3116, u8 *, 0x18);
         return;
     case 0x419:
         this->unk17C |= 4;
-        temp_r3_3131 = checked_cast<ShakeCameraOnMessage *, MKMessage>(arg0);
+        temp_r3_3131 = checked_cast<void *, MKMessage>(arg0);
         M2C_FIELD(this, f64 *, 0x198) = (f64) M2C_FIELD(temp_r3_3131, f64 *, 0x18);
         M2C_FIELD(this, f64 *, 0x1A0) = (f64) M2C_FIELD(temp_r3_3131, f64 *, 0x20);
         M2C_FIELD(this, f64 *, 0x1A8) = (f64) M2C_FIELD(this, f64 *, 0x198);
         M2C_FIELD(this, f64 *, 0x1B0) = (f64) M2C_FIELD(this, f64 *, 0x1A0);
-        temp_r3_3141 = checked_cast<ShakeCameraOnMessage *, MKMessage>(arg0);
+        temp_r3_3141 = checked_cast<void *, MKMessage>(arg0);
         this->unk1D8 = M2C_FIELD(temp_r3_3141, f64 *, 8);
         M2C_FIELD(this, f64 *, 0x1E0) = (f64) M2C_FIELD(temp_r3_3141, f64 *, 0x10);
-        this->unk1E8 = M2C_FIELD(checked_cast<ShakeCameraOnMessage *, MKMessage>(arg0), f32 *, 0x28);
-        this->unk1EC = M2C_FIELD(checked_cast<ShakeCameraOnMessage *, MKMessage>(arg0), u8 *, 0x2D);
-        this->unk1ED = M2C_FIELD(checked_cast<ShakeCameraOnMessage *, MKMessage>(arg0), u8 *, 0x2C);
+        temp_r3_3141 = checked_cast<void *, MKMessage>(arg0);
+        this->unk1E8 = M2C_FIELD(temp_r3_3141, f32 *, 0x28);
+        temp_r3_3141 = checked_cast<void *, MKMessage>(arg0);
+        this->unk1EC = M2C_FIELD(temp_r3_3141, u8 *, 0x2D);
+        temp_r3_3141 = checked_cast<void *, MKMessage>(arg0);
+        this->unk1ED = M2C_FIELD(temp_r3_3141, u8 *, 0x2C);
         return;
     case 0x41B:
-        temp_r3_3161 = checked_cast<ShakeCameraUpdatePosMessage *, MKMessage>(arg0);
+        temp_r3_3161 = checked_cast<void *, MKMessage>(arg0);
         this->unk1D8 = M2C_FIELD(temp_r3_3161, f64 *, 8);
         M2C_FIELD(this, f64 *, 0x1E0) = (f64) M2C_FIELD(temp_r3_3161, f64 *, 0x10);
         return;
@@ -1696,7 +1674,7 @@ void KDCamera::CameraEffectsMessage(MKMessage *arg0) {
         return;
     case 0x418:
         this->unk17C |= 2;
-        temp_r3_3177 = checked_cast<KDDataMessage<MKVector3, 1048> *, MKMessage>(arg0);
+        temp_r3_3177 = checked_cast<void *, MKMessage>(arg0);
         M2C_FIELD(this, f64 *, 0x1B8) = (f64) M2C_FIELD(temp_r3_3177, f64 *, 8);
         M2C_FIELD(this, f64 *, 0x1C0) = (f64) M2C_FIELD(temp_r3_3177, f64 *, 0x10);
         return;
@@ -1710,7 +1688,6 @@ void KDCamera::CameraEffectsMessage(MKMessage *arg0) {
         return;
     }
 }
-#endif
 
 #if 0 // DRAFT: '(' expected
 u8 KDCamera::FadeOutPropsUpdate(const MKVector3 &arg0, const MKVector3 &arg1) {
@@ -2306,38 +2283,30 @@ void KDCamera::GetHeroTargetPos() {
     *((MKVector3 *) this) = ((KDCamera *) (M2C_ERROR(/* Read from unset register $r4 */)))->GetHeroTargetPos(*((MKVector3 *) &sp8));
 }
 
-#if 0 // DRAFT: illegal function overloading
-void KDCamera::GetHeroTargetPos(const MKVector3 &arg2) {
+MKVector3 KDCamera::GetHeroTargetPos(const MKVector3 &arg2) {
     MKVector3 result;
-    MKVector3 *sret = &result;
     MKVector3 sp18;
-    f32 sp10;
-    f64 sp8;
-    f64 temp_f0_4483;
 
     sp18 = ((KDCameraSimpleDelta *) this->unk54)->GetCurrentTargetOffset();
-    temp_f0_4483 = M2C_FIELD(&arg2, f64 *, 0) + M2C_BITWISE(f64, sp18);
-    sp8 = temp_f0_4483;
-    M2C_FIELD(sret, f64 *, 0) = temp_f0_4483;
-    sp10 = arg2.unk8 + sp18.unk8;
-    M2C_FIELD(sret, f64 *, 8) = (f64) sp10;
+    result.unk0 = arg2.unk0 + sp18.unk0;
+    result.unk4 = arg2.unk4 + sp18.unk4;
+    result.unk8 = arg2.unk8 + sp18.unk8;
     return result;
 }
-#endif
 
-#if 0 // DRAFT: illegal operand
 s32 KDCamera::CameraStatesMessage(MKMessage *arg0) {
     KDCameraStateChangeRequest *temp_r5_4530;
+    s32 temp_r6_4531;
 
-    if (this->unk15C->IsStateMessage(arg0) != 0) {
+    if ((u8) this->unk15C->IsStateMessage(arg0) != 0) {
         temp_r5_4530 = this->unk160;
+        temp_r6_4531 = arg0->unk0;
         temp_r5_4530->unk7C += 1;
-        *(temp_r5_4530 + (temp_r5_4530->unk7C * 4)) = arg0->unk0;
+        *(s32 *) ((u8 *) temp_r5_4530 + (temp_r5_4530->unk7C * 4)) = temp_r6_4531;
         return 1;
     }
     return 0;
 }
-#endif
 
 u32 KDCamera::PlayerRotatedCamera() {
     f64 sp40;
@@ -2435,38 +2404,28 @@ void KDCamera::UpdateLTW() {
     }
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void KDCamera::SetLTW(const Matrix &arg0) {
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
+    MKVector3 sp28;
     MKVector3 sp18;
-    f32 sp10;
-    f64 sp8;
+    MKVector3 sp8;
+    KDCameraPoint *temp_r5_4689;
     KDCameraPoint *temp_r3_4698;
     KDCameraPoint *temp_r3_4711;
-    KDCameraPoint *temp_r5_4689;
-    f64 temp_f1_4699;
 
-    M2C_STRUCT_COPY((s32) &this->unk5C + 4, (s32) (&arg0 - 4) + 4, 0x40);
+    M2C_STRUCT_COPY((s32) &this->unk60, (s32) &arg0, 0x40);
     temp_r5_4689 = this->unkA0;
     temp_r5_4689->unk0 = M2C_FIELD(this, f64 *, 0x90);
-    M2C_FIELD(temp_r5_4689, f64 *, 8) = (f64) M2C_FIELD(this, f64 *, 0x98);
+    M2C_FIELD(temp_r5_4689, f64 *, 8) = M2C_FIELD(this, f64 *, 0x98);
     sp18 = ((MKVector3 *) &this->unk60.unk20)->operator*(200.0f);
     temp_r3_4698 = this->unkA0;
-    temp_f1_4699 = temp_r3_4698->unk0;
-    sp28 = temp_f1_4699;
-    sp30 = M2C_FIELD(temp_r3_4698, f64 *, 8);
-    sp8 = temp_f1_4699 + M2C_BITWISE(f64, sp18);
+    sp28 = *(MKVector3 *) &temp_r3_4698->unk0;
+    sp8.unk0 = sp28.unk0 + sp18.unk0;
+    sp8.unk4 = sp28.unk4 + sp18.unk4;
+    sp8.unk8 = sp28.unk8 + sp18.unk8;
+    sp8.unkC = sp28.unkC + sp18.unkC;
     temp_r3_4711 = this->unkA4;
-    sp38 = sp8;
-    sp10 = (f32) sp30 + sp18.unk8;
-    temp_r3_4711->unk0 = sp8;
-    sp40 = (f64) sp10;
-    M2C_FIELD(temp_r3_4711, f64 *, 8) = (f64) sp10;
+    *(MKVector3 *) &temp_r3_4711->unk0 = sp8;
 }
-#endif
 
 f32 KDCamera::GetMoveYaw() {
     return 3.1415927f + M2C_FIELD(this->unk138, f32 *, 4);
@@ -3033,17 +2992,15 @@ void KDCameraDescriptor::LoadDone() {
     MKPropDescriptor::LoadDone();
 }
 
-#if 0 // DRAFT: function call 'KDProp_LoadMaterialID(MKIniLine *, const char[20], long *)' does not match 'KDProp_LoadMaterialID(MKIniLine *, const char *, int *)'
 s32 KDCameraDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_5742;
 
     var_r31_5742 = 0;
-    if ((MKPropDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("collisionRadius", this->unkA4, 0) != 0) || (arg0->LoadInt("maxCameraCollisionInfoItems", (int *) &this->unk6C, 0) != 0) || (arg0->LoadFloat("fieldOfView", &this->unk70, 0) != 0) || (arg0->LoadFloat("dragTowardCamera", &this->unk74, 0) != 0) || (arg0->LoadFloat("dragAwayFromCamera", &this->unk78, 0) != 0) || (arg0->LoadFloat("maxHeroJumpHeight", &this->unk84, 0) != 0) || (arg0->LoadFloat("playerRotateDefaultSpeed", &this->unk88, 0) != 0) || (arg0->LoadFloat("visibleTargetIgnoreRatio", &this->unk8C, 0) != 0) || (arg0->LoadFloat("snapToSafetyDistance", &this->unk90, 0) != 0) || (arg0->LoadInt("maxCameraStates", (int *) &this->unk94, 0) != 0) || (arg0->LoadInt("maxStateMessagesStored", (int *) &this->unk98, 0) != 0) || (KDProp_LoadMaterialID(arg0, "noCollideMaterialID", (s32 *) (this->unkA4 + 0x18)) != 0) || (KDProp_LoadMaterialID(arg0, "fadeMaterialID", (int *) &this->unk60) != 0) || (KDProp_LoadMaterialID(arg0, "noVisibleTargetMaterialID", (int *) &this->unk64) != 0)) {
+    if ((MKPropDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("collisionRadius", this->unkA4, 0) != 0) || (arg0->LoadInt("maxCameraCollisionInfoItems", (int *) &this->unk6C, 0) != 0) || (arg0->LoadFloat("fieldOfView", &this->unk70, 0) != 0) || (arg0->LoadFloat("dragTowardCamera", &this->unk74, 0) != 0) || (arg0->LoadFloat("dragAwayFromCamera", &this->unk78, 0) != 0) || (arg0->LoadFloat("maxHeroJumpHeight", &this->unk84, 0) != 0) || (arg0->LoadFloat("playerRotateDefaultSpeed", &this->unk88, 0) != 0) || (arg0->LoadFloat("visibleTargetIgnoreRatio", &this->unk8C, 0) != 0) || (arg0->LoadFloat("snapToSafetyDistance", &this->unk90, 0) != 0) || (arg0->LoadInt("maxCameraStates", (int *) &this->unk94, 0) != 0) || (arg0->LoadInt("maxStateMessagesStored", (int *) &this->unk98, 0) != 0) || (KDProp_LoadMaterialID(arg0, "noCollideMaterialID", (int *) ((u8 *) this->unkA4 + 0x18)) != 0) || (KDProp_LoadMaterialID(arg0, "fadeMaterialID", (int *) &this->unk60) != 0) || (KDProp_LoadMaterialID(arg0, "noVisibleTargetMaterialID", (int *) &this->unk64) != 0)) {
         var_r31_5742 = 1;
     }
     return var_r31_5742;
 }
-#endif
 
 void KDCameraDescriptor::Deinit() {
     operator delete(this->unkA4);
