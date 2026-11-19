@@ -219,61 +219,41 @@ void EarthBreathWhirlWinds::Deinit() {
     MKProp::Deinit();
 }
 
-#if 0 // DRAFT: function call 'Draw(MKProp *, MKModel **, unsigned char *, double)' does not match 'MKProp::Draw()'
 void EarthBreathWhirlWinds::Draw() {
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    f32 sp24;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
-    MKHeap *temp_r31_401;
-    MKHeap *var_r30_348;
-    MKModel **temp_r4_371;
-    MKProp *temp_r3_382;
-    MKProp *temp_r3_390;
-    void *temp_r5_372;
+    union {
+        f64 d[2];
+        f32 f[4];
+    } col;
+    u8 *elem;
+    void **cur;
+    s32 *src;
+    s32 *dst;
+    s32 i;
 
-    var_r30_348 = this->unk4C;
-loop_2:
-    if (var_r30_348 != NULL) {
-        temp_r31_401 = var_r30_348->unk0;
-        if (temp_r31_401 != NULL) {
-            MKModel_SetWorldMatrix(this->unk50, *((Matrix *) &temp_r31_401->unkA0));
-            sp18 = 1.0f;
-            sp1C = 1.0f;
-            sp20 = 1.0f;
-            sp24 = temp_r31_401->unkF8;
-            sp38 = (f64) sp18;
-            sp40 = (f64) sp20;
-            MKModel_SetColor(this->unk50, *((MKVector4 *) &sp38));
-            MKModel_Draw(this->unk50, NULL);
-            temp_r4_371 = &temp_r31_401->unk9C;
-            temp_r5_372 = this->unk54 + 0x5C;
-            M2C_STRUCT_COPY((s32) ((u8 *) temp_r5_372) + 4, (s32) temp_r4_371 + 4, 0x40);
-            sp8 = 1.0f;
-            temp_r3_382 = this->unk54;
-            spC = 1.0f;
-            sp10 = 1.0f;
-            sp14 = temp_r31_401->unkF8;
-            M2C_FIELD(temp_r3_382, f64 *, 0x50) = (f64) sp8;
-            M2C_FIELD(temp_r3_382, f64 *, 0x58) = (f64) sp10;
-            temp_r3_390 = this->unk54;
-            sp28 = (f64) sp8;
-            sp30 = (f64) sp10;
-            temp_r3_390->Draw(temp_r4_371 + 0x40, ((u8 *) temp_r5_372) + 0x40, (f64) sp8);
-            var_r30_348 += 4;
-            goto loop_2;
+    for (cur = (void **) this->unk4C; (elem = (u8 *) *cur) != NULL; cur++) {
+        MKModel_SetWorldMatrix(this->unk50, *(Matrix *) (elem + 0xA0));
+        col.f[0] = 1.0f;
+        col.f[1] = 1.0f;
+        col.f[2] = 1.0f;
+        col.f[3] = M2C_FIELD(elem, f32 *, 0xF8);
+        {
+            MKVector4 color = *(MKVector4 *) col.f;
+            MKModel_SetColor(this->unk50, color);
         }
+        MKModel_Draw(this->unk50, NULL);
+        src = (s32 *) (elem + 0x9C);
+        dst = (s32 *) ((u8 *) this->unk54 + 0x5C);
+        for (i = 0; i < 8; i++) {
+            dst[1] = src[1];
+            dst[2] = src[2];
+            src += 2;
+            dst += 2;
+        }
+        M2C_FIELD(this->unk54, f64 *, 0x50) = col.d[0];
+        M2C_FIELD(this->unk54, f64 *, 0x58) = col.d[1];
+        ((void (*)(MKProp *, u8 *, u8 *, f64)) (*(void ***) ((u8 *) this->unk54 + 0x44))[10])(this->unk54, elem + 0xDC, (u8 *) this->unk54 + 0x9C, col.d[0]);
     }
 }
-#endif
 
 void EarthBreathWhirlWinds::Message(MKMessage *arg0) {
     MKHeap *temp_r3_432;
