@@ -67,64 +67,54 @@ s32 KDSynkerPlayerEvent::LoadProp(const char *arg0, MKProp **arg1) {
     return 0;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 s32 KDSynkerPlayerEvent::LoadVector3(const char *arg0, MKVector3 *arg1) {
     MKVector3 sp8;
 
-    if (((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->IsField(arg0) != 0) {
-        sp8 = ((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->GetVector3(0);
+    if ((u8) M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->IsField(arg0) != 0) {
+        sp8 = M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->GetVector3(0);
         M2C_FIELD(arg1, MKVector3 *, 0) = sp8;
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 s32 KDSynkerPlayerEvent::LoadFloat(const char *arg0, float *arg1) {
-    if (((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->IsField(arg0) != 0) {
-        *arg1 = ((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->GetFloat(0);
+    if ((u8) M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->IsField(arg0) != 0) {
+        *arg1 = M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->GetFloat(0);
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 s32 KDSynkerPlayerEvent::LoadString(const char *arg0, char *arg1) {
-    if (((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->IsField(arg0) != 0) {
-        strcpy(arg1, ((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->GetString(0));
+    if ((u8) M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->IsField(arg0) != 0) {
+        strcpy(arg1, (const char *) M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->GetString(0));
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 s32 KDSynkerPlayerEvent::LoadBool(const char *arg0, bool *arg1) {
-    if (((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->IsField(arg0) != 0) {
-        *arg1 = ((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->GetInt(0) != 0;
+    if ((u8) M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->IsField(arg0) != 0) {
+        *arg1 = M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->GetInt(0) != 0;
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 u8 KDSynkerPlayerEvent::LoadInt(const char *arg0, int *arg1) {
-    if (((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->IsField(arg0) != 0) {
-        *arg1 = ((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->GetInt(0);
+    if ((u8) M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->IsField(arg0) != 0) {
+        *arg1 = M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->GetInt(0);
         return 1U;
     }
     return 0U;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void KDSynkerPlayerEvent::LoadNode(const char *arg0, MKModel **arg1, int *arg2) {
-    NodeLoadLine1((KDSynkerPlayer3 *) KDSynkerPlayerEvent::pSynker.__vptr, (MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr, arg0, arg1, NULL, NULL, arg2);
+    s32 NodeLoadLine1(KDSynkerPlayer3 *, MKIniLine *, const char *, MKModel **, MKProp **, int *, int *);
+
+    NodeLoadLine1(M2C_FIELD(&KDSynkerPlayerEvent::pSynker, KDSynkerPlayer3 **, 0x0), M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0), arg0, arg1, NULL, NULL, arg2);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 s32 KDSynkerPlayerEvent::LoadActorModel(const char *arg0, MKModel **arg1) {
@@ -139,27 +129,23 @@ s32 KDSynkerPlayerEvent::LoadActorModel(const char *arg0, MKModel **arg1) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 s32 KDSynkerPlayerEvent::LoadActorAnimScript(const char *arg0, MKAnimScript **arg1) {
     s32 sp8;
 
     if (LoadActorID(arg0, (int *) &sp8) != 0) {
-        *arg1 = ((KDSynkerPlayer3 *) KDSynkerPlayerEvent::pSynker.__vptr)->GetActorAnimScript(sp8);
+        *arg1 = (MKAnimScript *) (M2C_FIELD(&KDSynkerPlayerEvent::pSynker, KDSynkerPlayer3 **, 0x0)->GetActorAnimScript(sp8));
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 u8 KDSynkerPlayerEvent::LoadActorID(const char *arg0, int *arg1) {
-    if (((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->IsField(arg0) != 0) {
-        *arg1 = ((KDSP_ActorList *) (KDSynkerPlayerEvent::pSynker.__vptr + 0x100))->GetActorId(((MKIniLine *) KDSynkerPlayerEvent::pLine.__vptr)->GetString(0));
+    if ((u8) M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->IsField(arg0) != 0) {
+        *arg1 = ((KDSP_ActorList *) (M2C_FIELD(&KDSynkerPlayerEvent::pSynker, s8 **, 0x0) + 0x100))->GetActorId((const char *) M2C_FIELD(&KDSynkerPlayerEvent::pLine, MKIniLine **, 0x0)->GetString(0));
         return 1U;
     }
     return 0U;
 }
-#endif
 
 void KDSynkerPlayerEventLoadInfo::Init() {
     this->unk0 = -1;
@@ -168,22 +154,19 @@ void KDSynkerPlayerEventLoadInfo::Init() {
     this->unkC = 0;
 }
 
-#if 0 // DRAFT: function call 'stricmp(const char *)' does not match 'stricmp(signed char *)'
+extern "C" s32 stricmp(s8 *, const char *);
 KDSynkerPlayerEvent *KDSP_Events::CreateEvent(const char *arg0) {
     KDSynkerPlayerEventCreationTable *var_r31_364;
 
     var_r31_364 = this->unk24;
-loop_4:
-    if ((u32) var_r31_364->unk0 == 0) {
-        return NULL;
+    while ((u32) var_r31_364->unk0 != 0) {
+        if (stricmp((s8 *) var_r31_364->unk0, arg0) == 0) {
+            return M2C_FIELD(var_r31_364, KDSynkerPlayerEvent *(**)(), 4)();
+        }
+        var_r31_364 = (KDSynkerPlayerEventCreationTable *) ((s8 *) var_r31_364 + 8);
     }
-    if (stricmp(arg0) == 0) {
-        return M2C_FIELD(var_r31_364, KDSynkerPlayerEvent *(**)(), 4)();
-    }
-    var_r31_364 += 8;
-    goto loop_4;
+    return NULL;
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void KDSP_Events::UpdateSfx(KDSP_ActorList *arg0, int arg1, float arg2) {
@@ -263,22 +246,18 @@ loop_26:
 }
 #endif
 
-#if 0 // DRAFT: function call 'KDSound_Stop(unsigned char *)' does not match 'KDSound_Stop(int *)'
 void KDSP_Events::StopSfx() {
     s32 var_r30_529;
     s32 var_r31_530;
 
     var_r30_529 = 0;
     var_r31_530 = 0;
-loop_2:
-    if (var_r30_529 < (s32) this->unk1C) {
-        KDSound_Stop(((u8 *) this->unk20) + (var_r31_530 + 0x10));
+    while (var_r30_529 < (s32) this->unk1C) {
+        KDSound_Stop((int *) (((u8 *) this->unk20) + (var_r31_530 + 0x10)));
         var_r30_529 += 1;
         var_r31_530 += 0x20;
-        goto loop_2;
     }
 }
-#endif
 
 void KDSP_Events::SkipToEnd() {
     s32 temp_r4_564;
@@ -922,7 +901,6 @@ loop_10:
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void KDSP_Events::Init(KDSynkerPlayer3 *arg0, KDSynkerPlayerEventCreationTable *arg1) {
     this->unk4 = 0;
     this->unk8 = NULL;
@@ -934,9 +912,8 @@ void KDSP_Events::Init(KDSynkerPlayer3 *arg0, KDSynkerPlayerEventCreationTable *
     this->unk1C = 0;
     this->unk20 = NULL;
     this->unk24 = arg1;
-    KDSynkerPlayerEvent::pSynker.__vptr = arg0;
+    M2C_FIELD(&KDSynkerPlayerEvent::pSynker, KDSynkerPlayer3 **, 0x0) = arg0;
 }
-#endif
 
 #if 0 // DRAFT: function call 'strchr(signed char *, int)' does not match 'strchr(const char *, int)'
 u8 NodeLoadLine2(KDSP_ActorList *arg0, MKIniLine *arg1, const char *arg2, MKModel **arg3, int *arg4) {
