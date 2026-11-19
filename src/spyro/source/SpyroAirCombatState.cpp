@@ -181,9 +181,13 @@ void SpyroAirCombatState::EnableSlowMoCamera(bool arg0) {
 
 void SpyroAirCombatState::EnableProtoSlowMotion() {
     f32 var_f4_189;
+    f32 var_f1;
+    s16 var_r5;
 
     if ((u8) this->unk40 != 0) {
-        var_f4_189 = 0.5f * (((f32) M2C_FIELD(this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk20, s16 *, 4) / 30.0f) / M2C_FIELD(&gb, f32 *, 0x388));
+        var_r5 = M2C_FIELD(this->unk10->GetAnimScript((Spyro::AnimScriptNode) 0)->unk20, s16 *, 4);
+        var_f1 = (f32) var_r5 / 30.0f;
+        var_f4_189 = 0.5f * (var_f1 / M2C_FIELD(&gb, f32 *, 0x388));
         if ((s32) this->unk2C >= 2) {
             var_f4_189 = 4.0f;
         }
@@ -1103,16 +1107,16 @@ void SpyroAirCombatState::HornDiveChargeUpExit() {
 }
 
 void SpyroAirCombatState::HornDiveChargeUpEnter() {
-    volatile s32 spC;
     s32 sp8;
+    volatile s32 spC;
     KDCamera *temp_r3_1835;
 
     this->unk10->SetAnim(0x2BU, 0.0f, (Spyro::AnimScriptNode) 0, 0U, 1.0f);
     this->unk10->SetDesiredVelocity(MKVector3::zero, 540000.0f);
     this->unk10->unk38C = 0.0f;
     temp_r3_1835 = this->unk10->GetCamera();
-    spC = 0;
     sp8 = 0x415;
+    spC = 0;
     M2C_FIELD(M2C_FIELD(temp_r3_1835, void **, 0x44), M2C_UNK (**)(KDCamera *, s32 *), 0x2C)(temp_r3_1835, &sp8);
 }
 
@@ -2408,8 +2412,8 @@ block_36:
 #endif
 
 void SpyroAirCombatState::Exit() {
-    volatile s32 spC;
     s32 sp8;
+    volatile s32 spC;
     KDCamera *temp_r3_4315;
     Spyro *temp_r3_4300;
 
@@ -2420,8 +2424,8 @@ void SpyroAirCombatState::Exit() {
     M2C_FIELD(GameData::gameData, s32 *, 0x150) = 0;
     this->unk14.Exit(this);
     temp_r3_4315 = this->unk10->GetCamera();
-    spC = 0;
     sp8 = 0x43A;
+    spC = 0;
     M2C_FIELD(M2C_FIELD(temp_r3_4315, void **, 0x44), M2C_UNK (**)(KDCamera *, s32 *), 0x2C)(temp_r3_4315, &sp8);
     EnableSlowMoCamera(0U);
     EnableSlowMotion(0U);
