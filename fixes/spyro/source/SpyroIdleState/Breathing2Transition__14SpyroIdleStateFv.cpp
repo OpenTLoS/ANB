@@ -2,7 +2,8 @@ u8 SpyroIdleState::Breathing2Transition() {
     Spyro *spyro;
     u8 flag;
 
-    if (EventCamera_GetCurrent() != NULL) {
+    flag = EventCamera_GetCurrent() != NULL;
+    if (flag != 0) {
         this->unk14.SetState(this, 0, 1U);
         return 1;
     }

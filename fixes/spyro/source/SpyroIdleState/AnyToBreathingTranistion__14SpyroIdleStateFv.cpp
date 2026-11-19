@@ -3,8 +3,8 @@ u8 SpyroIdleState::AnyToBreathingTranistion() {
     u8 flag;
 
     camera = EventCamera_GetCurrent();
-    flag = 0;
-    if (camera == NULL) {
+    flag = camera == NULL;
+    if (flag != 0) {
         flag = this->unk10->unk3D3;
     }
     if (flag != 0) {
@@ -18,8 +18,8 @@ u8 SpyroIdleState::AnyToBreathingTranistion() {
         return 1;
     }
     camera = EventCamera_GetCurrent();
-    flag = 0;
-    if (camera == NULL) {
+    flag = camera == NULL;
+    if (flag != 0) {
         flag = this->unk10->unk3D3;
     }
     if ((flag != 0) && (M2C_FIELD(&this->unk14, s32 *, 0) != 3)) {

@@ -70,8 +70,8 @@ u8 SpyroIdleState::AnyToBreathingTranistion() {
     u8 flag;
 
     camera = EventCamera_GetCurrent();
-    flag = 0;
-    if (camera == NULL) {
+    flag = camera == NULL;
+    if (flag != 0) {
         flag = this->unk10->unk3D3;
     }
     if (flag != 0) {
@@ -85,8 +85,8 @@ u8 SpyroIdleState::AnyToBreathingTranistion() {
         return 1;
     }
     camera = EventCamera_GetCurrent();
-    flag = 0;
-    if (camera == NULL) {
+    flag = camera == NULL;
+    if (flag != 0) {
         flag = this->unk10->unk3D3;
     }
     if ((flag != 0) && (M2C_FIELD(&this->unk14, s32 *, 0) != 3)) {
@@ -100,7 +100,8 @@ u8 SpyroIdleState::Breathing2Transition() {
     Spyro *spyro;
     u8 flag;
 
-    if (EventCamera_GetCurrent() != NULL) {
+    flag = EventCamera_GetCurrent() != NULL;
+    if (flag != 0) {
         this->unk14.SetState(this, 0, 1U);
         return 1;
     }
@@ -355,11 +356,13 @@ void SpyroIdleState::Message(MKMessage *arg0) {
 
 void SpyroIdleState::Update() {
     Spyro *temp_r3_839;
+    u8 hit;
 
     temp_r3_839 = this->unk10;
     if ((s32) M2C_FIELD(temp_r3_839->unk27C, s32 *, 0x16C) > 0) {
         temp_r3_839->SetDesiredVelocity(MKVector3::zero, 540000.0f);
-        if (((ContextInfo *) ((u8 *) this->unk10->unk27C + 8))->HitID(2U) != 0) {
+        hit = ((ContextInfo *) ((u8 *) this->unk10->unk27C + 8))->HitID(2U);
+        if (hit != 0) {
             this->unk44 = 1;
         } else {
             this->unk44 = 0;
