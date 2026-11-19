@@ -146,11 +146,11 @@ void ZapBreathFX::ResetFury() {
 }
 
 void ZapBreathFX::ButtonReleased() {
-    this->unkA00->EndTrail();
-    this->unkA04->EndTrail();
+    (*(ScorchTrail**)((u8*)this + 0xa00))->EndTrail();
+    (*(ScorchTrail**)((u8*)this + 0xa04))->EndTrail();
     this->unkD4 = 0.0f;
-    this->unkA08 = 0.0f;
-    this->unkA0C = 0.0f;
+    *(f32*)((u8*)this + 0xa08) = 0.0f;
+    *(f32*)((u8*)this + 0xa0c) = 0.0f;
 }
 
 u8 ZapBreathFX::LightActiveOnMissiles() {
@@ -2351,14 +2351,14 @@ loop_208:
 void ZapBreathFX::Deinit() {
     ManagedLight *temp_r4_4528;
     Corona *temp_r4_4552;
-    s32 var_r30_4504;
-    s32 var_r30_4542;
-    s32 var_r30_4560;
+    void *temp_r31_4514;
+    void *temp_r31_4571;
     s32 var_r31_4505;
     s32 var_r31_4543;
     s32 var_r31_4561;
-    void *temp_r31_4514;
-    void *temp_r31_4571;
+    s32 var_r30_4504;
+    s32 var_r30_4542;
+    s32 var_r30_4560;
 
     var_r30_4504 = 0;
     var_r31_4505 = 0;
@@ -2386,7 +2386,7 @@ void ZapBreathFX::Deinit() {
         var_r30_4542 += 1;
         var_r31_4543 += 0x200;
     } while (var_r30_4542 < 4);
-    temp_r4_4552 = this->unk9E4;
+    temp_r4_4552 = *(Corona**)((u8*)this + 0x9e4);
     if (temp_r4_4552 != NULL) {
         ((Coronas *) (M2C_FIELD(&gb, Coronas **, 0x64)))->Free(temp_r4_4552);
     }
@@ -2408,13 +2408,13 @@ void ZapBreathFX::Deinit() {
 }
 
 void ZapBreathFX::Draw() {
-    s32 var_r30;
     s32 var_r31;
+    s32 var_r30;
 
     if (EventCamera_GetCurrent() == NULL) {
         var_r30 = 0;
         var_r31 = 0;
-        while (var_r30 < this->unk9FC) {
+        while (var_r30 < *(s32*)((u8*)this + 0x9fc)) {
             ((ElectricBeam *) ((u8 *) this + var_r31 + 0x1C0))->Draw();
             var_r30 += 1;
             var_r31 += 0x200;
