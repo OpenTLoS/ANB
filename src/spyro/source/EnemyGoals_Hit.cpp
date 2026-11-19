@@ -111,17 +111,15 @@ static f32 fInitialKnockdownForce = 1500.0f;
 static s32 lit_1067 = 0;
 static s32 lit_1069 = 2;
 
-#if 0 // DRAFT: undefined identifier 'unkB0A'
 void EnemyGoal_HitSquished::Terminate() {
     Character *temp_r3_17;
 
     temp_r3_17 = this->unkC;
-    temp_r3_17->unkB0A &= ~0x10;
+    M2C_FIELD(temp_r3_17, u8 *, 0xb0a) &= ~0x10;
     this->unkC->SetMovementType((CharacterMoveType) this->unk18);
     M2C_FIELD(this->unkC->unk630, f32 *, 0x38) = 1.0f;
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkAC8'
 u8 EnemyGoal_HitSquished::Update() {
@@ -188,7 +186,6 @@ u8 EnemyGoal_HitSquished::Update() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkB0A'
 void EnemyGoal_HitSquished::Activate() {
     f64 sp20;
     f64 sp18;
@@ -201,10 +198,10 @@ void EnemyGoal_HitSquished::Activate() {
     this->unk8 = 0;
     this->unkC->StopMovement(1U);
     temp_r4_187 = this->unkC;
-    temp_r4_187->unkB0A |= 0x10;
+    M2C_FIELD(temp_r4_187, u8 *, 0xb0a) |= 0x10;
     this->unk10 = 0;
     this->unk14 = 4.0f;
-    KDSound_Play3d(GS_SpyroEarthFurySquish, this->unkC->unk8 + 0x30, 0U, -1, 0.0f, 0U);
+    KDSound_Play3d(GS_SpyroEarthFurySquish, (MKVector3 *) ((s8 *) this->unkC->unk8 + 0x30), 0U, -1, 0.0f, 0U);
     this->unk18 = this->unkC->unk688;
     this->unkC->SetMovementType((CharacterMoveType) 0);
     sp8 = 1.5f;
@@ -212,12 +209,11 @@ void EnemyGoal_HitSquished::Activate() {
     spC = 0.1f;
     temp_r3_219 = this->unkC;
     sp10 = 1.5f;
-    temp_r3_219->unk730 = (f64) sp8;
+    M2C_FIELD(temp_r3_219, f64 *, 0x730) = (f64) sp8;
     sp18 = (f64) sp8;
     sp20 = (f64) sp10;
-    temp_r3_219->unk738 = (f64) sp10;
+    M2C_FIELD(temp_r3_219, f64 *, 0x738) = (f64) sp10;
 }
-#endif
 
 void EnemyGoal_Hit::Terminate() {
     this->unk8 = 1;
@@ -821,20 +817,20 @@ u8 EnemyGoal_HitFrozen::Update() {
     return this->unk8;
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void EnemyGoal_HitFrozen::Activate() {
     Enemy *temp_r3_1397;
+    void *vtbl;
 
     this->unk8 = 0;
     ((Character *) this->unkC)->StopMovement(1U);
     temp_r3_1397 = this->unkC;
     if (temp_r3_1397->unkAC8 > 0.0f) {
-        M2C_FIELD(temp_r3_1397->__vptr, M2C_UNK (**)(), 0x1D4)();
+        vtbl = M2C_FIELD(temp_r3_1397, void **, 0x44);
+        M2C_FIELD(vtbl, M2C_UNK (**)(Enemy *), 0x1D4)(temp_r3_1397);
     }
     this->unk10 = M2C_FIELD(this->unkC->unk630, f32 *, 0x38);
     M2C_FIELD(this->unkC->unk630, f32 *, 0x38) = 0.0f;
 }
-#endif
 
 void EnemyGoal_HitArmourDestroyed::Terminate() {
     Enemy *temp_r3_1432;
@@ -884,18 +880,13 @@ void EnemyGoal_HitStand::Terminate() {
     this->unk8 = 1;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 u8 EnemyGoal_HitStand::Update() {
     MKVector3 sp28;
-    f64 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
+    f32 height;
     Enemy *temp_r3_1582;
     Enemy *temp_r3_1600;
     Enemy *temp_r3_1612;
     Enemy *temp_r3_1621;
-    f64 temp_f1_1604;
 
     ActivateIfInactive();
     temp_r3_1582 = this->unkC;
@@ -904,14 +895,11 @@ u8 EnemyGoal_HitStand::Update() {
     }
     if (GetPushOutWallNormal(this->unkC, &sp28) != 0) {
         temp_r3_1600 = this->unkC;
-        temp_f1_1604 = temp_r3_1600->GetCollisionHeight();
-        sp8 = M2C_BITWISE(f64, sp28) * temp_f1_1604;
+        height = temp_r3_1600->GetCollisionHeight();
         temp_r3_1612 = this->unkC;
-        sp18 = sp8;
-        sp10 = sp28.unk8 * (f32) temp_f1_1604;
-        M2C_FIELD(temp_r3_1612, f64 *, 0xA0) = sp8;
-        sp20 = (f64) sp10;
-        M2C_FIELD(temp_r3_1612, f64 *, 0xA8) = (f64) sp10;
+        temp_r3_1612->unkA0 = sp28.unk0 * height;
+        temp_r3_1612->unkA4 = sp28.unk4 * height;
+        temp_r3_1612->unkA8 = sp28.unk8 * height;
     } else {
         temp_r3_1621 = this->unkC;
         temp_r3_1621->unkA0 = 0.0f;
@@ -919,7 +907,6 @@ u8 EnemyGoal_HitStand::Update() {
     }
     return this->unk8;
 }
-#endif
 
 void EnemyGoal_HitStand::Activate() {
     this->unk8 = 0;
@@ -930,7 +917,6 @@ void EnemyGoal_HitStand::Activate() {
     this->unkC->EnableBlurFX(1U);
 }
 
-#if 0 // DRAFT: undefined identifier 'fabs'
 void EnemyGoal_HitFall::Terminate() {
     MKVector3 sp8;
     Enemy *temp_r3_1686;
@@ -957,13 +943,12 @@ void EnemyGoal_HitFall::Terminate() {
     if (temp_r4_1706->unkAC8 > 0.0f) {
         sp8 = temp_r4_1706->unk800.GetRegionPos();
         temp_r3_1713 = this->unkC;
-        if ((f32) fabs(sp8.unk4 - temp_r3_1713->unk588.unk4) > 100.0f) {
+        if ((f32) __fabsf(sp8.unk4 - temp_r3_1713->unk588.unk4) > 100.0f) {
             temp_r3_1713->SetupEnemyRegion(temp_r3_1713->unk588, 1000.0f);
         }
     }
     this->unk8 = 1;
 }
-#endif
 
 u8 EnemyGoal_HitFall::Update() {
     s32 sp8;
@@ -1425,7 +1410,6 @@ void EnemyGoal_HitAirCombo::Activate() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unkA1C'
 void EnemyGoal_HitKnockdownSlide::Terminate() {
     Character *temp_r3_2525;
     Character *temp_r3_2529;
@@ -1441,10 +1425,12 @@ void EnemyGoal_HitKnockdownSlide::Terminate() {
     temp_r3_2529->unk6B5 &= ~1;
     this->unkC->StopMovement(1U);
     temp_r4_2535 = this->unkC;
-loop_2:
-    if ((u32) *temp_r4_2535->unkA1C != 0U) {
-        temp_r4_2535->unkA1C += 4;
-        goto loop_2;
+    goto loop_cond;
+loop_body:
+    M2C_FIELD(temp_r4_2535, s8 **, 0xa1c) += 4;
+loop_cond:
+    if (*(u32 *) M2C_FIELD(temp_r4_2535, s8 **, 0xa1c) != 0U) {
+        goto loop_body;
     }
     ((Enemy *) this->unkC)->SetInvulnerableToMeleeAttacks(0U, 1U);
     ((Enemy *) this->unkC)->SetInvulnerableToBreathAttacks(0U, 1U);
@@ -1452,23 +1438,22 @@ loop_2:
     this->unk38 &= ~0x80;
     this->unk38 &= ~0x40;
     temp_r4_2564 = this->unkC;
-    if ((s32) temp_r4_2564->unkA58 == (s32) this->unk10) {
-        temp_r4_2564->unkA58 = 0;
+    if ((s32) M2C_FIELD(temp_r4_2564, s32 *, 0xa58) == (s32) this->unk10) {
+        M2C_FIELD(temp_r4_2564, s32 *, 0xa58) = 0;
     }
     KDSound_Stop((int *) &this->unk10);
     temp_r3_2573 = this->unkC;
-    if (temp_r3_2573->unkAC8 > 0.0f) {
+    if (M2C_FIELD(temp_r3_2573, f32 *, 0xac8) > 0.0f) {
         ((Enemy *) temp_r3_2573)->ThawIfFrozen();
         temp_r3_2579 = this->unkC;
         ((Enemy *) temp_r3_2579)->SetupEnemyRegion(temp_r3_2579->unk588, 1000.0f);
     }
     temp_r4_2584 = this->unkC;
-    if (temp_r4_2584->unkAC8 <= 0.0f) {
-        temp_r4_2584->unkB08 |= 8;
+    if (M2C_FIELD(temp_r4_2584, f32 *, 0xac8) <= 0.0f) {
+        M2C_FIELD(temp_r4_2584, u8 *, 0xb08) |= 8;
     }
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA1C'
 u8 EnemyGoal_HitKnockdownSlide::Update() {
@@ -3063,7 +3048,6 @@ void EnemyGoal_HitKnockup::Activate() {
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 u8 EnemyGoal_HitKnockback::Update() {
     s32 spC;
     s32 sp8;
@@ -3084,7 +3068,7 @@ u8 EnemyGoal_HitKnockback::Update() {
         temp_r4_5328 = temp_r3_5326->unk110.unk170.unk164;
         if (temp_r4_5328 > 0) {
             if (temp_r4_5328 != 0) {
-                var_r4_5334 = temp_r3_5327 + ((temp_r4_5328 - 1) * 0x58);
+                var_r4_5334 = (s8 *) temp_r3_5327 + ((temp_r4_5328 - 1) * 0x58);
             } else {
                 var_r4_5334 = NULL;
             }
@@ -3098,15 +3082,13 @@ u8 EnemyGoal_HitKnockback::Update() {
                 sp8 = 0x145;
                 InGame_SystemMessage((MKMessage *) &sp8);
                 this->unk10 = 1;
-                KDSound_Play3d(GS_Rumble5, this->unkC->unk8 + 0x30, 0U, -1, 0.0f, 0U);
+                KDSound_Play3d(GS_Rumble5, (MKVector3 *) ((s8 *) this->unkC->unk8 + 0x30), 0U, -1, 0.0f, 0U);
             }
         }
     }
     return this->unk8;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unkA38'
 void EnemyGoal_HitKnockback::Activate() {
     Character *temp_r3_5394;
     Character *temp_r3_5418;
@@ -3126,7 +3108,7 @@ void EnemyGoal_HitKnockback::Activate() {
         temp_r3_5418->SetMovementType((CharacterMoveType) 0);
     }
     temp_r3_5425 = this->unkC;
-    if ((u8) M2C_FIELD(temp_r3_5425->unkA38, u8 *, 0x123) != 0) {
+    if ((u8) M2C_FIELD(M2C_FIELD(temp_r3_5425, void **, 0xa38), u8 *, 0x123) != 0) {
         ((Enemy *) temp_r3_5425)->SnapToDirOfHitSource();
         temp_r5_5432 = this->unkC;
         M2C_FIELD(temp_r5_5432, f64 *, 0xF0) = (f64) M2C_FIELD(&MKVector3::up, f64 *, 0);
@@ -3137,20 +3119,16 @@ void EnemyGoal_HitKnockback::Activate() {
     }
     this->unk10 = 0;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unkB02'
 void EnemyGoal_HitBurn::Terminate() {
     Character *temp_r4_5465;
 
     this->unk8 = 1;
     temp_r4_5465 = this->unkC;
-    temp_r4_5465->unkB02 &= ~0x20;
+    M2C_FIELD(temp_r4_5465, u8 *, 0xb02) &= ~0x20;
     this->unkC->ClearHorizForces();
 }
-#endif
 
-#if 0 // DRAFT: function call 'GetHeroType(HeroInterface *, float *)' does not match 'HeroInterface::GetHeroType()'
 u8 EnemyGoal_HitBurn::Update() {
     AnimSequence *temp_r4_5532;
     AnimSequence *temp_r4_5554;
@@ -3165,18 +3143,18 @@ u8 EnemyGoal_HitBurn::Update() {
     ActivateIfInactive();
     temp_r3_5491 = this->unkC;
     temp_f31_5492 = (f32) pow(0.125, gUpdateTimeDelta);
-    M2C_FIELD(temp_r3_5491, f64 *, 0xA0) = (f64) (M2C_FIELD(temp_r3_5491, f64 *, 0xA0) * (f64) temp_f31_5492);
-    temp_r3_5491->unkA8 *= temp_f31_5492;
-    if (gb.unk0->GetHeroType(&temp_r3_5491->unkA0) == 0) {
-        gb.GetSpyro();
-        M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), s8 *, 0x268) = 1;
+    M2C_FIELD(temp_r3_5491, f32 *, 0xA0) *= temp_f31_5492;
+    M2C_FIELD(temp_r3_5491, f32 *, 0xA4) *= temp_f31_5492;
+    M2C_FIELD(temp_r3_5491, f32 *, 0xA8) *= temp_f31_5492;
+    if (gb.unk0->GetHeroType() == 0) {
+        M2C_FIELD(gb.GetSpyro(), s8 *, 0x268) = 1;
     }
     temp_r29_5515 = this->unkC;
-    if (temp_r29_5515->unk7F0 <= 0.1f) {
-        if ((u32) temp_r29_5515->unkA50->unk40 == (u32) M2C_FIELD(temp_r29_5515->unk630, u32 *, 0x20)) {
+    if (M2C_FIELD(temp_r29_5515, f32 *, 0x7F0) <= 0.1f) {
+        if ((u32) ((AnimSequence *) M2C_FIELD(temp_r29_5515, void **, 0xA50))->unk40 == (u32) M2C_FIELD(temp_r29_5515->unk630, u32 *, 0x20)) {
             var_r30_5528 = 0;
             if (temp_r29_5515->HasAnimFinished() != 0) {
-                temp_r4_5532 = temp_r29_5515->unkA50;
+                temp_r4_5532 = (AnimSequence *) M2C_FIELD(temp_r29_5515, void **, 0xA50);
                 if ((temp_r4_5532 != NULL) && ((u32) temp_r4_5532->unk40 == (u32) M2C_FIELD(temp_r29_5515->unk630, u32 *, 0x20))) {
                     var_r30_5528 = 1;
                 }
@@ -3184,26 +3162,25 @@ u8 EnemyGoal_HitBurn::Update() {
             if (var_r30_5528 != 0) {
                 this->unk8 = 2;
                 temp_r3_5547 = this->unkC;
-                temp_r3_5547->unkB02 &= ~0x20;
+                M2C_FIELD(temp_r3_5547, u8 *, 0xB02) &= ~0x20;
             } else {
                 goto block_10;
             }
         } else {
 block_10:
             temp_r3_5553 = this->unkC;
-            temp_r4_5554 = temp_r3_5553->unkA50;
+            temp_r4_5554 = (AnimSequence *) M2C_FIELD(temp_r3_5553, void **, 0xA50);
             if ((u32) temp_r4_5554->unk40 != 0) {
                 ((Enemy *) temp_r3_5553)->SetAnim(temp_r4_5554, (AnimTransition *) &temp_r4_5554->unk40, 0.15f, 0U);
             } else {
                 this->unk8 = 2;
                 temp_r3_5567 = this->unkC;
-                temp_r3_5567->unkB02 &= ~0x20;
+                M2C_FIELD(temp_r3_5567, u8 *, 0xB02) &= ~0x20;
             }
         }
     }
     return this->unk8;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'unkA50'
 void EnemyGoal_HitBurn::Activate() {
@@ -3346,41 +3323,39 @@ void EnemyGoal_HitShock::Terminate() {
     this->unk8 = 1;
 }
 
-#if 0 // DRAFT: function call 'GetHeroType(HeroInterface *, Enemy *, int)' does not match 'HeroInterface::GetHeroType()'
 u8 EnemyGoal_HitShock::Update() {
     AnimSequence *temp_r4_5872;
     AnimSequence *temp_r4_5897;
     Enemy *temp_r29_5856;
-    Enemy *temp_r3_5886;
-    Enemy *temp_r3_5912;
-    Enemy *temp_r4_5836;
+    Character *temp_r3_5886;
+    Character *temp_r3_5912;
+    Character *temp_r4_5836;
     u8 var_r30_5893;
 
     ActivateIfInactive();
     temp_r4_5836 = this->unkC;
-    temp_r4_5836->unkB02 |= 0x20;
-    if (gb.unk0->GetHeroType(temp_r4_5836, 1) == 0) {
-        gb.GetSpyro();
-        M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), s8 *, 0x268) = 1;
+    M2C_FIELD(temp_r4_5836, u8 *, 0xb02) |= 0x20;
+    if (gb.unk0->GetHeroType() == 0) {
+        M2C_FIELD(gb.GetSpyro(), s8 *, 0x268) = 1;
     }
-    temp_r29_5856 = this->unkC;
+    temp_r29_5856 = (Enemy *) this->unkC;
     if ((s32) M2C_FIELD(temp_r29_5856->unk630, s32 *, 0x44) >= 2) {
-        if (temp_r29_5856->unk750.unkA0 > 0.1f) {
+        if (M2C_FIELD(temp_r29_5856, f32 *, 0x7f0) > 0.1f) {
             Activate();
         } else {
-            temp_r4_5872 = temp_r29_5856->unkA50;
+            temp_r4_5872 = (AnimSequence *) M2C_FIELD(temp_r29_5856, void **, 0xa50);
             if ((u32) temp_r4_5872->unk40 != 0) {
                 temp_r29_5856->SetAnim(temp_r4_5872, (AnimTransition *) &temp_r4_5872->unk40, 0.15f, 0U);
             } else {
                 this->unk8 = 2;
                 temp_r3_5886 = this->unkC;
-                temp_r3_5886->unkB02 &= ~0x20;
+                M2C_FIELD(temp_r3_5886, u8 *, 0xb02) &= ~0x20;
             }
         }
     } else {
         var_r30_5893 = 0;
         if (((Character *) temp_r29_5856)->HasAnimFinished() != 0) {
-            temp_r4_5897 = temp_r29_5856->unkA50;
+            temp_r4_5897 = (AnimSequence *) M2C_FIELD(temp_r29_5856, void **, 0xa50);
             if ((temp_r4_5897 != NULL) && ((u32) temp_r4_5897->unk40 == (u32) M2C_FIELD(temp_r29_5856->unk630, u32 *, 0x20))) {
                 var_r30_5893 = 1;
             }
@@ -3388,12 +3363,11 @@ u8 EnemyGoal_HitShock::Update() {
         if (var_r30_5893 != 0) {
             this->unk8 = 2;
             temp_r3_5912 = this->unkC;
-            temp_r3_5912->unkB02 &= ~0x20;
+            M2C_FIELD(temp_r3_5912, u8 *, 0xb02) &= ~0x20;
         }
     }
     return this->unk8;
 }
-#endif
 
 void EnemyGoal_HitShock::Activate() {
     AnimSequence *temp_r4_5941;
@@ -3436,7 +3410,6 @@ u8 EnemyGoal_HitFlinch::Update() {
     return this->unk8;
 }
 
-#if 0 // DRAFT: undefined identifier 'unkA38'
 void EnemyGoal_HitFlinch::Activate() {
     Character *temp_r3_6039;
     Character *temp_r3_6051;
@@ -3462,7 +3435,7 @@ void EnemyGoal_HitFlinch::Activate() {
         temp_r3_6075->SetMovementType((CharacterMoveType) 0);
     }
     temp_r3_6082 = this->unkC;
-    if ((u8) M2C_FIELD(temp_r3_6082->unkA38, u8 *, 0x123) != 0) {
+    if ((u8) M2C_FIELD(M2C_FIELD(temp_r3_6082, void **, 0xa38), u8 *, 0x123) != 0) {
         ((Enemy *) temp_r3_6082)->SnapToDirOfHitSource();
         temp_r5_6089 = this->unkC;
         M2C_FIELD(temp_r5_6089, f64 *, 0xF0) = (f64) M2C_FIELD(&MKVector3::up, f64 *, 0);
@@ -3472,7 +3445,6 @@ void EnemyGoal_HitFlinch::Activate() {
         temp_r5_6089->unk6B5 |= 0x40;
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 u8 GetPushOutWallNormal(Enemy *arg0, MKVector3 *arg1) {
