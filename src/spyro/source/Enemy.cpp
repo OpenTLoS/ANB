@@ -181,7 +181,6 @@ void Enemy::TestForTraps() {
     }
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void Enemy::TestForSpikes() {
     s32 spC;
     s32 sp8;
@@ -189,10 +188,9 @@ void Enemy::TestForSpikes() {
     if (((s32) this->unk110.unk16C > 0) && (this->unk110.unk4C & 0x80)) {
         spC = 0;
         sp8 = 0xE0;
-        Message(&sp8);
+        Message((MKMessage *) &sp8);
     }
 }
-#endif
 
 void Enemy::UpdateModel() {
     Matrix sp10;
@@ -981,24 +979,22 @@ loop_7:
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void Enemy::Armour_SetDefaults() {
-    EnemyDescriptor *temp_r3_1856;
     s32 var_r30_1842;
     s32 var_r31_1843;
 
     var_r30_1842 = 0;
     var_r31_1843 = 0;
-loop_2:
-    temp_r3_1856 = this->unkA38;
-    if (var_r30_1842 < (s32) temp_r3_1856->unk234) {
-        MKModel_EnableSubObject(this->unk4, (SubObjectType) 0, *(temp_r3_1856->unk238 + var_r31_1843), 1U, 1U);
-        var_r30_1842 += 1;
-        var_r31_1843 += 4;
-        goto loop_2;
+    goto check;
+body:
+    MKModel_EnableSubObject(this->unk4, (SubObjectType) 0, *(s32 *) ((u8 *) this->unkA38->unk238 + var_r31_1843), 1U, 1U);
+    var_r30_1842 += 1;
+    var_r31_1843 += 4;
+check:
+    if (var_r30_1842 < this->unkA38->unk234) {
+        goto body;
     }
 }
-#endif
 
 void Enemy::UpdateBodyFX() {
     f32 var_f0_1873;
@@ -2818,20 +2814,19 @@ void Enemy::Spawn(EnemyGeneratorDoor *arg0) {
     Spawn(arg0->unk18);
 }
 
-#if 0 // DRAFT: function call 'Spawn(long *, long *, SpawnerObject *)' does not match 'Enemy::Spawn(const Matrix *, SpawnPointRef *)' 'Enemy::Spawn(SpawnPointObject *)' 'Enemy:
 s32 Enemy::Spawn(SpawnPointObject *arg0) {
     SpawnerObject *temp_r6_5545;
-    s32 *var_r5_5532;
+    SpawnPointRef *var_r5_5532;
 
     var_r5_5532 = NULL;
     if ((u8) arg0->unk50 == 1) {
-        var_r5_5532 = &arg0->unk10;
+        var_r5_5532 = (SpawnPointRef *) &arg0->unk10;
     }
     this->unkA44 = arg0->unk4;
     temp_r6_5545 = arg0->unk0;
     this->unk18 = temp_r6_5545->unk18;
     this->unkA48 = (s32) arg0;
-    if (Spawn(&arg0->unk10, var_r5_5532, temp_r6_5545) != 0) {
+    if (this->Spawn((const Matrix *) &arg0->unk10, var_r5_5532) != 0) {
         return 1;
     }
     this->unkA48 = 0;
@@ -2839,7 +2834,6 @@ s32 Enemy::Spawn(SpawnPointObject *arg0) {
     Disable();
     return 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'KDPathManager' to 'Enemy *'
 s32 Enemy::Spawn(const Matrix *arg0, SpawnPointRef *arg1) {
@@ -3049,24 +3043,22 @@ u8 Enemy::InWaterVolume(const MKVector3 &arg0, int *arg1) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk30C'
 void Enemy::PlayHitHeroSound(HurtMessage *arg0, MKProp *arg1) {
     s32 temp_r0_6036;
     s32 var_r3_6039;
 
-    if (gb.unk30C >= this->unkA68) {
+    if (M2C_FIELD(&gb, f32 *, 0x30C) >= this->unkA68) {
         temp_r0_6036 = arg0->unk44;
         var_r3_6039 = this->unkA38->unk180;
         if (temp_r0_6036 > -1) {
             var_r3_6039 = temp_r0_6036;
         }
         if (var_r3_6039 != 0) {
-            KDSound_Play3d(var_r3_6039, arg1->unk8 + 0x30, 0U, -1, 0.0f, 0U);
-            this->unkA68 = gb.unk30C + 0.2f;
+            KDSound_Play3d(var_r3_6039, (const MKVector3 *) ((u8 *) arg1->unk8 + 0x30), 0U, -1, 0.0f, 0U);
+            this->unkA68 = M2C_FIELD(&gb, f32 *, 0x30C) + 0.2f;
         }
     }
 }
-#endif
 
 s32 Enemy::HasWaypoints() {
     void *temp_r4_6067;
@@ -3524,7 +3516,6 @@ void Enemy::SetupExclusionRegion() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'fabs'
 void Enemy::TryChangeEnemyRegion() {
     MKVector3 sp28;
     MKVector3 sp18;
@@ -3543,7 +3534,7 @@ void Enemy::TryChangeEnemyRegion() {
             var_r31_6812 = 0;
             if (this->unk800.IsPointWithin(sp28) != 0) {
                 sp8 = this->unk800.GetRegionPos();
-                if ((f32) fabs(sp8.unk4 - sp28.unk4) <= 500.0f) {
+                if ((f32) __fabsf(sp8.unk4 - sp28.unk4) <= 500.0f) {
                     var_r31_6812 = 1;
                 }
             }
@@ -3553,9 +3544,7 @@ void Enemy::TryChangeEnemyRegion() {
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'fabs'
 void Enemy::SetupEnemyRegion(const MKVector3 &arg0, float arg1) {
     MKVector3 sp28;
     MKVector3 sp18;
@@ -3574,7 +3563,7 @@ void Enemy::SetupEnemyRegion(const MKVector3 &arg0, float arg1) {
         var_r31_6880 = 0;
         if (this->unk800.IsPointWithin(sp28) != 0) {
             sp8 = this->unk800.GetRegionPos();
-            if ((f32) fabs(sp8.unk4 - sp28.unk4) <= 500.0f) {
+            if ((f32) __fabsf(sp8.unk4 - sp28.unk4) <= 500.0f) {
                 var_r31_6880 = 1;
             }
         }
@@ -3583,7 +3572,6 @@ void Enemy::SetupEnemyRegion(const MKVector3 &arg0, float arg1) {
         this->unk870.SetInsideExclusionRegion(this->unk838.IsPointWithin(sp18));
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'signed char *'
 void Enemy::UpdateFlyingRotations(Matrix *arg0, MKVector3 *arg1, MKVector3 arg2, float arg3, float arg4, float arg5) {
