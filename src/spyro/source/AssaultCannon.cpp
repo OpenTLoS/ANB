@@ -265,17 +265,15 @@ u8 states__13AssaultCannon[0xB4] = {
 };
 static s8 *pTurretAnimEvents = (signed char *) ("Fire");
 
-#if 0 // DRAFT: pointer/array required
 void AssaultCannon::CalcSpikeBeamPositions() {
-    ShatterableDescriptor *temp_r3_153;
+    AssaultCannonDescriptor *desc;
 
-    temp_r3_153 = checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if ((s32) M2C_FIELD(temp_r3_153, s32 *, 0x174) == 2) {
-        MKModel_CalculateRefPointWorldPosition(this->unk4, *(M2C_FIELD(temp_r3_153, s32 *, 0x17C) + (MKRand_Int((int *) &gViewSeed, 0, 5) * 4)), &this->unk308);
-        MKModel_CalculateRefPointWorldPosition(this->unk4, *(M2C_FIELD(temp_r3_153, s32 *, 0x17C) + (MKRand_Int((int *) &gViewSeed, 0, 5) * 4)), &this->unk318);
+    desc = checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    if (M2C_FIELD(desc, s32 *, 0x174) == 2) {
+        MKModel_CalculateRefPointWorldPosition(this->unk4, (M2C_FIELD(desc, s32 **, 0x17C))[MKRand_Int((int *) &gViewSeed, 0, 5)], &this->unk308);
+        MKModel_CalculateRefPointWorldPosition(this->unk4, (M2C_FIELD(desc, s32 **, 0x17C))[MKRand_Int((int *) &gViewSeed, 0, 5)], &this->unk318);
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void AssaultCannon::CalcBarrelBeamPositions() {
@@ -490,30 +488,27 @@ void AssaultCannon::EmitShootingFX() {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'float' to 'signed char *'
 void AssaultCannon::UpdateTurretBone(MKDynamicBone *arg0, void *arg1) {
     Matrix sp30;
     M2C_UNK sp2C;
-    f64 sp28;
-    f64 sp20;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    s16 temp_r31_625;
-
+    MKVector3 sp20;
+    MKVector3 sp10;
+    void *temp_r4;
+    void *temp_r3;
+    s16 temp_r31;
     M2C_STRUCT_COPY((s32) &sp2C + 4, (s32) (&Matrix::identity - 4) + 4, 0x40);
-    sp10 = -arg0->unk0;
-    sp14 = -arg0->unk4;
-    sp18 = -arg0->unk8;
-    sp20 = (f64) sp10;
-    sp28 = (f64) sp18;
-    sp30.Translate(&sp30, *((MKVector3 *) &sp20));
-    sp30.RotateYaw(&sp30, arg0->unk10);
+    sp10.unk0 = -((f32 *) arg0)[0];
+    sp10.unk4 = -((f32 *) arg0)[1];
+    sp10.unk8 = -((f32 *) arg0)[2];
+    sp20 = sp10;
+    sp30.Translate(&sp30, sp20);
+    sp30.RotateYaw(&sp30, ((f32 *) arg0)[4]);
     sp30.Translate(&sp30, *((MKVector3 *) arg0));
-    temp_r31_625 = M2C_FIELD(this->unk20, s16 *, 0x70);
-    ((Animation *) (MKModel_GetAnimation(M2C_BITWISE(MKModel *, this->unk24))))->SetCustomMatrix((s32) temp_r31_625, &sp30, (AnimationMatrixPosition) 4, 0U);
+    temp_r4 = M2C_FIELD(this, void **, 0x20);
+    temp_r3 = M2C_FIELD(this, void **, 0x24);
+    temp_r31 = M2C_FIELD(temp_r4, s16 *, 0x70);
+    ((Animation *) (MKModel_GetAnimation(M2C_BITWISE(MKModel *, temp_r3))))->SetCustomMatrix((s32) temp_r31, &sp30, (AnimationMatrixPosition) 4, 0U);
 }
-#endif
 
 void AssaultCannon::StateDeadExit() {
 
@@ -3068,47 +3063,27 @@ u64 AssaultCannon::UpdateTurning(MKVector3 arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 s32 AssaultCannon::GetAimPoint(const MKVector3 &arg0, MKVector3 *arg1) {
-    f64 sp30;
-    f64 sp28;
     MKVector3 sp18;
-    f32 sp10;
-    f64 sp8;
-    void *temp_r4_4848;
-
+    MKVector3 sp8;
+    MKVector3 *temp_r4;
     sp18 = MKVector(0.0f, 100.0f, 0.0f);
-    temp_r4_4848 = ((u8 *) this->unk8) + 0x30;
-    sp8 = M2C_FIELD(temp_r4_4848, f64 *, 0) + M2C_BITWISE(f64, sp18);
-    M2C_FIELD(arg1, f64 *, 0) = sp8;
-    sp10 = M2C_FIELD(temp_r4_4848, f32 *, 8) + sp18.unk8;
-    sp28 = sp8;
-    sp30 = (f64) sp10;
-    M2C_FIELD(arg1, f64 *, 8) = (f64) sp10;
+    temp_r4 = (MKVector3 *) (((u8 *) this->unk8) + 0x30);
+    sp8 = *temp_r4 + sp18;
+    *arg1 = sp8;
     return 1;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 s32 AssaultCannon::GetLookToPoint(const MKVector3 &arg0, MKVector3 *arg1) {
-    f64 sp30;
-    f64 sp28;
     MKVector3 sp18;
-    f32 sp10;
-    f64 sp8;
-    void *temp_r4_4886;
-
+    MKVector3 sp8;
+    MKVector3 *temp_r4;
     sp18 = MKVector(0.0f, 100.0f, 0.0f);
-    temp_r4_4886 = ((u8 *) this->unk8) + 0x30;
-    sp8 = M2C_FIELD(temp_r4_4886, f64 *, 0) + M2C_BITWISE(f64, sp18);
-    M2C_FIELD(arg1, f64 *, 0) = sp8;
-    sp10 = M2C_FIELD(temp_r4_4886, f32 *, 8) + sp18.unk8;
-    sp28 = sp8;
-    sp30 = (f64) sp10;
-    M2C_FIELD(arg1, f64 *, 8) = (f64) sp10;
+    temp_r4 = (MKVector3 *) (((u8 *) this->unk8) + 0x30);
+    sp8 = *temp_r4 + sp18;
+    *arg1 = sp8;
     return 1;
 }
-#endif
 
 void AssaultCannon::SetAnim(int arg0, int arg1, float arg2) {
     this->unk80->SetAnim(M2C_FIELD((this + (arg0 * 4)), MKAnim **, 0x2BC), arg2, 0.0f, arg1, -1);
@@ -3164,9 +3139,9 @@ void AssaultCannon::TakeDamage(float arg0, const MKVector3 &arg1) {
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void AssaultCannon::Deinit() {
     void *temp_r3_5070;
+    s32 enemy;
 
     temp_r3_5070 = this->unk2E0;
     if (temp_r3_5070 != NULL) {
@@ -3177,12 +3152,12 @@ void AssaultCannon::Deinit() {
     KDSound_Stop((int *) &this->unk26C);
     KDSound_Stop((int *) &this->unk294);
     this->unk2F0 = 0;
-    if (EnemyHud_GetEnemy() == this) {
+    enemy = EnemyHud_GetEnemy();
+    if ((u32) enemy == (u32) this) {
         EnemyHud_Modified(NULL, 0.0f, 0.0f, 0.0f);
     }
     ShatterablePlatform::Deinit();
 }
-#endif
 
 void AssaultCannon::Draw() {
     Shatterable::Draw();
@@ -3754,24 +3729,24 @@ void AssaultCannon::SetDefaults() {
     M2C_FIELD(this, f32 *, 0x360) = 0.0f;
 }
 
-#if 0 // DRAFT: ')' expected
 void AssaultCannon::Init() {
-    ShatterableDescriptor *temp_r31_6038;
-    ShatterableDescriptor *temp_r31_6047;
+    AssaultCannonDescriptor *desc1;
+    AssaultCannonDescriptor *desc2;
 
     ShatterablePlatform::Init();
     SetDefaults();
     this->unk2F0 = 0;
     this->unk268 = 0;
-    temp_r31_6038 = checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    ((KDSoundFader *) &this->unk26C)->Init(M2C_FIELD(checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x198), M2C_FIELD(temp_r31_6038, f32 *, 0x19C));
-    temp_r31_6047 = checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    ((KDSoundFader *) &this->unk294)->Init(M2C_FIELD(checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x1A0), M2C_FIELD(temp_r31_6047, f32 *, 0x1A4));
+    desc1 = checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    desc2 = checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    ((KDSoundFader *) &this->unk26C)->Init(M2C_FIELD(desc2, f32 *, 0x198), M2C_FIELD(desc1, f32 *, 0x19C));
+    desc1 = checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    desc2 = checked_cast<AssaultCannonDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    ((KDSoundFader *) &this->unk294)->Init(M2C_FIELD(desc2, f32 *, 0x1A0), M2C_FIELD(desc1, f32 *, 0x1A4));
     M2C_FIELD(this, f32 *, 0x358) = 0.0f;
     M2C_FIELD(this, f32 *, 0x35C) = 0.0f;
     M2C_FIELD(this, f32 *, 0x360) = 0.0f;
 }
-#endif
 
 void AssaultCannonDescriptor::Deinit() {
     void *temp_r31_6073;
@@ -3787,88 +3762,78 @@ void AssaultCannonDescriptor::Deinit() {
     ShatterableDescriptor::Deinit();
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'void *' to 'float'
+extern "C" void *malloc(long);
 void AssaultCannonDescriptor::LoadDone() {
-    f32 var_f1_6125;
-    s32 var_r28_6134;
-    s32 var_r30_6135;
-    u16 temp_ret_6143;
-    void *temp_ret_6125;
-    void *temp_ret_6129;
-    void *var_r3_6125;
+    s32 var_r28;
+    s32 var_r30;
+    u16 temp_r3_idx;
+    void *temp_r3;
+    EnergyBeam *beam;
 
     ShatterableDescriptor::LoadDone();
-    if ((s32) this->unk174 == 2) {
-        this->unk178 = (MKHeap *) (checked_cast<EnergyBeam *, MKProp>(gMK->CreateProp("EnergyBeam")));
+    if (M2C_FIELD(this, s32 *, 0x174) == 2) {
+        beam = checked_cast<EnergyBeam *, MKProp>(gMK->CreateProp("EnergyBeam"));
+        M2C_FIELD(this, EnergyBeam **, 0x178) = beam;
     }
     if (MKHeap::Current() != NULL) {
-        temp_ret_6125 = ((MKHeap *) (MKHeap::Current()))->Alloc(0x14, NULL, 0);
-        var_f1_6125 = M2C_BITWISE(f32, temp_ret_6125);
-        var_r3_6125 = temp_ret_6125;
+        temp_r3 = MKHeap::Current()->Alloc(0x14, NULL, 0);
     } else {
-        temp_ret_6129 = malloc(0x14);
-        var_f1_6125 = M2C_BITWISE(f32, temp_ret_6129);
-        var_r3_6125 = temp_ret_6129;
+        temp_r3 = malloc(0x14);
     }
-    this->unk17C = var_r3_6125;
-    var_r28_6134 = 0;
-    var_r30_6135 = 0;
+    M2C_FIELD(this, void **, 0x17C) = temp_r3;
+    var_r28 = 0;
+    var_r30 = 0;
     do {
-        temp_ret_6143 = Tools_GetMatchingRefPointIndex(this->unk2C, Str_Printf("elec%d", var_r28_6134 + 1, var_f1_6125));
-        var_f1_6125 = M2C_BITWISE(f32, temp_ret_6143);
-        var_r28_6134 += 1;
-        *(this->unk17C + var_r30_6135) = (s32) temp_ret_6143;
-        var_r30_6135 += 4;
-    } while (var_r28_6134 < 5);
-    this->unk180 = (s32) Tools_GetMatchingRefPointIndex(this->unk2C, "ammo1");
-    this->unk184 = (s32) Tools_GetMatchingRefPointIndex(this->unk2C, "ammo3");
-    this->unk188 = (s32) Tools_GetMatchingRefPointIndex(this->unk2C, "ammo2");
-    this->unk18C = (s32) Tools_GetMatchingRefPointIndex(this->unk2C, "ammo4");
+        temp_r3_idx = Tools_GetMatchingRefPointIndex(M2C_FIELD(this, MKModel **, 0x2C), (const char *) Str_Printf("elec%d", var_r28 + 1));
+        var_r28 += 1;
+        *(s32 *) ((s8 *) M2C_FIELD(this, void **, 0x17C) + var_r30) = (s32) temp_r3_idx;
+        var_r30 += 4;
+    } while (var_r28 < 5);
+    M2C_FIELD(this, s32 *, 0x180) = (s32) Tools_GetMatchingRefPointIndex(M2C_FIELD(this, MKModel **, 0x2C), "ammo1");
+    M2C_FIELD(this, s32 *, 0x184) = (s32) Tools_GetMatchingRefPointIndex(M2C_FIELD(this, MKModel **, 0x2C), "ammo3");
+    M2C_FIELD(this, s32 *, 0x188) = (s32) Tools_GetMatchingRefPointIndex(M2C_FIELD(this, MKModel **, 0x2C), "ammo2");
+    M2C_FIELD(this, s32 *, 0x18C) = (s32) Tools_GetMatchingRefPointIndex(M2C_FIELD(this, MKModel **, 0x2C), "ammo4");
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk16C'
+extern "C" int stricmp(const char *, const char *);
 s32 AssaultCannonDescriptor::LoadLine(MKIniLine *arg0) {
-    s8 *sp8;
+    const char *sp8;
 
-    if ((ShatterableDescriptor::LoadLine(arg0) != 0) || (arg0->LoadString("turretSubObject", &this->unk16C, 0) != 0) || (arg0->LoadInt("GemsOnDeath", (int *) &this->unk1A8, 0) != 0) || (arg0->LoadFloat("spitFadeIn", &this->unk198, 0) != 0) || (arg0->LoadFloat("spitFadeOut", &this->unk19C, 0) != 0) || (arg0->LoadFloat("splatFadeIn", &this->unk1A0, 0) != 0) || (arg0->LoadFloat("splatFadeOut", &this->unk1A4, 0) != 0) || (KDSound_LoadLine(arg0, "spitSound", (int *) &this->unk190) != 0) || (KDSound_LoadLine(arg0, "splatSound", (int *) &this->unk194) != 0)) {
+    if ((((u8) ShatterableDescriptor::LoadLine(arg0)) != 0) || (((u8) arg0->LoadString("turretSubObject", (const char **) ((s8 *) this + 0x16C), 0)) != 0) || (((u8) arg0->LoadInt("GemsOnDeath", (int *) ((s8 *) this + 0x1A8), 0)) != 0) || (((u8) arg0->LoadFloat("spitFadeIn", (float *) ((s8 *) this + 0x198), 0)) != 0) || (((u8) arg0->LoadFloat("spitFadeOut", (float *) ((s8 *) this + 0x19C), 0)) != 0) || (((u8) arg0->LoadFloat("splatFadeIn", (float *) ((s8 *) this + 0x1A0), 0)) != 0) || (((u8) arg0->LoadFloat("splatFadeOut", (float *) ((s8 *) this + 0x1A4), 0)) != 0) || (((u8) KDSound_LoadLine(arg0, "spitSound", (int *) ((s8 *) this + 0x190))) != 0) || (((u8) KDSound_LoadLine(arg0, "splatSound", (int *) ((s8 *) this + 0x194))) != 0)) {
         return 1;
     }
     if (arg0->IsField("TurretType") != 0) {
         arg0->AsString(0, &sp8);
         if (stricmp(sp8, "Fire") == 0) {
-            this->unk174 = 0;
+            M2C_FIELD(this, s32 *, 0x174) = 0;
         } else if (stricmp(sp8, "Earth") == 0) {
-            this->unk174 = 1;
+            M2C_FIELD(this, s32 *, 0x174) = 1;
         } else if (stricmp(sp8, "Elec") == 0) {
-            this->unk174 = 2;
+            M2C_FIELD(this, s32 *, 0x174) = 2;
         } else if (stricmp(sp8, "Ice") == 0) {
-            this->unk174 = 3;
+            M2C_FIELD(this, s32 *, 0x174) = 3;
         } else if (stricmp(sp8, "SWFire") == 0) {
-            this->unk174 = 4;
+            M2C_FIELD(this, s32 *, 0x174) = 4;
         } else if (stricmp(sp8, "SWIce") == 0) {
-            this->unk174 = 5;
+            M2C_FIELD(this, s32 *, 0x174) = 5;
         }
         return 1;
     }
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk16C'
 void AssaultCannonDescriptor::Init() {
     ShatterableDescriptor::Init();
-    this->unk16C = NULL;
-    this->unk174 = 1;
-    this->unk190 = 0;
-    this->unk194 = 0;
-    this->unk198 = 0.25f;
-    this->unk19C = 0.25f;
-    this->unk1A0 = 0.25f;
-    this->unk1A4 = 0.25f;
-    this->unk1A8 = 0;
+    M2C_FIELD(this, void **, 0x16C) = NULL;
+    M2C_FIELD(this, s32 *, 0x174) = 1;
+    M2C_FIELD(this, s32 *, 0x190) = 0;
+    M2C_FIELD(this, s32 *, 0x194) = 0;
+    M2C_FIELD(this, f32 *, 0x198) = 0.25f;
+    M2C_FIELD(this, f32 *, 0x19C) = 0.25f;
+    M2C_FIELD(this, f32 *, 0x1A0) = 0.25f;
+    M2C_FIELD(this, f32 *, 0x1A4) = 0.25f;
+    M2C_FIELD(this, s32 *, 0x1A8) = 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__ptmf_null'
 void AssaultCannon_cpp::__sinit() {
