@@ -416,7 +416,7 @@ MKModel *MKLevelChunk::AddWaterModel(const char *arg0) {
 extern "C" void free(void *);
 s32 MKLevelChunk::DeinitChunk() {
     void *temp_r30;
-    u8 var_r5;
+    s32 var_r5;
 
     var_r5 = 0;
     switch (this->unk4) {
