@@ -1229,7 +1229,7 @@ s32 ShatterableBoat::LoadLine(MKIniLine *arg0) {
     MKIniLine *var_r30_2160;
     s32 temp_r3_2147;
 
-    if ((Shatterable::LoadLine(arg0) != 0) || (arg0->LoadFloat("speed", &this->unk230, 0) != 0) || (arg0->LoadFloat("waterheight", &this->unk314, 0) != 0)) {
+    if ((((u8) Shatterable::LoadLine(arg0)) != 0) || (((u8) arg0->LoadFloat("speed", &this->unk230, 0)) != 0) || (((u8) arg0->LoadFloat("waterheight", &this->unk314, 0)) != 0)) {
         return 1;
     }
     if (stricmp((const char *) arg0->GetFieldName(), "waypoints") == 0) {
@@ -1261,28 +1261,23 @@ void ShatterableBoat::InitOars() {
     MKAnimScript *temp_r29_2226;
     MKAnimScript *temp_r29_2251;
     MKAnimScript *temp_r29_2271;
-    s32 temp_r0_2306;
-    s32 temp_r0_2316;
     s32 temp_r0_2334;
-    s32 var_ctr_2303;
-    s32 var_ctr_2313;
+    s32 i;
     s32 var_r28_2322;
     s32 var_r30_2324;
-    s32 var_r3_2302;
-    s32 var_r3_2312;
     u16 temp_r3_2332;
 
     this->unk24C = MKAnimScript::Create("p7007_ship_oar_left", 1);
     this->unk24C->InitEvents((const char **) &pLeftOarAnimEvents);
     temp_r29_2206 = this->unk24C;
-    if (temp_r29_2206->Exists("row") != 0) {
+    if (((u8) temp_r29_2206->Exists("row")) != 0) {
         var_r3_2218 = (MKAnim *) (temp_r29_2206->GetAnim("row"));
     } else {
         var_r3_2218 = NULL;
     }
     this->unk250 = var_r3_2218;
     temp_r29_2226 = this->unk24C;
-    if (temp_r29_2226->Exists("idle") != 0) {
+    if (((u8) temp_r29_2226->Exists("idle")) != 0) {
         var_r3_2236 = (MKAnim *) (temp_r29_2226->GetAnim("idle"));
     } else {
         var_r3_2236 = NULL;
@@ -1291,14 +1286,14 @@ void ShatterableBoat::InitOars() {
     this->unk258 = MKAnimScript::Create("p7008_ship_oar_right", 1);
     this->unk258->InitEvents((const char **) &pRightOarAnimEvents);
     temp_r29_2251 = this->unk258;
-    if (temp_r29_2251->Exists("row") != 0) {
+    if (((u8) temp_r29_2251->Exists("row")) != 0) {
         var_r3_2263 = (MKAnim *) (temp_r29_2251->GetAnim("row"));
     } else {
         var_r3_2263 = NULL;
     }
     this->unk25C = var_r3_2263;
     temp_r29_2271 = this->unk258;
-    if (temp_r29_2271->Exists("idle") != 0) {
+    if (((u8) temp_r29_2271->Exists("idle")) != 0) {
         var_r3_2281 = (MKAnim *) (temp_r29_2271->GetAnim("idle"));
     } else {
         var_r3_2281 = NULL;
@@ -1306,22 +1301,12 @@ void ShatterableBoat::InitOars() {
     this->unk260 = var_r3_2281;
     this->unk24C->SetAnim(this->unk254, 1.0f, 0.0f, 0, -1);
     this->unk258->SetAnim(this->unk260, 1.0f, 0.0f, 0, -1);
-    var_r3_2302 = 0;
-    var_ctr_2303 = 5;
-    do {
-        temp_r0_2306 = var_r3_2302 + 0x270;
-        var_r3_2302 += 0x10;
-        M2C_FIELD(this, MKModel **, temp_r0_2306) = this->unk258->unk8;
-        var_ctr_2303 -= 1;
-    } while (var_ctr_2303 != 0);
-    var_r3_2312 = 0x50;
-    var_ctr_2313 = 5;
-    do {
-        temp_r0_2316 = var_r3_2312 + 0x270;
-        var_r3_2312 += 0x10;
-        M2C_FIELD(this, MKModel **, temp_r0_2316) = this->unk24C->unk8;
-        var_ctr_2313 -= 1;
-    } while (var_ctr_2313 != 0);
+    for (i = 0; i < 5; i++) {
+        M2C_FIELD(this, MKModel **, 0x270 + i * 0x10) = this->unk258->unk8;
+    }
+    for (i = 0; i < 5; i++) {
+        M2C_FIELD(this, MKModel **, 0x2C0 + i * 0x10) = this->unk24C->unk8;
+    }
     var_r28_2322 = 0;
     var_r30_2324 = 0;
     do {
@@ -1354,7 +1339,7 @@ s32 ShatterableBoatDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_2425;
 
     var_r31_2425 = 0;
-    if ((ShatterableDescriptor::LoadLine(arg0) != 0) || (KDSound_LoadLine(arg0, "AmbientSoundLoop", (int *) &M2C_FIELD(this, s32 *, 0x16C)) != 0) || (KDSound_LoadLine(arg0, "sndSink", (int *) &this->unk170) != 0)) {
+    if ((((u8) ShatterableDescriptor::LoadLine(arg0)) != 0) || ((u8) KDSound_LoadLine(arg0, "AmbientSoundLoop", (int *) &M2C_FIELD(this, s32 *, 0x16C)) != 0) || ((u8) KDSound_LoadLine(arg0, "sndSink", (int *) &M2C_FIELD(this, s32 *, 0x170)) != 0)) {
         var_r31_2425 = 1;
     }
     return var_r31_2425;
@@ -1363,5 +1348,5 @@ s32 ShatterableBoatDescriptor::LoadLine(MKIniLine *arg0) {
 void ShatterableBoatDescriptor::Init() {
     ShatterableDescriptor::Init();
     M2C_FIELD(this, s32 *, 0x16C) = GS_PLACEHOLDER;
-    this->unk170 = GS_PLACEHOLDER;
+    M2C_FIELD(this, s32 *, 0x170) = GS_PLACEHOLDER;
 }

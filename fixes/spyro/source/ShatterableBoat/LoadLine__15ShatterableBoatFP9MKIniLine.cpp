@@ -4,7 +4,7 @@ s32 ShatterableBoat::LoadLine(MKIniLine *arg0) {
     MKIniLine *var_r30_2160;
     s32 temp_r3_2147;
 
-    if ((Shatterable::LoadLine(arg0) != 0) || (arg0->LoadFloat("speed", &this->unk230, 0) != 0) || (arg0->LoadFloat("waterheight", &this->unk314, 0) != 0)) {
+    if ((((u8) Shatterable::LoadLine(arg0)) != 0) || (((u8) arg0->LoadFloat("speed", &this->unk230, 0)) != 0) || (((u8) arg0->LoadFloat("waterheight", &this->unk314, 0)) != 0)) {
         return 1;
     }
     if (stricmp((const char *) arg0->GetFieldName(), "waypoints") == 0) {
