@@ -40,9 +40,7 @@ s32 FuryFXFire::Trigger(const MKVector3 &arg0, bool arg1, bool arg2, HeroHurtRea
         scale.unk4 = 3.0f;
         scale.unk8 = 1.0f;
         this->unk90.Scale3x3(&this->unk90, scale);
-        sp58.unk0 = 0.0f;
-        sp58.unk4 = 600.0f;
-        sp58.unk8 = 0.0f;
+        sp58 = MKVector(0.0f, 600.0f, 0.0f);
         this->unk90.unk30 = arg0.unk0 - sp58.unk0;
         this->unk90.unk34 = arg0.unk4 - sp58.unk4;
         this->unk90.unk38 = arg0.unk8 - sp58.unk8;

@@ -4,8 +4,8 @@ void FuryFXFire::Deinit() {
     Corona *temp_r4_396;
     MKMaterial *temp_r3_417;
     ManagedLight *temp_r4_382;
-    s32 var_r29_368;
     s32 var_r31_369;
+    s32 var_r29_368;
     u8 *temp_r30_371;
 
     var_r29_368 = 0;

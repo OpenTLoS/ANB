@@ -205,9 +205,7 @@ s32 FuryFXFire::Trigger(const MKVector3 &arg0, bool arg1, bool arg2, HeroHurtRea
         scale.unk4 = 3.0f;
         scale.unk8 = 1.0f;
         this->unk90.Scale3x3(&this->unk90, scale);
-        sp58.unk0 = 0.0f;
-        sp58.unk4 = 600.0f;
-        sp58.unk8 = 0.0f;
+        sp58 = MKVector(0.0f, 600.0f, 0.0f);
         this->unk90.unk30 = arg0.unk0 - sp58.unk0;
         this->unk90.unk34 = arg0.unk4 - sp58.unk4;
         this->unk90.unk38 = arg0.unk8 - sp58.unk8;
@@ -264,8 +262,8 @@ void FuryFXFire::Deinit() {
     Corona *temp_r4_396;
     MKMaterial *temp_r3_417;
     ManagedLight *temp_r4_382;
-    s32 var_r29_368;
     s32 var_r31_369;
+    s32 var_r29_368;
     u8 *temp_r30_371;
 
     var_r29_368 = 0;
@@ -1737,8 +1735,8 @@ void FuryFXFire::Resolve() {
 }
 
 void FuryFXFire::Init() {
-    s32 var_r29_3123;
     s32 var_r31_3124;
+    s32 var_r29_3123;
 
     ((FuryFX *) this)->FuryFX::Init();
     SetDefaults();

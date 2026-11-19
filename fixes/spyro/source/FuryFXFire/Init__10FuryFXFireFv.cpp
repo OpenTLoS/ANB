@@ -1,6 +1,6 @@
 void FuryFXFire::Init() {
-    s32 var_r29_3123;
     s32 var_r31_3124;
+    s32 var_r29_3123;
 
     ((FuryFX *) this)->FuryFX::Init();
     SetDefaults();
