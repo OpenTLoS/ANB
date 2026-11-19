@@ -160,15 +160,13 @@ void DrawSyncHandler(unsigned short arg0) {
 
 void __GPInitMem() {
     u32 temp_r31_345;
-    u32 temp_ret_346;
     void *temp_r31_354;
     void *temp_r3_355;
     void *temp_r3_361;
     s32 temp_r31_365;
 
     temp_r31_345 = OSGetPhysicalMemSize() >> 0x14U;
-    temp_ret_346 = OSGetConsoleSimulatedMemSize();
-    OSReport("Simulated Memory Size = %dMB\nPhysical Memory Size = %dMB\n", temp_ret_346 >> 0x14U, temp_r31_345);
+    OSReport("Simulated Memory Size = %dMB\nPhysical Memory Size = %dMB\n", OSGetConsoleSimulatedMemSize() >> 0x14U, temp_r31_345);
     temp_r31_354 = OSGetArenaLo();
     temp_r3_355 = OSGetArenaHi();
     temp_r3_361 = OSInitAlloc(temp_r31_354, temp_r3_355, 1);
@@ -224,10 +222,10 @@ void __GPInitRenderMode(_GXRenderModeObj *arg0) {
 }
 
 void GPInit(_GXRenderModeObj *arg0) {
-    u16 var_r28;
-    u16 var_r29;
-    u8 *var_r30;
     u8 *temp_r31;
+    u8 *var_r30;
+    u16 var_r29;
+    u16 var_r28;
     u8 *entry;
     u8 index;
     u32 color;
@@ -265,7 +263,7 @@ void GPInit(_GXRenderModeObj *arg0) {
             index = *var_r30;
             var_r30 += 1;
             entry = temp_r31 + ((index * 4) & 0x3FC);
-            color = entry[0] | (entry[2] << 0x10) | 0xFF000000 | (entry[1] << 8);
+            color = 0xFF000000 | (entry[2] << 0x10) | (entry[1] << 8) | entry[0];
             GXPokeARGB(var_r28, var_r29, color);
             var_r28 += 1;
         }

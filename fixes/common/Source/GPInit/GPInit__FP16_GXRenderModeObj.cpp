@@ -1,8 +1,8 @@
 void GPInit(_GXRenderModeObj *arg0) {
-    u16 var_r28;
-    u16 var_r29;
-    u8 *var_r30;
     u8 *temp_r31;
+    u8 *var_r30;
+    u16 var_r29;
+    u16 var_r28;
     u8 *entry;
     u8 index;
     u32 color;
@@ -40,7 +40,7 @@ void GPInit(_GXRenderModeObj *arg0) {
             index = *var_r30;
             var_r30 += 1;
             entry = temp_r31 + ((index * 4) & 0x3FC);
-            color = entry[0] | (entry[2] << 0x10) | 0xFF000000 | (entry[1] << 8);
+            color = 0xFF000000 | (entry[2] << 0x10) | (entry[1] << 8) | entry[0];
             GXPokeARGB(var_r28, var_r29, color);
             var_r28 += 1;
         }
