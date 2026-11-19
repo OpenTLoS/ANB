@@ -59,31 +59,23 @@ extern s32 pauseSndCount;
 static M2C_UNK Tools_ClosestPropsPos;               /* unable to generate initializer: unknown type */
 static M2C_UNK lit_1474;                               /* unable to generate initializer: unknown type; const */
 
-#if 0 // DRAFT: function call 'stricmp(const char *)' does not match 'stricmp(signed char *, signed char *)'
+extern "C" s32 stricmp(const char *, const char *);
 MKMaterial *Tools_GetMatchingMaterial(MKModel *arg0, const char *arg1) {
     MKMaterial *temp_r3_56;
-    s16 temp_r31_49;
+    s32 temp_r31_49;
     s32 var_r29_50;
 
     if (arg1 != NULL) {
         temp_r31_49 = MKModel_GetNmbrOfMaterials(arg0);
-        var_r29_50 = 0;
-loop_5:
-        if (var_r29_50 >= temp_r31_49) {
-            goto block_6;
+        for (var_r29_50 = 0; var_r29_50 < temp_r31_49; var_r29_50++) {
+            temp_r3_56 = MKModel_GetMaterial(arg0, var_r29_50, 1U);
+            if (stricmp((const char *) MKMaterial_GetName(temp_r3_56), arg1) == 0) {
+                return temp_r3_56;
+            }
         }
-        temp_r3_56 = MKModel_GetMaterial(arg0, var_r29_50, 1U);
-        MKMaterial_GetName(temp_r3_56);
-        if (stricmp(arg1) == 0) {
-            return temp_r3_56;
-        }
-        var_r29_50 += 1;
-        goto loop_5;
     }
-block_6:
     return NULL;
 }
-#endif
 
 Tools_Ortho::~Tools_Ortho() {
     MKView_Pop();
@@ -753,27 +745,24 @@ f32 Tools_PropCreator::Resolve() {
     MKProp::Resolve();
 }
 
-#if 0 // DRAFT: function call 'stricmp(signed char *, const char[1])' does not match 'stricmp(signed char *, signed char *)'
+extern "C" s32 stricmp(const char *, const char *);
 s32 Tools_PropCreator::LoadDone() {
     MKProp::LoadDone();
-    if (stricmp(Tools_PropCreator_Name, "") == 0) {
+    if (stricmp((const char *) Tools_PropCreator_Name, "") == 0) {
         Tools_PropCreator_Name = NULL;
     }
-    this->unk4C.Init(Tools_PropCreator_Name, Tools_PropCreator_Count);
+    this->unk4C.Init((const char *) Tools_PropCreator_Name, Tools_PropCreator_Count);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 s32 Tools_PropCreator::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1318;
 
     var_r31_1318 = 0;
-    if ((MKProp::LoadLine(arg0) != 0) || (arg0->LoadInt("createPropCount", (int *) &Tools_PropCreator_Count, 0) != 0) || (arg0->LoadString("createPropName", &Tools_PropCreator_Name, 0) != 0)) {
+    if ((MKProp::LoadLine(arg0) != 0) || (arg0->LoadInt("createPropCount", (int *) &Tools_PropCreator_Count, 0) != 0) || (arg0->LoadString("createPropName", (const char **) &Tools_PropCreator_Name, 0) != 0)) {
         var_r31_1318 = 1;
     }
     return var_r31_1318;
 }
-#endif
 
 void Tools_PropCreator::Deinit() {
     this->unk4C.Deinit();
@@ -801,7 +790,6 @@ void Tools_PropCreatorObject::Deinit() {
     this->unk0 = 0;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'MKProp **'
 void Tools_PropCreatorObject::Init(const char *arg0, int arg1) {
     s32 temp_r0_1435;
     s32 temp_r31_1438;
@@ -821,18 +809,13 @@ void Tools_PropCreatorObject::Init(const char *arg0, int arg1) {
             var_r3_1446 = malloc(temp_r31_1438);
         }
         this->unk4 = var_r3_1446;
-        var_r30_1453 = 0;
         var_r31_1454 = 0;
-loop_6:
-        if (var_r30_1453 < (s32) this->unk0) {
-            gMK->CreatePropDeferred(arg0, ((u8 *) this->unk4) + var_r31_1454);
-            var_r30_1453 += 1;
+        for (var_r30_1453 = 0; var_r30_1453 < (s32) this->unk0; var_r30_1453++) {
+            gMK->CreatePropDeferred(arg0, (MKProp **) (((u8 *) this->unk4) + var_r31_1454));
             var_r31_1454 += 4;
-            goto loop_6;
         }
     }
 }
-#endif
 
 void Tools_SendMessageHelper::ClearData() {
     memset(this, 0, 0x7FCU);
@@ -1644,98 +1627,62 @@ void Tools_GetDateString(TimerInfo *arg0) {
     Str_Printf("%04d-%02d-%02d %02d:%02d", arg0->unk18, arg0->unk14, arg0->unk10, arg0->unk0, arg0->unk4);
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'TimerInfo' to 'long'
 s32 Tools_GetTimeInSeconds() {
     TimerInfo sp8;
 
     Timer_GetSystemTime(&sp8);
-    return (sp8.unk14 * 0x278D00) + (sp8.unk10 * 0x15180) + ((s32) sp8 * 0xE10) + (sp8.unk4 * 0x3C) + sp8.unk8;
+    return (sp8.unk14 * 0x278D00) + (sp8.unk10 * 0x15180) + (sp8.unk0 * 0xE10) + (sp8.unk4 * 0x3C) + sp8.unk8;
 }
-#endif
 
-#if 0 // DRAFT: function call 'stricmp(signed char *, const char *)' does not match 'stricmp(signed char *, signed char *)'
 u16 Tools_GetMatchingSubObjectIndex(SubObjectType arg0, MKModel *arg1, const char *arg2) {
-    s16 temp_r31_3030;
-    s8 *var_r29_3037;
+    s32 temp_r31_3030;
     u16 var_r30_3031;
-    u8 temp_r3_3050;
+    s8 *var_r29_3037;
 
     temp_r31_3030 = MKModel_GetNmbrOfSubObjects(arg1, arg0);
-    var_r30_3031 = 0;
-loop_8:
-    if ((s32) var_r30_3031 >= temp_r31_3030) {
-        return 0xFFFFU;
+    for (var_r30_3031 = 0; var_r30_3031 < temp_r31_3030; var_r30_3031++) {
+        var_r29_3037 = MKModel_GetSubObjectName(arg1, arg0, (s32) var_r30_3031);
+        while (*var_r29_3037 != 0) {
+            if (stricmp((const char *) var_r29_3037, arg2) == 0) {
+                return var_r30_3031;
+            }
+            var_r29_3037++;
+        }
     }
-    var_r29_3037 = MKModel_GetSubObjectName(arg1, arg0, (s32) var_r30_3031);
-loop_5:
-    temp_r3_3050 = (u8) *var_r29_3037;
-    if (((s8) temp_r3_3050 == 0) || ((s8) temp_r3_3050 == 0)) {
-        var_r30_3031 += 1;
-        goto loop_8;
-    }
-    if (stricmp(var_r29_3037, arg2) == 0) {
-        return var_r30_3031;
-    }
-    var_r29_3037 += 1;
-    goto loop_5;
+    return 0xFFFFU;
 }
-#endif
 
-#if 0 // DRAFT: function call 'stricmp(signed char *, const char *)' does not match 'stricmp(signed char *, signed char *)'
 u16 Tools_GetMatchingRefPointIndex(MKModel *arg0, const char *arg1) {
     s16 temp_r31_3081;
-    s8 *var_r29_3087;
     u16 var_r30_3082;
-    u8 temp_r3_3100;
+    s8 *var_r29_3087;
 
     temp_r31_3081 = MKModel_GetNmbrOfRefPoints(arg0);
-    var_r30_3082 = 0;
-loop_8:
-    if ((s32) var_r30_3082 >= temp_r31_3081) {
-        return 0xFFFFU;
+    for (var_r30_3082 = 0; var_r30_3082 < temp_r31_3081; var_r30_3082++) {
+        for (var_r29_3087 = MKModel_GetRefPointName(arg0, (s32) var_r30_3082); *var_r29_3087 != 0; var_r29_3087++) {
+            if (stricmp((const char *) var_r29_3087, arg1) == 0) {
+                return var_r30_3082;
+            }
+        }
     }
-    var_r29_3087 = MKModel_GetRefPointName(arg0, (s32) var_r30_3082);
-loop_5:
-    temp_r3_3100 = (u8) *var_r29_3087;
-    if (((s8) temp_r3_3100 == 0) || ((s8) temp_r3_3100 == 0)) {
-        var_r30_3082 += 1;
-        goto loop_8;
-    }
-    if (stricmp(var_r29_3087, arg1) == 0) {
-        return var_r30_3082;
-    }
-    var_r29_3087 += 1;
-    goto loop_5;
+    return 0xFFFFU;
 }
-#endif
 
-#if 0 // DRAFT: pointer/array required
 u16 Tools_GetMatchingNodeIndex(MKModel *arg0, const char *arg1) {
-    s32 var_r30_3140;
-    s8 temp_r31_3132;
+    s32 temp_r31_3132;
+    s8 *var_r30_3140;
     u16 var_r29_3133;
-    u8 temp_r3_3153;
 
-    temp_r31_3132 = ((Animation *) (MKModel_GetAnimation(arg0)))->GetNmbrOfNodes();
-    var_r29_3133 = 0;
-loop_8:
-    if ((s32) var_r29_3133 >= temp_r31_3132) {
-        return 0xFFFFU;
+    temp_r31_3132 = MKModel_GetAnimation(arg0)->GetNmbrOfNodes();
+    for (var_r29_3133 = 0; var_r29_3133 < temp_r31_3132; var_r29_3133++) {
+        for (var_r30_3140 = (s8 *) MKModel_GetAnimation(arg0)->GetNodeName((s32) var_r29_3133); *var_r30_3140 != 0; var_r30_3140++) {
+            if (stricmp((const char *) var_r30_3140, arg1) == 0) {
+                return var_r29_3133;
+            }
+        }
     }
-    var_r30_3140 = ((Animation *) (MKModel_GetAnimation(arg0)))->GetNodeName((s32) var_r29_3133);
-loop_5:
-    temp_r3_3153 = *var_r30_3140;
-    if (((s8) temp_r3_3153 == 0) || ((s8) temp_r3_3153 == 0)) {
-        var_r29_3133 += 1;
-        goto loop_8;
-    }
-    if (stricmp((s8 *) var_r30_3140, arg1) == 0) {
-        return var_r29_3133;
-    }
-    var_r30_3140 += 1;
-    goto loop_5;
+    return 0xFFFFU;
 }
-#endif
 
 void Tools_cpp::__sinit() {
     M2C_FIELD(&Tools_ClosestPropsPos, f64 *, 0) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 0);
