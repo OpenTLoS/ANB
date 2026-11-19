@@ -12,5 +12,5 @@ s32 MKArchive_Exists(const char *arg0, int *arg1) {
     if ((temp_r3_659 != NULL) && (temp_r3_659->unk10 == 0)) {
         temp_r3_659->unk10 = -1;
     }
-    return (s32) (temp_r3_659 != NULL);
+    return (temp_r3_659 != NULL) ? 1 : 0;
 }

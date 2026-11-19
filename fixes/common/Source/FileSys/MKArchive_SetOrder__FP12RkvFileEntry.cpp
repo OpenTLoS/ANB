@@ -6,8 +6,8 @@ void MKArchive_SetOrder(RkvFileEntry *arg0) {
     s8 *suffix;
     RkvFileEntry *entry;
     u32 match;
-    u32 offset;
     s32 lang;
+    u32 offset;
     s16 order;
 
     if ((pMainRkv != NULL) && (arg0->unk10 <= 0)) {

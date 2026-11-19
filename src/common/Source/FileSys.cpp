@@ -322,8 +322,8 @@ void MKArchive_SetOrder(RkvFileEntry *arg0) {
     s8 *suffix;
     RkvFileEntry *entry;
     u32 match;
-    u32 offset;
     s32 lang;
+    u32 offset;
     s16 order;
 
     if ((pMainRkv != NULL) && (arg0->unk10 <= 0)) {
@@ -389,7 +389,7 @@ s32 MKArchive_Exists(const char *arg0, int *arg1) {
     if ((temp_r3_659 != NULL) && (temp_r3_659->unk10 == 0)) {
         temp_r3_659->unk10 = -1;
     }
-    return (s32) (temp_r3_659 != NULL);
+    return (temp_r3_659 != NULL) ? 1 : 0;
 }
 
 #if 0 // DRAFT: ')' expected
@@ -414,12 +414,13 @@ RkvFileEntry *RkvTOC::GetEntry(const char *arg0) {
     void EntryCompare(const void *, const void *);
     RkvFileEntry *var_r3_725;
     s8 *temp_r0_727;
+    static s8 *key[6];
 
     var_r3_725 = NULL;
     temp_r0_727 = this->unk68;
     if (temp_r0_727 != NULL) {
-        *key_536 = (signed char *) (arg0);
-        var_r3_725 = (RkvFileEntry *) Util_BinarySearch(key_536, temp_r0_727, this->unk64, 0x18, (int (*)(const void *, const void *)) EntryCompare);
+        *key = (signed char *) (arg0);
+        var_r3_725 = (RkvFileEntry *) Util_BinarySearch(key, temp_r0_727, this->unk64, 0x18, (int (*)(const void *, const void *)) EntryCompare);
         if ((var_r3_725 != NULL) && ((s32) var_r3_725->unk8 < 0)) {
             var_r3_725 = NULL;
         }
