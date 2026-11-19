@@ -3,7 +3,7 @@ void SiegeTower::Init() {
 
     Shatterable::Init();
     desc = checked_cast<SiegeTowerDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    this->unk1C0.Init(&desc->unk184, (MKProp *) this);
+    this->unk1C0.Init((EnemyGeneratorDescriptor *) ((s8 *) desc + 0x184), (MKProp *) this);
     this->unk248 = NULL;
     this->unk290 = 0.0f;
     ((KDSoundFader *) &this->unk2A0)->Init(0.05f, 0.25f);
