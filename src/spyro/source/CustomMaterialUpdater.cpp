@@ -19,43 +19,38 @@ CustomMaterialUpdater **malloc(M2C_UNK);            /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern M2C_UNK gb;
 
-#if 0 // DRAFT: undefined identifier 'unksp5C'
 void CustomMaterialUpdateManager::UpdateCameraRelativeScroll(CustomMaterialUpdater *arg0) {
     Matrix sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
+    f32 vx;
+    f32 vy;
+    f32 wx;
+    f32 wy;
+    f32 dx;
+    f32 dy;
     f32 sp28;
-    f64 sp20;
-    f32 sp18;
     f32 sp14;
     f32 sp10;
-    CustomMaterialUpdater **temp_r7_20;
+    f32 sp18;
     f32 temp_f2_54;
     f32 temp_f2_69;
-    f64 temp_f0_28;
-    f64 temp_f5_23;
-    f64 temp_f6_22;
+    CustomMaterialUpdater **temp_r7_20;
     void *temp_r3_21;
 
     temp_r7_20 = arg0->unk8;
     temp_r3_21 = M2C_FIELD(M2C_FIELD(&gb, void **, 0x3B8), void **, 8);
-    temp_f6_22 = M2C_FIELD(temp_r3_21, f64 *, 0x30);
-    temp_f5_23 = M2C_FIELD(temp_r3_21, f64 *, 0x38);
-    sp50 = temp_f6_22;
-    sp58 = temp_f5_23;
-    temp_f0_28 = sp50 - M2C_FIELD(temp_r7_20, f64 *, 0);
-    sp20 = temp_f0_28;
-    M2C_FIELD(temp_r7_20, f64 *, 0) = temp_f6_22;
-    sp40 = temp_f0_28;
-    sp28 = (f32) sp58 - M2C_FIELD(temp_r7_20, f32 *, 8);
-    M2C_FIELD(temp_r7_20, f32 *, 8) = temp_f5_23;
-    sp48 = (f64) sp28;
-    M2C_FIELD(temp_r7_20, f32 *, 0x14) = (f32) ((((f32) sp40 / 10000.0f) * M2C_FIELD(temp_r7_20, f32 *, 0x10)) + M2C_FIELD(temp_r7_20, f32 *, 0x14));
-    M2C_FIELD(temp_r7_20, f32 *, 0x18) = (f32) -((((f32) sp48 / 10000.0f) * M2C_FIELD(temp_r7_20, f32 *, 0x10)) - M2C_FIELD(temp_r7_20, f32 *, 0x18));
+    vx = M2C_FIELD(temp_r3_21, f32 *, 0x30);
+    vy = M2C_FIELD(temp_r3_21, f32 *, 0x34);
+    wx = M2C_FIELD(temp_r3_21, f32 *, 0x38);
+    wy = M2C_FIELD(temp_r3_21, f32 *, 0x3C);
+    dx = vx - M2C_FIELD(temp_r7_20, f32 *, 0);
+    dy = vy - M2C_FIELD(temp_r7_20, f32 *, 4);
+    M2C_FIELD(temp_r7_20, f32 *, 0) = vx;
+    M2C_FIELD(temp_r7_20, f32 *, 4) = vy;
+    sp28 = wx - M2C_FIELD(temp_r7_20, f32 *, 8);
+    M2C_FIELD(temp_r7_20, f32 *, 8) = wx;
+    M2C_FIELD(temp_r7_20, f32 *, 0xC) = wy;
+    M2C_FIELD(temp_r7_20, f32 *, 0x14) = (f32) (((dx / 10000.0f) * M2C_FIELD(temp_r7_20, f32 *, 0x10)) + M2C_FIELD(temp_r7_20, f32 *, 0x14));
+    M2C_FIELD(temp_r7_20, f32 *, 0x18) = (f32) -(((sp28 / 10000.0f) * M2C_FIELD(temp_r7_20, f32 *, 0x10)) - M2C_FIELD(temp_r7_20, f32 *, 0x18));
     temp_f2_54 = M2C_FIELD(temp_r7_20, f32 *, 0x14);
     if (temp_f2_54 >= 5.0f) {
         M2C_FIELD(temp_r7_20, f32 *, 0x14) = (f32) (temp_f2_54 - 5.0f);
@@ -68,19 +63,16 @@ void CustomMaterialUpdateManager::UpdateCameraRelativeScroll(CustomMaterialUpdat
     } else if (temp_f2_69 <= -5.0f) {
         M2C_FIELD(temp_r7_20, f32 *, 0x18) = (f32) (temp_f2_69 + 5.0f);
     }
-    M2C_STRUCT_COPY((s32) &unksp5C + 4, (s32) (&Matrix::identity - 4) + 4, 0x40);
+    M2C_STRUCT_COPY(&sp60, &Matrix::identity, 0x40);
     sp10 = M2C_FIELD(temp_r7_20, f32 *, 0x14);
     sp14 = M2C_FIELD(temp_r7_20, f32 *, 0x18);
     sp18 = 0.0f;
-    sp30 = (f64) sp10;
-    sp38 = (f64) sp18;
-    sp60.unk30 = (f32) sp30;
-    sp60.unk34 = (*(f32 *) ((u8 *) &sp30 + 0x4));
-    sp60.unk38 = (f32) sp38;
+    sp60.unk30 = sp10;
+    sp60.unk34 = sp14;
+    sp60.unk38 = sp18;
     sp60.unk3C = 1.0f;
     MKMaterial_SetTextureMatrix(arg0->unk0, &sp60);
 }
-#endif
 
 void CustomMaterialUpdateManager::Destroy(CustomMaterialUpdater *arg0) {
     CustomMaterialUpdater **temp_r31_134;
