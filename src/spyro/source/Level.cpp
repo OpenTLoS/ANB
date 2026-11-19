@@ -512,7 +512,6 @@ MKModel *Level::GetEnvDome() {
     return var_r31_620;
 }
 
-#if 0 // DRAFT: pointer/array required
 void *Level::GetLevelByName(const char *arg0) {
     s32 var_r30_694;
     s32 var_r31_695;
@@ -520,22 +519,20 @@ void *Level::GetLevelByName(const char *arg0) {
     var_r30_694 = 0;
     var_r31_695 = 0;
 loop_4:
-    if (var_r30_694 >= (s32) *Level::levelInfoCount) {
+    if (var_r30_694 >= *(s32 *) Level::levelInfoCount) {
         return NULL;
     }
-    if (stricmp(arg0, *(*Level::pLevelInfo + (var_r31_695 + 4))) == 0) {
-        return (void *) (*Level::pLevelInfo + var_r31_695);
+    if (stricmp((s8 *) arg0, *(s8 **) (*(s8 **) Level::pLevelInfo + (var_r31_695 + 4))) == 0) {
+        return (void *) (*(s8 **) Level::pLevelInfo + var_r31_695);
     }
     var_r30_694 += 1;
     var_r31_695 += 0x128;
     goto loop_4;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'ChunkInfo *' to 'float'
 void Level::SwitchTo(ChunkInfo *arg0) {
     M2C_FIELD(this, s8 *, 0x6C) = 1;
-    this->unk70 = 7e-45f;
+    M2C_FIELD(this, s32 *, 0x70) = 5;
     if (((u32) this->unk18 == 0U) && ((u32) this->unk24 == 0U)) {
         if (arg0 != NULL) {
             pLoadChunkInfo = arg0;
@@ -545,9 +542,8 @@ void Level::SwitchTo(ChunkInfo *arg0) {
         FrontEnd_GotoMainMenu();
         return;
     }
-    this->unk74 = M2C_BITWISE(f32, arg0);
+    M2C_FIELD(this, ChunkInfo **, 0x74) = arg0;
 }
-#endif
 
 #if 0 // DRAFT: illegal operand
 void Level::SetEnvChunk(ChunkInfo *arg0) {
@@ -583,25 +579,23 @@ void Level::SetEnvChunk(ChunkInfo *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void Level::LoadChunk(ChunkInfo *arg0, int arg1) {
     s32 temp_r9_844;
     u8 var_r7_850;
 
-    this->unk1C = (u32) arg0;
-    this->unk20 = arg1;
+    M2C_FIELD(this, ChunkInfo **, 0x1C) = arg0;
+    M2C_FIELD(this, s32 *, 0x20) = arg1;
     if ((s32) arg0->unkC == 2) {
         arg0->Load(NULL, 0, 1U, 1U);
         return;
     }
-    temp_r9_844 = this->unk18;
+    temp_r9_844 = M2C_FIELD(this, s32 *, 0x18);
     var_r7_850 = 0;
-    if (((u32) temp_r9_844 != 0U) && ((void *) arg0->unk4 == (u32) M2C_FIELD(temp_r9_844, u32 *, 4))) {
+    if (((u32) temp_r9_844 != 0U) && ((void *) arg0->unk4 == (void *) M2C_FIELD(temp_r9_844, u32 *, 4))) {
         var_r7_850 = 1;
     }
     arg0->Load(NULL, 0, 1U, var_r7_850);
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'Level' to 'ChunkInfo *'
 s32 Level::SetDesiredChunks(ChunkInfo **arg0, int arg1) {
@@ -813,25 +807,25 @@ Level *Level::GetNextChunk(ChunkInfo *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: pointer/array required
 void *Level::GetChunkByName(const char *arg0) {
     s32 var_r30_1175;
     s32 var_r31_1176;
 
     var_r30_1175 = 0;
     var_r31_1176 = 0;
+    goto cond_5;
 loop_5:
-    if (var_r30_1175 >= (s32) *Level::chunkInfoCount) {
-        return NULL;
-    }
-    if (((u32) *(*Level::pChunkInfo + var_r31_1176) != 0U) && (stricmp(arg0) == 0)) {
-        return (void *) (*Level::pChunkInfo + var_r31_1176);
+    if (((u32) *(s8 **) (*(s8 **) Level::pChunkInfo + var_r31_1176) != 0U) && (stricmp((s8 *) arg0, *(s8 **) (*(s8 **) Level::pChunkInfo + var_r31_1176)) == 0)) {
+        return (void *) (*(s8 **) Level::pChunkInfo + var_r31_1176);
     }
     var_r30_1175 += 1;
     var_r31_1176 += 0x64;
-    goto loop_5;
+cond_5:
+    if (var_r30_1175 < *(s32 *) Level::chunkInfoCount) {
+        goto loop_5;
+    }
+    return NULL;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'const char[1]' to 'signed char *'
 void Level::ResolveGameSpecificProps() {
@@ -973,13 +967,11 @@ void Level::FinaliseResources() {
 }
 #endif
 
-#if 0 // DRAFT: function call 'stricmp(unsigned char[4])' does not match 'stricmp(signed char *, signed char *)'
 void Level::ResolveGameProps(const char *arg0) {
-    if (stricmp(pGlobalLV3Name) == 0) {
+    if (stricmp((s8 *) this, *(s8 **) pGlobalLV3Name) == 0) {
         ((Level *) (M2C_FIELD(&gb, Level **, 0x32C)))->ResolveGameSpecificProps();
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void Level::CreateNormalResources() {
@@ -2130,34 +2122,30 @@ ChunkInfo *Level::AllocChunkInfo() {
     return (ChunkInfo *) (*Level::pChunkInfo + temp_r0_3930);
 }
 
-#if 0 // DRAFT: pointer/array required
 LevelInfo *Level::AllocLevelInfo() {
     s32 temp_r0_3946;
 
-    *(*Level::pLevelInfo + (*Level::levelInfoAllocCount * 0x128)) = *Level::levelInfoAllocCount;
-    temp_r0_3946 = *Level::levelInfoAllocCount * 0x128;
-    *Level::levelInfoAllocCount += 1;
-    return (LevelInfo *) (*Level::pLevelInfo + temp_r0_3946);
+    *(s32 *) (*(s8 **) Level::pLevelInfo + (*(s32 *) Level::levelInfoAllocCount * 0x128)) = *(s32 *) Level::levelInfoAllocCount;
+    temp_r0_3946 = *(s32 *) Level::levelInfoAllocCount * 0x128;
+    *(s32 *) Level::levelInfoAllocCount += 1;
+    return (LevelInfo *) (*(s8 **) Level::pLevelInfo + temp_r0_3946);
 }
-#endif
 
 void MaterialInfo::Destroy() {
     ((CustomMaterialUpdateManager *) (&gb + 0x2BC))->Destroy(this->unk4);
     this->unk4 = NULL;
 }
 
-#if 0 // DRAFT: function call 'Tools_GetMatchingMaterial(MKModel *, signed char *)' does not match 'Tools_GetMatchingMaterial(MKModel *, const char *)'
 void MaterialInfo::Create(MKModel *arg0) {
     MKMaterial *temp_r3_3987;
 
     if (arg0 != NULL) {
-        temp_r3_3987 = Tools_GetMatchingMaterial(arg0, this->unk0);
+        temp_r3_3987 = Tools_GetMatchingMaterial(arg0, (const char *) this->unk0);
         if (temp_r3_3987 != NULL) {
-            this->unk4 = ((CustomMaterialUpdateManager *) (&gb + 0x2BC))->Create(temp_r3_3987, this->unk8);
+            this->unk4 = ((CustomMaterialUpdateManager *) ((s8 *) &gb + 0x2BC))->Create(temp_r3_3987, this->unk8);
         }
     }
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'customMaterialUpdaterMap'
 s32 MaterialInfo::LoadLine(MKIniLine *arg0) {
@@ -2173,11 +2161,9 @@ void MaterialInfo::Init() {
     this->unk8 = 0;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 void TerrainInfo::LoadLine(MKIniLine *arg0) {
-    arg0->LoadBool("", (u8 *) &this->unk8, 0);
+    arg0->LoadBool("", (bool *) &this->unk8, 0);
 }
-#endif
 
 void ChunkInfo::DeinitEnv() {
     MKModel *temp_r3_4098;
@@ -2441,22 +2427,22 @@ void ChunkInfo::Init() {
     this->unk58 = -1.0f;
 }
 
-#if 0 // DRAFT: function call 'stricmp(const char *, signed char *)' does not match 'stricmp(signed char *, signed char *)'
 ChunkInfo *LevelInfo::GetChunkByName(const char *arg0) {
     ChunkInfo *var_r31_4657;
 
     var_r31_4657 = this->unk11C;
+    goto cond_4;
 loop_4:
-    if (var_r31_4657 == NULL) {
-        return var_r31_4657;
-    }
-    if (stricmp(arg0, var_r31_4657->unk0) == 0) {
+    if (stricmp((s8 *) arg0, var_r31_4657->unk0) == 0) {
         return var_r31_4657;
     }
     var_r31_4657 = var_r31_4657->unk8;
-    goto loop_4;
+cond_4:
+    if (var_r31_4657 != NULL) {
+        goto loop_4;
+    }
+    return var_r31_4657;
 }
-#endif
 
 void LevelInfo::AddChunkInfo(ChunkInfo *arg0) {
     ChunkInfo *temp_r0_4685;
@@ -2658,9 +2644,9 @@ void WorldInfo::LoadDone() {
     this->unk74 = this->unk6C * this->unk78;
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'signed char **' to 'const char **'
 u8 WorldInfo::LoadSize(MKIniLine *arg0, const char *arg1, int *arg2, int *arg3, int arg4) {
-    s8 *sp8;
+    s32 SizeToInt(const char *, int);
+    const char *sp8;
     u8 temp_r3_5256;
 
     temp_r3_5256 = arg0->IsField(arg1);
@@ -2674,7 +2660,6 @@ u8 WorldInfo::LoadSize(MKIniLine *arg0, const char *arg1, int *arg2, int *arg3, 
     }
     return temp_r3_5256;
 }
-#endif
 
 #if 0 // DRAFT: function call 'stricmp(const char[1], const char[14])' does not match 'stricmp(signed char *, signed char *)'
 s32 SizeToInt(const char *arg0, int arg1) {
