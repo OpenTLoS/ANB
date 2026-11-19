@@ -48,7 +48,7 @@
 #include <m2c_macros.h>
 
 M2C_UNK __destroy_arr(f32 *, ExplosiveBarrelPath::BarrelData *(*)(ExplosiveBarrelPath::BarrelData *, s16), M2C_UNK, M2C_UNK); /* extern */
-f64 fmod(f32, f64);                                 /* extern */
+extern "C" f64 fmod(f32, f64);                                 /* extern */
 extern f32 *KDSpline_PositionMixer;
 extern MKSceneManager *gMK;
 extern f32 gUpdateTimeDelta;

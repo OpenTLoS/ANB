@@ -21,8 +21,8 @@
 #include "common/Source/StdMath.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
 extern s32 gViewSeed;
 

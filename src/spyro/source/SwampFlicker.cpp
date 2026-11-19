@@ -26,8 +26,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 

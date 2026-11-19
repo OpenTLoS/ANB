@@ -18,8 +18,8 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKMaterial *);                         /* extern */
-void *malloc(M2C_UNK);                              /* extern */
+extern "C" M2C_UNK free(MKMaterial *);                         /* extern */
+extern "C" void *malloc(M2C_UNK);                              /* extern */
 static M2C_UNK wState;
 
 s32 MKMat_MK2_FFTWater_BEGIN_INTERNAL() {

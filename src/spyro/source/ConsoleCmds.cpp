@@ -60,10 +60,10 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-f64 atof(u8 *, f32);                                /* extern */
-s32 atoi(u8 *);                                     /* extern */
-s32 sscanf(s8 *, f32 *, f32 *);                     /* extern */
-s32 stricmp(s8 *, u8 *);                            /* extern */
+extern "C" f64 atof(u8 *, f32);                                /* extern */
+extern "C" s32 atoi(u8 *);                                     /* extern */
+extern "C" s32 sscanf(s8 *, f32 *, f32 *);                     /* extern */
+extern "C" s32 stricmp(s8 *, u8 *);                            /* extern */
 #if 0 // DRAFT: identifier 'ConsoleCmds_pSenderProp' redeclared was declared as: 'MKProp *' now declared as: 'long'
 extern s32 ConsoleCmds_pSenderProp;
 #endif

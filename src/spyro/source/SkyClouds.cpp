@@ -20,9 +20,9 @@
 #include <m2c_macros.h>
 
 M2C_UNK free(SkyClouds::CloudEmitter **);           /* extern */
-SkyClouds::CloudEmitter **malloc(M2C_UNK);          /* extern */
-f64 pow(f64, f32);                                  /* extern */
-M2C_UNK qsort(SkyClouds::CloudEmitter **, s32, M2C_UNK, s32 (*)(void *, void *)); /* extern */
+extern "C" SkyClouds::CloudEmitter **malloc(M2C_UNK);          /* extern */
+extern "C" f64 pow(f64, f32);                                  /* extern */
+extern "C" M2C_UNK qsort(SkyClouds::CloudEmitter **, s32, M2C_UNK, s32 (*)(void *, void *)); /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;

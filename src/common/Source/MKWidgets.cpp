@@ -21,8 +21,8 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-s8 *malloc(M2C_UNK);                                /* extern */
-s32 stricmp(s32, s8 *);                             /* extern */
+extern "C" s8 *malloc(M2C_UNK);                                /* extern */
+extern "C" s32 stricmp(s32, s8 *);                             /* extern */
 extern MKWidgetAttributes *MKWidgetIdentityAttributes;
 extern M2C_UNK gDisplay;
 #if 0 // DRAFT: identifier 'gMKWidgetMetrics' redeclared was declared as: 'unsigned char[736]' now declared as: 'long'

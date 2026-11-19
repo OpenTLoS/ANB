@@ -89,9 +89,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(M2C_UNK);                              /* extern */
-f64 pow(f64, f32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(M2C_UNK);                              /* extern */
+extern "C" f64 pow(f64, f32);                                  /* extern */
 extern M2C_UNK lit_961;
 extern s32 GS_EnemyHitWall;
 extern s32 GS_EnemyKnockedUp;

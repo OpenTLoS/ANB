@@ -13,8 +13,8 @@
 #include "common/Source/MKView.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(M2C_UNK *);                            /* extern */
-M2C_UNK *malloc(M2C_UNK);                           /* extern */
+extern "C" M2C_UNK free(M2C_UNK *);                            /* extern */
+extern "C" M2C_UNK *malloc(M2C_UNK);                           /* extern */
 extern u8 bSuspendAll;
 extern M2C_UNK gEmptyPtrListDL;
 extern M2C_UNK *lightList;

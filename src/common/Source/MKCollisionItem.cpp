@@ -21,7 +21,7 @@
 #include <m2c_macros.h>
 
 extern "C" void free(void *);
-MKHeap *malloc(s32);                                /* extern */
+extern "C" MKHeap *malloc(s32);                                /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 
 void MKCollisionCapsuleItem::SweepBoxCollide(const MKSweptBox &arg0, MKBestResult *arg1, MKBestResult *arg2, MKBestResult *arg3, int arg4) {

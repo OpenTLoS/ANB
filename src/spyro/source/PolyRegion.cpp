@@ -14,8 +14,8 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKVector3 *);                          /* extern */
-MKVector3 *malloc(s32);                             /* extern */
+extern "C" M2C_UNK free(MKVector3 *);                          /* extern */
+extern "C" MKVector3 *malloc(s32);                             /* extern */
 
 s32 PolyRegion::LoadLine(char *arg0, MKIniLine *arg1) {
     MKIniLine *var_r27_42;

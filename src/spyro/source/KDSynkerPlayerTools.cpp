@@ -19,7 +19,7 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-s32 stricmp(u8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(u8 *, s8 *);                            /* extern */
 
 s32 *KDSP_EnvelopeList::GetEnvelope(int arg0) {
     s32 *temp_r3_13;

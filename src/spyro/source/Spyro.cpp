@@ -164,9 +164,9 @@
 #include <m2c_macros.h>
 
 M2C_UNK __destroy_arr(SpyroSoundPlayer *, SpyroSoundPlayer::SpyroLoopSounds *(*)(SpyroSoundPlayer::SpyroLoopSounds *, s16), M2C_UNK, M2C_UNK); /* extern */
-f64 atan2(f32, f32);                                /* extern */
-M2C_UNK free(MKProp **);                            /* extern */
-MKProp **malloc(M2C_UNK);                           /* extern */
+extern "C" f64 atan2(f32, f32);                                /* extern */
+extern "C" M2C_UNK free(MKProp **);                            /* extern */
+extern "C" MKProp **malloc(M2C_UNK);                           /* extern */
 #if 0 // DRAFT: identifier 'EventCamera_bRemainTargetable' redeclared was declared as: 'signed char' now declared as: 'unsigned char'
 extern u8 EventCamera_bRemainTargetable;
 #endif

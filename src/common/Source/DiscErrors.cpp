@@ -6,7 +6,7 @@
 #include "common/Source/xFont.h"
 #include <m2c_macros.h>
 
-M2C_UNK strupr(s8 *);                               /* extern */
+extern "C" M2C_UNK strupr(s8 *);                               /* extern */
 extern M2C_UNK gGameCubeDiscErrors;
 static s32 nCurrErr = -1;
 

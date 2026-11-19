@@ -69,9 +69,9 @@
 #include "spyro/source/KDRandom.h"
 #include <m2c_macros.h>
 
-f64 fmod(f32, f64, f64, f32, f64, f64, f32);        /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" f64 fmod(f32, f64, f64, f32, f64, f64, f32);        /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern MKSceneManager *gMK;
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;

@@ -62,8 +62,8 @@
 
 M2C_UNK __construct_array(M2C_UNK *, void (*)(MKCollisionTempDisableHelper *), MKCollisionTempDisableHelper *(*)(MKCollisionTempDisableHelper *, s16), M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK __destroy_arr(M2C_UNK *, MKCollisionTempDisableHelper *(*)(MKCollisionTempDisableHelper *, s16), M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern M2C_UNK lit_585;
 extern s8 gAssertBool;
 extern M2C_UNK gEmptyPtrListDL;

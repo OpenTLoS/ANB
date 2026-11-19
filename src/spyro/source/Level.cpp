@@ -147,11 +147,11 @@
 #include <m2c_macros.h>
 
 s32 *__construct_new_array();                       /* extern */
-s32 atoi(s8 *);                                     /* extern */
-M2C_UNK free(MKIni *);                              /* extern */
-MKIni *malloc(s32);                                 /* extern */
-s32 sscanf(s8 *, s8 *, f32 *, s8 *);                /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 atoi(s8 *);                                     /* extern */
+extern "C" M2C_UNK free(MKIni *);                              /* extern */
+extern "C" MKIni *malloc(s32);                                 /* extern */
+extern "C" s32 sscanf(s8 *, s8 *, f32 *, s8 *);                /* extern */
+extern "C" s32 stricmp(s8 *, s8 *);                            /* extern */
 extern s32 BONE_BLUR_FX_NODE_POOL_MAX_ALLOCS;
 extern s32 BONE_BLUR_FX_NODE_POOL_MAX_NODES;
 extern f32 SPYRO_BOUNCE_Y_SPEED;

@@ -17,9 +17,9 @@
 #include "spyro/source/KDMath.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void ****);                            /* extern */
-void ****malloc(M2C_UNK);                           /* extern */
-M2C_UNK qsort(s32, M2C_UNK, s32 (*)(SpyroTargetList *, void *, void *)); /* extern */
+extern "C" M2C_UNK free(void ****);                            /* extern */
+extern "C" void ****malloc(M2C_UNK);                           /* extern */
+extern "C" M2C_UNK qsort(s32, M2C_UNK, s32 (*)(SpyroTargetList *, void *, void *)); /* extern */
 extern f32 SPYRO_BOUNCE_Y_SPEED;
 extern f32 SPYRO_MIN_JUMP_Y_VELOCITY;
 extern M2C_UNK gEmptyPtrListDL;

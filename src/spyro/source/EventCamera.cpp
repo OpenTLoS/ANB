@@ -69,8 +69,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 atan(f32);                                      /* extern */
-f64 atof(s32);                                      /* extern */
+extern "C" f64 atan(f32);                                      /* extern */
+extern "C" f64 atof(s32);                                      /* extern */
 extern s8 EventCamera_bRemainTargetable;
 extern f32 *KDSpline_PositionMixer;
 extern f32 SPYRO_BOUNCE_Y_SPEED;

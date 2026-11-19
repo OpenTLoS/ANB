@@ -68,8 +68,8 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(u32 *);                                /* extern */
-u32 *malloc(M2C_UNK);                               /* extern */
+extern "C" M2C_UNK free(u32 *);                                /* extern */
+extern "C" u32 *malloc(M2C_UNK);                               /* extern */
 extern s32 GS_SWCynderFireBreathLP;
 extern s32 GS_SWCynderFireBreathStart;
 extern s32 GS_SWCynderFireBreathStop;

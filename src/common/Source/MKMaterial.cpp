@@ -22,8 +22,8 @@
 #include "common/gc/MKMaterial_GC.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MatInfo *);                            /* extern */
-MKMaterialUpdater *malloc(M2C_UNK);                 /* extern */
+extern "C" M2C_UNK free(MatInfo *);                            /* extern */
+extern "C" MKMaterialUpdater *malloc(M2C_UNK);                 /* extern */
 s32 stricmp(s8 *, s8 *);                            /* extern */
 extern s8 bMaterialDeiniting;
 extern s8 bMaterialIniting;

@@ -10,7 +10,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 acos(f64, f32);                                 /* extern */
+extern "C" f64 acos(f64, f32);                                 /* extern */
 extern s32 gViewSeed;
 extern M2C_UNK gb;
 

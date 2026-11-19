@@ -55,8 +55,8 @@
 #include "spyro/source/KDRandom.h"
 #include <m2c_macros.h>
 
-f64 fmod(void ***, f32, f64, f64);                  /* extern */
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" f64 fmod(void ***, f32, f64, f64);                  /* extern */
+extern "C" s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
 extern s32 GS_PLACEHOLDER;
 extern s8 gAssertBool;
 extern void **gMK;

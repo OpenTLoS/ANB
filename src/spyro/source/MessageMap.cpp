@@ -3,7 +3,7 @@
 #include "common/Source/MKVector3.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, s32);                             /* extern */
+extern "C" s32 stricmp(s8 *, s32);                             /* extern */
 static MessageMap globalMessageMap = { 0xA8, 0xC4 }; /* extra bytes: 4 */
 
 s32 MessageMap_LoadLine(MKIniLine *arg0, char *arg1, int *arg2) {

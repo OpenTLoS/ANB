@@ -99,9 +99,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 atoi(s8 *);                                     /* extern */
-M2C_UNK free(MKCollisionInfo *);                    /* extern */
-s8 *malloc(s32);                                    /* extern */
+extern "C" s32 atoi(s8 *);                                     /* extern */
+extern "C" M2C_UNK free(MKCollisionInfo *);                    /* extern */
+extern "C" s8 *malloc(s32);                                    /* extern */
 extern s32 GS_ElecBossArmorSmash;
 extern s32 GS_ElecBossExtra1;
 extern s32 GS_ElecBossExtra3;

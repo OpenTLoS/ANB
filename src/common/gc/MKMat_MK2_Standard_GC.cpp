@@ -19,7 +19,7 @@
 #include "common/gc/MKMaterial_GC.h"
 #include <m2c_macros.h>
 
-s32 stricmp(Texture *, M2C_UNK *);                  /* extern */
+extern "C" s32 stricmp(Texture *, M2C_UNK *);                  /* extern */
 extern s32 lit_572;
 extern s32 lit_643;
 extern u8 MKLight_LightMask;

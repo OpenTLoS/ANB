@@ -45,8 +45,8 @@
 #include "spyro/source/Music.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(s32);                                /* extern */
+extern "C" M2C_UNK free(MKHeap *);                             /* extern */
+extern "C" MKHeap *malloc(s32);                                /* extern */
 s32 stricmp(s8 *, s8 *, M2C_UNK *);                 /* extern */
 extern s32 GS_SlowMoSound;
 extern u8 bMusicDucked;

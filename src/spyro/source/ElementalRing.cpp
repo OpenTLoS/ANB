@@ -39,8 +39,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(KDSoundFlangedFader **);               /* extern */
-KDSoundFlangedFader **malloc(M2C_UNK);              /* extern */
+extern "C" M2C_UNK free(KDSoundFlangedFader **);               /* extern */
+extern "C" KDSoundFlangedFader **malloc(M2C_UNK);              /* extern */
 extern s32 GS_CCElementalRingEarth1;
 extern s32 GS_CCElementalRingEarth2;
 extern s32 GS_CCElementalRingEarth3;

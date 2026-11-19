@@ -15,7 +15,7 @@
 #include "common/Source/MKCollision.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s32, s32, u32);                         /* extern */
+extern "C" s32 stricmp(s32, s32, u32);                         /* extern */
 
 s32 KDWaterVolume::IsEnabled() {
     return 1;

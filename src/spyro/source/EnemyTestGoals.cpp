@@ -55,8 +55,8 @@
 #include "unplaced_enums.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s32);                                  /* extern */
-s32 malloc(M2C_UNK);                                /* extern */
+extern "C" M2C_UNK free(s32);                                  /* extern */
+extern "C" s32 malloc(M2C_UNK);                                /* extern */
 extern M2C_UNK gb;
 
 void EnemyTestGoal_MoveToTarget::Terminate() {

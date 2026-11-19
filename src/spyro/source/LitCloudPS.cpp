@@ -20,9 +20,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(M2C_UNK);                            /* extern */
-M2C_UNK qsort(MKHeap *, s32, M2C_UNK, s32 (*)(void *, void *)); /* extern */
+extern "C" M2C_UNK free(MKHeap *);                             /* extern */
+extern "C" MKHeap *malloc(M2C_UNK);                            /* extern */
+extern "C" M2C_UNK qsort(MKHeap *, s32, M2C_UNK, s32 (*)(void *, void *)); /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 extern M2C_UNK gb;

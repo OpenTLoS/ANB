@@ -48,7 +48,7 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(s8 *, s8 *);                            /* extern */
 extern f32 SPYRO_BOUNCE_Y_SPEED;
 extern f32 SPYRO_MIN_JUMP_Y_VELOCITY;
 extern void **gMK;

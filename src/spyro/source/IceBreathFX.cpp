@@ -62,7 +62,7 @@
 #include <m2c_macros.h>
 
 M2C_UNK free(Matrix **);                            /* extern */
-Matrix **malloc(M2C_UNK);                           /* extern */
+extern "C" Matrix **malloc(M2C_UNK);                           /* extern */
 extern s32 GS_SpyroBreathIceRico1;
 extern s32 GS_SpyroBreathIceRico2;
 extern s32 GS_SpyroBreathIceRico3;

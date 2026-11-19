@@ -47,8 +47,8 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void ***);                             /* extern */
-s32 malloc(s32);                                    /* extern */
+extern "C" M2C_UNK free(void ***);                             /* extern */
+extern "C" s32 malloc(s32);                                    /* extern */
 extern DataMap ElementTypeDataMap;
 extern s32 GS_CLArmorHit;
 extern s32 GS_CLArmorSmash;

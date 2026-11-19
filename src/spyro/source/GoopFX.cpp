@@ -35,9 +35,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(GoopFXDescriptor::Goop **);            /* extern */
-GoopFXDescriptor::Goop **malloc(M2C_UNK);           /* extern */
-f64 pow(f64, f32);                                  /* extern */
+extern "C" M2C_UNK free(GoopFXDescriptor::Goop **);            /* extern */
+extern "C" GoopFXDescriptor::Goop **malloc(M2C_UNK);           /* extern */
+extern "C" f64 pow(f64, f32);                                  /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;

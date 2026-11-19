@@ -3,9 +3,9 @@
 #include "dolphin/os.h"
 #include <m2c_macros.h>
 
-THPReadBuffer *PopReadedBuffer();                   /* extern */
-M2C_UNK PushReadedBuffer2(THPReadBuffer *);         /* extern */
-s32 THPAudioDecode(s32, s32, M2C_UNK, s32);         /* extern */
+extern "C" THPReadBuffer *PopReadedBuffer();                   /* extern */
+extern "C" M2C_UNK PushReadedBuffer2(THPReadBuffer *);         /* extern */
+extern "C" s32 THPAudioDecode(s32, s32, M2C_UNK, s32);         /* extern */
 extern M2C_UNK ActivePlayer;
 extern s32 AudioDecodeThreadCreated;
 static OSThread AudioDecodeThread;

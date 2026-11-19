@@ -15,10 +15,10 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-f64 fmod(f32, f32);                                 /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
-f64 pow(f32, f32);                                  /* extern */
+extern "C" f64 fmod(f32, f32);                                 /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
+extern "C" f64 pow(f32, f32);                                  /* extern */
 extern f32 gUpdateTimeDelta;
 static M2C_UNK gDefaultEnvelope;                    /* unable to generate initializer: unknown type */
 

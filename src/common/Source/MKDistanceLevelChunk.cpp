@@ -41,10 +41,10 @@
 #include <m2c_macros.h>
 
 M2C_UNK __destroy_arr(void *, MKProp *(*)(MKProp *, s16), M2C_UNK, M2C_UNK); /* extern */
-f64 fmod(f32, f64);                                 /* extern */
-M2C_UNK free(BoundingVolume *);                     /* extern */
-BoundingVolume *malloc(s32);                        /* extern */
-M2C_UNK qsort(M2C_UNK *, M2C_UNK, s32 (*)(void *, void *)); /* extern */
+extern "C" f64 fmod(f32, f64);                                 /* extern */
+extern "C" M2C_UNK free(BoundingVolume *);                     /* extern */
+extern "C" BoundingVolume *malloc(s32);                        /* extern */
+extern "C" M2C_UNK qsort(M2C_UNK *, M2C_UNK, s32 (*)(void *, void *)); /* extern */
 s32 stricmp(s8 *, s8 *);                            /* extern */
 extern void *gMK;
 static s32 lit_988 = 8;

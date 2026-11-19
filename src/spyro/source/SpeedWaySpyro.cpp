@@ -87,7 +87,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 stricmp(void *);                                /* extern */
+extern "C" s32 stricmp(void *);                                /* extern */
 extern s32 GS_SpyroDeathFall;
 extern s32 GS_SpyroLavaBurn;
 extern s32 GS_SpyroSWFireballLaunch;

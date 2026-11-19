@@ -1,8 +1,8 @@
 #include "common/Source/MKSplineTube.h"
 #include <m2c_macros.h>
 
-f64 log(f64);                                       /* extern */
-f64 pow(f32, f32);                                  /* extern */
+extern "C" f64 log(f64);                                       /* extern */
+extern "C" f64 pow(f32, f32);                                  /* extern */
 extern f32 distScale;
 #if 0 // DRAFT: identifier 'spacing' redeclared was declared as: 'unsigned char[512]' now declared as: 'long'
 extern M2C_UNK spacing;

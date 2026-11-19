@@ -15,7 +15,7 @@
 #include "common/gc/MKInput_GC.h"
 #include <m2c_macros.h>
 
-MKInputReceiver **malloc(M2C_UNK);                  /* extern */
+extern "C" MKInputReceiver **malloc(M2C_UNK);                  /* extern */
 extern s32 MKInput_LastUsedDevice;
 extern M2C_UNK bDeviceAttachedLastFrame;
 extern u8 eventsReady;

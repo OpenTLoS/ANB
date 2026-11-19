@@ -20,10 +20,10 @@
 #include "common/Source/Utils.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s8 **);                                /* extern */
-s8 *malloc(M2C_UNK);                                /* extern */
-M2C_UNK qsort(M2C_UNK, void (*)(void *, void *));   /* extern */
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" M2C_UNK free(s8 **);                                /* extern */
+extern "C" s8 *malloc(M2C_UNK);                                /* extern */
+extern "C" M2C_UNK qsort(M2C_UNK, void (*)(void *, void *));   /* extern */
+extern "C" s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
 extern void **gMK;
 static s32 key_366;
 

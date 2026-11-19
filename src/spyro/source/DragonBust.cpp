@@ -51,7 +51,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 fmod(f32, f64);                                 /* extern */
+extern "C" f64 fmod(f32, f64);                                 /* extern */
 extern s32 GS_StatueLightBurst;
 extern s32 GS_StatueMoveLP;
 extern f32 SPYRO_BOUNCE_Y_SPEED;

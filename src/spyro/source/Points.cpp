@@ -16,8 +16,8 @@
 #include "common/Source/MKWind.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(M2C_UNK *);                            /* extern */
-M2C_UNK *malloc(s32);                               /* extern */
+extern "C" M2C_UNK free(M2C_UNK *);                            /* extern */
+extern "C" M2C_UNK *malloc(s32);                               /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 static Points<FogPointInfo> fog;
 #if 0 // DRAFT: identifier 'wind' redeclared was declared as: 'MKWind' now declared as: 'Points<WindPointInfo>'

@@ -40,9 +40,9 @@
 #include <m2c_macros.h>
 
 M2C_UNK __construct_array(void *, MKProp *(*)(MKProp *), MKProp *(*)(MKProp *, s16), M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK free(s32);                                  /* extern */
-s32 malloc(s32);                                    /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" M2C_UNK free(s32);                                  /* extern */
+extern "C" s32 malloc(s32);                                    /* extern */
+extern "C" s32 stricmp(s8 *, s8 *);                            /* extern */
 
 void MKChunkSceneManager::PostDrawWater() {
     s32 temp_r0_29;

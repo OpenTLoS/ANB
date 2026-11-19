@@ -85,9 +85,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 atoi(s8 *);                                     /* extern */
-M2C_UNK free(MKAnimScript *);                       /* extern */
-MKCollisionInfo *malloc(s32);                       /* extern */
+extern "C" s32 atoi(s8 *);                                     /* extern */
+extern "C" M2C_UNK free(MKAnimScript *);                       /* extern */
+extern "C" MKCollisionInfo *malloc(s32);                       /* extern */
 extern s32 GS_SSAlert;
 extern s32 GS_SSAttack3;
 extern void **gMK;

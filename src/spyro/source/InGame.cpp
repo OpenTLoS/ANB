@@ -81,7 +81,7 @@
 #include "spyro/source/UIControls.h"
 #include <m2c_macros.h>
 
-s32 stricmp(void *, M2C_UNK, M2C_UNK *);            /* extern */
+extern "C" s32 stricmp(void *, M2C_UNK, M2C_UNK *);            /* extern */
 extern f32 SPYRO_BOUNCE_Y_SPEED;
 extern f32 SPYRO_MIN_JUMP_Y_VELOCITY;
 extern s32 autoLevelCutsceneNr;

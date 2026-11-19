@@ -35,14 +35,14 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 atoi(s8 *, s32);                                /* extern */
-f64 fmod(f32, f32);                                 /* extern */
-M2C_UNK free(Matrix *);                             /* extern */
-Matrix *malloc(M2C_UNK);                            /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
-s8 *strrchr(s8 *, M2C_UNK);                         /* extern */
-u32 strstr(s8 *);                                   /* extern */
-M2C_UNK strtok(s8 *, s8 *);                         /* extern */
+extern "C" s32 atoi(s8 *, s32);                                /* extern */
+extern "C" f64 fmod(f32, f32);                                 /* extern */
+extern "C" M2C_UNK free(Matrix *);                             /* extern */
+extern "C" Matrix *malloc(M2C_UNK);                            /* extern */
+extern "C" s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s8 *strrchr(s8 *, M2C_UNK);                         /* extern */
+extern "C" u32 strstr(s8 *);                                   /* extern */
+extern "C" M2C_UNK strtok(s8 *, s8 *);                         /* extern */
 extern f32 *KDSpline_PositionMixer;
 extern f32 gUpdateTimeDelta;
 extern u8 init_1397;

@@ -13,8 +13,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s32);                                  /* extern */
-s32 malloc(s32);                                    /* extern */
+extern "C" M2C_UNK free(s32);                                  /* extern */
+extern "C" s32 malloc(s32);                                    /* extern */
 static Matrix splinePosMixer = {
     0.0f,
     0.0f,

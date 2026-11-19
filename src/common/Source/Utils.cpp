@@ -2,7 +2,7 @@
 #include "common/Source/system_extras.h"
 #include <m2c_macros.h>
 
-s32 strnicmp(s8 *, s8 *, s32);                      /* extern */
+extern "C" s32 strnicmp(s8 *, s8 *, s32);                      /* extern */
 
 s32 Util_WildcardPatternMatch(const char *arg0, const char *arg1) {
     s32 var_r29_26;

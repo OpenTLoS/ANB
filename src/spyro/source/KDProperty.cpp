@@ -13,8 +13,8 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(KDPropertyCommand *);                  /* extern */
-KDPropertyCommand *malloc(s32);                     /* extern */
+extern "C" M2C_UNK free(KDPropertyCommand *);                  /* extern */
+extern "C" KDPropertyCommand *malloc(s32);                     /* extern */
 s32 stricmp(s8 *, s8 *, s8 *);                      /* extern */
 u8 classInfo__16KDScriptProperty[0x10];
 

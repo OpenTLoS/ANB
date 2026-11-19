@@ -5,7 +5,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 pow(f32, f64);                                  /* extern */
+extern "C" f64 pow(f32, f64);                                  /* extern */
 #if 0 // DRAFT: identifier '_sinTable' redeclared was declared as: 'unsigned char[4100]' now declared as: 'long'
 extern M2C_UNK _sinTable;
 #endif

@@ -14,8 +14,8 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKProp ***);                           /* extern */
-MKProp ***malloc(M2C_UNK);                          /* extern */
+extern "C" M2C_UNK free(MKProp ***);                           /* extern */
+extern "C" MKProp ***malloc(M2C_UNK);                          /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 #if 0 // DRAFT: identifier 'gGlowingPropManager' redeclared was declared as: 'GlowingPropManager' now declared as: 'MKProp'
 extern MKProp gGlowingPropManager;

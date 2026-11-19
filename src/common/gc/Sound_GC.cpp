@@ -70,12 +70,12 @@ M2C_UNK MIXSetSoundMode(M2C_UNK);                   /* extern */
 #if 0 // DRAFT: illegal function overloading
 M2C_UNK MIXUpdateSettings();                        /* extern */
 #endif
-f64 atan2(f32, f32);                                /* extern */
-M2C_UNK free(SoundBankHeader *);                    /* extern */
-f64 log(f64);                                       /* extern */
-f64 log10(f32);                                     /* extern */
-SoundBankHeader *malloc(s32);                       /* extern */
-s32 stricmp(s8 *, void *);                          /* extern */
+extern "C" f64 atan2(f32, f32);                                /* extern */
+extern "C" M2C_UNK free(SoundBankHeader *);                    /* extern */
+extern "C" f64 log(f64);                                       /* extern */
+extern "C" f64 log10(f32);                                     /* extern */
+extern "C" SoundBankHeader *malloc(s32);                       /* extern */
+extern "C" s32 stricmp(s8 *, void *);                          /* extern */
 extern s32 Sound_CurrentState;
 extern u32 asyncBankBaseSoundAddress_989;
 extern u32 asyncCurrentSoundAddress_992;

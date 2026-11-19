@@ -20,8 +20,8 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(BoneBlurFX::BlurNode **);              /* extern */
-BoneBlurFX::BlurNode **malloc(s32);                 /* extern */
+extern "C" M2C_UNK free(BoneBlurFX::BlurNode **);              /* extern */
+extern "C" BoneBlurFX::BlurNode **malloc(s32);                 /* extern */
 extern void **gMK;
 #if 0 // DRAFT: undefined identifier 'Pool'
 static Pool<BoneBlurFX::BlurNode> gBoneBlurFXPool;

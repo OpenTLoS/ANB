@@ -50,10 +50,10 @@
 #include "spyro/source/Game.h"
 #include <m2c_macros.h>
 
-M2C_UNK THPPlayerDrawDone();                        /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
-M2C_UNK strcat(s8 *, void *);                       /* extern */
+extern "C" M2C_UNK THPPlayerDrawDone();                        /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK strcat(s8 *, void *);                       /* extern */
 extern s32 lit_785;
 extern s32 MKPackage_misses;
 extern u8 bDebugMenuActive;

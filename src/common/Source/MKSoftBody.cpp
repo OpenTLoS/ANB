@@ -18,8 +18,8 @@
 #include "common/gc/MKPrimitive_GC.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s8 *);                                 /* extern */
-MKModel **malloc(s32);                              /* extern */
+extern "C" M2C_UNK free(s8 *);                                 /* extern */
+extern "C" MKModel **malloc(s32);                              /* extern */
 extern s32 MKSoftBody_enableBoundBox;
 extern s32 MKSoftBody_showCollision;
 extern s32 MKSoftBody_showConstraints;

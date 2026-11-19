@@ -100,9 +100,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 atoi(s8 *);                                     /* extern */
-M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(s32);                                /* extern */
+extern "C" s32 atoi(s8 *);                                     /* extern */
+extern "C" M2C_UNK free(MKHeap *);                             /* extern */
+extern "C" MKHeap *malloc(s32);                                /* extern */
 extern s32 GS_Train2;
 extern s32 GS_TrainBossEngineLP;
 extern s32 GS_TrainBossMissle01;

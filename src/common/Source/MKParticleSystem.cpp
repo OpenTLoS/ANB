@@ -10,7 +10,7 @@
 #include "common/Source/Matrix.h"
 #include <m2c_macros.h>
 
-f64 fmod(f32, f32, f32);                            /* extern */
+extern "C" f64 fmod(f32, f32, f32);                            /* extern */
 extern f32 gUpdateTimeDelta;
 static MKParticleSystem::Envelope gDefaultEnvelope[2] = { { 0.0f, 1.0f, 1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f, 0.0f, 0.0f } };
 

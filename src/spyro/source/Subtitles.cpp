@@ -26,9 +26,9 @@
 #include "spyro/source/GameLanguage.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
-s32 stricmp(s32, s8 *);                             /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
+extern "C" s32 stricmp(s32, s8 *);                             /* extern */
 extern s32 gDisplay;
 extern M2C_UNK gb;
 static M2C_UNK sub;

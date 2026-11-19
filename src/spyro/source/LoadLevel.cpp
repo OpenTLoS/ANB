@@ -56,8 +56,8 @@
 #include "spyro/source/PhrasePlayer.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void **);                              /* extern */
-UIObject *malloc(s32);                              /* extern */
+extern "C" M2C_UNK free(void **);                              /* extern */
+extern "C" UIObject *malloc(s32);                              /* extern */
 extern u8 bCheckedConnectors;
 extern M2C_UNK enableChunkMessage;
 extern GameStateMachine gGMState;

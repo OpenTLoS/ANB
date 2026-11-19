@@ -12,7 +12,7 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-void *malloc(M2C_UNK);                              /* extern */
+extern "C" void *malloc(M2C_UNK);                              /* extern */
 extern void *gpMKMaterialTypeInfoList;
 
 void MKMaterialInternal_AddTypeToList(MKMaterialTypeInfo *arg0) {

@@ -8,7 +8,7 @@
 #include "unplaced_templates.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
 extern void **gb;
 
 void ControllerRumbleProperty::DoRumble() {

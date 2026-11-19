@@ -28,8 +28,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(u32 *);                                /* extern */
-f32 strcat(s8 *, s8 *);                             /* extern */
+extern "C" M2C_UNK free(u32 *);                                /* extern */
+extern "C" f32 strcat(s8 *, s8 *);                             /* extern */
 s32 strcmpi(s8 *, s8 *);                            /* extern */
 s32 stricmp(s32, s8 *);                             /* extern */
 extern f32 *KDSpline_PositionMixer;

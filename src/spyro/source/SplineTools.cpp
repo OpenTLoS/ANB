@@ -13,8 +13,8 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern f32 *KDSpline_PositionMixer;
 extern f32 *KDSpline_VelocityMixer;
 static s32 lit_603 = 0;

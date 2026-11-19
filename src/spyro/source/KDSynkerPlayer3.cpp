@@ -27,10 +27,10 @@
 #include "spyro/source/GameLanguage.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKIni *);                              /* extern */
-void *malloc(u32);                                  /* extern */
+extern "C" M2C_UNK free(MKIni *);                              /* extern */
+extern "C" void *malloc(u32);                                  /* extern */
 s32 strcmpi(s8 *);                                  /* extern */
-M2C_UNK strtok(s8 *, s8 *);                         /* extern */
+extern "C" M2C_UNK strtok(s8 *, s8 *);                         /* extern */
 extern f32 gUpdateTimeDelta;
 static s8 subFileName_791[0x100];
 

@@ -79,8 +79,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKCollisionInfo *);                    /* extern */
-MKCollisionInfo *malloc(M2C_UNK);                   /* extern */
+extern "C" M2C_UNK free(MKCollisionInfo *);                    /* extern */
+extern "C" MKCollisionInfo *malloc(M2C_UNK);                   /* extern */
 extern s32 GS_IceOgreGhostIdle;
 extern s32 GS_IceTrollHitGround;
 #if 0 // DRAFT: identifier 'fingerprintData' redeclared was declared as: 'unsigned char[524]' now declared as: 'long'

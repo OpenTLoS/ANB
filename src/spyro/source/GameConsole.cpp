@@ -16,12 +16,12 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-f64 atof(s8 *);                                     /* extern */
-s32 atoi(s8 *);                                     /* extern */
-M2C_UNK free(u8 **);                                /* extern */
-ConVar *malloc(s32);                                /* extern */
-s32 sscanf(s8 *, f32 *, s32 *);                     /* extern */
-s32 stricmp(s8 *, s8 *, u8 **);                     /* extern */
+extern "C" f64 atof(s8 *);                                     /* extern */
+extern "C" s32 atoi(s8 *);                                     /* extern */
+extern "C" M2C_UNK free(u8 **);                                /* extern */
+extern "C" ConVar *malloc(s32);                                /* extern */
+extern "C" s32 sscanf(s8 *, f32 *, s32 *);                     /* extern */
+extern "C" s32 stricmp(s8 *, s8 *, u8 **);                     /* extern */
 extern s32 ConsoleCmds_pSenderProp;
 extern u8 bBindEnabled;
 extern s32 bCtrlPressed;

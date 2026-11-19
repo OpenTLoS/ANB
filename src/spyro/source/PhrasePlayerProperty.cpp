@@ -3,7 +3,7 @@
 #include "spyro/source/PhrasePlayer.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
 
 void PhrasePlayerProperty::Command(int arg0) {
     u8 *temp_r30_51;

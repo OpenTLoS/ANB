@@ -59,7 +59,7 @@
 #include <m2c_macros.h>
 
 M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(M2C_UNK);                            /* extern */
+extern "C" MKHeap *malloc(M2C_UNK);                            /* extern */
 extern s32 GS_SpyroFuryEarthTornadoLP;
 extern M2C_UNK gEmptyPtrListDL;
 extern MKSceneManager *gMK;

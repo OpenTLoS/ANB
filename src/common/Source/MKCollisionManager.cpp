@@ -22,9 +22,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKHeap *);                             /* extern */
-s8 *malloc(M2C_UNK);                                /* extern */
-s32 stricmp(s8 *, MKHeap *);                        /* extern */
+extern "C" M2C_UNK free(MKHeap *);                             /* extern */
+extern "C" s8 *malloc(M2C_UNK);                                /* extern */
+extern "C" s32 stricmp(s8 *, MKHeap *);                        /* extern */
 static s8 name_982[0x20];
 
 static u32 testID = 1U;

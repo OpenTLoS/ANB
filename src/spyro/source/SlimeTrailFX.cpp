@@ -22,8 +22,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(M2C_UNK);                            /* extern */
+extern "C" M2C_UNK free(MKHeap *);                             /* extern */
+extern "C" MKHeap *malloc(M2C_UNK);                            /* extern */
 extern s32 GS_SpyroZapBurn;
 extern f32 *KDSpline_PositionMixer;
 extern M2C_UNK gEmptyPtrListDL;

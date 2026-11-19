@@ -55,8 +55,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(IceBossStalactiteSpawner *);           /* extern */
-IceBossStalactiteSpawner *malloc(M2C_UNK);          /* extern */
+extern "C" M2C_UNK free(IceBossStalactiteSpawner *);           /* extern */
+extern "C" IceBossStalactiteSpawner *malloc(M2C_UNK);          /* extern */
 extern s32 GS_PLACEHOLDER;
 extern f32 *KDSpline_PositionMixer;
 extern f32 gUpdateTimeDelta;

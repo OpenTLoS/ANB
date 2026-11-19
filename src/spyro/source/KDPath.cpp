@@ -15,8 +15,8 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 static MKVector3 waypointLoadInfo[0x40];
 
 #if 0 // DRAFT: illegal type

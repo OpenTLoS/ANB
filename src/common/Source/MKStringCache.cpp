@@ -12,10 +12,10 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKStringCache *);                      /* extern */
-MKStringCache *malloc(MKStringCache *);             /* extern */
-void *realloc(MKStringCache *, void *);             /* extern */
-s32 strcmpi(s8 *, s8 *);                            /* extern */
+extern "C" M2C_UNK free(MKStringCache *);                      /* extern */
+extern "C" MKStringCache *malloc(MKStringCache *);             /* extern */
+extern "C" void *realloc(MKStringCache *, void *);             /* extern */
+extern "C" s32 strcmpi(s8 *, s8 *);                            /* extern */
 
 MKHeap *MKStringCache::GetUsedLength() {
     s8 *var_r31_16;

@@ -63,8 +63,8 @@
 #include "unplaced_enums.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s32);                                  /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(s32);                                  /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern void **gMK;
 extern void **gb;
 

@@ -121,11 +121,11 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 acos(f32);                                      /* extern */
-s32 atoi(s8 *);                                     /* extern */
-f64 fmod(f32, f64, f64, f32);                       /* extern */
-M2C_UNK free(u16 *);                                /* extern */
-u16 *malloc(s32);                                   /* extern */
+extern "C" f64 acos(f32);                                      /* extern */
+extern "C" s32 atoi(s8 *);                                     /* extern */
+extern "C" f64 fmod(f32, f64, f64, f32);                       /* extern */
+extern "C" M2C_UNK free(u16 *);                                /* extern */
+extern "C" u16 *malloc(s32);                                   /* extern */
 extern s32 GS_CynderExtra1;
 extern s32 GS_CynderFlinch1;
 extern s32 GS_CynderFuryBuildUp;

@@ -38,7 +38,7 @@
 #include "common/Source/StdMath.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" s32 stricmp(s8 *);                                  /* extern */
 extern f32 *KDSpline_PositionMixer;
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;

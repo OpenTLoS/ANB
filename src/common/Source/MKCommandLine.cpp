@@ -1,7 +1,7 @@
 #include "common/Source/MKCommandLine.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, u8 *);                            /* extern */
+extern "C" s32 stricmp(s8 *, u8 *);                            /* extern */
 extern u8 init_221;
 extern u8 *pPositive_220;
 static u8 lit_stringBase0[4] = { 0x2B, 0, 0x2D, 0 };   /* const */

@@ -47,8 +47,8 @@
 #include <m2c_macros.h>
 
 s32 atoi();                                         /* extern */
-M2C_UNK free(MKIni *);                              /* extern */
-MKIni *malloc(M2C_UNK);                             /* extern */
+extern "C" M2C_UNK free(MKIni *);                              /* extern */
+extern "C" MKIni *malloc(M2C_UNK);                             /* extern */
 extern s8 DialogBox_bAllowOverCutscene;
 extern u8 bDrawn;
 extern s32 gDisplay;

@@ -30,8 +30,8 @@
 #include "spyro/source/UIStringTable.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern KDMemoryCard *autosaveCard;
 extern f32 autosaveIconOffset;
 extern f32 autosaveIconThrob;

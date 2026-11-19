@@ -28,11 +28,11 @@
 #include "spyro/source/Music.h"
 #include <m2c_macros.h>
 
-f64 atof(s8 *);                                     /* extern */
-M2C_UNK free(PhraseEvent *);                        /* extern */
-PhraseEvent *malloc(s32);                           /* extern */
-M2C_UNK strcat(s8 *, s8 *);                         /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" f64 atof(s8 *);                                     /* extern */
+extern "C" M2C_UNK free(PhraseEvent *);                        /* extern */
+extern "C" PhraseEvent *malloc(s32);                           /* extern */
+extern "C" M2C_UNK strcat(s8 *, s8 *);                         /* extern */
+extern "C" s32 stricmp(s8 *, s8 *);                            /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 extern M2C_UNK gb;

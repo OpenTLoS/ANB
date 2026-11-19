@@ -7,7 +7,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(s8 *, s8 *);                            /* extern */
 
 s32 Attributes::LoadLine(UIDataLine *arg0) {
     s8 *sp8;

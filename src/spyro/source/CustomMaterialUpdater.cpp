@@ -14,8 +14,8 @@
 #include "spyro/source/Level.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(CustomMaterialUpdater **);             /* extern */
-CustomMaterialUpdater **malloc(M2C_UNK);            /* extern */
+extern "C" M2C_UNK free(CustomMaterialUpdater **);             /* extern */
+extern "C" CustomMaterialUpdater **malloc(M2C_UNK);            /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern M2C_UNK gb;
 

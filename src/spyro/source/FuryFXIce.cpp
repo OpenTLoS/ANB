@@ -81,8 +81,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKMaterial *);                         /* extern */
-MKMaterial *malloc(M2C_UNK);                        /* extern */
+extern "C" M2C_UNK free(MKMaterial *);                         /* extern */
+extern "C" MKMaterial *malloc(M2C_UNK);                        /* extern */
 extern s32 GS_SpyroFuryIce1;
 extern s32 GS_SpyroFuryIce2;
 extern f32 SPYRO_BOUNCE_Y_SPEED;

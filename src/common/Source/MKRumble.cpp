@@ -4,7 +4,7 @@
 #include "common/gc/MKInput_GC.h"
 #include <m2c_macros.h>
 
-f64 fmod(f32, f64);                                 /* extern */
+extern "C" f64 fmod(f32, f64);                                 /* extern */
 extern u8 MKRumble_bMuted;
 extern s32 effectsPlaying;
 extern u8 vibrationPaused;

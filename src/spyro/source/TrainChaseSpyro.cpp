@@ -88,7 +88,7 @@
 #include <m2c_macros.h>
 
 M2C_UNK __destroy_arr(SpyroSoundPlayer *, SpyroSoundPlayer::SpyroLoopSounds *(*)(SpyroSoundPlayer::SpyroLoopSounds *, s16), M2C_UNK, M2C_UNK); /* extern */
-f64 asin(f32);                                      /* extern */
+extern "C" f64 asin(f32);                                      /* extern */
 extern s32 GS_CartClang;
 extern s32 GS_CartLeanLP1;
 extern s32 GS_CartSparksLP;

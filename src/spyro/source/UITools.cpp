@@ -48,9 +48,9 @@
 #include "spyro/source/UIControls.h"
 #include <m2c_macros.h>
 
-f64 atan2(f32);                                     /* extern */
-UIObject *malloc(s32);                              /* extern */
-s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
+extern "C" f64 atan2(f32);                                     /* extern */
+extern "C" UIObject *malloc(s32);                              /* extern */
+extern "C" s32 stricmp(s8 *, M2C_UNK *);                       /* extern */
 extern s32 GS_MenuCancel;
 extern s32 GS_MenuMoveThru;
 extern s32 GS_MenuSelect;

@@ -22,9 +22,9 @@
 #include "spyro/source/KDSound.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
+extern "C" s32 stricmp(s8 *, s8 *);                            /* extern */
 extern GameStateMachine gGMState;
 extern f32 gUpdateTimeDelta;
 extern M2C_UNK gb;

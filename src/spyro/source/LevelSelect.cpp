@@ -30,8 +30,8 @@
 #include "spyro/source/UIStringTable.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(UIObject *);                           /* extern */
-UIObject *malloc(s32);                              /* extern */
+extern "C" M2C_UNK free(UIObject *);                           /* extern */
+extern "C" UIObject *malloc(s32);                              /* extern */
 extern s32 GS_MenuCancel;
 extern s32 GS_MenuSelect;
 extern u8 bZ3AttractHack;

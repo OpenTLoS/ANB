@@ -1,8 +1,8 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-M2C_UNK strlwr();                                   /* extern */
-M2C_UNK strupr();                                   /* extern */
+extern "C" M2C_UNK strlwr();                                   /* extern */
+extern "C" M2C_UNK strupr();                                   /* extern */
 extern s32 bufferIndex;
 static M2C_UNK buffer;
 

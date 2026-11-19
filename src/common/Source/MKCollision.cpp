@@ -19,8 +19,8 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKCollisionManager **);                /* extern */
-MKCollisionManager **malloc(M2C_UNK);               /* extern */
+extern "C" M2C_UNK free(MKCollisionManager **);                /* extern */
+extern "C" MKCollisionManager **malloc(M2C_UNK);               /* extern */
 #if 0 // DRAFT: identifier 'defaultCollisionMax' redeclared was declared as: 'unsigned char[16]' now declared as: 'long'
 extern M2C_UNK defaultCollisionMax;
 #endif

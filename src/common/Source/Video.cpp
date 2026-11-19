@@ -21,24 +21,24 @@
 #include "common/gc/Sound_GC.h"
 #include <m2c_macros.h>
 
-s32 THPPlayerCalcNeedMemory();                      /* extern */
-M2C_UNK THPPlayerClose();                           /* extern */
-M2C_UNK THPPlayerGetAudioInfo(s32 *);               /* extern */
-f32 THPPlayerGetFrameRate();                        /* extern */
-s32 THPPlayerGetState();                            /* extern */
-s32 THPPlayerGetTotalFrame();                       /* extern */
-M2C_UNK THPPlayerGetVideoInfo(s32 *);               /* extern */
-M2C_UNK THPPlayerInit(M2C_UNK);                     /* extern */
-s32 THPPlayerOpen(s8 *, M2C_UNK);                   /* extern */
-M2C_UNK THPPlayerPlay();                            /* extern */
-M2C_UNK THPPlayerPrepare(M2C_UNK, M2C_UNK, s32);    /* extern */
-M2C_UNK THPPlayerQuit();                            /* extern */
-M2C_UNK THPPlayerSetBuffer(void *);                 /* extern */
-M2C_UNK THPPlayerSetVolume(u8, M2C_UNK);            /* extern */
-M2C_UNK THPPlayerStop();                            /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
-void *strstr(s8 *, s8 *);                           /* extern */
+extern "C" s32 THPPlayerCalcNeedMemory();                      /* extern */
+extern "C" M2C_UNK THPPlayerClose();                           /* extern */
+extern "C" M2C_UNK THPPlayerGetAudioInfo(s32 *);               /* extern */
+extern "C" f32 THPPlayerGetFrameRate();                        /* extern */
+extern "C" s32 THPPlayerGetState();                            /* extern */
+extern "C" s32 THPPlayerGetTotalFrame();                       /* extern */
+extern "C" M2C_UNK THPPlayerGetVideoInfo(s32 *);               /* extern */
+extern "C" M2C_UNK THPPlayerInit(M2C_UNK);                     /* extern */
+extern "C" s32 THPPlayerOpen(s8 *, M2C_UNK);                   /* extern */
+extern "C" M2C_UNK THPPlayerPlay();                            /* extern */
+extern "C" M2C_UNK THPPlayerPrepare(M2C_UNK, M2C_UNK, s32);    /* extern */
+extern "C" M2C_UNK THPPlayerQuit();                            /* extern */
+extern "C" M2C_UNK THPPlayerSetBuffer(void *);                 /* extern */
+extern "C" M2C_UNK THPPlayerSetVolume(u8, M2C_UNK);            /* extern */
+extern "C" M2C_UNK THPPlayerStop();                            /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
+extern "C" void *strstr(s8 *, s8 *);                           /* extern */
 extern M2C_UNK ActivePlayer;
 extern s32 Sound_CurrentState;
 extern MKHeap currentVideo;

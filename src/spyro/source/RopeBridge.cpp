@@ -48,9 +48,9 @@
 
 void *__construct_new_array();                      /* extern */
 M2C_UNK __destroy_new_array(void *, RopeBridge::BridgePiece *(*)(RopeBridge::BridgePiece *, s16)); /* extern */
-f64 atan2(void *, f32, f32);                        /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" f64 atan2(void *, f32, f32);                        /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 s32 stricmp(s8 *);                                  /* extern */
 extern s32 GS_TallPlainsBridge;
 extern f32 ROPEBRIDGE_MAXROLL;

@@ -40,8 +40,8 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 
 void ShatterWaypointSpawn::SetSpawnPos(int arg0, const MKVector3 &arg1) {
     SpawnPointObject *temp_r3_17;

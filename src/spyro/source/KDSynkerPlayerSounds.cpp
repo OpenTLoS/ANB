@@ -25,8 +25,8 @@
 #include "spyro/source/KDSound.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(SoundBankHeader *);                    /* extern */
-s32 stricmp(s32, s32);                              /* extern */
+extern "C" M2C_UNK free(SoundBankHeader *);                    /* extern */
+extern "C" s32 stricmp(s32, s32);                              /* extern */
 
 void KDSP_Sounds::GetDynamicSoundName(int arg0) {
     GameLanguage_GetAudioCode(-1);

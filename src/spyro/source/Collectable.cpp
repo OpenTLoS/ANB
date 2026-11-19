@@ -53,10 +53,10 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 atan2(f32, f32);                                /* extern */
-f64 fmod(f32, f64);                                 /* extern */
-M2C_UNK free(Matrix *);                             /* extern */
-Matrix *malloc(s32);                                /* extern */
+extern "C" f64 atan2(f32, f32);                                /* extern */
+extern "C" f64 fmod(f32, f64);                                 /* extern */
+extern "C" M2C_UNK free(Matrix *);                             /* extern */
+extern "C" Matrix *malloc(s32);                                /* extern */
 extern s32 GS_GemBounce;
 extern s32 GS_GemCollect;
 extern void **gMK;

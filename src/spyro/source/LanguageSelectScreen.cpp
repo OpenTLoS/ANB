@@ -38,8 +38,8 @@
 #include "spyro/source/UIControls.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void **);                              /* extern */
-UIObject *malloc(s32);                              /* extern */
+extern "C" M2C_UNK free(void **);                              /* extern */
+extern "C" UIObject *malloc(s32);                              /* extern */
 extern s32 GS_MenuSelect;
 extern s32 gDisplay;
 extern GameStateMachine gGMState;

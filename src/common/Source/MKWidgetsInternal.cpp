@@ -28,13 +28,13 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 atof(f32);                                      /* extern */
-f64 fmod(f32, f64, f32);                            /* extern */
-M2C_UNK free(s8 *);                                 /* extern */
-s8 *malloc(u32);                                    /* extern */
-M2C_UNK strcat(u32);                                /* extern */
-s32 stricmp(s8 *, s32);                             /* extern */
-u32 strrchr(s8 *, M2C_UNK);                         /* extern */
+extern "C" f64 atof(f32);                                      /* extern */
+extern "C" f64 fmod(f32, f64, f32);                            /* extern */
+extern "C" M2C_UNK free(s8 *);                                 /* extern */
+extern "C" s8 *malloc(u32);                                    /* extern */
+extern "C" M2C_UNK strcat(u32);                                /* extern */
+extern "C" s32 stricmp(s8 *, s32);                             /* extern */
+extern "C" u32 strrchr(s8 *, M2C_UNK);                         /* extern */
 extern u8 cursorVisible;
 extern f32 gApplicationTime;
 extern u8 gClipboardBuffer;

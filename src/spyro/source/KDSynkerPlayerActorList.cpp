@@ -17,9 +17,9 @@
 #include "common/Source/FileSys.h"
 #include <m2c_macros.h>
 
-s32 atoi(u8 *);                                     /* extern */
-s32 strcmpi(s32, s8 *);                             /* extern */
-s32 stricmp(s32, s8 *);                             /* extern */
+extern "C" s32 atoi(u8 *);                                     /* extern */
+extern "C" s32 strcmpi(s32, s8 *);                             /* extern */
+extern "C" s32 stricmp(s32, s8 *);                             /* extern */
 s8 *strtok(s8 *, M2C_UNK *);                        /* extern */
 
 void KDSP_Subtitles::Update(KDSP_ActorList *arg0, int arg1) {

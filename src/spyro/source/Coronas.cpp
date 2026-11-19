@@ -22,8 +22,8 @@
 #include "spyro/source/EventCamera.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(M2C_UNK);                              /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(M2C_UNK);                              /* extern */
 extern M2C_UNK gb;
 
 void Coronas::Free(Corona *arg0) {

@@ -37,7 +37,7 @@
 #include "spyro/source/DataMap.h"
 #include <m2c_macros.h>
 
-s32 atoi(s32);                                      /* extern */
+extern "C" s32 atoi(s32);                                      /* extern */
 extern s32 gViewSeed;
 #if 0 // DRAFT: illegal use of incomplete struct/union/class 'DataMap'
 static DataMap CharacterGraphLinkDataMap[0xC] = {

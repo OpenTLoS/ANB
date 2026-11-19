@@ -37,8 +37,8 @@
 #include "common/Source/StdMath.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(u32 *);                                /* extern */
-u32 *malloc(s32);                                   /* extern */
+extern "C" M2C_UNK free(u32 *);                                /* extern */
+extern "C" u32 *malloc(s32);                                   /* extern */
 extern M2C_UNK gEmptyPtrList;
 extern M2C_UNK gEmptyPtrListDL;
 extern s32 gViewSeed;

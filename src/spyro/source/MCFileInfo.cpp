@@ -26,7 +26,7 @@
 #include "spyro/source/UIStringTable.h"
 #include <m2c_macros.h>
 
-s32 stricmp(void *, void *);                        /* extern */
+extern "C" s32 stricmp(void *, void *);                        /* extern */
 extern void *gpTranslation_StringArray;
 
 void MCFileInfo::Draw(const RenderContext &arg0) {

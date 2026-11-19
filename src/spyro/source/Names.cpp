@@ -17,7 +17,7 @@
 #include <m2c_macros.h>
 
 M2C_UNK __construct_array(struct _struct_firstNames_0x8 *, Names *(*)(Names *), M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK free(u8 *);                                 /* extern */
+extern "C" M2C_UNK free(u8 *);                                 /* extern */
 extern u8 gNullStr;
 extern s32 gViewSeed;
 static M2C_UNK pFirstNames;                         /* unable to generate initializer: unknown type */

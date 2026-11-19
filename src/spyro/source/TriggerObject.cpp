@@ -35,8 +35,8 @@
 #include "unplaced_templates.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKVector3 *);                          /* extern */
-MKVector3 *malloc(s32);                             /* extern */
+extern "C" M2C_UNK free(MKVector3 *);                          /* extern */
+extern "C" MKVector3 *malloc(s32);                             /* extern */
 s32 stricmp(s8 *);                                  /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern void **gb;

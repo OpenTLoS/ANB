@@ -26,8 +26,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK acos(f32, f32, f32, f32);                   /* extern */
-M2C_UNK free(void *);                               /* extern */
+extern "C" M2C_UNK acos(f32, f32, f32, f32);                   /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
 void *malloc(s32);                                  /* extern */
 extern s32 GS_PLACEHOLDER;
 extern f32 *KDSpline_PositionMixer;

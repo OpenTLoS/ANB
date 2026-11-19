@@ -67,8 +67,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s32);                                  /* extern */
-s32 malloc(M2C_UNK);                                /* extern */
+extern "C" M2C_UNK free(s32);                                  /* extern */
+extern "C" s32 malloc(M2C_UNK);                                /* extern */
 extern s32 GS_Train3;
 extern s32 GS_TrainTurnSqueal1;
 extern s32 GS_TrainTurnSqueal2;

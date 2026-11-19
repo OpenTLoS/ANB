@@ -16,10 +16,10 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-s32 atoi(u8 *);                                     /* extern */
-M2C_UNK free(u8 *);                                 /* extern */
-u8 *malloc(s32);                                    /* extern */
-s32 strcmpi(void *, void *, u8 *);                  /* extern */
+extern "C" s32 atoi(u8 *);                                     /* extern */
+extern "C" M2C_UNK free(u8 *);                                 /* extern */
+extern "C" u8 *malloc(s32);                                    /* extern */
+extern "C" s32 strcmpi(void *, void *, u8 *);                  /* extern */
 extern s32 gDisplay;
 extern s32 gLanguageDebugOption;
 extern M2C_UNK gMKDefaults;

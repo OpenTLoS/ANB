@@ -23,7 +23,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(Matrix *);                             /* extern */
+extern "C" M2C_UNK free(Matrix *);                             /* extern */
 Matrix *malloc(u32);                                /* extern */
 extern M2C_UNK MKMat_MK2_Standard_CaptureTextureData;
 extern M2C_UNK gMKDefaults;

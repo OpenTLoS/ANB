@@ -69,12 +69,12 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 ceil(s32, f32);                                 /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
-s32 stricmp(void *);                                /* extern */
-M2C_UNK strlwr(s8 *, M2C_UNK);                      /* extern */
-u32 strstr(s8 *);                                   /* extern */
+extern "C" f64 ceil(s32, f32);                                 /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
+extern "C" s32 stricmp(void *);                                /* extern */
+extern "C" M2C_UNK strlwr(s8 *, M2C_UNK);                      /* extern */
+extern "C" u32 strstr(s8 *);                                   /* extern */
 extern s32 GS_GemSpawn2;
 extern s32 GS_PLACEHOLDER;
 extern s32 GS_SpyroStompLand;

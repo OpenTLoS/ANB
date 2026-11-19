@@ -104,8 +104,8 @@
 #include "spyro/source/UITools.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(TargetManager *);                      /* extern */
-TargetManager *malloc(s32);                         /* extern */
+extern "C" M2C_UNK free(TargetManager *);                      /* extern */
+extern "C" TargetManager *malloc(s32);                         /* extern */
 #if 0 // DRAFT: identifier 'DialogBox_bAllowOverCutscene' redeclared was declared as: 'signed char' now declared as: 'unsigned char'
 extern u8 DialogBox_bAllowOverCutscene;
 #endif

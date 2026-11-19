@@ -23,6 +23,7 @@ tools/srcgen/install.sh $TMPDIR/run                # copies into src/, rebuilds,
 | m2c with context | `run_m2c.py` | `m2c/` |
 | m2c input fixes: jump-table names, realigned frames, paired-single code lowered to lane ps0 (vector source restored by hand) | `asm_prep.py` | used by `run_m2c.py` |
 | C to C++ | `cxxconv.py` | `stage/`, header inlines |
+| C linkage for m2c's guessed prototypes of plain-named C callees (MSL, SDK, THP); guessed types stay | `cdecls.py` | `stage/` in place |
 | `void *` byte arithmetic (`p + 0x30`) as `(u8 *)` arithmetic; dereferences left alone | `voidarith.py` | used by `cxxconv.py` |
 | Undeclared `unkspX` stack reads as typed reads inside the enclosing local (type from the asm access) | `stackslots.py` | used by `cxxconv.py` |
 | 16-byte class copies m2c split into two `f64` moves (`lfd`/`stfd` pairs) as one class assignment | `structcopy.py` | used by `cxxconv.py` |

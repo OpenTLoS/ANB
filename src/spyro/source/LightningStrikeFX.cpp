@@ -30,8 +30,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKVector3 *);                          /* extern */
-MKVector3 *malloc(s32);                             /* extern */
+extern "C" M2C_UNK free(MKVector3 *);                          /* extern */
+extern "C" MKVector3 *malloc(s32);                             /* extern */
 extern s32 GS_Lightning1;
 extern s32 GS_Lightning2;
 extern s32 GS_Lightning3;

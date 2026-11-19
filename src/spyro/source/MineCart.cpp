@@ -55,7 +55,7 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-f64 pow(f64, f32);                                  /* extern */
+extern "C" f64 pow(f64, f32);                                  /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 extern M2C_UNK gb;

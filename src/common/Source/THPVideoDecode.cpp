@@ -3,10 +3,10 @@
 #include "common/Source/THPPlayer.h"
 #include <m2c_macros.h>
 
-THPReadBuffer *PopReadedBuffer();                   /* extern */
-THPReadBuffer *PopReadedBuffer2();                  /* extern */
-M2C_UNK PushFreeReadBuffer(THPReadBuffer *);        /* extern */
-s32 THPVideoDecode(s32, s32, s32, s32, s32);        /* extern */
+extern "C" THPReadBuffer *PopReadedBuffer();                   /* extern */
+extern "C" THPReadBuffer *PopReadedBuffer2();                  /* extern */
+extern "C" M2C_UNK PushFreeReadBuffer(THPReadBuffer *);        /* extern */
+extern "C" s32 THPVideoDecode(s32, s32, s32, s32, s32);        /* extern */
 #if 0 // DRAFT: identifier 'ActivePlayer' redeclared was declared as: 'DVDCommandBlock' now declared as: 'long'
 extern M2C_UNK ActivePlayer;
 #endif

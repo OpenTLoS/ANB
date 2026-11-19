@@ -12,7 +12,7 @@
 #include "unplaced_templates.h"
 #include <m2c_macros.h>
 
-f64 fmod(s32, f32, f32, f32);                       /* extern */
+extern "C" f64 fmod(s32, f32, f32, f32);                       /* extern */
 extern f32 gUpdateTimeDelta;
 static MKParticleSystem::Envelope gCloudPSEnv[5] = {
     { 0.0f, 0.0f, 1.0f, 0.0f, 0.0f },

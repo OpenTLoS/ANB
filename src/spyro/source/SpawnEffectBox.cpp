@@ -37,9 +37,9 @@
 #include "spyro/source/MessageMap.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
-s32 stricmp(M2C_UNK *);                             /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
+extern "C" s32 stricmp(M2C_UNK *);                             /* extern */
 extern MKSceneManager *gMK;
 extern s32 gViewSeed;
 extern M2C_UNK gb;

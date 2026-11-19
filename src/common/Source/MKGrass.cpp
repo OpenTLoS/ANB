@@ -27,7 +27,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 atoi(s8 *);                                     /* extern */
+extern "C" s32 atoi(s8 *);                                     /* extern */
 M2C_UNK free(u8 *);                                 /* extern */
 u8 *malloc(s32);                                    /* extern */
 s32 strcmpi(s8 *, s8 *);                            /* extern */

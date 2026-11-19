@@ -23,7 +23,7 @@
 #include "common/gc/System_GC.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s8 *);                                 /* extern */
+extern "C" M2C_UNK free(s8 *);                                 /* extern */
 s8 *malloc(s32);                                    /* extern */
 s32 stricmp(MKResource *, Texture *, MKResource *); /* extern */
 extern s32 lit_520;

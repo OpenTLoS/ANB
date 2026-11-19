@@ -16,8 +16,8 @@
 #include "spyro/source/Tools.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(CharacterBodyFX ***);                  /* extern */
-CharacterBodyFX ***malloc(s32);                     /* extern */
+extern "C" M2C_UNK free(CharacterBodyFX ***);                  /* extern */
+extern "C" CharacterBodyFX ***malloc(s32);                     /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern s32 gViewSeed;
 

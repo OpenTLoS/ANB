@@ -14,8 +14,8 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-s32 atoi();                                         /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" s32 atoi();                                         /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern s32 baddress;
 extern u8 gbGoldMaster;
 

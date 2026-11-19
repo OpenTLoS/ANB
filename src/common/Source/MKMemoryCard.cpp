@@ -17,12 +17,12 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-M2C_UNK CARDFormatAsync(M2C_UNK);                   /* extern */
+extern "C" M2C_UNK CARDFormatAsync(M2C_UNK);                   /* extern */
 void **TEXGet(void *, u32);                         /* extern */
 M2C_UNK TEXGetPalette(void **, s8 *);               /* extern */
 M2C_UNK TEXReleasePalette(void **);                 /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern s8 bIsMounted;
 extern s32 fileSize_610;
 extern s32 fileSize_665;

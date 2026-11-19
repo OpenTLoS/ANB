@@ -68,7 +68,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 asin(f32);                                      /* extern */
+extern "C" f64 asin(f32);                                      /* extern */
 extern s32 GS_CabooseExtra1;
 extern s32 GS_Train4;
 extern s32 GS_TrainEngineBreakLP;

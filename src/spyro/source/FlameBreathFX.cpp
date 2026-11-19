@@ -71,7 +71,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 ceil(f32);                                      /* extern */
+extern "C" f64 ceil(f32);                                      /* extern */
 extern s32 GS_SpyBreathFireball;
 extern s32 GS_SpyBreathFireball2;
 extern s32 GS_SpyBreathFireball3;

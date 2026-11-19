@@ -40,7 +40,7 @@
 #include "common/Source/system_extras.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s8 *);                                 /* extern */
+extern "C" M2C_UNK free(s8 *);                                 /* extern */
 s32 stricmp(M2C_UNK *, Texture *);                  /* extern */
 extern void *gMK;
 

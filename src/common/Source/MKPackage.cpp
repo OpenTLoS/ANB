@@ -21,12 +21,12 @@
 #include "common/Source/Utils.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s8 *);                                 /* extern */
-PackageQueueInfo *malloc(s32);                      /* extern */
-M2C_UNK qsort(struct _struct_pPackageEntries_0x14 (*)[], s32, M2C_UNK, s32 (*)(void *, void *)); /* extern */
-M2C_UNK strcat(s8 *, s8 *);                         /* extern */
-s32 strcmpi(s8 *, s8 *);                            /* extern */
-s8 *strtok(s8 *, s8 *);                             /* extern */
+extern "C" M2C_UNK free(s8 *);                                 /* extern */
+extern "C" PackageQueueInfo *malloc(s32);                      /* extern */
+extern "C" M2C_UNK qsort(struct _struct_pPackageEntries_0x14 (*)[], s32, M2C_UNK, s32 (*)(void *, void *)); /* extern */
+extern "C" M2C_UNK strcat(s8 *, s8 *);                         /* extern */
+extern "C" s32 strcmpi(s8 *, s8 *);                            /* extern */
+extern "C" s8 *strtok(s8 *, s8 *);                             /* extern */
 extern s32 MKPackage_kLoadedPerSecond;
 extern s32 MKPackage_memoryDelivered;
 extern s32 MKPackage_misses;

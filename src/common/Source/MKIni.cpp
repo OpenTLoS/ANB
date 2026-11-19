@@ -16,11 +16,11 @@
 #include "common/Source/system_extras.h"
 #include <m2c_macros.h>
 
-f64 atof(void *, s32, MKIni *);                     /* extern */
-s32 atoi(s8 *, s32, MKIni *);                       /* extern */
-M2C_UNK free(void *);                               /* extern */
+extern "C" f64 atof(void *, s32, MKIni *);                     /* extern */
+extern "C" s32 atoi(s8 *, s32, MKIni *);                       /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
 s32 stricmp(s8 *, s8 *, void *, s32);               /* extern */
-s32 strnicmp(s8 *, s32);                            /* extern */
+extern "C" s32 strnicmp(s8 *, s32);                            /* extern */
 extern MKIniLine *pIni_CurrentLineArray;
 
 #if 0 // DRAFT: function call 'MKArchive_Exists(signed char *, int)' does not match 'MKArchive_Exists(const char *, int *)'

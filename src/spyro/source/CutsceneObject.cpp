@@ -15,8 +15,8 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s8 *);                                 /* extern */
-s8 *malloc(s32);                                    /* extern */
+extern "C" M2C_UNK free(s8 *);                                 /* extern */
+extern "C" s8 *malloc(s32);                                    /* extern */
 extern M2C_UNK gb;
 
 s32 CutsceneObject::Skippable() {

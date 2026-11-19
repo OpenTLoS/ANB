@@ -18,7 +18,7 @@
 #include "common/gc/MKPrimitive_GC.h"
 #include <m2c_macros.h>
 
-MKHeap *malloc(s32);                                /* extern */
+extern "C" MKHeap *malloc(s32);                                /* extern */
 
 void KDDropShadow::Draw() {
     KDDropShadowDescriptor *desc;

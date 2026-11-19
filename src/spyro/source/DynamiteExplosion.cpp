@@ -55,8 +55,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(DynamiteExplosion::Explosion **);      /* extern */
-DynamiteExplosion::Explosion **malloc(M2C_UNK);     /* extern */
+extern "C" M2C_UNK free(DynamiteExplosion::Explosion **);      /* extern */
+extern "C" DynamiteExplosion::Explosion **malloc(M2C_UNK);     /* extern */
 extern s32 GS_Explosion6;
 extern s32 GS_Rumble1Soft;
 extern s32 GS_TNTExplodeEarth;

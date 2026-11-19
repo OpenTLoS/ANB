@@ -19,12 +19,12 @@
 #include "common/Source/system_extras.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(s8 *);                                 /* extern */
-s8 *malloc(s32);                                    /* extern */
-M2C_UNK qsort(s8 *, M2C_UNK, s32 (*)(void *, void *)); /* extern */
-M2C_UNK strcat(s8 *, s8 *);                         /* extern */
-s32 strcmpi(void *, s8 *);                          /* extern */
-u32 strstr(s32, s8 *);                              /* extern */
+extern "C" M2C_UNK free(s8 *);                                 /* extern */
+extern "C" s8 *malloc(s32);                                    /* extern */
+extern "C" M2C_UNK qsort(s8 *, M2C_UNK, s32 (*)(void *, void *)); /* extern */
+extern "C" M2C_UNK strcat(s8 *, s8 *);                         /* extern */
+extern "C" s32 strcmpi(void *, s8 *);                          /* extern */
+extern "C" u32 strstr(s32, s8 *);                              /* extern */
 extern s16 fileOrderId;
 extern u32 gMKArchive_ArchiveOverride;
 extern s32 nmbrRkvs;

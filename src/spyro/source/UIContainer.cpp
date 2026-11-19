@@ -18,7 +18,7 @@
 #include "spyro/source/UIObject.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(UIObject *);                           /* extern */
+extern "C" M2C_UNK free(UIObject *);                           /* extern */
 UIObject *malloc(s32);                              /* extern */
 s32 strcmpi(s8 *);                                  /* extern */
 

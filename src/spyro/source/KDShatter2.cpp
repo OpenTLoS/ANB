@@ -19,8 +19,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(u16 *);                                /* extern */
-u16 *malloc(s32);                                   /* extern */
+extern "C" M2C_UNK free(u16 *);                                /* extern */
+extern "C" u16 *malloc(s32);                                   /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern f32 gUpdateTimeDelta;
 extern KDShatterPool **shatterPool;

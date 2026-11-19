@@ -23,9 +23,9 @@
 #include "common/gc/MKPrimitive_GC.h"
 #include <m2c_macros.h>
 
-s8 *malloc(s32);                                    /* extern */
-s32 strcmpi(s8 *, s8 *);                            /* extern */
-s32 stricmp(s32, s8 *);                             /* extern */
+extern "C" s8 *malloc(s32);                                    /* extern */
+extern "C" s32 strcmpi(s8 *, s8 *);                            /* extern */
+extern "C" s32 stricmp(s32, s8 *);                             /* extern */
 extern MKClothManager gClothManager;
 extern MKDynamicBoneSystem gDynamicBones;
 extern MKAttachment *pDeathRow;

@@ -20,13 +20,13 @@
 #include "common/Source/Str.h"
 #include <m2c_macros.h>
 
-f64 exp(f32, f32, f32, f32, f32);                   /* extern */
-M2C_UNK free(s16 *);                                /* extern */
-s16 *malloc(s32);                                   /* extern */
-M2C_UNK strcat(void *, s8 *);                       /* extern */
-s32 strlwr(s8 *);                                   /* extern */
-u32 strstr(s8 *, s32);                              /* extern */
-f64 tanh(s32, s32, s32, f32);                       /* extern */
+extern "C" f64 exp(f32, f32, f32, f32, f32);                   /* extern */
+extern "C" M2C_UNK free(s16 *);                                /* extern */
+extern "C" s16 *malloc(s32);                                   /* extern */
+extern "C" M2C_UNK strcat(void *, s8 *);                       /* extern */
+extern "C" s32 strlwr(s8 *);                                   /* extern */
+extern "C" u32 strstr(s8 *, s32);                              /* extern */
+extern "C" f64 tanh(s32, s32, s32, f32);                       /* extern */
 extern s8 bWaterColorChanged;
 #if 0 // DRAFT: identifier 'bWaveDataChanged' redeclared was declared as: 'unsigned char' now declared as: 'signed char'
 extern s8 bWaveDataChanged;

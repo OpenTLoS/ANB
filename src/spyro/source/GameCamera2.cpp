@@ -58,9 +58,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-s32 atoi(s32);                                      /* extern */
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
+extern "C" s32 atoi(s32);                                      /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern void **gMK;
 extern f32 gUpdateTimeDelta;

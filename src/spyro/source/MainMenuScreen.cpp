@@ -27,7 +27,7 @@
 #include "spyro/source/UIControls.h"
 #include <m2c_macros.h>
 
-s32 stricmp(u32, void *);                           /* extern */
+extern "C" s32 stricmp(u32, void *);                           /* extern */
 extern f32 gUpdateTimeDelta;
 extern M2C_UNK gb;
 extern ChunkInfo *pLoadChunkInfo;

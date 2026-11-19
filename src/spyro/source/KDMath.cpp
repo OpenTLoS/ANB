@@ -4,8 +4,8 @@
 #include "common/Source/StdMath.h"
 #include <m2c_macros.h>
 
-f64 acos(f32);                                      /* extern */
-f64 atan2(f32, f32);                                /* extern */
+extern "C" f64 acos(f32);                                      /* extern */
+extern "C" f64 atan2(f32, f32);                                /* extern */
 extern s8 gAssertBool;
 extern u8 init_574;
 static MKVector3 up_573 = { 0.0f, 0.0f, 0.0f, 0.0f };

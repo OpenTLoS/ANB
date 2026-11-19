@@ -27,8 +27,8 @@
 #include <m2c_macros.h>
 
 M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(s32);                                /* extern */
-s32 stricmp(s8 *);                                  /* extern */
+extern "C" MKHeap *malloc(s32);                                /* extern */
+extern "C" s32 stricmp(s8 *);                                  /* extern */
 extern f32 *KDSpline_PositionMixer;
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;

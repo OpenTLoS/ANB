@@ -61,8 +61,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(Matrix **);                            /* extern */
-Matrix **malloc(M2C_UNK);                           /* extern */
+extern "C" M2C_UNK free(Matrix **);                            /* extern */
+extern "C" Matrix **malloc(M2C_UNK);                           /* extern */
 extern s32 GS_SpyroConvexFireball;
 extern s32 GS_SpyroConvexFireballLP;
 extern M2C_UNK gEmptyPtrListDL;

@@ -75,8 +75,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(u32 *);                                /* extern */
-u32 *malloc(M2C_UNK);                               /* extern */
+extern "C" M2C_UNK free(u32 *);                                /* extern */
+extern "C" u32 *malloc(M2C_UNK);                               /* extern */
 extern s32 GS_Explosion2;
 extern s32 GS_Rumble1Soft;
 extern M2C_UNK gEmptyPtrList;

@@ -46,7 +46,7 @@
 #include "spyro/source/KDRandom.h"
 #include <m2c_macros.h>
 
-f64 fmod(f32, f64);                                 /* extern */
+extern "C" f64 fmod(f32, f64);                                 /* extern */
 extern s32 GS_PLACEHOLDER;
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;

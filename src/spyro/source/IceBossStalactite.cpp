@@ -57,8 +57,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(IceBossStalactite ***);                /* extern */
-IceBossStalactite ***malloc(s32);                   /* extern */
+extern "C" M2C_UNK free(IceBossStalactite ***);                /* extern */
+extern "C" IceBossStalactite ***malloc(s32);                   /* extern */
 extern s32 GS_ElecBossCrystalFly;
 extern s32 GS_ElecBossCrystalForm;
 extern s32 GS_ElecBossCrystalSmash;

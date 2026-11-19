@@ -20,10 +20,10 @@
 #include "common/Source/MKView.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
-void *malloc(s32);                                  /* extern */
-void *realloc(void *, s32);                         /* extern */
-s32 strcmpi(s8 *, s32);                             /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
+extern "C" void *malloc(s32);                                  /* extern */
+extern "C" void *realloc(void *, s32);                         /* extern */
+extern "C" s32 strcmpi(s8 *, s32);                             /* extern */
 extern f32 MKGrass_cameraPos;
 #if 0 // DRAFT: identifier 'MKGrass_pushAwaySpheres' redeclared was declared as: 'unsigned char[64]' now declared as: 'long'
 extern M2C_UNK MKGrass_pushAwaySpheres;

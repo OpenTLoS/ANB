@@ -4,7 +4,7 @@
 #include "common/Source/Translation.h"
 #include <m2c_macros.h>
 
-s32 stricmp(s8 *, M2C_UNK);                         /* extern */
+extern "C" s32 stricmp(s8 *, M2C_UNK);                         /* extern */
 extern s32 gDisplay;
 static M2C_UNK langAvailable;                       /* unable to generate initializer: unknown type */
 static s32 audioTrack[0xD] = { 0, 0, 1, 2, 3, 4, 5, 0, 0, 6, 0, 0, 1 };

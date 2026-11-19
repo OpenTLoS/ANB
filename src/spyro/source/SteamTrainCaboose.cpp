@@ -90,8 +90,8 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(Enemy ***);                            /* extern */
-Enemy ***malloc(M2C_UNK);                           /* extern */
+extern "C" M2C_UNK free(Enemy ***);                            /* extern */
+extern "C" Enemy ***malloc(M2C_UNK);                           /* extern */
 extern s32 GS_TrainCrash;
 extern s32 GS_TrainHit;
 extern M2C_UNK gEmptyPtrListDL;

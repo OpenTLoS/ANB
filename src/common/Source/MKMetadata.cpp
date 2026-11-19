@@ -13,8 +13,8 @@
 #include "common/Source/FileSys.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKMetadata *);                         /* extern */
-void *malloc(M2C_UNK);                              /* extern */
+extern "C" M2C_UNK free(MKMetadata *);                         /* extern */
+extern "C" void *malloc(M2C_UNK);                              /* extern */
 
 void *MKMetadata_Resolve(MKMetadata *arg0, int arg1, const char **arg2) {
     MKMetadata *temp_r3_11;

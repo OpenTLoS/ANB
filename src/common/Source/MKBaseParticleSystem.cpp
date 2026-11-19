@@ -39,8 +39,8 @@
 #include "common/gc/MKPrimitive_GC.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKParticleChunk **);                   /* extern */
-MKParticleChunk **malloc(s32);                      /* extern */
+extern "C" M2C_UNK free(MKParticleChunk **);                   /* extern */
+extern "C" MKParticleChunk **malloc(s32);                      /* extern */
 extern M2C_UNK gEmptyPtrListDL;
 extern MKParticleChunk **gParticleChunks;
 extern s32 gTotalNumChunks;

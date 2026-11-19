@@ -52,8 +52,8 @@
 #include "spyro/source/UIControls.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void **);                              /* extern */
-UIObject *malloc(s32);                              /* extern */
+extern "C" M2C_UNK free(void **);                              /* extern */
+extern "C" UIObject *malloc(s32);                              /* extern */
 extern u8 bGoToNewGame;
 extern u8 bGoToVideo;
 extern u8 bResetFade;

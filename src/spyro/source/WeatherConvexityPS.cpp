@@ -14,7 +14,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 fmod(s32, f32, f32, f32);                       /* extern */
+extern "C" f64 fmod(s32, f32, f32, f32);                       /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 static MKParticleSystem::Envelope gWeatherConvexityPSEnv[5] = {

@@ -8,11 +8,11 @@
 #include "common/Source/THPVideoDecode.h"
 #include <m2c_macros.h>
 
-M2C_UNK CreateReadThread(M2C_UNK);                  /* extern */
-M2C_UNK PushFreeReadBuffer(void *);                 /* extern */
-M2C_UNK ReadThreadCancel();                         /* extern */
-M2C_UNK ReadThreadStart();                          /* extern */
-s32 THPInit();                                      /* extern */
+extern "C" M2C_UNK CreateReadThread(M2C_UNK);                  /* extern */
+extern "C" M2C_UNK PushFreeReadBuffer(void *);                 /* extern */
+extern "C" M2C_UNK ReadThreadCancel();                         /* extern */
+extern "C" M2C_UNK ReadThreadStart();                          /* extern */
+extern "C" s32 THPInit();                                      /* extern */
 u64 __div2i(s32, s32, M2C_UNK, M2C_UNK, s32, s32);  /* extern */
 extern DVDCommandBlock ActivePlayer;
 extern s32 AudioSystem;

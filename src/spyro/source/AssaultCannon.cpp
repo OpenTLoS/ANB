@@ -68,7 +68,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(void *);                               /* extern */
+extern "C" M2C_UNK free(void *);                               /* extern */
 void *malloc(M2C_UNK);                              /* extern */
 s32 stricmp(s8 *, s8 *);                            /* extern */
 extern s32 GS_EarthTurrentFire;

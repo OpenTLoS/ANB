@@ -46,7 +46,7 @@
 #include <m2c_macros.h>
 
 M2C_UNK free(MKModel *);                            /* extern */
-MKModel *malloc(M2C_UNK);                           /* extern */
+extern "C" MKModel *malloc(M2C_UNK);                           /* extern */
 extern s32 GS_SpyroFuryIce3;
 extern s32 GS_SpyroFuryIce4;
 extern s32 GS_SpyroFuryIce5;

@@ -15,9 +15,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 atan2(f32, f32, f32, f32, f32);                 /* extern */
-M2C_UNK free(MKDynamicBone **);                     /* extern */
-MKDynamicBone **malloc(s32);                        /* extern */
+extern "C" f64 atan2(f32, f32, f32, f32, f32);                 /* extern */
+extern "C" M2C_UNK free(MKDynamicBone **);                     /* extern */
+extern "C" MKDynamicBone **malloc(s32);                        /* extern */
 #if 0 // DRAFT: identifier 'gDynamicBones' redeclared was declared as: 'MKDynamicBoneSystem' now declared as: 'void **'
 extern void **gDynamicBones;
 #endif

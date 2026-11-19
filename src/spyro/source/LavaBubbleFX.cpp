@@ -34,8 +34,8 @@
 #include <m2c_macros.h>
 
 M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(M2C_UNK);                            /* extern */
-f64 pow(f64, f32);                                  /* extern */
+extern "C" MKHeap *malloc(M2C_UNK);                            /* extern */
+extern "C" f64 pow(f64, f32);                                  /* extern */
 extern f32 gUpdateTimeDelta;
 extern s32 gViewSeed;
 extern M2C_UNK gb;

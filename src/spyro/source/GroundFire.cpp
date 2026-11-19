@@ -24,8 +24,8 @@
 #include "spyro/source/KDRandom.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(s32);                                /* extern */
+extern "C" M2C_UNK free(MKHeap *);                             /* extern */
+extern "C" MKHeap *malloc(s32);                                /* extern */
 extern s32 GS_SpyroFireBurnGroundLP;
 extern s32 GS_SpyroFuryStepsBurnLP;
 extern M2C_UNK gEmptyPtrListDL;

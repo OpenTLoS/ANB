@@ -60,9 +60,9 @@
 #include "spyro/source/PhrasePlayer.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKVector3 *);                          /* extern */
-s8 *malloc(s32);                                    /* extern */
-M2C_UNK strcat(s8 *, M2C_UNK *);                    /* extern */
+extern "C" M2C_UNK free(MKVector3 *);                          /* extern */
+extern "C" s8 *malloc(s32);                                    /* extern */
+extern "C" M2C_UNK strcat(s8 *, M2C_UNK *);                    /* extern */
 extern s8 bIgnoreEvent;
 extern s8 bShowLoading;
 #if 0 // DRAFT: identifier 'gClearColor' redeclared was declared as: 'unsigned char[16]' now declared as: 'long'

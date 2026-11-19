@@ -89,7 +89,7 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 atan2(f32, f32);                                /* extern */
+extern "C" f64 atan2(f32, f32);                                /* extern */
 extern s32 GS_SpyroMeleeHit;
 extern f32 SPYRO_BOUNCE_Y_SPEED;
 extern f32 SPYRO_MIN_JUMP_Y_VELOCITY;

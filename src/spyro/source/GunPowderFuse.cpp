@@ -75,7 +75,7 @@
 #include <m2c_macros.h>
 
 M2C_UNK __destroy_arr(u8 *, BurnPoint *(*)(BurnPoint *, s16), M2C_UNK, M2C_UNK); /* extern */
-s32 stricmp(s32, M2C_UNK *);                        /* extern */
+extern "C" s32 stricmp(s32, M2C_UNK *);                        /* extern */
 extern s32 GS_GunpowderBurnLP;
 extern f32 *KDSpline_PositionMixer;
 extern f32 SPYRO_BOUNCE_Y_SPEED;

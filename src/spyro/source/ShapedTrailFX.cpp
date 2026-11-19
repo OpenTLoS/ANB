@@ -20,8 +20,8 @@
 #include "spyro/source/KDMath.h"
 #include <m2c_macros.h>
 
-M2C_UNK free(MKHeap *);                             /* extern */
-MKHeap *malloc(M2C_UNK);                            /* extern */
+extern "C" M2C_UNK free(MKHeap *);                             /* extern */
+extern "C" MKHeap *malloc(M2C_UNK);                            /* extern */
 extern f32 *KDSpline_PositionMixer;
 extern f32 *KDSpline_VelocityMixer;
 extern f32 gUpdateTimeDelta;

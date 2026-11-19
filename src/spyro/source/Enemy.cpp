@@ -102,9 +102,9 @@
 #include "unplaced_inlines.h"
 #include <m2c_macros.h>
 
-f64 acos(f32);                                      /* extern */
-M2C_UNK free(u32 *);                                /* extern */
-AttackSweepData *malloc(s32);                       /* extern */
+extern "C" f64 acos(f32);                                      /* extern */
+extern "C" M2C_UNK free(u32 *);                                /* extern */
+extern "C" AttackSweepData *malloc(s32);                       /* extern */
 extern f32 AVOID_CAMERA_TARGET_COS_ANGLE;
 extern f32 AVOID_CAMERA_TARGET_DIST_SQ;
 extern s32 GS_BlockSparksEARTH;
