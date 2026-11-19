@@ -28,244 +28,130 @@
 extern f32 gUpdateTimeDelta;
 extern HeroInterface *gb;
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void ShockWave::UpdateShockWave(int arg0) {
     MKCollisionResult spD0;
     Matrix sp90;
-    f64 sp88;
-    f64 sp80;
     MKVector3 sp70;
-    f64 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    f64 sp20;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 temp_f0_115;
-    f32 temp_f0_181;
-    f32 temp_f0_247;
-    f32 temp_f0_313;
-    f32 temp_f0_65;
-    f32 temp_f31_165;
-    f32 temp_f31_231;
-    f32 temp_f31_297;
-    f32 temp_f31_99;
-    f32 temp_f3_139;
-    f32 temp_f3_205;
-    f32 temp_f3_271;
-    f32 temp_f3_337;
-    s32 temp_r29_58;
-    s32 temp_r30_146;
-    s32 temp_r30_212;
-    s32 temp_r30_278;
-    s32 temp_r30_344;
-    s32 temp_r30_78;
-    void *temp_r29_286;
-    void *temp_r30_154;
-    void *temp_r30_220;
-    void *temp_r31_77;
+    MKVector3 sp60;
+    MKVector3 scale;
+    s8 *base;
+    MKModel *model;
+    f32 scaleValue;
+    f32 origY;
+    f32 height;
+    s32 bone;
+    s32 i;
 
-    if ((u8) this->unk160 != 0) {
-        temp_r29_58 = arg0 * 0x28;
-        sp14 = 1.0f;
-        temp_f0_65 = M2C_FIELD((this + temp_r29_58), f32 *, 0x9C) / 500.0f;
-        sp10 = temp_f0_65;
-        sp18 = temp_f0_65;
-        sp80 = (f64) sp10;
-        sp88 = (f64) sp18;
+    if (this->unk160 != 0) {
+        base = (s8 *) this + arg0 * 0x28;
+        model = M2C_FIELD(base, MKModel **, 0xA0);
+        scaleValue = M2C_FIELD(base, f32 *, 0x9C) / 500.0f;
+        scale.unk0 = scaleValue;
+        scale.unk4 = 1.0f;
+        scale.unk8 = scaleValue;
         sp90.SetIdentity();
-        sp90.Scale3x3(&sp90, *((MKVector3 *) &sp80));
-        temp_r31_77 = this + temp_r29_58;
-        temp_r30_78 = M2C_FIELD(temp_r31_77, s32 *, 0xA4);
-        ((Animation *) (MKModel_GetAnimation(M2C_FIELD(temp_r31_77, MKModel **, 0xA0))))->SetCustomMatrix(temp_r30_78, &sp90, (AnimationMatrixPosition) 2, 0U);
+        sp90.Scale3x3(&sp90, scale);
+        MKModel_GetAnimation(model)->SetCustomMatrix(M2C_FIELD(base, s32 *, 0xA4), &sp90, (AnimationMatrixPosition) 2, 0U);
         sp90.SetIdentity();
-        MKModel_CalculateNodeWorldPosition(M2C_FIELD(temp_r31_77, MKModel **, 0xA0), M2C_FIELD(temp_r31_77, s32 *, 0xA8), &sp70);
-        sp60 = M2C_BITWISE(f64, sp70);
-        temp_f31_99 = sp70.unk4;
-        sp68 = (f64) sp70.unk8;
-        sp70.unk4 = temp_f31_99 + 200.0f;
-        (*(f32 *) ((u8 *) &sp60 + 0x4)) -= 600.0f;
-        if (MKCollision_RayCollide(sp70, *((MKVector3 *) &sp60), &spD0, (MKCollisionMode) 1, 0) != 0) {
-            temp_f0_115 = spD0.unk4 + 20.0f;
-            if ((temp_f31_99 < temp_f0_115) && ((temp_f0_115 - temp_f31_99) > 20.0f)) {
-                spD0.unk4 = (0.4f * (spD0.unk4 - 20.0f)) + 20.0f;
+
+        for (i = 0; i < 4; i++) {
+            bone = M2C_FIELD(base, s32 *, 0xA8 + i * 4);
+            MKModel_CalculateNodeWorldPosition(model, bone, &sp70);
+            origY = sp70.unk4;
+            sp60.unk0 = sp70.unk0;
+            sp60.unk4 = origY - 600.0f;
+            sp60.unk8 = sp70.unk8;
+            sp70.unk4 = origY + 200.0f;
+            if (MKCollision_RayCollide(sp70, sp60, &spD0, (MKCollisionMode) 1, 0) != 0) {
+                height = spD0.unk4 + 20.0f;
+                if ((origY < height) && ((height - origY) > 20.0f)) {
+                    spD0.unk4 = (0.4f * (spD0.unk4 - 20.0f)) + 20.0f;
+                }
+                sp90.unk34 = 20.0f + (spD0.unk4 - M2C_FIELD(MKModel_GetWorldMatrix(model), f32 *, 0x34));
+                sp90.unk3C = 1.0f;
             }
-            sp50 = (f64) sp90.unk30;
-            sp58 = (f64) sp90.unk38;
-            temp_f3_139 = 20.0f + (spD0.unk4 - M2C_FIELD(MKModel_GetWorldMatrix(M2C_FIELD(temp_r31_77, MKModel **, 0xA0)), f32 *, 0x34));
-            sp90.unk30 = (f32) sp50;
-            sp90.unk38 = (f32) sp58;
-            (*(f32 *) ((u8 *) &sp50 + 0x4)) = temp_f3_139;
-            sp90.unk34 = temp_f3_139;
-            sp90.unk3C = 1.0f;
+            MKModel_GetAnimation(model)->SetCustomMatrix(bone, &sp90, (AnimationMatrixPosition) 2, 0U);
         }
-        temp_r30_146 = M2C_FIELD(temp_r31_77, s32 *, 0xA8);
-        ((Animation *) (MKModel_GetAnimation(M2C_FIELD(temp_r31_77, MKModel **, 0xA0))))->SetCustomMatrix(temp_r30_146, &sp90, (AnimationMatrixPosition) 2, 0U);
-        temp_r30_154 = this + temp_r29_58;
-        MKModel_CalculateNodeWorldPosition(M2C_FIELD(temp_r31_77, MKModel **, 0xA0), M2C_FIELD(temp_r30_154, s32 *, 0xAC), &sp70);
-        sp60 = M2C_BITWISE(f64, sp70);
-        temp_f31_165 = sp70.unk4;
-        sp68 = (f64) sp70.unk8;
-        sp70.unk4 = temp_f31_165 + 200.0f;
-        (*(f32 *) ((u8 *) &sp60 + 0x4)) -= 600.0f;
-        if (MKCollision_RayCollide(sp70, *((MKVector3 *) &sp60), &spD0, (MKCollisionMode) 1, 0) != 0) {
-            temp_f0_181 = spD0.unk4 + 20.0f;
-            if ((temp_f31_165 < temp_f0_181) && ((temp_f0_181 - temp_f31_165) > 20.0f)) {
-                spD0.unk4 = (0.4f * (spD0.unk4 - 20.0f)) + 20.0f;
-            }
-            sp40 = (f64) sp90.unk30;
-            sp48 = (f64) sp90.unk38;
-            temp_f3_205 = 20.0f + (spD0.unk4 - M2C_FIELD(MKModel_GetWorldMatrix(M2C_FIELD(temp_r31_77, MKModel **, 0xA0)), f32 *, 0x34));
-            sp90.unk30 = (f32) sp40;
-            sp90.unk38 = (f32) sp48;
-            (*(f32 *) ((u8 *) &sp40 + 0x4)) = temp_f3_205;
-            sp90.unk34 = temp_f3_205;
-            sp90.unk3C = 1.0f;
-        }
-        temp_r30_212 = M2C_FIELD(temp_r30_154, s32 *, 0xAC);
-        ((Animation *) (MKModel_GetAnimation(M2C_FIELD(temp_r31_77, MKModel **, 0xA0))))->SetCustomMatrix(temp_r30_212, &sp90, (AnimationMatrixPosition) 2, 0U);
-        temp_r30_220 = this + temp_r29_58;
-        MKModel_CalculateNodeWorldPosition(M2C_FIELD(temp_r31_77, MKModel **, 0xA0), M2C_FIELD(temp_r30_220, s32 *, 0xB0), &sp70);
-        sp60 = M2C_BITWISE(f64, sp70);
-        temp_f31_231 = sp70.unk4;
-        sp68 = (f64) sp70.unk8;
-        sp70.unk4 = temp_f31_231 + 200.0f;
-        (*(f32 *) ((u8 *) &sp60 + 0x4)) -= 600.0f;
-        if (MKCollision_RayCollide(sp70, *((MKVector3 *) &sp60), &spD0, (MKCollisionMode) 1, 0) != 0) {
-            temp_f0_247 = spD0.unk4 + 20.0f;
-            if ((temp_f31_231 < temp_f0_247) && ((temp_f0_247 - temp_f31_231) > 20.0f)) {
-                spD0.unk4 = (0.4f * (spD0.unk4 - 20.0f)) + 20.0f;
-            }
-            sp30 = (f64) sp90.unk30;
-            sp38 = (f64) sp90.unk38;
-            temp_f3_271 = 20.0f + (spD0.unk4 - M2C_FIELD(MKModel_GetWorldMatrix(M2C_FIELD(temp_r31_77, MKModel **, 0xA0)), f32 *, 0x34));
-            sp90.unk30 = (f32) sp30;
-            sp90.unk38 = (f32) sp38;
-            (*(f32 *) ((u8 *) &sp30 + 0x4)) = temp_f3_271;
-            sp90.unk34 = temp_f3_271;
-            sp90.unk3C = 1.0f;
-        }
-        temp_r30_278 = M2C_FIELD(temp_r30_220, s32 *, 0xB0);
-        ((Animation *) (MKModel_GetAnimation(M2C_FIELD(temp_r31_77, MKModel **, 0xA0))))->SetCustomMatrix(temp_r30_278, &sp90, (AnimationMatrixPosition) 2, 0U);
-        temp_r29_286 = this + temp_r29_58;
-        MKModel_CalculateNodeWorldPosition(M2C_FIELD(temp_r31_77, MKModel **, 0xA0), M2C_FIELD(temp_r29_286, s32 *, 0xB4), &sp70);
-        sp60 = M2C_BITWISE(f64, sp70);
-        temp_f31_297 = sp70.unk4;
-        sp68 = (f64) sp70.unk8;
-        sp70.unk4 = temp_f31_297 + 200.0f;
-        (*(f32 *) ((u8 *) &sp60 + 0x4)) -= 600.0f;
-        if (MKCollision_RayCollide(sp70, *((MKVector3 *) &sp60), &spD0, (MKCollisionMode) 1, 0) != 0) {
-            temp_f0_313 = spD0.unk4 + 20.0f;
-            if ((temp_f31_297 < temp_f0_313) && ((temp_f0_313 - temp_f31_297) > 20.0f)) {
-                spD0.unk4 = (0.4f * (spD0.unk4 - 20.0f)) + 20.0f;
-            }
-            sp20 = (f64) sp90.unk30;
-            sp28 = (f64) sp90.unk38;
-            temp_f3_337 = 20.0f + (spD0.unk4 - M2C_FIELD(MKModel_GetWorldMatrix(M2C_FIELD(temp_r31_77, MKModel **, 0xA0)), f32 *, 0x34));
-            sp90.unk30 = (f32) sp20;
-            sp90.unk38 = (f32) sp28;
-            (*(f32 *) ((u8 *) &sp20 + 0x4)) = temp_f3_337;
-            sp90.unk34 = temp_f3_337;
-            sp90.unk3C = 1.0f;
-        }
-        temp_r30_344 = M2C_FIELD(temp_r29_286, s32 *, 0xB4);
-        ((Animation *) (MKModel_GetAnimation(M2C_FIELD(temp_r31_77, MKModel **, 0xA0))))->SetCustomMatrix(temp_r30_344, &sp90, (AnimationMatrixPosition) 2, 0U);
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'ShockWave' to 'unsigned char'
 s32 ShockWave::Start(MKVector3 arg0, float arg1, float arg2, bool arg3, bool arg4, bool arg5) {
     Matrix sp30;
-    f64 sp28;
-    f64 sp20;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
-    f32 temp_f1_415;
-    s32 temp_r25_452;
-    s32 temp_r25_478;
-    s32 var_ctr_389;
-    s32 var_r23_473;
-    s32 var_r26_474;
-    s32 var_r31_387;
-    s32 var_r3_388;
-    void *temp_r24_472;
-    void *temp_r3_424;
-    void *temp_r3_435;
-    void *temp_r3_446;
-    void *temp_r4_460;
-    void *temp_r5_447;
+    KDPropDescriptor *desc;
+    s8 *bv;
+    s8 *base;
+    f32 scale;
+    s32 slot;
+    s32 temp_r25;
+    s32 var_r23;
+    s32 var_r26;
+    s32 var_r31;
+    s32 var_r3;
+    s32 var_ctr;
 
-    var_r31_387 = 0;
-    var_r3_388 = 0;
-    var_ctr_389 = 4;
+    var_r31 = 0;
+    var_r3 = 0;
+    var_ctr = 4;
 loop_1:
-    if ((u8) *(this + (var_r3_388 + 0x90)) != 0) {
-        var_r31_387 += 1;
-        var_r3_388 += 0x28;
-        var_ctr_389 -= 1;
-        if (var_ctr_389 != 0) {
+    if (*((u8 *) this + (var_r3 + 0x90)) != 0) {
+        var_r31 += 1;
+        var_r3 += 0x28;
+        var_ctr -= 1;
+        if (var_ctr != 0) {
             goto loop_1;
         }
     }
-    if (var_r31_387 >= 4) {
+    if (var_r31 >= 4) {
         return -1;
     }
-    if ((s32) this->unk150 == 0) {
-        MKShockWave_Enable(*((MKVector3 *) arg0));
-        MKModel_SetPosition(this->unk4, *((MKVector3 *) arg0));
+    if (this->unk150 == 0) {
+        MKShockWave_Enable(arg0);
+        MKModel_SetPosition(this->unk4, arg0);
     }
-    temp_f1_415 = arg2 / 500.0f;
-    sp18 = temp_f1_415;
-    sp10 = temp_f1_415;
-    sp14 = temp_f1_415;
-    sp28 = (f64) sp18;
-    sp20 = (f64) sp10;
-    temp_r3_424 = M2C_FIELD(checked_cast<KDPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), void **, 0x1C);
-    M2C_FIELD(temp_r3_424, f64 *, 0) = (f64) this->unk130;
-    M2C_FIELD(temp_r3_424, f64 *, 8) = (f64) this->unk138;
-    M2C_FIELD(temp_r3_424, f64 *, 0x10) = (f64) this->unk140;
-    M2C_FIELD(temp_r3_424, f64 *, 0x18) = (f64) this->unk148;
-    temp_r3_435 = M2C_FIELD(checked_cast<KDPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), void **, 0x1C);
-    M2C_FIELD(temp_r3_435, f64 *, 0) = (f64) (M2C_FIELD(temp_r3_435, f64 *, 0) * sp20);
-    M2C_FIELD(temp_r3_435, f32 *, 8) = (f32) (M2C_FIELD(temp_r3_435, f32 *, 8) * (f32) sp28);
-    temp_r3_446 = M2C_FIELD(checked_cast<KDPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), void **, 0x1C);
-    temp_r5_447 = ((u8 *) temp_r3_446) + 0x10;
-    M2C_FIELD(temp_r5_447, f64 *, 0) = (f64) (M2C_FIELD(temp_r5_447, f64 *, 0) * sp20);
-    temp_r25_452 = var_r31_387 * 0x28;
-    M2C_FIELD(temp_r5_447, f32 *, 8) = (f32) (M2C_FIELD(temp_r3_446, f32 *, 0x18) * (f32) sp28);
-    MKModel_SetPosition(M2C_FIELD((this + temp_r25_452), MKModel **, 0xA0), *((MKVector3 *) arg0));
-    temp_r4_460 = this + temp_r25_452;
-    M2C_FIELD(temp_r4_460, f32 *, 0x9C) = arg1;
-    M2C_FIELD(temp_r4_460, f32 *, 0x94) = arg2;
-    M2C_FIELD(temp_r4_460, s8 *, 0x90) = 1;
-    M2C_FIELD(temp_r4_460, f32 *, 0x98) = 0.0f;
+    scale = arg2 / 500.0f;
+
+    desc = checked_cast<KDPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    bv = (s8 *) M2C_FIELD(desc, void **, 0x1C);
+    M2C_FIELD(bv, f64 *, 0) = this->unk130;
+    M2C_FIELD(bv, f64 *, 8) = this->unk138;
+    M2C_FIELD(bv, f64 *, 0x10) = this->unk140;
+    M2C_FIELD(bv, f64 *, 0x18) = this->unk148;
+
+    desc = checked_cast<KDPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    bv = (s8 *) M2C_FIELD(desc, void **, 0x1C);
+    M2C_FIELD(bv, f32 *, 0) = M2C_FIELD(bv, f32 *, 0) * scale;
+    M2C_FIELD(bv, f32 *, 4) = M2C_FIELD(bv, f32 *, 4) * scale;
+    M2C_FIELD(bv, f32 *, 8) = M2C_FIELD(bv, f32 *, 8) * scale;
+
+    desc = checked_cast<KDPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    bv = (s8 *) M2C_FIELD(desc, void **, 0x1C);
+    M2C_FIELD(bv, f32 *, 0x10) = M2C_FIELD(bv, f32 *, 0x10) * scale;
+    M2C_FIELD(bv, f32 *, 0x14) = M2C_FIELD(bv, f32 *, 0x14) * scale;
+    M2C_FIELD(bv, f32 *, 0x18) = M2C_FIELD(bv, f32 *, 0x18) * scale;
+
+    slot = var_r31 * 0x28;
+    MKModel_SetPosition(M2C_FIELD((s8 *) this + slot, MKModel **, 0xA0), arg0);
+    base = (s8 *) this + slot;
+    M2C_FIELD(base, f32 *, 0x9C) = arg1;
+    M2C_FIELD(base, f32 *, 0x94) = arg2;
+    M2C_FIELD(base, s8 *, 0x90) = 1;
+    M2C_FIELD(base, f32 *, 0x98) = 0.0f;
     this->unk150 += 1;
     sp30.SetIdentity();
-    temp_r24_472 = this + temp_r25_452;
-    var_r23_473 = 0;
-    var_r26_474 = 0;
+    var_r23 = 0;
+    var_r26 = 0;
     do {
-        temp_r25_478 = *(temp_r24_472 + (var_r26_474 + 0xA4));
-        ((Animation *) (MKModel_GetAnimation(M2C_FIELD(temp_r24_472, MKModel **, 0xA0))))->SetCustomMatrix(temp_r25_478, &sp30, (AnimationMatrixPosition) 2, 0U);
-        var_r23_473 += 1;
-        var_r26_474 += 4;
-    } while (var_r23_473 <= 4);
+        temp_r25 = M2C_FIELD(base, s32 *, var_r26 + 0xA4);
+        ((Animation *) (MKModel_GetAnimation(M2C_FIELD(base, MKModel **, 0xA0))))->SetCustomMatrix(temp_r25, &sp30, (AnimationMatrixPosition) 2, 0U);
+        var_r23 += 1;
+        var_r26 += 4;
+    } while (var_r23 <= 4);
     this->unk160 = arg3;
     this->unk161 = arg4;
     this->unk162 = arg5;
-    UpdateShockWave(var_r31_387);
-    return var_r31_387;
+    UpdateShockWave(var_r31);
+    return var_r31;
 }
-#endif
 
 void ShockWave::Draw() {
     s32 var_r29_525;
