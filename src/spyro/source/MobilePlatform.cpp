@@ -68,30 +68,24 @@ void MobilePlatform::UpdateSag() {
     f32 temp_f4_97;
     f32 var_f2_104;
     f32 var_f5_85;
+    f32 zero;
 
     desc = checked_cast<MobilePlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if (desc->unk140 > 0.0f) {
+    if (M2C_FIELD(desc, f32 *, 0x140) > 0.0f) {
         temp_f31_76 = gUpdateTimeDelta;
         desc = checked_cast<MobilePlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
         var_f5_85 = 0.5f * (2.0f * temp_f31_76);
-        temp_f3_86 = this->unk248 * desc->unk140;
-        if (var_f5_85 < 1.0f) {
-
-        } else {
-            var_f5_85 = 1.0f;
-        }
-        temp_f4_93 = this->unk244;
+        temp_f3_86 = M2C_FIELD(this, f32 *, 0x248) * M2C_FIELD(desc, f32 *, 0x140);
+        var_f5_85 = (var_f5_85 < 1.0f) ? var_f5_85 : 1.0f;
+        temp_f4_93 = M2C_FIELD(this, f32 *, 0x244);
         temp_f4_97 = (var_f5_85 * (temp_f3_86 - temp_f4_93)) + temp_f4_93;
-        this->unk244 = (var_f5_85 * (temp_f3_86 - temp_f4_97)) + temp_f4_97;
+        M2C_FIELD(this, f32 *, 0x244) = (var_f5_85 * (temp_f3_86 - temp_f4_97)) + temp_f4_97;
         var_f2_104 = 0.5f * (4.0f * gUpdateTimeDelta);
-        if (var_f2_104 < 1.0f) {
-
-        } else {
-            var_f2_104 = 1.0f;
-        }
-        temp_f1_111 = this->unk248;
-        temp_f1_114 = (var_f2_104 * (0.0f - temp_f1_111)) + temp_f1_111;
-        this->unk248 = (var_f2_104 * (0.0f - temp_f1_114)) + temp_f1_114;
+        var_f2_104 = (var_f2_104 < 1.0f) ? var_f2_104 : 1.0f;
+        zero = 0.0f;
+        temp_f1_111 = M2C_FIELD(this, f32 *, 0x248);
+        temp_f1_114 = (var_f2_104 * (zero - temp_f1_111)) + temp_f1_111;
+        M2C_FIELD(this, f32 *, 0x248) = (var_f2_104 * (zero - temp_f1_114)) + temp_f1_114;
     }
 }
 
@@ -533,30 +527,30 @@ void MobilePlatform::PropUpdate() {
     f32 temp_f0_1243;
 
     desc = checked_cast<MobilePlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if (desc->unk134 != 0) {
+    if (M2C_FIELD(desc, s32 *, 0x134) != 0) {
         desc = checked_cast<MobilePlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-        ((KDSoundFader *) &this->unk21C)->Update(desc->unk134, true, *(bool *) &this->unk218, (MKProp *) this, NULL, 0U, -1, true);
+        ((KDSoundFader *) &M2C_FIELD(this, s32 *, 0x21C))->Update(M2C_FIELD(desc, s32 *, 0x134), true, *(bool *) &M2C_FIELD(this, u8 *, 0x218), (MKProp *) this, NULL, 0U, -1, true);
     }
     if (!(this->unk10 & 0x20000)) {
         this->unk70.unk4 = 0;
         return;
     }
-    temp_f2_1213 = this->unk210;
-    if (((temp_f2_1213 < 1.0f) && (this->unk214 > 0.0f)) || ((temp_f2_1213 > 0.0f) && (this->unk214 < 0.0f))) {
+    temp_f2_1213 = M2C_FIELD(this, f32 *, 0x210);
+    if (((temp_f2_1213 < 1.0f) && (M2C_FIELD(this, f32 *, 0x214) > 0.0f)) || ((temp_f2_1213 > 0.0f) && (M2C_FIELD(this, f32 *, 0x214) < 0.0f))) {
         this->unk70.unk4 = 1;
     }
     UpdateSag();
     Platform::PropUpdate();
-    temp_f2_1238 = this->unk208;
+    temp_f2_1238 = M2C_FIELD(this, f32 *, 0x208);
     if (temp_f2_1238 > 0.0f) {
         temp_f0_1243 = temp_f2_1238 - gUpdateTimeDelta;
-        this->unk208 = temp_f0_1243;
+        M2C_FIELD(this, f32 *, 0x208) = temp_f0_1243;
         if (temp_f0_1243 <= 0.0f) {
-            this->unk208 = -1.0f;
-            if ((u8) this->unk20C != 0) {
-                this->unk200.Send((MKProp *) this);
+            M2C_FIELD(this, f32 *, 0x208) = -1.0f;
+            if ((u8) M2C_FIELD(this, u8 *, 0x20C) != 0) {
+                M2C_FIELD(this, EventMessage *, 0x200).Send((MKProp *) this);
             } else {
-                this->unk204.Send((MKProp *) this);
+                M2C_FIELD(this, EventMessage *, 0x204).Send((MKProp *) this);
             }
         }
     }
@@ -643,7 +637,7 @@ s32 MobilePlatform::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1449;
 
     var_r31_1449 = 0;
-    if ((Platform::LoadLine(arg0) != 0) || (arg0->LoadFloat("turnSpeed", &this->unk180, 0) != 0) || (arg0->LoadFloat("speed", (f32 *) MobilePlatform::mpfLoadInfo, 0) != 0) || (arg0->LoadFloat("period", (f32 *) &MobilePlatform::mpfLoadInfo[4], 0) != 0) || (arg0->LoadFloat("startTime", (f32 *) &MobilePlatform::mpfLoadInfo[8], 0) != 0) || (arg0->LoadBool("bMoveOne", (bool *) &this->unk1E4, 0) != 0) || (arg0->LoadBool("bNonCircular", (bool *) &MobilePlatform::mpfLoadInfo[0xC], 0) != 0) || (arg0->LoadBool("bSingleMove", (bool *) &this->unk1EC, 0) != 0) || (arg0->LoadFloat("fFlipDelay", &this->unk1FC, 0) != 0) || (this->unk200.LoadLine(arg0, "OnAttach") != 0) || (this->unk204.LoadLine(arg0, "OnDetach") != 0) || (((KDSplinePathSegment *) &this->unk19C)->LoadLine(arg0) != 0)) {
+    if (((u8) Platform::LoadLine(arg0) != 0) || ((u8) arg0->LoadFloat("turnSpeed", &this->unk180, 0) != 0) || ((u8) arg0->LoadFloat("speed", (f32 *) MobilePlatform::mpfLoadInfo, 0) != 0) || ((u8) arg0->LoadFloat("period", (f32 *) &MobilePlatform::mpfLoadInfo[4], 0) != 0) || ((u8) arg0->LoadFloat("startTime", (f32 *) &MobilePlatform::mpfLoadInfo[8], 0) != 0) || ((u8) arg0->LoadBool("bMoveOne", (bool *) &M2C_FIELD(this, u8 *, 0x1E4), 0) != 0) || ((u8) arg0->LoadBool("bNonCircular", (bool *) &MobilePlatform::mpfLoadInfo[0xC], 0) != 0) || ((u8) arg0->LoadBool("bSingleMove", (bool *) &M2C_FIELD(this, u8 *, 0x1EC), 0) != 0) || ((u8) arg0->LoadFloat("fFlipDelay", &M2C_FIELD(this, f32 *, 0x1FC), 0) != 0) || ((u8) M2C_FIELD(this, EventMessage *, 0x200).LoadLine(arg0, "OnAttach") != 0) || ((u8) M2C_FIELD(this, EventMessage *, 0x204).LoadLine(arg0, "OnDetach") != 0) || ((u8) ((KDSplinePathSegment *) &M2C_FIELD(this, u8 *, 0x19C))->LoadLine(arg0) != 0)) {
         var_r31_1449 = 1;
     }
     return var_r31_1449;
@@ -659,10 +653,10 @@ void MobilePlatform::Deinit() {
     MobilePlatformDescriptor *desc;
 
     desc = checked_cast<MobilePlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if (desc->unk134 != 0) {
-        KDSound_Stop((int *) &this->unk21C);
+    if (M2C_FIELD(desc, s32 *, 0x134) != 0) {
+        KDSound_Stop((int *) &M2C_FIELD(this, s32 *, 0x21C));
     }
-    ((KDSplinePathSegment *) &this->unk19C)->Deinit();
+    ((KDSplinePathSegment *) &M2C_FIELD(this, u8 *, 0x19C))->Deinit();
     Platform::Deinit();
 }
 
@@ -674,24 +668,24 @@ void MobilePlatform::Init() {
     M2C_FIELD(MobilePlatform::mpfLoadInfo, f32 *, 0) = 7.0f;
     M2C_FIELD(MobilePlatform::mpfLoadInfo, f32 *, 4) = -1.0f;
     M2C_FIELD(MobilePlatform::mpfLoadInfo, f32 *, 8) = 0.0f;
-    ((KDSplinePathSegment *) &this->unk19C)->Init();
+    ((KDSplinePathSegment *) &M2C_FIELD(this, u8 *, 0x19C))->Init();
     this->unk184 = 0;
     this->unk188 = 2;
-    this->unk1E4 = 0;
+    M2C_FIELD(this, u8 *, 0x1E4) = 0;
     this->unk18C = 0.0f;
     this->unk180 = 0.0f;
     this->unk190 = 0.0f;
     this->unk198 = 0.0f;
-    this->unk1F0 = 0;
-    this->unk1F4 = 1.0f;
-    this->unk1F8 = -1.0f;
-    this->unk1EC = 0;
-    this->unk244 = 0.0f;
-    this->unk248 = 0.0f;
-    this->unk218 = 0;
+    M2C_FIELD(this, s32 *, 0x1F0) = 0;
+    M2C_FIELD(this, f32 *, 0x1F4) = 1.0f;
+    M2C_FIELD(this, f32 *, 0x1F8) = -1.0f;
+    M2C_FIELD(this, u8 *, 0x1EC) = 0;
+    M2C_FIELD(this, f32 *, 0x244) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x248) = 0.0f;
+    M2C_FIELD(this, u8 *, 0x218) = 0;
     desc = checked_cast<MobilePlatformDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if (desc->unk134 != 0) {
-        ((KDSoundFader *) &this->unk21C)->Init(1.0f, 1.0f);
+    if (M2C_FIELD(desc, s32 *, 0x134) != 0) {
+        ((KDSoundFader *) &M2C_FIELD(this, s32 *, 0x21C))->Init(1.0f, 1.0f);
     }
 }
 
@@ -728,7 +722,7 @@ s32 MobilePlatformDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_1719;
 
     var_r31_1719 = 0;
-    if ((PlatformDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("BobFreq", &M2C_FIELD(this, f32 *, 0x124), 0) != 0) || (arg0->LoadFloat("BobMag", &this->unk128, 0) != 0) || (arg0->LoadFloat("MaxSag", &this->unk140, 0) != 0) || (KDSound_LoadLine(arg0, "sndScaleOut", (int *) &this->unk130) != 0) || (KDSound_LoadLine(arg0, "sndScaleIn", (int *) &this->unk12C) != 0) || (KDSound_LoadLine(arg0, "sndMoving", (int *) &this->unk134) != 0) || (KDSound_LoadLine(arg0, "sndStart", (int *) &this->unk13C) != 0) || (KDSound_LoadLine(arg0, "sndStop", (int *) &this->unk138) != 0)) {
+    if (((u8) PlatformDescriptor::LoadLine(arg0) != 0) || ((u8) arg0->LoadFloat("BobFreq", &M2C_FIELD(this, f32 *, 0x124), 0) != 0) || ((u8) arg0->LoadFloat("BobMag", &M2C_FIELD(this, f32 *, 0x128), 0) != 0) || ((u8) arg0->LoadFloat("MaxSag", &M2C_FIELD(this, f32 *, 0x140), 0) != 0) || ((u8) KDSound_LoadLine(arg0, "sndScaleOut", (int *) &M2C_FIELD(this, s32 *, 0x130)) != 0) || ((u8) KDSound_LoadLine(arg0, "sndScaleIn", (int *) &M2C_FIELD(this, s32 *, 0x12C)) != 0) || ((u8) KDSound_LoadLine(arg0, "sndMoving", (int *) &M2C_FIELD(this, s32 *, 0x134)) != 0) || ((u8) KDSound_LoadLine(arg0, "sndStart", (int *) &M2C_FIELD(this, s32 *, 0x13C)) != 0) || ((u8) KDSound_LoadLine(arg0, "sndStop", (int *) &M2C_FIELD(this, s32 *, 0x138)) != 0)) {
         var_r31_1719 = 1;
     }
     return var_r31_1719;
