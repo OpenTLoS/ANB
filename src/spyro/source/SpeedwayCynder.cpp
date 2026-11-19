@@ -98,25 +98,23 @@ static f32 CYNDER_HEAD_COLLISION_RADIUS = 150.0f;
 static f32 CYNDER_MAX_Z_TIME = 1.2f;
 static f32 CYNDER_MAX_BITE_SIDE_OFFSET = 1000.0f;
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'const MKVector3 *'
 void SpeedwayCynder::UpdateSound() {
     s32 sp8;
     f32 temp_f1_90;
 
     sp8 = 1;
-    ((KDSoundFader *) &this->unk3A8)->Update(GS_SWCynderGlideLP, 1U, 1U, NULL, ((u8 *) this->unk8) + 0x30, 0U, -1, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
+    ((KDSoundFader *) &this->unk3A8)->Update(GS_SWCynderGlideLP, 1U, 1U, NULL, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, -1, sp8);
     sp8 = 1;
-    ((KDSoundFader *) &this->unk3D0)->Update(GS_SWCynderFireBreathLP, 1U, this->unk3F8, NULL, ((u8 *) this->unk8) + 0x30, 0U, -1, M2C_ERROR(/* Unable to find stack arg 0x0 in block */));
+    ((KDSoundFader *) &this->unk3D0)->Update(GS_SWCynderFireBreathLP, 1U, *(bool *) &this->unk3F8, NULL, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, -1, sp8);
     temp_f1_90 = this->unk36C;
     if (temp_f1_90 > 0.0f) {
         this->unk36C = temp_f1_90 - gUpdateTimeDelta;
     }
     if ((this->unk368 <= 0.5f) && (this->unk36C <= 0.0f)) {
-        this->unk370 = KDSound_Play3d(GS_SWCynderTaunt, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
+        this->unk370 = KDSound_Play3d(GS_SWCynderTaunt, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, -1, 0.0f, 0U);
         this->unk36C = 10.0f;
     }
 }
-#endif
 
 void SpeedwayCynder::UpdateCameraRoll() {
     f32 temp_f5_208;
@@ -272,7 +270,6 @@ void SpeedwayCynder::UpdateCameraZTime() {
     memset(&this->unk394, 0, 4U);
 }
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 s32 SpeedwayCynder::ShootFireBomb(const MKVector3 &arg0, const MKVector3 &arg1, const MKVector3 &arg2) {
     FireBombFX *temp_r3_442;
 
@@ -280,12 +277,11 @@ s32 SpeedwayCynder::ShootFireBomb(const MKVector3 &arg0, const MKVector3 &arg1, 
     if (temp_r3_442 == NULL) {
         return 0;
     }
-    M2C_FIELD(temp_r3_442->__vptr, M2C_UNK (**)(), 0x30)();
+    M2C_FIELD(M2C_FIELD(temp_r3_442, void **, 0x44), void (**)(FireBombFX *), 0x30)(temp_r3_442);
     temp_r3_442->Fire(arg0, arg1, 1.0f, (MKProp *) this, 1U, 0U, 2, arg2);
     KDSound_Play3d(GS_SWCynderFireball1, &arg0, 0U, -1, 0.0f, 0U);
     return 1;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'sp1E0'
 void SpeedwayCynder::UpdateFireBomb() {
@@ -774,10 +770,9 @@ void SpeedwayCynder::SetState(SpeedwayCynder::State arg1) {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 u8 SpeedwayCynder::AnyToFlinchTransition() {
     if (MKCollision_SweepSphereCollide(*((MKVector3 *) &this->unk350), this->unk340, CYNDER_HEAD_COLLISION_RADIUS, NULL, (MKCollisionMode) 5, 0) != 0) {
-        if ((s32) this->unk24C.unk0 != 2) {
+        if (M2C_FIELD(&this->unk24C, s32 *, 0) != 2) {
             this->unk24C.SetState(this, 2, 0U);
             return 1U;
         }
@@ -785,17 +780,14 @@ u8 SpeedwayCynder::AnyToFlinchTransition() {
     }
     return 0U;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 s32 SpeedwayCynder::FlinchTransition() {
-    if ((this->unk390 < 0.025f) && ((s32) this->unk24C.unk0 != 0)) {
+    if ((this->unk390 < 0.025f) && (M2C_FIELD(&this->unk24C, s32 *, 0) != 0)) {
         this->unk24C.SetState(this, 0, 0U);
         return 1;
     }
     return 0;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'sp108'
 void SpeedwayCynder::EventCameraUpdate() {
@@ -915,7 +907,6 @@ void SpeedwayCynder::FlinchEnter() {
     SetTargetZTime(0.0f, 1.0f);
 }
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 u8 SpeedwayCynder::AnyToBiteTransition() {
     f64 sp20;
     f64 sp18;
@@ -923,39 +914,34 @@ u8 SpeedwayCynder::AnyToBiteTransition() {
     f64 sp8;
     SpeedWaySpyro *temp_r4_1715;
     SpeedWaySpyro *temp_r4_1733;
-    u8 var_r4_1704;
+    f32 temp_f1;
+    f32 temp_f2;
 
-    var_r4_1704 = ((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1DU) & 1;
-    if (var_r4_1704 != 0) {
-        var_r4_1704 = ((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1DU) & 1;
-    }
-    if (var_r4_1704 != 0) {
+    if ((this->unk244 == 0.0f) && (this->unk390 >= CYNDER_FULL_BREATH_START_TIME)) {
         temp_r4_1715 = this->unk37C;
         sp18 = temp_r4_1715->unk308;
         sp20 = temp_r4_1715->unk310;
-        if ((f32) sp18 < 0.0f) {
-
+        temp_f1 = *(f32 *) &sp18;
+        if (temp_f1 < 0.0f) {
+            temp_f1 = -temp_f1;
         }
-        var_r4_1704 = (u8) ((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1FU);
-    }
-    if (var_r4_1704 != 0) {
-        temp_r4_1733 = this->unk37C;
-        sp8 = temp_r4_1733->unk308;
-        sp10 = temp_r4_1733->unk310;
-        if ((*(f32 *) ((u8 *) &sp8 + 0x4)) < 0.0f) {
-
+        if (temp_f1 < 1600.0f) {
+            temp_r4_1733 = this->unk37C;
+            sp8 = temp_r4_1733->unk308;
+            sp10 = temp_r4_1733->unk310;
+            temp_f2 = *(f32 *) ((u8 *) &sp8 + 0x4);
+            if (temp_f2 < 0.0f) {
+                temp_f2 = -temp_f2;
+            }
+            if ((temp_f2 < 2000.0f) && (M2C_FIELD(&this->unk24C, s32 *, 0) != 1)) {
+                this->unk24C.SetState(this, 1, 0U);
+                return 1U;
+            }
         }
-        var_r4_1704 = (u8) ((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1FU);
-    }
-    if ((var_r4_1704 != 0) && ((s32) this->unk24C.unk0 != 1)) {
-        this->unk24C.SetState(this, 1, 0U);
-        return 1U;
     }
     return 0U;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'unk0'
 void SpeedwayCynder::BiteTransition() {
     s32 temp_r0_1778;
     u8 var_r0_1782;
@@ -966,7 +952,7 @@ void SpeedwayCynder::BiteTransition() {
     if ((u8) (temp_r0_1778 == 3) != 0) {
         var_r0_1782 = this->unk80->unk2C & 1;
     }
-    if ((var_r0_1782 != 0) && ((s32) this->unk24C.unk0 != 0)) {
+    if ((var_r0_1782 != 0) && (M2C_FIELD(&this->unk24C, s32 *, 0) != 0)) {
         this->unk24C.SetState(this, 0, 0U);
         var_r3_1798 = 1;
     } else {
@@ -976,7 +962,6 @@ void SpeedwayCynder::BiteTransition() {
         AnyToFlinchTransition();
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void SpeedwayCynder::BiteUpdate() {
@@ -1185,13 +1170,11 @@ void SpeedwayCynder::GlideUpdate() {
     GlideTransition();
 }
 
-#if 0 // DRAFT: function call 'KDSound_Play3d(long, unsigned char *, unsigned int, int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector3 *, 
 void SpeedwayCynder::GlideExit() {
     this->unk384->End();
     this->unk3F8 = 0;
-    KDSound_Play3d(GS_SWCynderFireBreathStop, ((u8 *) this->unk8) + 0x30, 0U, -1, 0.0f, 0U);
+    KDSound_Play3d(GS_SWCynderFireBreathStop, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, -1, 0.0f, 0U);
 }
-#endif
 
 void SpeedwayCynder::GlideEnter() {
     StateEnter();
@@ -1239,31 +1222,29 @@ void SpeedwayCynder::UpdateLookAtNodes() {
     } while (var_r30_2264 < 6);
 }
 
-#if 0 // DRAFT: undefined identifier 'unk3FC'
 void SpeedwayCynder::Deinit() {
-    u32 *temp_r31_2300;
     u32 *temp_r3_2295;
+    u32 *temp_r31_2300;
 
     this->unk24C.Deinit();
     do {
-        temp_r3_2295 = this->unk3FC.unk0 - 4;
-        this->unk3FC.unk0 = temp_r3_2295;
+        temp_r3_2295 = (u32 *) (((u8 *) M2C_FIELD(this, u32 **, 0x3FC)) - 4);
+        M2C_FIELD(this, u32 **, 0x3FC) = temp_r3_2295;
     } while ((u32) *temp_r3_2295 != 0U);
-    temp_r31_2300 = this->unk3FC.unk0;
-    if (temp_r31_2300 != &gEmptyPtrList) {
+    temp_r31_2300 = M2C_FIELD(this, u32 **, 0x3FC);
+    if (temp_r31_2300 != (u32 *) &gEmptyPtrList) {
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(temp_r31_2300, NULL, 0);
         } else {
             free(temp_r31_2300);
         }
     }
-    this->unk3FC.unk0 = NULL;
+    M2C_FIELD(this, u32 **, 0x3FC) = NULL;
     KDSound_Stop((int *) &this->unk3A8);
     KDSound_Stop((int *) &this->unk3D0);
     KDSound_Stop((int *) &this->unk370);
     KDProp::Deinit();
 }
-#endif
 
 void SpeedwayCynder::Message(MKMessage *arg0) {
     ((KDSoundPlayer *) &this->unk3A8)->Message(arg0);
@@ -1291,24 +1272,20 @@ void SpeedwayCynder::Draw() {
     }
 }
 
-#if 0 // DRAFT: function call 'KDSound_Play3d(MKAnimScript *, unsigned char *, unsigned int, float, unsigned int)' does not match 'KDSound_Play3d(MKAnimScript *, const MKVector
 void *SpeedwayCynder::Update() {
     KDProp::Update();
     UpdateLookAtNodes();
     UpdateCameraZTime();
     UpdateCameraRoll();
-    KDSound_Play3d(this->unk80, ((u8 *) this->unk8) + 0x30, 0U, 0.0f, 0U);
+    KDSound_Play3d(this->unk80, (const MKVector3 *) (((u8 *) this->unk8) + 0x30), 0U, 0.0f, 0U);
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'const char[15]' to 'void *'
 f32 SpeedwayCynder::Resolve() {
     MKProp::Resolve();
-    this->unk380 = (void *) (checked_cast<FireBombFXDescriptor *, MKPropDescriptor>(M2C_FIELD(*gMK, MKPropDescriptor *(**)(void **, void *), 0x5C)(gMK, "CynderFireBomb")));
-    this->unk378 = (void *) (checked_cast<SpeedWay *, MKProp>(M2C_FIELD(*gMK, MKProp *(**)(void **, void *), 0x60)(gMK, "SpeedWay")));
-    this->unk37C = (void *) (checked_cast<SpeedWaySpyro *, MKProp>(M2C_FIELD(*gMK, MKProp *(**)(void **, void *), 0x60)(gMK, "SpeedWaySpyro")));
+    this->unk380 = checked_cast<FireBombFXDescriptor *, MKPropDescriptor>(M2C_FIELD(*gMK, MKPropDescriptor *(**)(void **, const char *), 0x5C)(gMK, "CynderFireBomb"));
+    this->unk378 = (s32) checked_cast<SpeedWay *, MKProp>(M2C_FIELD(*gMK, MKProp *(**)(void **, const char *), 0x60)(gMK, "SpeedWay"));
+    this->unk37C = checked_cast<SpeedWaySpyro *, MKProp>(M2C_FIELD(*gMK, MKProp *(**)(void **, const char *), 0x60)(gMK, "SpeedWaySpyro"));
 }
-#endif
 
 #if 0 // DRAFT: illegal explicit conversion from 'int' to 'SpeedwayCynder::State'
 void SpeedwayCynder::Reset() {
@@ -1427,7 +1404,6 @@ s32 SpeedwayCynder::LoadDone() {
 }
 #endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void SpeedwayCynder::Init() {
     FireBombFX *temp_r3_2790;
     s32 var_ctr_2823;
@@ -1450,30 +1426,29 @@ void SpeedwayCynder::Init() {
     do {
         temp_r3_2790 = checked_cast<FireBombFX *, MKProp>(((MKSceneManager *) gMK)->CreateProp("CynderFireBomb"));
         if (temp_r3_2790 != NULL) {
-            M2C_FIELD(temp_r3_2790->__vptr, M2C_UNK (**)(), 0x34)();
+            M2C_FIELD(M2C_FIELD(temp_r3_2790, void **, 0x44), void (**)(FireBombFX *), 0x34)(temp_r3_2790);
         }
         var_r29_2784 += 1;
     } while (var_r29_2784 < 8);
     ((Matrix *) &this->unk2E0)->SetIdentity();
     if (MKHeap::Current() != NULL) {
-        var_r3_2810 = (unsigned long *) (((MKHeap *) (MKHeap::Current()))->Alloc(0x30, NULL, 0));
+        var_r3_2810 = (u32 *) (((MKHeap *) (MKHeap::Current()))->Alloc(0x30, NULL, 0));
     } else {
-        var_r3_2810 = malloc(0x30);
+        var_r3_2810 = (u32 *) malloc(0x30);
     }
-    this->unk3FC.unk0 = var_r3_2810;
-    M2C_FIELD(this->unk3FC.unk0, u32 *, 0) = 0U;
+    M2C_FIELD(this, u32 **, 0x3FC) = var_r3_2810;
+    M2C_FIELD(var_r3_2810, u32 *, 0) = 0U;
     var_ctr_2823 = 0xA;
     do {
-        temp_r3_2825 = this->unk3FC.unk0;
-        this->unk3FC.unk0 = temp_r3_2825 + 4;
-        M2C_FIELD(temp_r3_2825, s32 *, 4) = 0xDEADBEEF;
+        temp_r3_2825 = M2C_FIELD(this, u32 **, 0x3FC) + 1;
+        M2C_FIELD(this, u32 **, 0x3FC) = temp_r3_2825;
+        M2C_FIELD(temp_r3_2825, s32 *, 0) = 0xDEADBEEF;
         var_ctr_2823 -= 1;
     } while (var_ctr_2823 != 0);
-    temp_r3_2830 = this->unk3FC.unk0;
-    this->unk3FC.unk0 = temp_r3_2830 + 4;
-    M2C_FIELD(temp_r3_2830, s32 *, 4) = 0;
+    temp_r3_2830 = M2C_FIELD(this, u32 **, 0x3FC) + 1;
+    M2C_FIELD(this, u32 **, 0x3FC) = temp_r3_2830;
+    M2C_FIELD(temp_r3_2830, s32 *, 0) = 0;
 }
-#endif
 
 void SpeedwayCynder_cpp::__sinit() {
     f64 temp_f0_3083;
