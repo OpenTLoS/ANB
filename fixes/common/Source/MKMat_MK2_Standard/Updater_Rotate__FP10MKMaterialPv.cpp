@@ -1,14 +1,14 @@
 void Updater_Rotate(MKMaterial *arg0, void *arg1) {
-    Matrix sp90;
-    Matrix sp50;
     f32 sp28;
     f32 sp24;
     f32 sp20;
     f32 sp18;
     f32 sp14;
     f32 sp10;
-    f32 temp_f30_328;
+    Matrix sp50 __attribute__((aligned(16)));
+    Matrix sp90 __attribute__((aligned(16)));
     f32 temp_f31_326;
+    f32 temp_f30_328;
     void *temp_r3_323;
 
     temp_r3_323 = arg0->unk24;

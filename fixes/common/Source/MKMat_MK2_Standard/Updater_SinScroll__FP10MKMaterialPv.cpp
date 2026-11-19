@@ -1,7 +1,7 @@
 void Updater_SinScroll(MKMaterial *arg0, void *arg1) {
-    f32 temp_f29_416;
-    f32 temp_f30_415;
     f32 temp_f31_414;
+    f32 temp_f30_415;
+    f32 temp_f29_416;
     void *temp_r3_408;
 
     temp_r3_408 = arg0->unk24;

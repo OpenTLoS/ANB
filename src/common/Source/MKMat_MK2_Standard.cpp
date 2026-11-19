@@ -123,16 +123,20 @@ void Updater_Animate(MKMaterial *arg0, void *arg1) {
     f32 temp_f1_150;
     f32 temp_f1_164;
     f32 temp_f1_171;
+    f32 temp_f2_a;
+    f32 temp_f3_a;
     void *temp_r3_145;
 
     temp_r3_145 = arg0->unk24;
+    temp_f2_a = M2C_FIELD(temp_r3_145, f32 *, 0x128);
+    temp_f3_a = M2C_FIELD(temp_r3_145, f32 *, 0x12C);
     temp_f1_150 = M2C_FIELD(temp_r3_145, f32 *, 0x130);
     M2C_FIELD(arg1, f32 *, 8) = (f32) (M2C_FIELD(arg1, f32 *, 8) + gUpdateTimeDelta);
     temp_f0_152 = M2C_FIELD(arg1, f32 *, 8);
     if (temp_f0_152 > temp_f1_150) {
         M2C_FIELD(arg1, f32 *, 8) = (f32) (temp_f0_152 - temp_f1_150);
-        M2C_FIELD(arg1, f32 *, 0) = (f32) (M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(temp_r3_145, f32 *, 0x128));
-        M2C_FIELD(arg1, f32 *, 4) = (f32) (M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(temp_r3_145, f32 *, 0x12C));
+        M2C_FIELD(arg1, f32 *, 0) = (f32) (M2C_FIELD(arg1, f32 *, 0) + temp_f2_a);
+        M2C_FIELD(arg1, f32 *, 4) = (f32) (M2C_FIELD(arg1, f32 *, 4) + temp_f3_a);
         temp_f1_164 = M2C_FIELD(arg1, f32 *, 0);
         if (temp_f1_164 < 0.0f) {
             M2C_FIELD(arg1, f32 *, 0) = (f32) (temp_f1_164 + 1.0f);
@@ -154,18 +158,18 @@ void Updater_Animate(MKMaterial *arg0, void *arg1) {
 }
 
 void Updater_SinRotate(MKMaterial *arg0, void *arg1) {
-    Matrix sp90;
-    Matrix sp50;
+    Matrix sp50 __attribute__((aligned(16)));
+    Matrix sp90 __attribute__((aligned(16)));
     f32 sp28;
     f32 sp24;
     f32 sp20;
     f32 sp18;
     f32 sp14;
     f32 sp10;
-    f32 temp_f1_242;
-    f32 temp_f29_247;
-    f32 temp_f30_236;
     f32 temp_f31_234;
+    f32 temp_f30_236;
+    f32 temp_f29_247;
+    f32 temp_f1_242;
     void *temp_r3_227;
 
     temp_r3_227 = arg0->unk24;
@@ -195,16 +199,16 @@ void Updater_SinRotate(MKMaterial *arg0, void *arg1) {
 }
 
 void Updater_Rotate(MKMaterial *arg0, void *arg1) {
-    Matrix sp90;
-    Matrix sp50;
     f32 sp28;
     f32 sp24;
     f32 sp20;
     f32 sp18;
     f32 sp14;
     f32 sp10;
-    f32 temp_f30_328;
+    Matrix sp50 __attribute__((aligned(16)));
+    Matrix sp90 __attribute__((aligned(16)));
     f32 temp_f31_326;
+    f32 temp_f30_328;
     void *temp_r3_323;
 
     temp_r3_323 = arg0->unk24;
@@ -232,9 +236,9 @@ void Updater_Rotate(MKMaterial *arg0, void *arg1) {
 }
 
 void Updater_SinScroll(MKMaterial *arg0, void *arg1) {
-    f32 temp_f29_416;
-    f32 temp_f30_415;
     f32 temp_f31_414;
+    f32 temp_f30_415;
+    f32 temp_f29_416;
     void *temp_r3_408;
 
     temp_r3_408 = arg0->unk24;
