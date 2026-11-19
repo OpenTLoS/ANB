@@ -1026,16 +1026,18 @@ void SB2::GraphFollowing_EvadeNoMoreNodes() {
     Character *temp_r3_1668;
     CharacterGraphNode *temp_r6_1638;
     s32 temp_r5_1647;
+    CharacterGraphNode *temp_r3_1650;
 
     if ((u8) this->unk458 == 0) {
         this->unk448->SendArriveMessage();
         temp_r6_1638 = this->unk448;
         if (((u8) temp_r6_1638->unk80 >> 7U) & 1) {
             msgA[1] = 0;
+            temp_r3_1650 = this->unk44C;
             temp_r5_1647 = temp_r6_1638->unk44;
             msgA[0] = 0x93;
             msgA[2] = temp_r5_1647;
-            msgA[3] = (s32) this->unk44C;
+            msgA[3] = (s32) temp_r3_1650;
             msgA[4] = (s32) temp_r6_1638;
             temp_r3_1652 = this->unk0;
             M2C_FIELD(M2C_FIELD(temp_r3_1652, void **, 0x44), void (**)(Character *, MKMessage *, s32), 0x2c)(temp_r3_1652, (MKMessage *) msgA, temp_r5_1647);
@@ -1632,16 +1634,18 @@ void SB2::GraphFollowing_PursuitNoMoreNodes() {
     Character *temp_r3_2661;
     CharacterGraphNode *temp_r6_2631;
     s32 temp_r5_2640;
+    CharacterGraphNode *temp_r3_2650;
 
     if ((u8) this->unk458 == 0) {
         this->unk448->SendArriveMessage();
         temp_r6_2631 = this->unk448;
         if (((u8) temp_r6_2631->unk80 >> 7U) & 1) {
             msgA[1] = 0;
+            temp_r3_2650 = this->unk44C;
             temp_r5_2640 = temp_r6_2631->unk44;
             msgA[0] = 0x93;
             msgA[2] = temp_r5_2640;
-            msgA[3] = (s32) this->unk44C;
+            msgA[3] = (s32) temp_r3_2650;
             msgA[4] = (s32) temp_r6_2631;
             temp_r3_2645 = this->unk0;
             M2C_FIELD(M2C_FIELD(temp_r3_2645, void **, 0x44), void (**)(Character *, MKMessage *, s32), 0x2c)(temp_r3_2645, (MKMessage *) msgA, temp_r5_2640);
@@ -4046,15 +4050,27 @@ void SB2::Arrive() {
 
 void SB2::ArriveSetGoal() {
     void *temp_r5_6860;
+    f64 temp_f1_a;
+    f64 temp_f0_b;
+    f64 temp_f1_c;
+    f64 temp_f0_d;
+    f64 temp_f1_e;
+    f64 temp_f0_f;
 
     temp_r5_6860 = M2C_FIELD(this, void **, 0xC);
     if (temp_r5_6860 != NULL) {
-        this->unk18.unk0 = M2C_FIELD(temp_r5_6860, f64 *, 0);
-        M2C_FIELD(this, f64 *, 0x20) = (f64) M2C_FIELD(temp_r5_6860, f64 *, 8);
-        this->unk18.unk10 = M2C_FIELD(temp_r5_6860, f64 *, 0x10);
-        this->unk18.unk18 = M2C_FIELD(temp_r5_6860, f64 *, 0x18);
-        this->unk18.unk20 = M2C_FIELD(temp_r5_6860, f64 *, 0x20);
-        this->unk18.unk28 = M2C_FIELD(temp_r5_6860, f64 *, 0x28);
+        temp_f1_a = M2C_FIELD(temp_r5_6860, f64 *, 0);
+        temp_f0_b = M2C_FIELD(temp_r5_6860, f64 *, 8);
+        this->unk18.unk0 = temp_f1_a;
+        M2C_FIELD(this, f64 *, 0x20) = temp_f0_b;
+        temp_f1_c = M2C_FIELD(temp_r5_6860, f64 *, 0x10);
+        temp_f0_d = M2C_FIELD(temp_r5_6860, f64 *, 0x18);
+        this->unk18.unk10 = temp_f1_c;
+        this->unk18.unk18 = temp_f0_d;
+        temp_f1_e = M2C_FIELD(temp_r5_6860, f64 *, 0x20);
+        temp_f0_f = M2C_FIELD(temp_r5_6860, f64 *, 0x28);
+        this->unk18.unk20 = temp_f1_e;
+        this->unk18.unk28 = temp_f0_f;
         this->unk18.unk30 = M2C_FIELD(temp_r5_6860, f32 *, 0x30);
         this->unk18.unk34 = M2C_FIELD(temp_r5_6860, f32 *, 0x34);
         this->unk18.unk38 = M2C_FIELD(temp_r5_6860, f32 *, 0x38);
@@ -4083,7 +4099,7 @@ void SB2::Seek() {
     MKVector3 sp8;
     f32 var_f1_6954;
     void *temp_r3_6948;
-    void *temp_r3_6976;
+    f32 temp_f1_ang;
 
     sp8 = this->unk18.GetDir();
     temp_r3_6948 = (s8 *) this + ((this->unk3F8 * 0x98) + 0x100);
@@ -4098,21 +4114,33 @@ void SB2::Seek() {
     } else {
         var_f1_6954 = -1.0f;
     }
-    temp_r3_6976 = (s8 *) this + (this->unk3F8 * 0x98);
-    M2C_FIELD(temp_r3_6976, f32 *, 0x110) = (f32) ((*fSBInverseWeight * ((f32) acos(var_f1_6954) / 3.1415927f)) + M2C_FIELD(temp_r3_6976, f32 *, 0x110));
+    temp_f1_ang = (f32) acos(var_f1_6954) / 3.1415927f;
+    M2C_FIELD((s8 *) this + (this->unk3F8 * 0x98), f32 *, 0x110) = (f32) ((*fSBInverseWeight * temp_f1_ang) + M2C_FIELD((s8 *) this + (this->unk3F8 * 0x98), f32 *, 0x110));
 }
 
 void SB2::SeekSetGoal() {
     void *temp_r5_6993;
+    f64 temp_f1_a;
+    f64 temp_f0_b;
+    f64 temp_f1_c;
+    f64 temp_f0_d;
+    f64 temp_f1_e;
+    f64 temp_f0_f;
 
     temp_r5_6993 = M2C_FIELD(this, void **, 0xC);
     if (temp_r5_6993 != NULL) {
-        this->unk18.unk0 = M2C_FIELD(temp_r5_6993, f64 *, 0);
-        M2C_FIELD(this, f64 *, 0x20) = (f64) M2C_FIELD(temp_r5_6993, f64 *, 8);
-        this->unk18.unk10 = M2C_FIELD(temp_r5_6993, f64 *, 0x10);
-        this->unk18.unk18 = M2C_FIELD(temp_r5_6993, f64 *, 0x18);
-        this->unk18.unk20 = M2C_FIELD(temp_r5_6993, f64 *, 0x20);
-        this->unk18.unk28 = M2C_FIELD(temp_r5_6993, f64 *, 0x28);
+        temp_f1_a = M2C_FIELD(temp_r5_6993, f64 *, 0);
+        temp_f0_b = M2C_FIELD(temp_r5_6993, f64 *, 8);
+        this->unk18.unk0 = temp_f1_a;
+        M2C_FIELD(this, f64 *, 0x20) = temp_f0_b;
+        temp_f1_c = M2C_FIELD(temp_r5_6993, f64 *, 0x10);
+        temp_f0_d = M2C_FIELD(temp_r5_6993, f64 *, 0x18);
+        this->unk18.unk10 = temp_f1_c;
+        this->unk18.unk18 = temp_f0_d;
+        temp_f1_e = M2C_FIELD(temp_r5_6993, f64 *, 0x20);
+        temp_f0_f = M2C_FIELD(temp_r5_6993, f64 *, 0x28);
+        this->unk18.unk20 = temp_f1_e;
+        this->unk18.unk28 = temp_f0_f;
         this->unk18.unk30 = M2C_FIELD(temp_r5_6993, f32 *, 0x30);
         this->unk18.unk34 = M2C_FIELD(temp_r5_6993, f32 *, 0x34);
         this->unk18.unk38 = M2C_FIELD(temp_r5_6993, f32 *, 0x38);

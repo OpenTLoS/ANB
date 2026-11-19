@@ -5,16 +5,18 @@ void SB2::GraphFollowing_PursuitNoMoreNodes() {
     Character *temp_r3_2661;
     CharacterGraphNode *temp_r6_2631;
     s32 temp_r5_2640;
+    CharacterGraphNode *temp_r3_2650;
 
     if ((u8) this->unk458 == 0) {
         this->unk448->SendArriveMessage();
         temp_r6_2631 = this->unk448;
         if (((u8) temp_r6_2631->unk80 >> 7U) & 1) {
             msgA[1] = 0;
+            temp_r3_2650 = this->unk44C;
             temp_r5_2640 = temp_r6_2631->unk44;
             msgA[0] = 0x93;
             msgA[2] = temp_r5_2640;
-            msgA[3] = (s32) this->unk44C;
+            msgA[3] = (s32) temp_r3_2650;
             msgA[4] = (s32) temp_r6_2631;
             temp_r3_2645 = this->unk0;
             M2C_FIELD(M2C_FIELD(temp_r3_2645, void **, 0x44), void (**)(Character *, MKMessage *, s32), 0x2c)(temp_r3_2645, (MKMessage *) msgA, temp_r5_2640);
