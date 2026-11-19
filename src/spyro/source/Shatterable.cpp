@@ -100,38 +100,28 @@ static M2C_UNK unshatteredNames;
 
 static s32 lit_1509 = 0;
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 s32 Shatterable::GetAimPoint(const MKVector3 &arg0, MKVector3 *arg1) {
-    f64 sp30;
-    f64 sp28;
     MKVector3 sp18;
-    f32 sp10;
-    f64 sp8;
-    void *temp_r4_23;
+    MKVector3 *temp_r4_23;
 
     sp18 = MKVector(0.0f, 150.0f, 0.0f);
-    temp_r4_23 = ((u8 *) this->unk8) + 0x30;
-    sp8 = M2C_FIELD(temp_r4_23, f64 *, 0) + M2C_BITWISE(f64, sp18);
-    M2C_FIELD(arg1, f64 *, 0) = sp8;
-    sp10 = M2C_FIELD(temp_r4_23, f32 *, 8) + sp18.unk8;
-    sp28 = sp8;
-    sp30 = (f64) sp10;
-    M2C_FIELD(arg1, f64 *, 8) = (f64) sp10;
+    temp_r4_23 = (MKVector3 *) (((u8 *) this->unk8) + 0x30);
+    arg1->unk0 = temp_r4_23->unk0 + sp18.unk0;
+    arg1->unk4 = temp_r4_23->unk4 + sp18.unk4;
+    arg1->unk8 = temp_r4_23->unk8 + sp18.unk8;
     return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void Shatterable::ResetPercentageShattered() {
     s32 temp_r0_69;
     s32 var_r0_75;
     s32 var_r31_58;
     s32 var_r3_70;
 
-    var_r31_58 = checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unk160 - 1;
-    if ((u8) M2C_FIELD((checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unk11C + (var_r31_58 * 0x17C)), u8 *, 0x178) == 0) {
+    var_r31_58 = *(s32 *) ((u8 *) checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + 0x160) - 1;
+    if (*(u8 *) (*(u8 **) ((u8 *) checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + 0x11C) + (var_r31_58 * 0x17C) + 0x178) == 0) {
         temp_r0_69 = var_r31_58 - 1;
-        var_r3_70 = checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unk160 - 1;
+        var_r3_70 = *(s32 *) ((u8 *) checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + 0x160) - 1;
         if (temp_r0_69 < var_r3_70) {
             var_r3_70 = temp_r0_69;
         }
@@ -143,7 +133,6 @@ void Shatterable::ResetPercentageShattered() {
     }
     this->unk180 = (s32) (this->unk198 * (f32) var_r31_58);
 }
-#endif
 
 #if 0 // DRAFT: illegal operand
 void ShatterableDescriptor::EmitHitEffects(const MKVector3 &arg0, const MKVector3 &arg1, const MKVector4 &arg2, MKProp *arg3, int arg4) {
@@ -1210,7 +1199,6 @@ loop_9:
 }
 #endif
 
-#if 0 // DRAFT: illegal type
 void Shatterable::TriggerShatterFX() {
     s32 spC;
     s32 sp8;
@@ -1219,30 +1207,30 @@ void Shatterable::TriggerShatterFX() {
     s8 *temp_r3_1612;
 
     temp_r3_1601 = checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    temp_r3_1603 = temp_r3_1601->unk110;
+    temp_r3_1603 = M2C_FIELD(temp_r3_1601, s8 **, 0x110);
     if (temp_r3_1603 != NULL) {
         M2C_FIELD(temp_r3_1603, void **, 8) = (void *) this->unk8;
-        ((FXBase *) temp_r3_1601->unk110)->Burst(*(this->unk8 + 0x30));
-        temp_r3_1612 = temp_r3_1601->unk110;
+        ((FXBase *) M2C_FIELD(temp_r3_1601, s8 **, 0x110))->Burst(*(MKVector3 *) ((u8 *) this->unk8 + 0x30));
+        temp_r3_1612 = M2C_FIELD(temp_r3_1601, s8 **, 0x110);
         spC = 0;
         sp8 = 0xB5;
-        M2C_FIELD(M2C_FIELD(temp_r3_1612, void **, 0x44), M2C_UNK (**)(s8 *, s32 *, M2C_UNK), 0x2C)(temp_r3_1612, &sp8, 0);
+        (*(void (**)(s8 *, s32 *, s32)) ((s8 *) M2C_FIELD(temp_r3_1612, void **, 0x44) + 0x2C))(temp_r3_1612, &sp8, 0);
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void Shatterable::PostShatter() {
-    if (((s32) this->unk180 < (s32) checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unk160) && ((u8) M2C_FIELD((checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unk11C + (this->unk180 * 0x17C)), u8 *, 0x178) != 0)) {
+    ShatterableDescriptor *desc;
+
+    desc = checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+    if (((s32) this->unk180 < M2C_FIELD(desc, s32 *, 0x160)) && ((u8) M2C_FIELD((M2C_FIELD(desc, u8 **, 0x11C) + (this->unk180 * 0x17C)), u8 *, 0x178) != 0)) {
         SetSmashPropState((SmashPropState) 0);
-        this->unk178 = checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unkF0;
+        this->unk178 = M2C_FIELD(desc, f32 *, 0xF0);
         return;
     }
     SetSmashPropState((SmashPropState) 3);
     this->unk15C.Send(NULL);
     this->unk1A1 &= ~0x40;
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier 'P21ShatterableDescriptor'
 void Shatterable::SetSmashPropState(SmashPropState arg0) {
@@ -1277,74 +1265,69 @@ void Shatterable::SetSmashPropState(SmashPropState arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long *' to 'MKMessage *'
 void Shatterable::DestroyShatterable() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     s32 var_r30_1815;
 
     if ((s32) M2C_FIELD(&gb, s32 *, 0x340) == 0) {
-        spC = 0;
+        sp8[1] = 0;
         var_r30_1815 = 0;
-        sp8 = 0xBA;
-loop_3:
-        if (var_r30_1815 < (s32) checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)->unk160) {
+        sp8[0] = 0xBA;
+        while (var_r30_1815 < *(s32 *) ((u8 *) checked_cast<ShatterableDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + 0x160)) {
             this->unk17C = 2;
-            Message(&sp8);
+            Message((MKMessage *) sp8);
             var_r30_1815 += 1;
-            goto loop_3;
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void Shatterable::PlatformDetach() {
-    s32 sp18;
-    s8 sp14;
-    u8 *sp10;
-    s32 spC;
-    s32 sp8;
+    struct {
+        s32 unk0;
+        s32 unk4;
+        u8 *unk8;
+        s8 unkC;
+        s32 unk10;
+    } sp8;
     MKProp *temp_r3_1850;
 
     temp_r3_1850 = this->unk170;
     if (temp_r3_1850 != NULL) {
-        spC = 0;
-        sp8 = 0x24;
-        sp10 = &this->unk140;
-        sp14 = 0;
-        sp18 = 0;
-        M2C_FIELD(temp_r3_1850->__vptr, M2C_UNK (**)(s32 *, M2C_UNK, M2C_UNK), 0x2C)(&sp8, 0x24, 0);
+        sp8.unk4 = 0;
+        sp8.unk0 = 0x24;
+        sp8.unk8 = (u8 *) &this->unk140;
+        sp8.unkC = 0;
+        sp8.unk10 = 0;
+        (*(void (**)(MKProp *, void *, s32, s32)) ((s8 *) M2C_FIELD(temp_r3_1850, void **, 0x44) + 0x2C))(temp_r3_1850, &sp8, 0x24, 0);
         this->unk170 = NULL;
     }
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier '__vptr'
 void Shatterable::PlatformAttach(MKProp *arg0, MKCollisionInfo *arg1) {
-    MKCollisionInfo *sp18;
-    u8 sp14;
-    u8 *sp10;
-    s32 spC;
-    s32 sp8;
+    struct {
+        s32 unk0;
+        s32 unk4;
+        u8 *unk8;
+        u8 unkC;
+        MKCollisionInfo *unk10;
+    } sp8;
     MKProp *temp_r3_1888;
 
     PlatformDetach();
     this->unk170 = arg0;
     temp_r3_1888 = this->unk170;
     if (temp_r3_1888 != NULL) {
-        spC = 0;
-        sp8 = 0x23;
-        sp10 = &this->unk140;
-        sp14 = 0;
-        sp18 = arg1;
-        M2C_FIELD(temp_r3_1888->__vptr, M2C_UNK (**)(s32 *, M2C_UNK, M2C_UNK), 0x2C)(&sp8, 0x23, 0);
-        if (sp14 == 0) {
+        sp8.unk4 = 0;
+        sp8.unk0 = 0x23;
+        sp8.unk8 = (u8 *) &this->unk140;
+        sp8.unkC = 0;
+        sp8.unk10 = arg1;
+        (*(void (**)(MKProp *, void *, s32, s32)) ((s8 *) M2C_FIELD(temp_r3_1888, void **, 0x44) + 0x2C))(temp_r3_1888, &sp8, 0x23, 0);
+        if (sp8.unkC == 0) {
             this->unk170 = NULL;
         }
     }
 }
-#endif
 
 void Shatterable::SetStateAnim(int arg0) {
     s32 temp_r31_1931;
@@ -1357,19 +1340,15 @@ void Shatterable::SetStateAnim(int arg0) {
     }
 }
 
-#if 0 // DRAFT: illegal type
 void Shatterable::EnableCollision() {
     PropFlagsSet((unsigned int *) &this->unk10, 0x100000U);
-    *(this->unk168 + ((this->unk180 << 7) + 0x6C)) = 1;
+    *(((u8 *) this->unk168) + ((this->unk180 << 7) + 0x6C)) = 1;
 }
-#endif
 
-#if 0 // DRAFT: illegal type
 void Shatterable::DisableCollision() {
     PropFlagsClear((unsigned int *) &this->unk10, 0x100000U);
-    *(this->unk168 + ((this->unk180 << 7) + 0x6C)) = 0;
+    *(((u8 *) this->unk168) + ((this->unk180 << 7) + 0x6C)) = 0;
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void Shatterable::Shatter(bool arg0, MKVector3 *arg1, int arg2, MKVector3 *arg3, bool arg4, bool arg5) {
@@ -2464,19 +2443,17 @@ loop_18:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'MKProp *' to 'MKCollisionInfo *'
 f32 Shatterable::Resolve() {
     MKProp *temp_r3_4287;
     MKSceneManager *temp_r3_4283;
 
     KDPropEx::Resolve();
     temp_r3_4283 = this->unk174;
-    if (temp_r3_4283 != NULL) {
+    if ((s32) temp_r3_4283 != 0) {
         temp_r3_4287 = checked_cast<KDProp *, MKProp>(MKSceneManager::PropResolver_Resolve((s32) temp_r3_4283));
-        PlatformAttach(temp_r3_4287, temp_r3_4287 + 0x70);
+        PlatformAttach(temp_r3_4287, (MKCollisionInfo *) ((u8 *) temp_r3_4287 + 0x70));
     }
 }
-#endif
 
 #if 0 // DRAFT: illegal type
 void Shatterable::Reset() {
@@ -2631,17 +2608,15 @@ loop_15:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'bool *'
 s32 Shatterable::LoadLine(MKIniLine *arg0) {
     s32 var_r31_4647;
 
     var_r31_4647 = 0;
-    if ((GameProp::LoadLine(arg0) != 0) || (this->unk15C.LoadLine(arg0, "onDestruction") != 0) || (arg0->LoadInt("shattererID", (int *) &this->unk184, 0) != 0) || (arg0->LoadBool("bRespawnWhenNotInView", &this->unk19D, 0) != 0) || (arg0->LoadBool("bStartActive", &this->unk19F, 0) != 0) || (this->unk160.LoadLine(arg0, "onShatter") != 0) || (this->unk164.LoadLine(arg0, "onHit") != 0) || (arg0->LoadBool("bGlowHint", &this->unk1A0, 0) != 0) || (arg0->LoadBool("bPlayShatterNote", &this->unk1A2, 0) != 0) || (arg0->LoadInt("platformAttachID", (int *) &this->unk174, 0) != 0) || (arg0->LoadFloat("shakeCameraStrength", &this->unk18C, 0) != 0) || (arg0->LoadFloat("ShatteredPercentage", &this->unk198, 0) != 0) || (arg0->LoadBool("Hitable", &this->unk19C, 0) != 0)) {
+    if ((GameProp::LoadLine(arg0) != 0) || (this->unk15C.LoadLine(arg0, "onDestruction") != 0) || (arg0->LoadInt("shattererID", (int *) &this->unk184, 0) != 0) || (arg0->LoadBool("bRespawnWhenNotInView", (bool *) &this->unk19D, 0) != 0) || (arg0->LoadBool("bStartActive", (bool *) &this->unk19F, 0) != 0) || (this->unk160.LoadLine(arg0, "onShatter") != 0) || (this->unk164.LoadLine(arg0, "onHit") != 0) || (arg0->LoadBool("bGlowHint", (bool *) &this->unk1A0, 0) != 0) || (arg0->LoadBool("bPlayShatterNote", (bool *) &this->unk1A2, 0) != 0) || (arg0->LoadInt("platformAttachID", (int *) &this->unk174, 0) != 0) || (arg0->LoadFloat("shakeCameraStrength", &this->unk18C, 0) != 0) || (arg0->LoadFloat("ShatteredPercentage", &this->unk198, 0) != 0) || (arg0->LoadBool("Hitable", (bool *) &this->unk19C, 0) != 0)) {
         var_r31_4647 = 1;
     }
     return var_r31_4647;
 }
-#endif
 
 #if 0 // DRAFT: type mismatch 'Attachment *' and 'unsigned char *'
 void Shatterable::Deinit() {
