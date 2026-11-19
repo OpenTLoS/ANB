@@ -650,11 +650,9 @@ block_44:
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'const char[17]' to 'void *'
 void SpeedwayFX::Resolve() {
-    this->unk0 = (void *) (checked_cast<FireBombFXDescriptor *, MKPropDescriptor>(M2C_FIELD(*gMK, MKPropDescriptor *(**)(void **, void *), 0x5C)(gMK, "SpeedwayFirebomb")));
+    this->unk0 = checked_cast<FireBombFXDescriptor *, MKPropDescriptor>(M2C_FIELD(*gMK, MKPropDescriptor *(**)(void **, void *), 0x5C)(gMK, (void *) "SpeedwayFirebomb"));
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void SpeedwayFX::Init() {
@@ -857,17 +855,15 @@ void SpeedWaySpyro::Hurt(HurtMessage *arg0) {
     }
 }
 
-#if 0 // DRAFT: ')' expected
 u8 SpeedWaySpyro::DealDamage(float arg0) {
-    if (((u8) M2C_FIELD(&gb, u8 *, 0x3B4) != 0) || !(((u32) M2C_ERROR(/* unknown instruction: mfcr $r0 */) >> 0x1DU) & 1) || !(this->unk98 & 0x20) || (M2C_FIELD(GameData::gameData, f32 *, 0x70) <= 0.0f)) {
+    if (((u8) M2C_FIELD(&gb, u8 *, 0x3B4) != 0) || !(M2C_FIELD(&gb, f32 *, 0x30C) >= this->unk2F8) || !(this->unk98 & 0x20) || (M2C_FIELD(GameData::gameData, f32 *, 0x70) <= 0.0f)) {
         return 0U;
     }
     ((Stat *) &GameData::gameData[0x70])->Add(arg0, 1U);
-    this->unk2F8 = M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(checked_cast<SpeedWaySpyroDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x18C);
+    this->unk2F8 = M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD((checked_cast<SpeedWaySpyroDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)), f32 *, 0x18C);
     this->unk2EC = M2C_FIELD(&gb, f32 *, 0x30C);
     return 1U;
 }
-#endif
 
 void SpeedWaySpyro::SetStageIndex(int arg0) {
     this->unk2F4 = arg0;
@@ -1613,26 +1609,23 @@ void SpeedWaySpyro::UpdateCameraAndSpyro(float arg0, bool arg1, bool arg2) {
 }
 #endif
 
-#if 0 // DRAFT: ')' expected
 void SpeedWaySpyro::SetTargetMovementOffset(const MKVector3 &arg0) {
     MKVector3 sp8;
 
-    sp8 = ClampMagnitude(arg0, M2C_FIELD(checked_cast<SpeedWaySpyroDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0), f32 *, 0x164));
+    sp8 = ClampMagnitude(arg0, M2C_FIELD((checked_cast<SpeedWaySpyroDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0)), f32 *, 0x164));
     *(MKVector3 *) &this->unk318 = sp8;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void SpeedWaySpyro::UpdateMovementOffset() {
     MKVector3 sp8;
 
     if (this->unk98 & 2) {
         KDMath_CriticalDamp<MKVector3>(sp8, *((MKVector3 *) &this->unk308), *((MKVector3 *) &this->unk318), this->unk338, gUpdateTimeDelta);
-        this->unk308 += M2C_BITWISE(f64, sp8);
-        M2C_FIELD(this, f32 *, 0x310) = (f32) (M2C_FIELD(this, f32 *, 0x310) + sp8.unk8);
+        M2C_FIELD(this, f32 *, 0x308) = M2C_FIELD(this, f32 *, 0x308) + ((f32 *) &sp8)[0];
+        M2C_FIELD(this, f32 *, 0x30C) = M2C_FIELD(this, f32 *, 0x30C) + ((f32 *) &sp8)[1];
+        M2C_FIELD(this, f32 *, 0x310) = (f32) (M2C_FIELD(this, f32 *, 0x310) + ((f32 *) &sp8)[2]);
     }
 }
-#endif
 
 void SpeedWaySpyro::UpdateSplineTime() {
     f32 temp_f1_2830;
@@ -2175,16 +2168,14 @@ void SpeedWaySpyro::DeathUpdate() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'long (const char *)' to 'long'
 void SpeedWaySpyro::DeathExit() {
     if (!(this->unk18 & 0x80000000)) {
         this->unk2D8 = M2C_FIELD(&MKVector3::zero, f64 *, 0);
         M2C_FIELD(this, f64 *, 0x2E0) = (f64) M2C_FIELD(&MKVector3::zero, f64 *, 8);
         this->unk8B0 = 0;
-        this->unk8C4 = PhrasePlayer_PlayEvent"WhenSpyroRespawns";
+        this->unk8C4 = PhrasePlayer_PlayEvent("WhenSpyroRespawns");
     }
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 void SpeedWaySpyro::DeathEnter() {
@@ -2229,17 +2220,15 @@ void SpeedWaySpyro::HurtCenterExit() {
 
 }
 
-#if 0 // DRAFT: expression syntax error
 void SpeedWaySpyro::HurtCenterEnter() {
     StateEnter();
     this->unk98 &= 0xFFFFFF3F;
     this->unk338 = 2.3f;
     SetColObjEnabled(0U);
-    ((ScreenWobbleFX *) (&gb + 0xB8))->EnableSpeedEffect(0U, 0.0f, 1.0f);
+    ((ScreenWobbleFX *) ((u8 *) &gb + 0xB8))->EnableSpeedEffect(0U, 0.0f, 1.0f);
     SetAnim(this->unk124, 0.2f, 0U);
     ((KDInput *) (GetInput()))->RumblePlay(0.03f, 0.3f, 0.05f, 0, 4.0f, 0U);
 }
-#endif
 
 s32 SpeedWaySpyro::HurtFlinchTransition() {
     if ((this->unk80->unk2C & 1) && ((s32) this->unk180 != 2)) {
@@ -2575,19 +2564,17 @@ u8 SpeedWaySpyro::IdleTransition() {
     return var_r3_4848;
 }
 
-#if 0 // DRAFT: illegal operand
 void SpeedWaySpyro::IdleUpdate() {
     MKAnim *temp_r4_4899;
 
-    temp_r4_4899 = M2C_FIELD((this + (this->unkA0 * 0x24)), MKAnim **, 0xA8);
-    if ((u32) this->unk80->unk20 != temp_r4_4899) {
+    temp_r4_4899 = *(MKAnim **) ((u8 *) this + (this->unkA0 * 0x24) + 0xA8);
+    if ((u32) this->unk80->unk20 != (u32) temp_r4_4899) {
         SetAnim(temp_r4_4899, 0.4f, 1U);
     }
     if (IdleTransition() != 0) {
         gAssertBool = 1;
     }
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 void SpeedWaySpyro::IdleEnter() {
