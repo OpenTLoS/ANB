@@ -381,201 +381,93 @@ loop_26:
 }
 #endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'FlowerCritterDescriptor' to 'void *'
 void FlowerCritter::LoadDone() {
-    s8 sp1C8;
-    s32 sp1C4;
-    s32 sp1C0;
-    s32 sp1BC;
-    f32 sp1B8;
-    s32 sp1B4;
-    s8 sp1B3;
-    s8 sp1B2;
-    s16 sp1B0;
-    f32 sp1AC;
-    f32 sp1A8;
-    f32 sp1A4;
-    f32 sp1A0;
-    f32 sp19C;
-    f32 sp198;
-    f32 sp190;
-    f32 sp18C;
-    f32 sp188;
-    f32 sp180;
-    f32 sp17C;
-    f32 sp178;
-    f64 sp170;
-    f64 sp168;
-    f64 sp160;
-    f64 sp158;
-    f64 sp150;
-    f64 sp148;
-    MKVector3 sp138;
-    f64 sp130;
-    f64 sp128;
-    f64 sp120;
-    f64 sp118;
-    f64 sp110;
-    f64 sp108;
-    f64 sp100;
-    f64 spF8;
-    MKVector3 spE8;
-    MKVector3 spD8;
-    f64 spD0;
-    f64 spC8;
-    f64 spC0;
-    f64 spB8;
-    MKVector3 spA8;
-    MKVector3 sp98;
-    f64 sp90;
-    f64 sp88;
-    f32 sp80;
-    f32 sp7C;
-    f32 sp78;
-    f32 sp70;
-    f32 sp6C;
-    f32 sp68;
-    f32 sp60;
-    f64 sp58;
-    f32 sp50;
-    f32 sp4C;
-    f32 sp48;
-    f32 sp40;
-    f64 sp38;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp10;
-    f64 sp8;
-    Matrix *temp_r26_657;
-    f64 temp_f0_771;
-    f64 temp_f0_836;
-    f64 temp_f1_830;
-    s32 temp_r27_681;
-    s32 temp_r28_630;
-    s32 var_r29_647;
-    s32 var_r31_645;
-    void *var_r3_638;
+    MKVector3 pos;
+    MKVector3 up;
+    MKVector3 off;
+    MKVector3 start;
+    MKVector3 end;
+    MKVector3 range_min;
+    MKVector3 range_max;
+    MKVector3 dir;
+    MKCollisionResult res;
+    FlowerCritterDescriptor *desc;
+    Matrix *elem;
+    s32 i;
+    s32 offset;
+    s32 idx;
+    s32 bytes;
+    void *alloc;
 
     Critters::LoadDone();
-    temp_r28_630 = this->unk90 * 0x70;
+    bytes = this->unk90 * 0x70;
     if (MKHeap::Current() != NULL) {
-        var_r3_638 = ((MKHeap *) (MKHeap::Current()))->Alloc(temp_r28_630, NULL, 0);
+        alloc = ((MKHeap *) (MKHeap::Current()))->Alloc(bytes, NULL, 0);
     } else {
-        var_r3_638 = malloc(temp_r28_630);
+        alloc = malloc(bytes);
     }
-    this->unk170 = var_r3_638;
-    var_r31_645 = 0;
-    var_r29_647 = 0;
-loop_13:
-    if (var_r31_645 < (s32) this->unk90) {
-        temp_r26_657 = (Matrix *) (((u8 *) this->unk170) + var_r29_647);
-        if ((u8) this->unk174 != 0) {
-            M2C_FIELD(temp_r26_657, s32 *, 0x60) = MKRand_Int((int *) &gViewSeed, 0, 2);
-            M2C_FIELD(temp_r26_657, f32 *, 0x64) = (f32) (5.0f * MKRand_Float((int *) &gViewSeed, 0.5f, 1.0f));
+    this->unk170 = alloc;
+    i = 0;
+    offset = 0;
+    while (i < this->unk90) {
+        elem = (Matrix *) (((u8 *) this->unk170) + offset);
+        if (this->unk174 != 0) {
+            M2C_FIELD(elem, s32 *, 0x60) = MKRand_Int((int *) &gViewSeed, 0, 2);
+            M2C_FIELD(elem, f32 *, 0x64) = 5.0f * MKRand_Float((int *) &gViewSeed, 0.5f, 1.0f);
         } else {
-            M2C_FIELD(temp_r26_657, s32 *, 0x60) = MKRand_Int((int *) &gViewSeed, 3, 5);
-            M2C_FIELD(temp_r26_657, f32 *, 0x64) = 4.0f;
+            M2C_FIELD(elem, s32 *, 0x60) = MKRand_Int((int *) &gViewSeed, 3, 5);
+            M2C_FIELD(elem, f32 *, 0x64) = 4.0f;
         }
-        temp_r27_681 = M2C_FIELD(temp_r26_657, s32 *, 0x60);
-        M2C_FIELD(temp_r26_657, void **, 0x50) = (void *) *(checked_cast<FlowerCritterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0) + ((temp_r27_681 * 4) + 0x70));
-        M2C_FIELD(temp_r26_657, f32 *, 0x58) = (f32) (30.0f / (30.0f * ((f32) M2C_FIELD(M2C_FIELD(temp_r26_657, void **, 0x50), s16 *, 4) / 30.0f)));
-        M2C_FIELD(temp_r26_657, f32 *, 0x54) = 0.0f;
-        M2C_FIELD(temp_r26_657, f32 *, 0x68) = 0.0f;
-        sp138 = this->unkE0.GetRandPos();
-        sp80 = 0.0f;
-        sp78 = 0.0f;
-        sp7C = 1.0f;
-        sp160 = (f64) sp80;
-        sp158 = (f64) sp78;
-        *(MKVector3 *) &sp168 = sp138;
-        if ((u8) this->unk174 != 0) {
-            sp50 = 0.0f;
-            sp48 = 0.0f;
-            sp4C = -500.0f;
-            sp178 = 0.0f;
-            spF8 = (f64) sp48;
-            sp17C = 0.0f;
-            sp180 = 0.0f;
-            sp188 = 0.0f;
-            sp18C = 0.0f;
-            sp190 = 0.0f;
-            sp198 = 0.0f;
-            sp19C = 0.0f;
-            sp1A0 = 0.0f;
-            sp1A4 = 1.0f;
-            sp1A8 = 0.0f;
-            sp1AC = 0.0f;
-            sp1B0 = 0;
-            sp1B2 = 0;
-            sp1B3 = 0;
-            sp1B4 = 0;
-            sp1B8 = 3.4028235e38f;
-            sp1BC = 0;
-            sp1C0 = 0;
-            sp1C4 = -1;
-            sp1C8 = 0;
-            sp100 = (f64) sp50;
-            sp38 = sp168 + spF8;
-            sp70 = 0.0f;
-            sp68 = 0.0f;
-            sp6C = 200.0f;
-            sp40 = (f32) sp170 + (f32) sp100;
-            sp118 = (f64) sp68;
-            sp108 = sp38;
-            sp110 = (f64) sp40;
-            sp120 = (f64) sp70;
-            temp_f0_771 = sp168 + sp118;
-            sp58 = temp_f0_771;
-            sp128 = temp_f0_771;
-            sp60 = (f32) sp170 + (f32) sp120;
-            sp130 = (f64) sp60;
-            if (MKCollision_RayCollide(*((MKVector3 *) &sp128), *((MKVector3 *) &sp108), (MKCollisionResult *) &sp178, (MKCollisionMode) 4, 0x0C000000) != 0) {
-                sp168 = (f64) sp178;
-                sp170 = (f64) sp180;
-                sp158 = (f64) sp188;
-                sp160 = (f64) sp190;
+        idx = M2C_FIELD(elem, s32 *, 0x60);
+        desc = checked_cast<FlowerCritterDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
+        M2C_FIELD(elem, void **, 0x50) = *(void **) (((u8 *) desc) + (idx * 4) + 0x70);
+        M2C_FIELD(elem, f32 *, 0x58) = 30.0f / (30.0f * ((f32) *(s16 *) (((u8 *) M2C_FIELD(elem, void **, 0x50)) + 4) / 30.0f));
+        M2C_FIELD(elem, f32 *, 0x54) = 0.0f;
+        M2C_FIELD(elem, f32 *, 0x68) = 0.0f;
+
+        pos = this->unkE0.GetRandPos();
+        up.unk0 = 0.0f;
+        up.unk4 = 1.0f;
+        up.unk8 = 0.0f;
+
+        if (this->unk174 != 0) {
+            off.unk0 = 0.0f;
+            off.unk4 = -500.0f;
+            off.unk8 = 0.0f;
+            res.Init();
+            start.unk0 = pos.unk0 + 0.0f;
+            start.unk4 = pos.unk4 + 200.0f;
+            start.unk8 = pos.unk8 + 0.0f;
+            end = pos + off;
+            if (MKCollision_RayCollide(start, end, &res, (MKCollisionMode) 4, 0x0C000000) != 0) {
+                pos.unk0 = res.unk0;
+                pos.unk4 = res.unk4;
+                pos.unk8 = res.unk8;
+                up.unk0 = res.unk10;
+                up.unk4 = res.unk14;
+                up.unk8 = res.unk18;
             }
-            sp20 = 1.0f;
-            sp30 = -1.0f;
-            sp18 = 1.0f;
-            sp1C = 0.0f;
-            sp28 = -1.0f;
-            sp2C = 0.0f;
-            spB8 = (f64) sp18;
-            spC0 = (f64) sp20;
-            spC8 = (f64) sp28;
-            spD0 = (f64) sp30;
-            spD8 = KDRand_Vector(*((MKVector3 *) &spC8), *((MKVector3 *) &spB8));
-            spE8 = Normalise(spD8);
-            M2C_FIELD(temp_r26_657, MKVector3 *, 0x40) = spE8;
+            range_min.unk0 = 1.0f;
+            range_min.unk4 = 0.0f;
+            range_min.unk8 = 1.0f;
+            range_max.unk0 = -1.0f;
+            range_max.unk4 = 0.0f;
+            range_max.unk8 = -1.0f;
+            dir = KDRand_Vector(range_max, range_min);
+            M2C_FIELD(elem, MKVector3 *, 0x40) = Normalise(dir);
         } else {
-            spA8 = this->unkE0.GetRandPos();
-            temp_f1_830 = M2C_BITWISE(f64, spA8);
-            sp148 = temp_f1_830;
-            sp150 = (f64) spA8.unk8;
-            temp_f0_836 = temp_f1_830 - sp168;
-            sp8 = temp_f0_836;
-            sp88 = temp_f0_836;
-            sp10 = (f32) sp150 - (f32) sp170;
-            sp90 = (f64) sp10;
-            sp98 = Normalise(*((MKVector3 *) &sp88));
-            M2C_FIELD(temp_r26_657, MKVector3 *, 0x40) = sp98;
+            dir = this->unkE0.GetRandPos() - pos;
+            M2C_FIELD(elem, MKVector3 *, 0x40) = Normalise(dir);
         }
-        KDMath_BuildMatrixFromUp(temp_r26_657, *((MKVector3 *) &sp158), *(temp_r26_657 + 0x40));
-        var_r31_645 += 1;
-        var_r29_647 += 0x70;
-        temp_r26_657->unk30 = (f32) sp168;
-        temp_r26_657->unk34 = (*(f32 *) ((u8 *) &sp168 + 0x4));
-        temp_r26_657->unk38 = (f32) sp170;
-        temp_r26_657->unk3C = 1.0f;
-        goto loop_13;
+        KDMath_BuildMatrixFromUp(elem, up, *(MKVector3 *) (((u8 *) elem) + 0x40));
+        i += 1;
+        offset += 0x70;
+        elem->unk30 = pos.unk0;
+        elem->unk34 = pos.unk4;
+        elem->unk38 = pos.unk8;
+        elem->unk3C = 1.0f;
     }
 }
-#endif
 
 s32 FlowerCritter::LoadLine(MKIniLine *arg0) {
     s32 var_r31_895;
