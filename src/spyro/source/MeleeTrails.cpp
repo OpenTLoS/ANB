@@ -326,30 +326,20 @@ void MeleeTrailsDescriptor::Deinit() {
     u8 *var_r31_624;
     u8 *var_r3_625;
     u8 *var_r4_623;
-    u32 temp_r0_633;
 
     var_r4_623 = M2C_FIELD(this, u8 **, 0xE4);
     var_r31_624 = var_r4_623;
-    var_r3_625 = var_r4_623;
-loop_3:
-    temp_r0_633 = M2C_FIELD(var_r3_625, u32 *, -4);
-    var_r3_625 -= 4;
-    if (temp_r0_633 != 0U) {
+    for (var_r3_625 = var_r4_623; (var_r3_625 -= 4, M2C_FIELD(var_r3_625, u32 *, 0) != 0U);) {
         temp_r0_628 = M2C_FIELD(var_r3_625, u8 **, 0);
         if (temp_r0_628 < var_r31_624) {
             var_r31_624 = temp_r0_628;
         }
-        goto loop_3;
     }
     if (var_r3_625 != (u8 *) &gEmptyPtrListDL) {
-loop_9:
-        temp_r0_647 = M2C_FIELD(var_r4_623, u8 **, 0);
-        if (temp_r0_647 != NULL) {
+        for (; (temp_r0_647 = M2C_FIELD(var_r4_623, u8 **, 0)) != NULL; var_r4_623 += 4) {
             if (temp_r0_647 < var_r31_624) {
                 var_r31_624 = temp_r0_647;
             }
-            var_r4_623 += 4;
-            goto loop_9;
         }
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(var_r31_624, NULL, 0);
@@ -363,7 +353,7 @@ loop_9:
 
 void MeleeTrailsDescriptor::LoadDone() {
     GamePropDescriptor::LoadDone();
-    InitMeleeTrailData((char *) &this->unkE8);
+    InitMeleeTrailData((char *) this + 0xE8);
 }
 
 void MeleeTrailsDescriptor::InitMeleeTrailData(char *arg0) {
@@ -371,13 +361,13 @@ void MeleeTrailsDescriptor::InitMeleeTrailData(char *arg0) {
     const char *sp8;
     u8 *temp_r27;
     u8 *temp_r5;
-    MKIniLine *var_r26;
     MKIniLine *var_r30;
+    MKIniLine *var_r26;
 
     spC.Init((const char *) Str_Printf("%s.ini", arg0), 0, NULL);
     var_r30 = spC.GetFirstLine();
     while (var_r30 != NULL) {
-        if (var_r30->IsSection("Anim") != 0) {
+        if ((u8) var_r30->IsSection("Anim") != 0) {
             var_r26 = var_r30->unkC->GetSubLine(var_r30);
             temp_r5 = M2C_FIELD(this, u8 **, 0xE4) - 4;
             M2C_FIELD(this, u8 **, 0xE4) = temp_r5;
@@ -386,15 +376,15 @@ void MeleeTrailsDescriptor::InitMeleeTrailData(char *arg0) {
             M2C_FIELD(temp_r27, u8 **, 0x14) = NULL;
             temp_r27[0xC] = 0;
             while (var_r26 != NULL) {
-                if (var_r26->IsField("Name") != 0) {
+                if ((u8) var_r26->IsField("Name") != 0) {
                     var_r26->AsString(0, (const char **) (temp_r27 + 0x10));
                 }
-                if (var_r26->IsField("EventName") != 0) {
+                if ((u8) var_r26->IsField("EventName") != 0) {
                     var_r26->AsString(0, (const char **) (temp_r27 + 0x14));
                 }
                 var_r26->LoadFloat("ScrollSpeed", (f32 *) (temp_r27 + 4), 0);
                 var_r26->LoadFloat("TrailLife", (f32 *) (temp_r27 + 8), 0);
-                if (var_r26->IsField("Subobject") != 0) {
+                if ((u8) var_r26->IsField("Subobject") != 0) {
                     var_r26->AsString(0, &sp8);
                     M2C_FIELD(temp_r27, s32 *, 0) = MKModel_GetSubObjectIndex(M2C_FIELD(this, MKModel **, 0x2C), (SubObjectType) 0, sp8);
                 }
@@ -410,9 +400,9 @@ void MeleeTrailsDescriptor::InitMeleeTrailData(char *arg0) {
 s32 MeleeTrailsDescriptor::LoadLine(MKIniLine *arg0) {
     const char *sp8;
 
-    if ((arg0->IsField("mtdFile") != 0) && (arg0->AsString(0, &sp8) != 0)) {
-        strncpy((char *) &this->unkE8, sp8, 0x40U);
-        this->unk127 = 0;
+    if (((u8) arg0->IsField("mtdFile") != 0) && ((u8) arg0->AsString(0, &sp8) != 0)) {
+        strncpy((char *) this + 0xE8, sp8, 0x40U);
+        *(s8 *) ((char *) this + 0x127) = 0;
     }
     return GamePropDescriptor::LoadLine(arg0);
 }
@@ -432,14 +422,12 @@ void MeleeTrailsDescriptor::Init() {
     var_r5 = M2C_FIELD(this, u8 **, 0xE4);
     M2C_FIELD(this, u8 **, 0xE4) = var_r5 + 0x320;
     M2C_FIELD(var_r5, s32 *, 0x320) = 0;
-    var_ctr = 0x19;
-    do {
+    for (var_ctr = 0x19; var_ctr != 0; var_ctr--) {
         temp = M2C_FIELD(this, u8 **, 0xE4) + 4;
         M2C_FIELD(this, u8 **, 0xE4) = temp;
         M2C_FIELD(temp, u8 **, 0) = var_r5;
         var_r5 += 0x20;
-        var_ctr -= 1;
-    } while (var_ctr != 0);
+    }
     temp = M2C_FIELD(this, u8 **, 0xE4) + 4;
     M2C_FIELD(this, u8 **, 0xE4) = temp;
     M2C_FIELD(temp, s32 *, 0) = 0;
