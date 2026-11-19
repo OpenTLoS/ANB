@@ -20,10 +20,8 @@ void EnemyGoal_AttackMagicWall::Activate() {
     temp_r4_370 = temp_r3_368->unkA20->unk0;
     temp_r3_368->SetAnim(temp_r4_370, (AnimTransition *) temp_r4_370, 0.15f, 0U);
     temp_r4_373 = this->unkC;
-loop_2:
-    if ((u32) *temp_r4_373->unkA1C != 0) {
+    while ((u32) *temp_r4_373->unkA1C != 0) {
         temp_r4_373->unkA1C = (u32 *) ((s8 *) temp_r4_373->unkA1C + 4);
-        goto loop_2;
     }
     temp_r3_385 = this->unkC->unkA30;
     if (temp_r3_385 != NULL) {

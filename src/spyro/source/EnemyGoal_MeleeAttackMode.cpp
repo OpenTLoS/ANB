@@ -300,10 +300,8 @@ void EnemyGoal_AttackMagicWall::Activate() {
     temp_r4_370 = temp_r3_368->unkA20->unk0;
     temp_r3_368->SetAnim(temp_r4_370, (AnimTransition *) temp_r4_370, 0.15f, 0U);
     temp_r4_373 = this->unkC;
-loop_2:
-    if ((u32) *temp_r4_373->unkA1C != 0) {
+    while ((u32) *temp_r4_373->unkA1C != 0) {
         temp_r4_373->unkA1C = (u32 *) ((s8 *) temp_r4_373->unkA1C + 4);
-        goto loop_2;
     }
     temp_r3_385 = this->unkC->unkA30;
     if (temp_r3_385 != NULL) {
@@ -1083,7 +1081,6 @@ loop_2:
 void EnemyGoal_AttackMelee::Terminate() {
     AttackerManager *var_r3_1935;
     AttackerManager *(*vfn)(Targetable *);
-    Enemy *enemy;
     Targetable *temp_r3_tgt;
     Targetable *var_r4_1942;
     void **vtbl;
@@ -1092,24 +1089,23 @@ void EnemyGoal_AttackMelee::Terminate() {
     u8 var_r30_1914;
 
     var_r30_1879 = 0;
-    enemy = (Enemy *) this->unkC;
-    enemy->unkB08 &= ~0x10;
-    if (enemy->unkA20 != NULL) {
+    this->unkC->unkB08 &= ~0x10;
+    if (this->unkC->unkA20 != NULL) {
         temp_r3_1888 = this->unk10;
         if (((u8) M2C_FIELD(temp_r3_1888, u8 *, 0x48) == 2) || (((TargetContext *) (((u8 *) temp_r3_1888) + 0x40))->Get() != NULL)) {
             var_r30_1879 = 1;
         }
         if (var_r30_1879 != 0) {
-            enemy->unkA7C = M2C_FIELD(&gb, f32 *, 0x30C) + enemy->unkA38->GetEnemyAttackSetting((EnemySettingType) 6, enemy->unkA20);
+            this->unkC->unkA7C = M2C_FIELD(&gb, f32 *, 0x30C) + this->unkC->unkA38->GetEnemyAttackSetting((EnemySettingType) 6, this->unkC->unkA20);
         }
     }
     var_r30_1914 = 0;
-    enemy->unkA20 = NULL;
-    if (((u8) M2C_FIELD(enemy, u8 *, 0x8B8) == 2) || (enemy->unk870.unk40.Get() != NULL)) {
+    this->unkC->unkA20 = NULL;
+    if (((u8) M2C_FIELD(this->unkC, u8 *, 0x8B8) == 2) || (this->unkC->unk870.unk40.Get() != NULL)) {
         var_r30_1914 = 1;
     }
     if (var_r30_1914 != 0) {
-        temp_r3_tgt = enemy->unk870.unk40.Get();
+        temp_r3_tgt = this->unkC->unk870.unk40.Get();
         vtbl = *(void ***) temp_r3_tgt;
         vfn = (AttackerManager *(*)(Targetable *)) vtbl[0x48 / 4];
         var_r3_1935 = vfn(temp_r3_tgt);
@@ -1117,14 +1113,14 @@ void EnemyGoal_AttackMelee::Terminate() {
         var_r3_1935 = NULL;
     }
     if (var_r3_1935 != NULL) {
-        var_r4_1942 = (Targetable *) enemy;
+        var_r4_1942 = (Targetable *) this->unkC;
         if (var_r4_1942 != NULL) {
             var_r4_1942 = (Targetable *) ((s8 *) var_r4_1942 + 0x6B8);
         }
         var_r3_1935->Remove(var_r4_1942, 2);
     }
-    enemy->SetInvulnerableToMeleeAttacks(0U, 1U);
-    enemy->SetInvulnerableToBreathAttacks(0U, 1U);
+    this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
+    this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
     this->unk8 = 1;
 }
 
@@ -1589,21 +1585,19 @@ void EnemyGoal_MeleeAttackMode::AddGoal_Move() {
 void EnemyGoal_MeleeAttackMode::Terminate() {
     AttackerManager *var_r3_2792;
     AttackerManager *(*vfn)(Targetable *);
-    Enemy *enemy;
     Targetable *temp_r3_tgt;
     Targetable *var_r4_2799;
     void **vtbl;
     u8 var_r31_2768;
 
     var_r31_2768 = 0;
-    enemy = (Enemy *) this->unkC;
-    enemy->unkA20 = NULL;
-    enemy->unk6C0.unk38 = 0;
-    if (((u8) M2C_FIELD(enemy, u8 *, 0x8B8) == 2) || (enemy->unk870.unk40.Get() != NULL)) {
+    this->unkC->unkA20 = NULL;
+    this->unkC->unk6C0.unk38 = 0;
+    if (((u8) M2C_FIELD(this->unkC, u8 *, 0x8B8) == 2) || (this->unkC->unk870.unk40.Get() != NULL)) {
         var_r31_2768 = 1;
     }
     if (var_r31_2768 != 0) {
-        temp_r3_tgt = enemy->unk870.unk40.Get();
+        temp_r3_tgt = this->unkC->unk870.unk40.Get();
         vtbl = *(void ***) temp_r3_tgt;
         vfn = (AttackerManager *(*)(Targetable *)) vtbl[0x48 / 4];
         var_r3_2792 = vfn(temp_r3_tgt);
@@ -1611,14 +1605,14 @@ void EnemyGoal_MeleeAttackMode::Terminate() {
         var_r3_2792 = NULL;
     }
     if (var_r3_2792 != NULL) {
-        var_r4_2799 = (Targetable *) enemy;
+        var_r4_2799 = (Targetable *) this->unkC;
         if (var_r4_2799 != NULL) {
             var_r4_2799 = (Targetable *) ((s8 *) var_r4_2799 + 0x6B8);
         }
         var_r3_2792->Remove(var_r4_2799, 1);
     }
-    enemy->SetInvulnerableToMeleeAttacks(0U, 1U);
-    enemy->SetInvulnerableToBreathAttacks(0U, 1U);
+    this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
+    this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
     this->unk8 = 1;
     RemoveAllSubgoals();
 }
