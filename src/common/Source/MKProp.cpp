@@ -41,7 +41,7 @@
 #include <m2c_macros.h>
 
 extern "C" M2C_UNK free(s8 *);                                 /* extern */
-s32 stricmp(M2C_UNK *, Texture *);                  /* extern */
+extern "C" s32 stricmp(const char *, const char *); /* extern */
 extern void *gMK;
 
 MKProp *MKPropDescriptor::CreateInstance() {

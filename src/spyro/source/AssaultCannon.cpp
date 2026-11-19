@@ -69,8 +69,8 @@
 #include <m2c_macros.h>
 
 extern "C" M2C_UNK free(void *);                               /* extern */
-void *malloc(M2C_UNK);                              /* extern */
-s32 stricmp(s8 *, s8 *);                            /* extern */
+extern "C" void *malloc(long); /* extern */
+extern "C" int stricmp(const char *, const char *); /* extern */
 extern s32 GS_EarthTurrentFire;
 extern s32 GS_SpyroZapBurn;
 extern f32 SPYRO_BOUNCE_Y_SPEED;
