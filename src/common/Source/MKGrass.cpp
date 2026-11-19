@@ -315,18 +315,19 @@ void MKGrass_QueueDraw(const MKModel *arg0, const unsigned short *arg1) {
 
 extern "C" void free(void *);
 extern "C" s32 stricmp(const char *, const char *);
+extern "C" void *malloc(unsigned long);
 void MKGrass_ProcessGrassStripData(MKModel *arg0) {
+    s32 var_r31_total;
     const char *sp8;
     s32 temp_r3_550;
     MeshChunkExplorer *temp_r21_591;
-    s16 temp_r24_512;
+    s32 temp_r24_512;
     s16 temp_r26_493;
     s16 var_r22_593;
     s32 temp_r24_492;
     s32 var_r23_534;
     s32 var_r28_530;
     s32 var_r28_592;
-    s32 var_r31_total;
     u8 *temp_r23_603;
     u8 *temp_r5_600;
     u8 *var_r24_576;
@@ -340,13 +341,13 @@ void MKGrass_ProcessGrassStripData(MKModel *arg0) {
     if (MKHeap::Current() != NULL) {
         var_r3_502 = (u8 *) (((MKHeap *) (MKHeap::Main()))->TAlloc(temp_r24_492, NULL, 0, 0U));
     } else {
-        var_r3_502 = malloc(temp_r24_492);
+        var_r3_502 = (u8 *) malloc((unsigned long) temp_r24_492);
     }
     temp_r24_512 = MKModel_GetNmbrOfSubObjects(arg0, (SubObjectType) 0);
     if (MKHeap::Current() != NULL) {
         var_r3_521 = (u8 *) (((MKHeap *) (MKHeap::Main()))->TAlloc(temp_r24_512, NULL, 0, 0U));
     } else {
-        var_r3_521 = malloc(temp_r24_512);
+        var_r3_521 = (u8 *) malloc((unsigned long) temp_r24_512);
     }
     var_r28_530 = 0;
     memset(var_r3_502, 0, (u32) gnGrassTypes);
@@ -368,7 +369,7 @@ void MKGrass_ProcessGrassStripData(MKModel *arg0) {
         if (MKHeap::Current() != NULL) {
             var_r24_576 = (u8 *) (((MKHeap *) (MKHeap::Current()))->Alloc(((var_r28_530 - 1) * 8) + 0x10, NULL, 0));
         } else {
-            var_r24_576 = malloc(((var_r28_530 - 1) * 8) + 0x10);
+            var_r24_576 = (u8 *) malloc((unsigned long) (((var_r28_530 - 1) * 8) + 0x10));
         }
         M2C_FIELD(var_r24_576, s32 *, 0) = 0;
         M2C_FIELD(var_r24_576, s32 *, 4) = var_r28_530;
@@ -445,17 +446,17 @@ void MKGrass_Update() {
 }
 
 void MKGrass_DestroyGrassData(MKModel *arg0) {
-    void *temp_r30;
     s32 var_r31;
+    void *temp_r30;
     s32 var_r29;
 
     var_r29 = 0;
     var_r31 = 0;
     temp_r30 = M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), void **, 0x24);
-    while (var_r31 < *(s32 *) ((u8 *) temp_r30 + 4)) {
-        ((MKHeap *) *(void **) ((u8 *) temp_r30 + var_r29 + 0xC))->FreeFromAnyHeap(NULL, NULL, 0);
-        var_r31 += 1;
-        var_r29 += 8;
+    while (var_r29 < *(s32 *) ((u8 *) temp_r30 + 4)) {
+        ((MKHeap *) *(void **) ((u8 *) temp_r30 + var_r31 + 0xC))->FreeFromAnyHeap(NULL, NULL, 0);
+        var_r29 += 1;
+        var_r31 += 8;
     }
     ((MKHeap *) temp_r30)->FreeFromAnyHeap(NULL, NULL, 0);
     M2C_FIELD(M2C_FIELD(arg0->unk0, void **, 0x30), s32 *, 0x24) = 0;
@@ -504,8 +505,8 @@ void MKGrass_RemoveModel(MKModel *arg0) {
 
 extern "C" void *malloc(unsigned long);
 void MKGrass_AddModel(MKModel *arg0) {
-    s32 var_r29_883;
     s32 var_r30_882;
+    s32 var_r29_883;
     s8 *var_r28_890;
     u8 *temp_r0_893;
     u8 *temp_r0_923;
@@ -900,6 +901,7 @@ loop_33:
 
 void UpdateDebugMenus();
 void MKGrass_LevelDeinit() {
+    void ***var_r31_1591;
     MKModel *temp_r3_1655;
     MKHeap *temp_r3_1649;
     MKHeap *var_r29_1625;
@@ -907,23 +909,19 @@ void MKGrass_LevelDeinit() {
     s32 var_r30_1615;
     s32 var_r31_1616;
     void ***temp_r3_1597;
-    void ***var_r31_1591;
-    void **temp_r3_1612;
     void *temp_r4_1594;
 
     var_r31_1591 = grassModelsList;
-    temp_r3_1612 = *var_r31_1591;
-    while (temp_r3_1612 != NULL) {
-        temp_r4_1594 = *temp_r3_1612;
+    while (*var_r31_1591 != NULL) {
+        temp_r4_1594 = **var_r31_1591;
         if (temp_r4_1594 == NULL) {
             temp_r3_1597 = grassModelsList;
             grassModelsList = (void ***) ((u8 *) temp_r3_1597 + 4);
             *var_r31_1591 = *temp_r3_1597;
         } else if ((s32) M2C_FIELD(temp_r4_1594, s32 *, 0x20) == *(s32 *) MKResource::sWorkingChunkID) {
-            MKGrass_RemoveModel((MKModel *) temp_r3_1612);
+            MKGrass_RemoveModel((MKModel *) *var_r31_1591);
         }
         var_r31_1591 = (void ***) ((u8 *) var_r31_1591 + 4);
-        temp_r3_1612 = *var_r31_1591;
     }
 
     var_r30_1615 = 0;

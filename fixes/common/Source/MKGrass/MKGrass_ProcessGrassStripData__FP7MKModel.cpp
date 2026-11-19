@@ -1,18 +1,19 @@
+extern "C" void *malloc(unsigned long);
 extern "C" void free(void *);
 extern "C" s32 stricmp(const char *, const char *);
 
 void MKGrass_ProcessGrassStripData(MKModel *arg0) {
+    s32 var_r31_total;
     const char *sp8;
     s32 temp_r3_550;
     MeshChunkExplorer *temp_r21_591;
-    s16 temp_r24_512;
+    s32 temp_r24_512;
     s16 temp_r26_493;
     s16 var_r22_593;
     s32 temp_r24_492;
     s32 var_r23_534;
     s32 var_r28_530;
     s32 var_r28_592;
-    s32 var_r31_total;
     u8 *temp_r23_603;
     u8 *temp_r5_600;
     u8 *var_r24_576;
@@ -26,13 +27,13 @@ void MKGrass_ProcessGrassStripData(MKModel *arg0) {
     if (MKHeap::Current() != NULL) {
         var_r3_502 = (u8 *) (((MKHeap *) (MKHeap::Main()))->TAlloc(temp_r24_492, NULL, 0, 0U));
     } else {
-        var_r3_502 = malloc(temp_r24_492);
+        var_r3_502 = (u8 *) malloc((unsigned long) temp_r24_492);
     }
     temp_r24_512 = MKModel_GetNmbrOfSubObjects(arg0, (SubObjectType) 0);
     if (MKHeap::Current() != NULL) {
         var_r3_521 = (u8 *) (((MKHeap *) (MKHeap::Main()))->TAlloc(temp_r24_512, NULL, 0, 0U));
     } else {
-        var_r3_521 = malloc(temp_r24_512);
+        var_r3_521 = (u8 *) malloc((unsigned long) temp_r24_512);
     }
     var_r28_530 = 0;
     memset(var_r3_502, 0, (u32) gnGrassTypes);
@@ -54,7 +55,7 @@ void MKGrass_ProcessGrassStripData(MKModel *arg0) {
         if (MKHeap::Current() != NULL) {
             var_r24_576 = (u8 *) (((MKHeap *) (MKHeap::Current()))->Alloc(((var_r28_530 - 1) * 8) + 0x10, NULL, 0));
         } else {
-            var_r24_576 = malloc(((var_r28_530 - 1) * 8) + 0x10);
+            var_r24_576 = (u8 *) malloc((unsigned long) (((var_r28_530 - 1) * 8) + 0x10));
         }
         M2C_FIELD(var_r24_576, s32 *, 0) = 0;
         M2C_FIELD(var_r24_576, s32 *, 4) = var_r28_530;

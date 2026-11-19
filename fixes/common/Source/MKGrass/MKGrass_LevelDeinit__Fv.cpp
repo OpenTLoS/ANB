@@ -1,6 +1,7 @@
 void UpdateDebugMenus();
 
 void MKGrass_LevelDeinit() {
+    void ***var_r31_1591;
     MKModel *temp_r3_1655;
     MKHeap *temp_r3_1649;
     MKHeap *var_r29_1625;
@@ -8,23 +9,19 @@ void MKGrass_LevelDeinit() {
     s32 var_r30_1615;
     s32 var_r31_1616;
     void ***temp_r3_1597;
-    void ***var_r31_1591;
-    void **temp_r3_1612;
     void *temp_r4_1594;
 
     var_r31_1591 = grassModelsList;
-    temp_r3_1612 = *var_r31_1591;
-    while (temp_r3_1612 != NULL) {
-        temp_r4_1594 = *temp_r3_1612;
+    while (*var_r31_1591 != NULL) {
+        temp_r4_1594 = **var_r31_1591;
         if (temp_r4_1594 == NULL) {
             temp_r3_1597 = grassModelsList;
             grassModelsList = (void ***) ((u8 *) temp_r3_1597 + 4);
             *var_r31_1591 = *temp_r3_1597;
         } else if ((s32) M2C_FIELD(temp_r4_1594, s32 *, 0x20) == *(s32 *) MKResource::sWorkingChunkID) {
-            MKGrass_RemoveModel((MKModel *) temp_r3_1612);
+            MKGrass_RemoveModel((MKModel *) *var_r31_1591);
         }
         var_r31_1591 = (void ***) ((u8 *) var_r31_1591 + 4);
-        temp_r3_1612 = *var_r31_1591;
     }
 
     var_r30_1615 = 0;

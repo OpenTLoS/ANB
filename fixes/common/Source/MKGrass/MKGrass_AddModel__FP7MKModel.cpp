@@ -1,8 +1,8 @@
 extern "C" void *malloc(unsigned long);
 
 void MKGrass_AddModel(MKModel *arg0) {
-    s32 var_r29_883;
     s32 var_r30_882;
+    s32 var_r29_883;
     s8 *var_r28_890;
     u8 *temp_r0_893;
     u8 *temp_r0_923;
