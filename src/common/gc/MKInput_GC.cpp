@@ -78,7 +78,8 @@ s32 MKInput_GetButtonType(int arg0, MKInputDevices arg1) {
     return 0;
 }
 
-#if 0 // DRAFT: expression syntax error
+extern PADStatus padStatus[4];
+extern PADStatus oldStatus[4];
 f32 MKInput_GetStatePlatformSpecific(int arg0, MKInputDevices arg1, float *arg2) {
     f32 var_f0_109;
     f32 var_f1_106;
@@ -87,45 +88,39 @@ f32 MKInput_GetStatePlatformSpecific(int arg0, MKInputDevices arg1, float *arg2)
     var_f1_106 = 0.0f;
     var_f0_109 = 0.0f;
     if ((s32) arg1 < 4) {
-        if ((s32) arg1 < 0) {
-
-        } else {
-            switch (arg0) {                         /* irregular */
+        if ((s32) arg1 >= 0) {
+            switch (arg0) {
             case 17:
-                var_f1_106 = (f32) (s8) padStatus[(s32) arg1].unk2 / 56.0f;
-                var_f0_109 = (f32) (s8) oldStatus[(s32) arg1].unk2 / 56.0f;
+                var_f1_106 = (f32) padStatus[(s32) arg1].stickX / 56.0f;
+                var_f0_109 = (f32) oldStatus[(s32) arg1].stickX / 56.0f;
                 break;
             case 16:
-                var_f1_106 = (f32) (s8) padStatus[(s32) arg1].unk3 / 56.0f;
-                var_f0_109 = (f32) (s8) oldStatus[(s32) arg1].unk3 / 56.0f;
+                var_f1_106 = (f32) padStatus[(s32) arg1].stickY / 56.0f;
+                var_f0_109 = (f32) oldStatus[(s32) arg1].stickY / 56.0f;
                 break;
             case 19:
-                var_f1_106 = (f32) (s8) padStatus[(s32) arg1].unk4 / 44.0f;
-                var_f0_109 = (f32) (s8) oldStatus[(s32) arg1].unk4 / 44.0f;
+                var_f1_106 = (f32) padStatus[(s32) arg1].substickX / 44.0f;
+                var_f0_109 = (f32) oldStatus[(s32) arg1].substickX / 44.0f;
                 break;
             case 18:
-                var_f1_106 = (f32) (s8) padStatus[(s32) arg1].unk5 / 44.0f;
-                var_f0_109 = (f32) (s8) oldStatus[(s32) arg1].unk5 / 44.0f;
+                var_f1_106 = (f32) padStatus[(s32) arg1].substickY / 44.0f;
+                var_f0_109 = (f32) oldStatus[(s32) arg1].substickY / 44.0f;
                 break;
             case 11:
-                var_f1_106 = (f32) padStatus[(s32) arg1].unk7 / 150.0f;
-                var_f0_109 = (f32) oldStatus[(s32) arg1].unk7 / 150.0f;
+                var_f1_106 = (f32) padStatus[(s32) arg1].triggerRight / 150.0f;
+                var_f0_109 = (f32) oldStatus[(s32) arg1].triggerRight / 150.0f;
                 break;
             case 10:
-                var_f1_106 = (f32) padStatus[(s32) arg1].unk6 / 150.0f;
-                var_f0_109 = (f32) oldStatus[(s32) arg1].unk6 / 150.0f;
+                var_f1_106 = (f32) padStatus[(s32) arg1].triggerLeft / 150.0f;
+                var_f0_109 = (f32) oldStatus[(s32) arg1].triggerLeft / 150.0f;
                 break;
-            case 12:
-            case 13:
-            case 14:
-            case 15:
+            default:
                 if ((arg0 >= 0) && (arg0 < 0x15)) {
-                default:
                     temp_r6_296 = ButtonMasks[arg0];
-                    if (padStatus[(s32) arg1].unk0 & temp_r6_296) {
+                    if (padStatus[(s32) arg1].button & temp_r6_296) {
                         var_f1_106 = 1.0f;
                     }
-                    if (oldStatus[(s32) arg1].unk0 & temp_r6_296) {
+                    if (oldStatus[(s32) arg1].button & temp_r6_296) {
                         var_f0_109 = 1.0f;
                     }
                 }
@@ -138,40 +133,36 @@ f32 MKInput_GetStatePlatformSpecific(int arg0, MKInputDevices arg1, float *arg2)
     }
     return var_f1_106;
 }
-#endif
 
-#if 0 // DRAFT: expression syntax error
+extern PADStatus padStatus[4];
 s32 MKInput_GetStatus(MKInputDevices arg0) {
     s32 var_r31_326;
     s32 var_r4_322;
-    u8 temp_r3_342;
+    s8 temp_r3_342;
 
     var_r4_322 = 2;
     if ((s32) arg0 == 4) {
         var_r31_326 = 0;
-loop_2:
-        var_r4_322 = MKInput_GetStatus((MKInputDevices) var_r31_326);
-        if (var_r4_322 != 0) {
-            var_r31_326 += 1;
-            if (var_r31_326 >= 4) {
-
-            } else {
-                goto loop_2;
+        do {
+            var_r4_322 = MKInput_GetStatus((MKInputDevices) var_r31_326);
+            if (var_r4_322 == 0) {
+                break;
             }
-        }
+            var_r31_326 += 1;
+        } while (var_r31_326 < 4);
     } else if ((s32) arg0 < 4) {
-        temp_r3_342 = padStatus[(s32) arg0].unkA;
-        if ((s8) temp_r3_342 == 0) {
+        temp_r3_342 = padStatus[(s32) arg0].err;
+        if (temp_r3_342 == 0) {
             var_r4_322 = 0;
-        } else if ((s8) temp_r3_342 == -2) {
+        } else if (temp_r3_342 == -2) {
             var_r4_322 = 1;
         }
     }
     return var_r4_322;
 }
-#endif
 
-#if 0 // DRAFT: undefined identifier 'oldStatus'
+static PADStatus padStatus[4];
+static PADStatus oldStatus[4];
 void MKInput_UpdatePlatformSpecific() {
     s32 var_ctr_386;
     s32 var_r4_384;
@@ -179,14 +170,14 @@ void MKInput_UpdatePlatformSpecific() {
     u32 var_r3_382;
 
     memcpy(oldStatus, padStatus, 0x30U);
-    PADRead((PADStatus *) padStatus);
-    PADClampCircle((PADStatus *) padStatus);
+    PADRead(padStatus);
+    PADClampCircle(padStatus);
     var_r3_382 = 0;
     var_r8_383 = 0;
     var_r4_384 = 0;
     var_ctr_386 = 4;
     do {
-        if ((s8) M2C_FIELD((padStatus + var_r4_384), u8 *, 0xA) == -1) {
+        if ((s8) M2C_FIELD(((s8 *) padStatus + var_r4_384), u8 *, 0xA) == -1) {
             var_r3_382 |= 0x80000000U >> var_r8_383;
         }
         var_r8_383 += 1;
@@ -197,4 +188,3 @@ void MKInput_UpdatePlatformSpecific() {
         PADReset(var_r3_382);
     }
 }
-#endif
