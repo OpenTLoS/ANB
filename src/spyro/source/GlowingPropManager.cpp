@@ -49,7 +49,7 @@ void GlowingPropManager::Deinit() {
     var_r3_36 = var_r4_34;
     goto test_3;
 body_3:
-    temp_r0_39 = *(u32 *) var_r3_36;
+    temp_r0_39 = *(volatile u32 *) var_r3_36;
     if (temp_r0_39 < (u32) var_r31_35) {
         var_r31_35 = (MKProp ***) temp_r0_39;
     }
@@ -82,7 +82,7 @@ void GlowingPropManager::Draw() {
         (**var_r31_91)->Draw();
         var_r31_91 = (MKProp ***) ((u8 *) var_r31_91 + 4);
     }
-    for (; *this->unk0 != NULL; this->unk0 = (MKProp ***) ((u8 *) this->unk0 + 4)) {
+    for (; *this->unk0 != NULL; this->unk0 = (MKProp ***) (*(volatile u32 *) &this->unk0 + 4)) {
     }
 }
 
@@ -147,21 +147,21 @@ void GlowingProp::BeginGlowingPropDraw(MKProp *arg0) {
             temp_f1_229 = 0.5 * temp_f1_223 * -(((f64) var_f30_219 * (temp_f1_223 * temp_f1_223)) - 3.0);
             temp_f1_233 = 0.5 * temp_f1_229 * -(((f64) var_f30_219 * (temp_f1_229 * temp_f1_229)) - 3.0);
             var_f30_219 = (f32) ((f64) var_f30_219 * (0.5 * temp_f1_233 * -(((f64) var_f30_219 * (temp_f1_233 * temp_f1_233)) - 3.0)));
-        } else if (var_f30_219 < 0.0f) {
+        } else if (var_f30_219 < 0.0) {
             var_f30_219 = __float_nan;
         } else {
             sp8 = var_f30_219;
-            temp_r3_252 = M2C_BITWISE(s32, sp8) & 0x7F800000;
+            temp_r3_252 = (*(s32 *) &sp8) & 0x7F800000;
             switch (temp_r3_252) {                  /* irregular */
             case 0x7F800000:
-                if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
+                if ((*(s32 *) &sp8) & 0x7FFFFF) {
                     var_r0_262 = 1;
                 } else {
                     var_r0_262 = 2;
                 }
                 break;
             case 0x0:
-                if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
+                if ((*(s32 *) &sp8) & 0x7FFFFF) {
                     var_r0_262 = 5;
                 } else {
                     var_r0_262 = 3;

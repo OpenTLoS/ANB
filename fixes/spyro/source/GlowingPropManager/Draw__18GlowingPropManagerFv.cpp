@@ -6,6 +6,6 @@ void GlowingPropManager::Draw() {
         (**var_r31_91)->Draw();
         var_r31_91 = (MKProp ***) ((u8 *) var_r31_91 + 4);
     }
-    for (; *this->unk0 != NULL; this->unk0 = (MKProp ***) ((u8 *) this->unk0 + 4)) {
+    for (; *this->unk0 != NULL; this->unk0 = (MKProp ***) (*(volatile u32 *) &this->unk0 + 4)) {
     }
 }

@@ -11,7 +11,7 @@ void GlowingPropManager::Deinit() {
     var_r3_36 = var_r4_34;
     goto test_3;
 body_3:
-    temp_r0_39 = *(u32 *) var_r3_36;
+    temp_r0_39 = *(volatile u32 *) var_r3_36;
     if (temp_r0_39 < (u32) var_r31_35) {
         var_r31_35 = (MKProp ***) temp_r0_39;
     }
