@@ -10,7 +10,6 @@ M2C_UNK strupr(s8 *);                               /* extern */
 extern M2C_UNK gGameCubeDiscErrors;
 static s32 nCurrErr = -1;
 
-#if 0 // DRAFT: undefined identifier 'GPGetCurrentBuffer'
 void DiscErr_DrawString(char *arg0) {
     char sp8[32];
     s16 var_r29_27;
@@ -23,6 +22,7 @@ void DiscErr_DrawString(char *arg0) {
     u8 temp_r4_43;
     u8 temp_r5_41;
     extern u8 __ctype_map[];
+    extern void *GPGetCurrentBuffer(void);
 
     MKInput_Update();
     VIWaitForRetrace();
@@ -64,9 +64,8 @@ loop_4:
             goto loop_1;
         }
     }
-    DCFlushRange(((void *(*)(void)) GPGetCurrentBuffer)(), 0xA5000U);
+    DCFlushRange(GPGetCurrentBuffer(), 0xA5000U);
 }
-#endif
 
 void DiscErr_DrawErrorString() {
     DiscErr_DrawString((char *) DiscErr_GetErrorString());
