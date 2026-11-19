@@ -1,8 +1,8 @@
 void AnimProperty::LoadDone() {
-    f32 temp_f0;
-    f32 max;
-    s32 i;
     s32 off;
+    f32 temp_f0;
+    s32 i;
+    f32 max;
 
     max = 0.0f;
     i = 0;

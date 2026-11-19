@@ -7,10 +7,10 @@ void AnimProperty::Update() {
     s32 temp_r3;
     s32 temp_r5;
     s32 var_ctr;
-    s32 var_r29;
     s32 var_r30;
-    s32 var_r3;
+    s32 var_r29;
     s32 var_r6;
+    s32 var_r3;
 
     if ((u8) *(*(u8 **) KDProperty::pInstanceMem + this->unk8) == 0) {
         return;
