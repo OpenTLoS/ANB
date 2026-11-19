@@ -113,9 +113,14 @@ static s32 lit_1069 = 2;
 
 void EnemyGoal_HitSquished::Terminate() {
     Character *temp_r3_17;
+    struct Bits0xb0a {
+        u8 b0 : 3;
+        u8 flag : 1;
+        u8 b1 : 4;
+    };
 
     temp_r3_17 = this->unkC;
-    M2C_FIELD(temp_r3_17, u8 *, 0xb0a) &= ~0x10;
+    ((Bits0xb0a *) ((u8 *) temp_r3_17 + 0xb0a))->flag = 0;
     this->unkC->SetMovementType((CharacterMoveType) this->unk18);
     M2C_FIELD(this->unkC->unk630, f32 *, 0x38) = 1.0f;
     this->unk8 = 1;
@@ -926,9 +931,16 @@ void EnemyGoal_HitFall::Terminate() {
     Enemy *temp_r3_1713;
     Enemy *temp_r4_1706;
     Enemy *temp_r5_1694;
+    struct Bits0x6b5 {
+        u8 b0 : 2;
+        u8 flag : 1;
+        u8 b1 : 3;
+        u8 f1 : 1;
+        u8 f0 : 1;
+    };
 
     temp_r3_1686 = this->unkC;
-    temp_r3_1686->unk6B5 |= 0x20;
+    ((Bits0x6b5 *) ((u8 *) temp_r3_1686 + 0x6b5))->flag = 1;
     temp_r3_1690 = this->unkC;
     temp_r3_1690->unkA0 = 0.0f;
     temp_r3_1690->unkA4 = 0.0f;
@@ -936,9 +948,9 @@ void EnemyGoal_HitFall::Terminate() {
     temp_r5_1694 = this->unkC;
     temp_r5_1694->unk5E4 = M2C_FIELD(temp_r5_1694->unk5D8, f32 *, 8);
     temp_r3_1698 = this->unkC;
-    temp_r3_1698->unk6B5 &= ~2;
+    ((Bits0x6b5 *) ((u8 *) temp_r3_1698 + 0x6b5))->f1 = 0;
     temp_r3_1702 = this->unkC;
-    temp_r3_1702->unk6B5 &= ~1;
+    ((Bits0x6b5 *) ((u8 *) temp_r3_1702 + 0x6b5))->f0 = 0;
     temp_r4_1706 = this->unkC;
     if (temp_r4_1706->unkAC8 > 0.0f) {
         sp8 = temp_r4_1706->unk800.GetRegionPos();
@@ -1418,11 +1430,28 @@ void EnemyGoal_HitKnockdownSlide::Terminate() {
     Character *temp_r4_2535;
     Character *temp_r4_2564;
     Character *temp_r4_2584;
+    struct Bits0x6b5 {
+        u8 b0 : 2;
+        u8 flag : 1;
+        u8 b1 : 3;
+        u8 f1 : 1;
+        u8 f0 : 1;
+    };
+    struct Bits0x38 {
+        u8 f7 : 1;
+        u8 f6 : 1;
+        u8 rest : 6;
+    };
+    struct Bits0xb08 {
+        u8 b0 : 4;
+        u8 flag : 1;
+        u8 b1 : 3;
+    };
 
     temp_r3_2525 = this->unkC;
-    temp_r3_2525->unk6B5 &= ~2;
+    ((Bits0x6b5 *) ((u8 *) temp_r3_2525 + 0x6b5))->f1 = 0;
     temp_r3_2529 = this->unkC;
-    temp_r3_2529->unk6B5 &= ~1;
+    ((Bits0x6b5 *) ((u8 *) temp_r3_2529 + 0x6b5))->f0 = 0;
     this->unkC->StopMovement(1U);
     temp_r4_2535 = this->unkC;
     goto loop_cond;
@@ -1435,8 +1464,8 @@ loop_cond:
     ((Enemy *) this->unkC)->SetInvulnerableToMeleeAttacks(0U, 1U);
     ((Enemy *) this->unkC)->SetInvulnerableToBreathAttacks(0U, 1U);
     ((Enemy *) this->unkC)->EnableBlurFX(0U);
-    this->unk38 &= ~0x80;
-    this->unk38 &= ~0x40;
+    ((Bits0x38 *) &this->unk38)->f7 = 0;
+    ((Bits0x38 *) &this->unk38)->f6 = 0;
     temp_r4_2564 = this->unkC;
     if ((s32) M2C_FIELD(temp_r4_2564, s32 *, 0xa58) == (s32) this->unk10) {
         M2C_FIELD(temp_r4_2564, s32 *, 0xa58) = 0;
@@ -1450,7 +1479,7 @@ loop_cond:
     }
     temp_r4_2584 = this->unkC;
     if (M2C_FIELD(temp_r4_2584, f32 *, 0xac8) <= 0.0f) {
-        M2C_FIELD(temp_r4_2584, u8 *, 0xb08) |= 8;
+        ((Bits0xb08 *) ((u8 *) temp_r4_2584 + 0xb08))->flag = 1;
     }
     this->unk8 = 1;
 }
@@ -3049,8 +3078,7 @@ void EnemyGoal_HitKnockup::Activate() {
 #endif
 
 u8 EnemyGoal_HitKnockback::Update() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     Character *temp_r3_5326;
     ContextInfo *temp_r3_5327;
     s32 temp_r4_5328;
@@ -3059,13 +3087,13 @@ u8 EnemyGoal_HitKnockback::Update() {
     void *var_r4_5334;
 
     ActivateIfInactive();
-    if (this->unkC->HasAnimFinished() != 0) {
+    if ((u8) this->unkC->HasAnimFinished() != 0) {
         this->unk8 = 2;
     }
     if ((u8) this->unk10 == 0) {
         temp_r3_5326 = this->unkC;
         temp_r3_5327 = &temp_r3_5326->unk110.unk170;
-        temp_r4_5328 = temp_r3_5326->unk110.unk170.unk164;
+        temp_r4_5328 = temp_r3_5327->unk164;
         if (temp_r4_5328 > 0) {
             if (temp_r4_5328 != 0) {
                 var_r4_5334 = (s8 *) temp_r3_5327 + ((temp_r4_5328 - 1) * 0x58);
@@ -3077,10 +3105,10 @@ u8 EnemyGoal_HitKnockback::Update() {
             } else {
                 var_r0_5345 = 0U;
             }
-            if ((var_r0_5345 == 0U) && (temp_r3_5327->HitID(1U) != 0)) {
-                spC = 0;
-                sp8 = 0x145;
-                InGame_SystemMessage((MKMessage *) &sp8);
+            if ((var_r0_5345 == 0U) && ((u8) temp_r3_5327->HitID(1U) != 0)) {
+                sp8[1] = 0;
+                sp8[0] = 0x145;
+                InGame_SystemMessage((MKMessage *) &sp8[0]);
                 this->unk10 = 1;
                 KDSound_Play3d(GS_Rumble5, (MKVector3 *) ((s8 *) this->unkC->unk8 + 0x30), 0U, -1, 0.0f, 0U);
             }
@@ -3326,15 +3354,20 @@ void EnemyGoal_HitShock::Terminate() {
 u8 EnemyGoal_HitShock::Update() {
     AnimSequence *temp_r4_5872;
     AnimSequence *temp_r4_5897;
+    u8 var_r30_5893;
     Enemy *temp_r29_5856;
     Character *temp_r3_5886;
     Character *temp_r3_5912;
     Character *temp_r4_5836;
-    u8 var_r30_5893;
+    struct Bits0xb02 {
+        u8 b0 : 2;
+        u8 flag : 1;
+        u8 b1 : 5;
+    };
 
     ActivateIfInactive();
     temp_r4_5836 = this->unkC;
-    M2C_FIELD(temp_r4_5836, u8 *, 0xb02) |= 0x20;
+    ((Bits0xb02 *) ((u8 *) temp_r4_5836 + 0xb02))->flag = 1;
     if (gb.unk0->GetHeroType() == 0) {
         M2C_FIELD(gb.GetSpyro(), s8 *, 0x268) = 1;
     }
@@ -3349,12 +3382,12 @@ u8 EnemyGoal_HitShock::Update() {
             } else {
                 this->unk8 = 2;
                 temp_r3_5886 = this->unkC;
-                M2C_FIELD(temp_r3_5886, u8 *, 0xb02) &= ~0x20;
+                ((Bits0xb02 *) ((u8 *) temp_r3_5886 + 0xb02))->flag = 0;
             }
         }
     } else {
         var_r30_5893 = 0;
-        if (((Character *) temp_r29_5856)->HasAnimFinished() != 0) {
+        if ((u8) ((Character *) temp_r29_5856)->HasAnimFinished() != 0) {
             temp_r4_5897 = (AnimSequence *) M2C_FIELD(temp_r29_5856, void **, 0xa50);
             if ((temp_r4_5897 != NULL) && ((u32) temp_r4_5897->unk40 == (u32) M2C_FIELD(temp_r29_5856->unk630, u32 *, 0x20))) {
                 var_r30_5893 = 1;
@@ -3363,7 +3396,7 @@ u8 EnemyGoal_HitShock::Update() {
         if (var_r30_5893 != 0) {
             this->unk8 = 2;
             temp_r3_5912 = this->unkC;
-            M2C_FIELD(temp_r3_5912, u8 *, 0xb02) &= ~0x20;
+            ((Bits0xb02 *) ((u8 *) temp_r3_5912 + 0xb02))->flag = 0;
         }
     }
     return this->unk8;

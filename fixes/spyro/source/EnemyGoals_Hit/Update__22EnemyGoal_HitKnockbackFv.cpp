@@ -1,6 +1,5 @@
 u8 EnemyGoal_HitKnockback::Update() {
-    s32 spC;
-    s32 sp8;
+    s32 sp8[2];
     Character *temp_r3_5326;
     ContextInfo *temp_r3_5327;
     s32 temp_r4_5328;
@@ -9,13 +8,13 @@ u8 EnemyGoal_HitKnockback::Update() {
     void *var_r4_5334;
 
     ActivateIfInactive();
-    if (this->unkC->HasAnimFinished() != 0) {
+    if ((u8) this->unkC->HasAnimFinished() != 0) {
         this->unk8 = 2;
     }
     if ((u8) this->unk10 == 0) {
         temp_r3_5326 = this->unkC;
         temp_r3_5327 = &temp_r3_5326->unk110.unk170;
-        temp_r4_5328 = temp_r3_5326->unk110.unk170.unk164;
+        temp_r4_5328 = temp_r3_5327->unk164;
         if (temp_r4_5328 > 0) {
             if (temp_r4_5328 != 0) {
                 var_r4_5334 = (s8 *) temp_r3_5327 + ((temp_r4_5328 - 1) * 0x58);
@@ -27,10 +26,10 @@ u8 EnemyGoal_HitKnockback::Update() {
             } else {
                 var_r0_5345 = 0U;
             }
-            if ((var_r0_5345 == 0U) && (temp_r3_5327->HitID(1U) != 0)) {
-                spC = 0;
-                sp8 = 0x145;
-                InGame_SystemMessage((MKMessage *) &sp8);
+            if ((var_r0_5345 == 0U) && ((u8) temp_r3_5327->HitID(1U) != 0)) {
+                sp8[1] = 0;
+                sp8[0] = 0x145;
+                InGame_SystemMessage((MKMessage *) &sp8[0]);
                 this->unk10 = 1;
                 KDSound_Play3d(GS_Rumble5, (MKVector3 *) ((s8 *) this->unkC->unk8 + 0x30), 0U, -1, 0.0f, 0U);
             }
