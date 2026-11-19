@@ -274,15 +274,16 @@ void IceBossGoal_MoveToPoint::Activate() {
     this->unk60 = M2C_FIELD(&gb, f32 *, 0x30C) + 5.0f;
 }
 
-#if 0 // DRAFT: ')' expected
 void IceBossGoal_IceBreath::Terminate() {
     Enemy *temp_r4_482;
+    IceBossDescriptor *temp_desc;
     ManagedLight *temp_r4_510;
 
     temp_r4_482 = this->unkC;
-    temp_r4_482->unkB08 &= ~0x10;
+    M2C_FIELD(temp_r4_482, u8 *, 0xB08) = (M2C_FIELD(temp_r4_482, u8 *, 0xB08) & ~0x10) | ((0 << 4) & 0x10);
     M2C_FIELD(this->unkC, s8 *, 0xB20) = 1;
-    M2C_FIELD(this->unkC, f32 *, 0xFD0) = (f32) (M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unkC->unk0), f32 *, 0x2C4));
+    temp_desc = checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unkC->unk0);
+    M2C_FIELD(this->unkC, f32 *, 0xFD0) = (f32) (M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(temp_desc, f32 *, 0x2C4));
     this->unkC->unkA20 = NULL;
     this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
@@ -292,7 +293,6 @@ void IceBossGoal_IceBreath::Terminate() {
     }
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: illegal implicit conversion from 'MKVector3' to 'double'
 u8 IceBossGoal_IceBreath::Update() {
@@ -737,15 +737,16 @@ void IceBossGoal_IceBreath::Init(IceBoss *arg0) {
     this->unk10 = 5;
 }
 
-#if 0 // DRAFT: ')' expected
 void IceBossGoal_IceWave::Terminate() {
     Enemy *temp_r3_1318;
     Enemy *temp_r3_1332;
+    IceBossDescriptor *temp_desc;
     f32 var_f1_1336;
 
     temp_r3_1318 = this->unkC;
-    temp_r3_1318->unkB08 &= ~0x10;
-    M2C_FIELD(this->unkC, f32 *, 0xFD8) = (f32) (M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unkC->unk0), f32 *, 0x2C0));
+    M2C_FIELD(temp_r3_1318, u8 *, 0xB08) = (M2C_FIELD(temp_r3_1318, u8 *, 0xB08) & ~0x10) | ((0 << 4) & 0x10);
+    temp_desc = checked_cast<IceBossDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unkC->unk0);
+    M2C_FIELD(this->unkC, f32 *, 0xFD8) = (f32) (M2C_FIELD(&gb, f32 *, 0x30C) + M2C_FIELD(temp_desc, f32 *, 0x2C0));
     temp_r3_1332 = this->unkC;
     var_f1_1336 = M2C_FIELD(temp_r3_1332, f32 *, 0xFD4) - M2C_FIELD(&gb, f32 *, 0x30C);
     if (var_f1_1336 > 0.0f) {
@@ -753,7 +754,7 @@ void IceBossGoal_IceWave::Terminate() {
     } else {
         var_f1_1336 = 0.0f;
     }
-    if (var_f1_1336 < M2C_BITWISE(f32, 5.0)) {
+    if (var_f1_1336 < 5.0) {
         M2C_FIELD(temp_r3_1332, f32 *, 0xFD4) = (f32) (M2C_FIELD(&gb, f32 *, 0x30C) + 5.0f);
     }
     this->unkC->unkA20 = NULL;
@@ -761,7 +762,6 @@ void IceBossGoal_IceWave::Terminate() {
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
     this->unk8 = 1;
 }
-#endif
 
 #if 0 // DRAFT: ')' expected
 u8 IceBossGoal_IceWave::Update() {
@@ -942,7 +942,6 @@ u8 IceBossGoal_Stalactite::Update() {
 }
 #endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'Enemy *' to 'MKVector3 *'
 void IceBossGoal_Stalactite::Activate() {
     AnimSequence *temp_r4_1740;
     Enemy *temp_r3_1736;
@@ -959,9 +958,8 @@ void IceBossGoal_Stalactite::Activate() {
     this->unkC->SetInvulnerableToMeleeAttacks(1U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
     temp_r4_1755 = this->unkC;
-    ((ElementalShield *) (M2C_FIELD(temp_r4_1755, ElementalShield **, 0xFF8)))->Trigger(temp_r4_1755 + 0xF80, 10.0f, 0U);
+    ((ElementalShield *) (M2C_FIELD(temp_r4_1755, ElementalShield **, 0xFF8)))->Trigger((MKVector3 *) ((s8 *) temp_r4_1755 + 0xF80), 10.0f, 0U);
 }
-#endif
 
 #if 0 // DRAFT: undefined identifier '__vptr'
 void IceBossGoal_MeleeAttack3::Terminate() {
@@ -2289,17 +2287,15 @@ void IceBossGoal_AttackPhase1::Init(IceBoss *arg0) {
 }
 #endif
 
-#if 0 // DRAFT: illegal operand
 void IceBossGoal_SummonWeapon::Terminate() {
     Enemy *temp_r7_4542;
 
     temp_r7_4542 = this->unkC;
-    *(temp_r7_4542 + ((M2C_FIELD(temp_r7_4542, s32 *, 0xB18) * 0x28) + 0xE55)) = 0;
+    *((u8 *) temp_r7_4542 + ((M2C_FIELD(temp_r7_4542, s32 *, 0xB18) * 0x28) + 0xE55)) = 0;
     this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
     this->unk8 = 1;
 }
-#endif
 
 u8 IceBossGoal_SummonWeapon::Update() {
     ActivateIfInactive();
@@ -2345,22 +2341,20 @@ void IceBossGoal_FormShield::Activate() {
     this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
 }
 
-#if 0 // DRAFT: illegal operand
 void IceBossGoal_FormWeapon::Terminate() {
     Enemy *temp_r7_4729;
     Enemy *temp_r7_4738;
 
     temp_r7_4729 = this->unkC;
-    *(temp_r7_4729 + ((M2C_FIELD(temp_r7_4729, s32 *, 0xB18) * 0x28) + 0xE55)) = 0;
+    *((u8 *) temp_r7_4729 + ((M2C_FIELD(temp_r7_4729, s32 *, 0xB18) * 0x28) + 0xE55)) = 0;
     M2C_FIELD(this->unkC, s8 *, 0xB20) = 0;
     M2C_FIELD(this->unkC, s8 *, 0xFB9) = 0;
     temp_r7_4738 = this->unkC;
-    *(temp_r7_4738 + ((M2C_FIELD(temp_r7_4738, s32 *, 0xB18) * 0x28) + 0xE54)) = 0;
+    *((u8 *) temp_r7_4738 + ((M2C_FIELD(temp_r7_4738, s32 *, 0xB18) * 0x28) + 0xE54)) = 0;
     this->unkC->SetInvulnerableToMeleeAttacks(0U, 1U);
     this->unkC->SetInvulnerableToBreathAttacks(0U, 1U);
     this->unk8 = 1;
 }
-#endif
 
 u8 IceBossGoal_FormWeapon::Update() {
     ActivateIfInactive();
