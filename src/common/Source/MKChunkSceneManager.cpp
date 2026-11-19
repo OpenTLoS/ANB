@@ -48,13 +48,13 @@ void MKChunkSceneManager::PostDrawWater() {
     s32 temp_r0_29;
     s32 var_r30_23;
     s32 var_r31_24;
-    void *temp_r3_28;
+    MKLevelChunk *temp_r3_28;
 
     for (var_r31_24 = 0, var_r30_23 = 0; var_r31_24 < M2C_FIELD(this, s32 *, 0xEC); var_r31_24 += 1, var_r30_23 += 4) {
-        temp_r3_28 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_23);
+        temp_r3_28 = *(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_23);
         temp_r0_29 = M2C_FIELD(temp_r3_28, s32 *, 0x90);
         if (((temp_r0_29 == 9) || (temp_r0_29 == 0xC)) && (M2C_FIELD(temp_r3_28, s32 *, 0x138) & 1)) {
-            M2C_FIELD(M2C_FIELD(temp_r3_28, void **, 8), M2C_UNK (**)(void *), 0x78)(temp_r3_28);
+            temp_r3_28->PostDrawWater();
         }
     }
 }
@@ -280,13 +280,13 @@ void MKChunkSceneManager::EnableTerrainModel(const char *arg0, bool arg1) {
     s32 temp_r0_394;
     s32 var_r30_388;
     s32 var_r31_389;
-    void *temp_r3_393;
+    MKLevelChunk *temp_r3_393;
 
     for (var_r30_388 = 0, var_r31_389 = 0; var_r30_388 < M2C_FIELD(this, s32 *, 0xEC); var_r30_388 += 1, var_r31_389 += 4) {
-        temp_r3_393 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r31_389);
+        temp_r3_393 = *(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r31_389);
         temp_r0_394 = M2C_FIELD(temp_r3_393, s32 *, 0x90);
         if ((temp_r0_394 == 9) || (temp_r0_394 == 0xC)) {
-            M2C_FIELD(M2C_FIELD(temp_r3_393, void **, 8), M2C_UNK (**)(void *, const char *, bool), 0x88)(temp_r3_393, arg0, arg1);
+            temp_r3_393->EnableTerrainModel(arg0, arg1);
         }
     }
 }
@@ -298,11 +298,11 @@ s32 MKChunkSceneManager::GetCollisionManager() {
 void MKChunkSceneManager::SetActivePoint(const MKVector3 &arg0) {
     s32 var_r30_438;
     s32 var_r31_437;
-    void *temp_r3_443;
+    MKLevelChunk *temp_r3_443;
 
     for (var_r31_437 = 0, var_r30_438 = 0; var_r31_437 < M2C_FIELD(this, s32 *, 0xEC); var_r31_437 += 1, var_r30_438 += 4) {
-        temp_r3_443 = *(void **)((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_438);
-        M2C_FIELD(M2C_FIELD(temp_r3_443, void **, 8), M2C_UNK (**)(void *, const MKVector3 *), 0x14)(temp_r3_443, &arg0);
+        temp_r3_443 = *(MKLevelChunk **)((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_438);
+        temp_r3_443->SetActivePoint(arg0);
     }
 }
 
@@ -417,12 +417,12 @@ s32 MKChunkSceneManager::IsChunkLoaded(const char *arg0) {
 void MKChunkSceneManager::CalculateUpdateDistances() {
     s32 var_r30_751;
     s32 var_r31_750;
-    void *temp_r3_762;
+    MKLevelChunk *temp_r3_762;
 
     for (var_r31_750 = 0, var_r30_751 = 0; var_r31_750 < M2C_FIELD(this, s32 *, 0xEC); var_r31_750 += 1, var_r30_751 += 4) {
         SetWorkingChunk(*(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_751));
-        temp_r3_762 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_751);
-        M2C_FIELD(M2C_FIELD(temp_r3_762, void **, 8), M2C_UNK (**)(void *), 0x28)(temp_r3_762);
+        temp_r3_762 = *(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_751);
+        temp_r3_762->CalculateUpdateDistances();
         SetWorkingChunk(0);
     }
 }
@@ -430,12 +430,12 @@ void MKChunkSceneManager::CalculateUpdateDistances() {
 void MKChunkSceneManager::CalculateVisibility(bool arg0) {
     s32 var_r30_795;
     s32 var_r31_796;
-    void *temp_r3_808;
+    MKLevelChunk *temp_r3_808;
 
     for (var_r31_796 = 0, var_r30_795 = 0; var_r31_796 < M2C_FIELD(this, s32 *, 0xEC); var_r31_796 += 1, var_r30_795 += 4) {
         SetWorkingChunk(*(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_795));
-        temp_r3_808 = *(void **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_795);
-        M2C_FIELD(M2C_FIELD(temp_r3_808, void **, 8), M2C_UNK (**)(void *, bool), 0x24)(temp_r3_808, arg0);
+        temp_r3_808 = *(MKLevelChunk **) ((s8 *) M2C_FIELD(this, void ***, 0xE8) + var_r30_795);
+        temp_r3_808->CalculateVisibility(arg0);
         SetWorkingChunk(0);
     }
 }
