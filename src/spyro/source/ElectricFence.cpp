@@ -57,7 +57,6 @@ extern s32 GS_SpyroZapBurn;
 extern void **gMK;
 extern s32 gViewSeed;
 
-#if 0 // DRAFT: illegal implicit conversion from 'unsigned char *' to 'MKVector3 *'
 void ElectricFence::AllocBeams() {
     f64 sp10;
     f64 sp8;
@@ -101,7 +100,7 @@ void ElectricFence::AllocBeams() {
     var_r28_86 = 0;
     var_r31_87 = 0;
     do {
-        temp_r30_95 = this + var_r31_87;
+        temp_r30_95 = ((u8 *) this) + var_r31_87;
         temp_r4_100 = ((u8 *) this->unk4C) + ((MKRand_Int((int *) &gViewSeed, 0, this->unk50) * 0x70) + 0x30);
         M2C_FIELD(temp_r30_95, f64 *, 0xD8) = (f64) M2C_FIELD(temp_r4_100, f64 *, 0);
         M2C_FIELD(temp_r30_95, f64 *, 0xE0) = (f64) M2C_FIELD(temp_r4_100, f64 *, 8);
@@ -113,16 +112,14 @@ void ElectricFence::AllocBeams() {
     var_r28_116 = 0;
     var_r31_117 = 0;
     do {
-        temp_r29_119 = this + var_r31_117;
+        temp_r29_119 = ((u8 *) this) + var_r31_117;
         if ((u32) M2C_FIELD(temp_r29_119, u32 *, 0xD0) == 0U) {
-            ((EnergyBeam *) (M2C_FIELD(temp_r30_115, EnergyBeam **, 0x80)))->SpawnEnergyBeam((MKVector3 *) &this->unk100, ((u8 *) temp_r29_119) + 0xD8, 2.0f);
-            M2C_FIELD(temp_r29_119, u32 *, 0xD0) = (u32) M2C_ERROR(/* Read from unset register $r3 */);
+            M2C_FIELD(temp_r29_119, u32 *, 0xD0) = (u32) ((EnergyBeam *) (M2C_FIELD(temp_r30_115, EnergyBeam **, 0x80)))->SpawnEnergyBeam((MKVector3 *) &this->unk100, (MKVector3 *) (((u8 *) temp_r29_119) + 0xD8), 2.0f);
         }
         var_r28_116 += 1;
         var_r31_117 += 0x18;
     } while (var_r28_116 < 2);
 }
-#endif
 
 void ElectricFence::FreeBeams() {
     s32 temp_r28_158;

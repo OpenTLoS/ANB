@@ -1,4 +1,4 @@
-void EnergyBeam::SpawnEnergyBeam(MKVector3 *arg0, MKVector3 *arg1, float arg2) {
+EnergyBeam::Beam *EnergyBeam::SpawnEnergyBeam(MKVector3 *arg0, MKVector3 *arg1, float arg2) {
     f32 temp_f27_932;
     f32 temp_f27_962;
     f32 temp_f28_927;
@@ -19,7 +19,7 @@ void EnergyBeam::SpawnEnergyBeam(MKVector3 *arg0, MKVector3 *arg1, float arg2) {
 
     temp_r6_898 = this->unk90;
     if ((u32) M2C_FIELD(temp_r6_898, u32 *, -4) == 0U) {
-        return;
+        return NULL;
     }
     temp_r6_905 = (MKHeap *) ((s8 *) temp_r6_898 - 4);
     this->unk90 = temp_r6_905;
@@ -57,4 +57,5 @@ void EnergyBeam::SpawnEnergyBeam(MKVector3 *arg0, MKVector3 *arg1, float arg2) {
         } while (var_r27_918 < 8);
         UpdateTargetVelocities((EnergyBeam::Beam *) temp_r29_907);
     }
+    return (EnergyBeam::Beam *) temp_r29_907;
 }

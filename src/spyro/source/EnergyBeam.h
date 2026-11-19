@@ -24,7 +24,7 @@ public:
     void ResetSafePositions(EnergyBeam::Beam *);
     void UpdateTargetVelocities(EnergyBeam::Beam *);
     void FreeEnergyBeam(EnergyBeam::Beam *);
-    void SpawnEnergyBeam(MKVector3 *, MKVector3 *, float);
+    EnergyBeam::Beam *SpawnEnergyBeam(MKVector3 *, MKVector3 *, float);
     /* 0x090 */ MKHeap* unk90;
     /* 0x094 */ KDSpline unk94;
     /* 0x0a8 */ MKMaterial* unkA8;
