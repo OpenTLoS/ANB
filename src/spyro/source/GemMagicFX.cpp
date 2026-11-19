@@ -177,7 +177,6 @@ void GemMagicFX::Deinit() {
     MKHeap *var_r3_256;
     MKHeap *var_r4_254;
     u32 temp_r0_259;
-    u32 temp_r0_264;
     u32 temp_r0_278;
 
     temp_r31_240 = this->unk50;
@@ -196,9 +195,8 @@ body_6:
         var_r31_255 = (MKHeap *) temp_r0_259;
     }
 test_6:
-    var_r3_256 = (MKHeap *) ((u8 *) var_r3_256 - 4);
-    temp_r0_264 = M2C_FIELD(var_r3_256, u32 *, 0);
-    if (temp_r0_264 != 0U) {
+    var_r3_256 = (MKHeap *) ((u32 *) var_r3_256 - 1);
+    if (*(u32 *) var_r3_256 != 0U) {
         goto body_6;
     }
     if ((s32 *) var_r3_256 != &gEmptyPtrListDL) {
@@ -715,8 +713,8 @@ void GemMagicFX::Init() {
     u8 *temp_r3_1053;
     u8 *temp_r3_1059;
     s32 var_ctr_1051;
-    s32 var_r28_1081;
     s32 var_r30_1082;
+    s32 var_r28_1081;
     ShapedTrailFX *temp_r3_1087;
     MKVector4 src;
     MKVector4 dst;
@@ -731,14 +729,12 @@ void GemMagicFX::Init() {
     var_r5_1047 = (u8 *) this->unk4C;
     this->unk4C = (MKHeap *) (var_r5_1047 + 0x500);
     *(u32 *) (var_r5_1047 + 0x500) = 0;
-    var_ctr_1051 = 0x14;
-    do {
+    for (var_ctr_1051 = 0x14; var_ctr_1051 != 0; var_ctr_1051--) {
         temp_r3_1053 = (u8 *) this->unk4C;
         this->unk4C = (MKHeap *) (temp_r3_1053 + 4);
         *(u32 *) (temp_r3_1053 + 4) = (u32) var_r5_1047;
         var_r5_1047 += 0x40;
-        var_ctr_1051 -= 1;
-    } while (var_ctr_1051 != 0);
+    }
     temp_r3_1059 = (u8 *) this->unk4C;
     this->unk4C = (MKHeap *) (temp_r3_1059 + 4);
     *(u32 *) (temp_r3_1059 + 4) = 0;
@@ -758,7 +754,7 @@ void GemMagicFX::Init() {
         src.unkC = 1.0f;
         dst = src;
         M2C_FIELD(this->unk50, s32 *, var_r30_1082) = (s32) temp_r3_1087;
-        ((ShapedTrailFX *) M2C_FIELD(this->unk50, s32 *, var_r30_1082))->InitData(NULL, lit_697, "fx_362", lit_698, dst, lit_699, 1U, 0.3f);
+        ((ShapedTrailFX *) M2C_FIELD(this->unk50, s32 *, var_r30_1082))->InitData(NULL, -1, "fx_362", 3, dst, 0.7f, 1U, 0.3f);
         var_r28_1081 += 1;
         M2C_FIELD(this->unk50, u8 *, var_r30_1082 + 4) = 0;
         var_r30_1082 += 8;

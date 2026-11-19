@@ -4,7 +4,6 @@ void GemMagicFX::Deinit() {
     MKHeap *var_r3_256;
     MKHeap *var_r4_254;
     u32 temp_r0_259;
-    u32 temp_r0_264;
     u32 temp_r0_278;
 
     temp_r31_240 = this->unk50;
@@ -23,9 +22,8 @@ body_6:
         var_r31_255 = (MKHeap *) temp_r0_259;
     }
 test_6:
-    var_r3_256 = (MKHeap *) ((u8 *) var_r3_256 - 4);
-    temp_r0_264 = M2C_FIELD(var_r3_256, u32 *, 0);
-    if (temp_r0_264 != 0U) {
+    var_r3_256 = (MKHeap *) ((u32 *) var_r3_256 - 1);
+    if (*(u32 *) var_r3_256 != 0U) {
         goto body_6;
     }
     if ((s32 *) var_r3_256 != &gEmptyPtrListDL) {
