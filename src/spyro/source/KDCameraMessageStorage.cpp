@@ -79,7 +79,7 @@ s32 KDMessageStorage::CanMessageBeStored(int arg0) {
     var_r5_83 = 0;
     var_ctr_84 = this->unk10;
     while (var_ctr_84 > 0) {
-        if (arg0 == M2C_FIELD(this->unkC, s32 *, var_r5_83 + 8)) {
+        if (arg0 == *(s32 *) ((u32) this->unkC + var_r5_83 + 8)) {
             return 1;
         }
         var_r5_83 += 0xC;
@@ -118,10 +118,10 @@ void KDMessageStorage::StoreMessage(MKMessage *arg0) {
 
 extern "C" void free(void *);
 void KDMessageStorage::Deinit() {
+    s32 var_r31_194;
     MKHeap *temp_r30_198;
     MKHeap *temp_r30_218;
     s32 var_r29_193;
-    s32 var_r31_194;
 
     var_r29_193 = 0;
     var_r31_194 = 0;
@@ -163,7 +163,7 @@ void KDMessageStorage::Init(KDMessageStorageDescriptor *arg0, int arg1) {
     this->unk10 = 0;
     do {
         temp_r4_251 = this->unk10;
-        temp_r3_255 = M2C_FIELD(this->unkC, s32 *, (temp_r4_251 * 0xC) + 4);
+        temp_r3_255 = *(s32 *) ((u32) this->unkC + (temp_r4_251 * 0xC) + 4);
         if (temp_r3_255 != 0) {
             this->unk10 = temp_r4_251 + 1;
         }
@@ -180,17 +180,14 @@ void KDMessageStorage::Init(KDMessageStorageDescriptor *arg0, int arg1) {
     var_r3_281 = 0;
     temp_r0_282 = this->unk10;
     var_ctr_283 = temp_r0_282;
-    if (temp_r0_282 > 0) {
-        do {
-            var_r5_289 = var_r29_280;
-            temp_r0_290 = M2C_FIELD(this->unkC, s32 *, var_r3_281 + 4);
-            if (temp_r0_290 > var_r29_280) {
-                var_r5_289 = temp_r0_290;
-            }
-            var_r29_280 = var_r5_289;
-            var_r3_281 += 0xC;
-            var_ctr_283 -= 1;
-        } while (var_ctr_283 != 0);
+    for (; var_ctr_283 > 0; var_ctr_283 -= 1) {
+        var_r5_289 = var_r29_280;
+        temp_r0_290 = M2C_FIELD(this->unkC, s32 *, var_r3_281 + 4);
+        if (temp_r0_290 > var_r29_280) {
+            var_r5_289 = temp_r0_290;
+        }
+        var_r29_280 = var_r5_289;
+        var_r3_281 += 0xC;
     }
     var_r28_299 = 0;
     var_r30_300 = 0;

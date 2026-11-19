@@ -1,9 +1,9 @@
 extern "C" void free(void *);
 void KDMessageStorage::Deinit() {
+    s32 var_r31_194;
     MKHeap *temp_r30_198;
     MKHeap *temp_r30_218;
     s32 var_r29_193;
-    s32 var_r31_194;
 
     var_r29_193 = 0;
     var_r31_194 = 0;
