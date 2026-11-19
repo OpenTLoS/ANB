@@ -908,9 +908,9 @@ void SpeedwayCynder::FlinchEnter() {
 }
 
 u8 SpeedwayCynder::AnyToBiteTransition() {
-    f64 sp20;
+    volatile f64 sp20;
     f64 sp18;
-    f64 sp10;
+    volatile f64 sp10;
     f64 sp8;
     SpeedWaySpyro *temp_r4_1715;
     SpeedWaySpyro *temp_r4_1733;
@@ -1438,13 +1438,11 @@ void SpeedwayCynder::Init() {
     }
     M2C_FIELD(this, u32 **, 0x3FC) = var_r3_2810;
     M2C_FIELD(var_r3_2810, u32 *, 0) = 0U;
-    var_ctr_2823 = 0xA;
-    do {
+    for (var_ctr_2823 = 0; var_ctr_2823 < 0xA; var_ctr_2823++) {
         temp_r3_2825 = M2C_FIELD(this, u32 **, 0x3FC) + 1;
         M2C_FIELD(this, u32 **, 0x3FC) = temp_r3_2825;
         M2C_FIELD(temp_r3_2825, s32 *, 0) = 0xDEADBEEF;
-        var_ctr_2823 -= 1;
-    } while (var_ctr_2823 != 0);
+    }
     temp_r3_2830 = M2C_FIELD(this, u32 **, 0x3FC) + 1;
     M2C_FIELD(this, u32 **, 0x3FC) = temp_r3_2830;
     M2C_FIELD(temp_r3_2830, s32 *, 0) = 0;

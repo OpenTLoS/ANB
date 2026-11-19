@@ -1,7 +1,7 @@
 u8 SpeedwayCynder::AnyToBiteTransition() {
-    f64 sp20;
+    volatile f64 sp20;
     f64 sp18;
-    f64 sp10;
+    volatile f64 sp10;
     f64 sp8;
     SpeedWaySpyro *temp_r4_1715;
     SpeedWaySpyro *temp_r4_1733;
