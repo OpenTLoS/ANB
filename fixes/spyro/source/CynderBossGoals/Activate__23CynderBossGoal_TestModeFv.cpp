@@ -13,5 +13,6 @@ void CynderBossGoal_TestMode::Activate() {
     temp_r5_5413 = this->unk20;
     M2C_FIELD(temp_r5_5413, s32 *, 0x10) = 1;
     M2C_FIELD(temp_r5_5413, s32 *, 0x14) = 0xA;
-    this->unk50 = M2C_FIELD(&gb, f32 *, 0x30C) + 5.0f;
+    f32 temp_f0_5 = 5.0f;
+    this->unk50 = M2C_FIELD(&gb, f32 *, 0x30C) + temp_f0_5;
 }

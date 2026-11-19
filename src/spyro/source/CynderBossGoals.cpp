@@ -942,7 +942,8 @@ void CynderGoal_FlyingAttackMode::Terminate() {
         var_r31_1720 = 1;
     }
     if (var_r31_1720 != 0) {
-        this->unkC->unkF14 = M2C_FIELD(&gb, f32 *, 0x30C) + 30.0f;
+        f32 temp_f0_30 = 30.0f;
+        this->unkC->unkF14 = M2C_FIELD(&gb, f32 *, 0x30C) + temp_f0_30;
         return;
     }
     this->unkC->unkF14 = 0.0f;
@@ -2839,7 +2840,8 @@ void CynderBossGoal_TestMode::Activate() {
     temp_r5_5413 = this->unk20;
     M2C_FIELD(temp_r5_5413, s32 *, 0x10) = 1;
     M2C_FIELD(temp_r5_5413, s32 *, 0x14) = 0xA;
-    this->unk50 = M2C_FIELD(&gb, f32 *, 0x30C) + 5.0f;
+    f32 temp_f0_5 = 5.0f;
+    this->unk50 = M2C_FIELD(&gb, f32 *, 0x30C) + temp_f0_5;
 }
 
 void CynderBossGoal_TestMode::Deinit() {
