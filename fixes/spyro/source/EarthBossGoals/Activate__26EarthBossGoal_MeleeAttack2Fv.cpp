@@ -22,7 +22,7 @@ void EarthBossGoal_MeleeAttack2::Activate() {
     temp_r4_1432 = this->unkC;
     goto loop_check;
 loop_2:
-    temp_r4_1432->unkA1C += 4;
+    temp_r4_1432->unkA1C += 1;
 loop_check:
     if ((u32) *temp_r4_1432->unkA1C != 0) {
         goto loop_2;

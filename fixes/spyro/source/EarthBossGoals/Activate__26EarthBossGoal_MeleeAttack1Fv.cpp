@@ -22,7 +22,7 @@ void EarthBossGoal_MeleeAttack1::Activate() {
     temp_r4_1780 = this->unkC;
     goto loop_check;
 loop_2:
-    temp_r4_1780->unkA1C += 4;
+    temp_r4_1780->unkA1C += 1;
 loop_check:
     if ((u32) *temp_r4_1780->unkA1C != 0) {
         goto loop_2;
@@ -53,6 +53,5 @@ loop_check:
     this->unkC->SetInvulnerableToBreathAttacks(1U, 1U);
     this->unk10 = 0.0f;
     this->unk14 = 0;
-    MKVector3 sp8 = this->unkC->unk870.GetPos();
-    ((EarthBossArm *) (M2C_FIELD(this->unkC, EarthBossArm **, 0xCC0)))->Aim(sp8);
+    ((EarthBossArm *) (M2C_FIELD(this->unkC, EarthBossArm **, 0xCC0)))->Aim(this->unkC->unk870.GetPos());
 }
