@@ -81,24 +81,22 @@ void KDSP_Subtitles::Parse(KDSynkerHeap *arg0, const char *arg1) {
     u8 sp8[3];
     s32 align;
     s32 base;
-    s32 size;
     s32 idx;
+    u8 *cur;
     s32 spaces;
     s32 field;
-    u8 *cur;
     s32 c;
 
-    size = this->unkA0;
-    if (size > 0) {
+    if (this->unkA0 > 0) {
         align = arg0->unk8 - 1;
         base = arg0->unk0;
-        arg0->unk0 = base + ((size + align) & ~align);
-        this->unk98 = (u8 *) MKArchive_Load(arg1, NULL, (void *) base, size);
+        arg0->unk0 = base + ((this->unkA0 + align) & ~align);
+        this->unk98 = (u8 *) MKArchive_Load(arg1, NULL, (void *) base, this->unkA0);
         spaces = 0;
         field = 0;
         cur = this->unk98;
         sp8[2] = 0;
-        while (((s32) (cur - this->unk98) < size) && (this->unk9C < 0x26)) {
+        while (((s32) (cur - this->unk98) < this->unkA0) && (this->unk9C < 0x26)) {
             c = (s8) *cur;
             if (c == 13 || c == 10) {
                 spaces = 0;
