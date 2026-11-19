@@ -2,31 +2,31 @@ s32 Attributes::LoadLine(UIDataLine *arg0) {
     s8 *sp8;
     s32 var_r30_116;
 
-    if (((MKIniLine *) arg0)->LoadVector4("colour", (MKVector4 *) this, 0) != 0) {
+    if ((u8) ((MKIniLine *) arg0)->LoadVector4("colour", (MKVector4 *) this, 0) != 0) {
         this->unk40 |= 1;
         return 1;
     }
-    if (((MKIniLine *) arg0)->LoadVector3("position", &this->unk10, 0) != 0) {
+    if ((u8) ((MKIniLine *) arg0)->LoadVector3("position", &this->unk10, 0) != 0) {
         this->unk40 |= 2;
         return 1;
     }
-    if (((MKIniLine *) arg0)->LoadVector3("rotation", &this->unk20, 0) != 0) {
+    if ((u8) ((MKIniLine *) arg0)->LoadVector3("rotation", &this->unk20, 0) != 0) {
         this->unk40 |= 4;
         return 1;
     }
-    if (((MKIniLine *) arg0)->LoadFloat("scale", &this->unk30, 0) != 0) {
+    if ((u8) ((MKIniLine *) arg0)->LoadFloat("scale", &this->unk30, 0) != 0) {
         this->unk40 |= 8;
         return 1;
     }
-    if (((MKIniLine *) arg0)->LoadFloat("width", &this->unk34, 0) != 0) {
+    if ((u8) ((MKIniLine *) arg0)->LoadFloat("width", &this->unk34, 0) != 0) {
         this->unk40 |= 0x10;
         return 1;
     }
-    if (((MKIniLine *) arg0)->LoadFloat("height", &this->unk38, 0) != 0) {
+    if ((u8) ((MKIniLine *) arg0)->LoadFloat("height", &this->unk38, 0) != 0) {
         this->unk40 |= 0x10;
         return 1;
     }
-    if (((MKIniLine *) arg0)->IsField("alignment") != 0) {
+    if ((u8) ((MKIniLine *) arg0)->IsField("alignment") != 0) {
         var_r30_116 = 0;
         this->unk40 |= 0x20;
         sp8 = NULL;
