@@ -112,8 +112,7 @@ void MagicDrain::Draw() {
 
 }
 
-#if 0 // DRAFT: identifier 'MagicDrain::Update()' redeclared was declared as: 'void * ()' now declared as: 'void ()'
-void MagicDrain::Update() {
+void *MagicDrain::Update() {
     MKVector3 sp68;
     f64 sp60;
     f64 sp58;
@@ -160,7 +159,7 @@ void MagicDrain::Update() {
                 sp50 = (f64) sp20;
                 sp58 = (f64) sp28;
                 sp60 = (f64) sp30;
-                KDRand_Vector(sp68, *((MKVector3 *) &sp58));
+                sp68 = KDRand_Vector(*((MKVector3 *) &sp58), *((MKVector3 *) &sp48));
                 ((GemMagicFX *) (M2C_FIELD(&gb, GemMagicFX **, 0x238)))->Emit(*this->unk154, sp68, this->unk150, *((MKVector4 *) &sp38), 0U);
                 KDSound_Play3d(GS_ELExtra3, this->unk154, 0U, -1, 0.0f, 0U);
                 if ((u8) M2C_FIELD(&gb, u8 *, 0x3B5) == 0) {
@@ -203,10 +202,8 @@ void MagicDrain::Update() {
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: identifier 'MagicDrain::Resolve()' redeclared was declared as: 'float ()' now declared as: 'void ()'
-void MagicDrain::Resolve() {
+f32 MagicDrain::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -248,7 +245,6 @@ void MagicDrain::Resolve() {
         ((LightManager *) (M2C_FIELD(&gb, LightManager **, 0x80)))->EnableLight(temp_r4_393, 0U);
     }
 }
-#endif
 
 s32 MagicDrain::LoadDone() {
     Projectile::LoadDone();
