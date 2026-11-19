@@ -1,11 +1,11 @@
 s32 PauseMenu_Update() {
     KDSynkerPlayer3 *temp_r3_279;
-    u8 var_r29_275;
     u8 var_r31_277;
     void *temp_r30_278;
+    bool var_r29_275;
 
     if ((UISystem *) pSystem != NULL) {
-        if (((u8) bAllowStartToQuit != 0) && (UIControls_Pressed((FrontEndControls) 3, -1) != 0)) {
+        if (((u8) bAllowStartToQuit != 0) && ((u8) UIControls_Pressed((FrontEndControls) 3, -1) != 0)) {
             KDSound_Play(GS_MenuCancel, 0U, -1);
             M2C_FIELD(((UIContainer *) pSystem)->FindChild("main"), s8 *, 0xD1) = 1;
             pSystem->ClearStack(NULL);
@@ -23,10 +23,10 @@ s32 PauseMenu_Update() {
             var_r31_277 = 0;
             temp_r30_278 = M2C_FIELD(&gb, void **, 0xC);
             temp_r3_279 = M2C_FIELD(temp_r30_278, KDSynkerPlayer3 **, 0x78);
-            if (((temp_r3_279 != NULL) && (temp_r3_279->IsPlaying() != 0)) || (((s32) M2C_FIELD(temp_r30_278, s32 *, 0x74) == 2) && (((KDStateMachine<CutsceneSystem> *) (((u8 *) temp_r30_278) + 0x24))->GetState() == 2))) {
+            if (((temp_r3_279 != NULL) && ((u8) temp_r3_279->IsPlaying() != 0)) || (((s32) M2C_FIELD(temp_r30_278, s32 *, 0x74) == 2) && (((KDStateMachine<CutsceneSystem> *) (((u8 *) temp_r30_278) + 0x24))->GetState() == 2))) {
                 var_r31_277 = 1;
             }
-            if ((var_r31_277 == 0) && (KDSound_IsChronoSoundWarpEnabled() == 0)) {
+            if ((var_r31_277 == 0) && ((u8) KDSound_IsChronoSoundWarpEnabled() == 0)) {
                 var_r29_275 = 0;
             }
             KDSound_PauseMusic(0U, var_r29_275);

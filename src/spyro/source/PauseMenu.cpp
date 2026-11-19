@@ -165,12 +165,12 @@ void PauseMenu_Draw() {
 
 s32 PauseMenu_Update() {
     KDSynkerPlayer3 *temp_r3_279;
-    u8 var_r29_275;
     u8 var_r31_277;
     void *temp_r30_278;
+    bool var_r29_275;
 
     if ((UISystem *) pSystem != NULL) {
-        if (((u8) bAllowStartToQuit != 0) && (UIControls_Pressed((FrontEndControls) 3, -1) != 0)) {
+        if (((u8) bAllowStartToQuit != 0) && ((u8) UIControls_Pressed((FrontEndControls) 3, -1) != 0)) {
             KDSound_Play(GS_MenuCancel, 0U, -1);
             M2C_FIELD(((UIContainer *) pSystem)->FindChild("main"), s8 *, 0xD1) = 1;
             pSystem->ClearStack(NULL);
@@ -188,10 +188,10 @@ s32 PauseMenu_Update() {
             var_r31_277 = 0;
             temp_r30_278 = M2C_FIELD(&gb, void **, 0xC);
             temp_r3_279 = M2C_FIELD(temp_r30_278, KDSynkerPlayer3 **, 0x78);
-            if (((temp_r3_279 != NULL) && (temp_r3_279->IsPlaying() != 0)) || (((s32) M2C_FIELD(temp_r30_278, s32 *, 0x74) == 2) && (((KDStateMachine<CutsceneSystem> *) (((u8 *) temp_r30_278) + 0x24))->GetState() == 2))) {
+            if (((temp_r3_279 != NULL) && ((u8) temp_r3_279->IsPlaying() != 0)) || (((s32) M2C_FIELD(temp_r30_278, s32 *, 0x74) == 2) && (((KDStateMachine<CutsceneSystem> *) (((u8 *) temp_r30_278) + 0x24))->GetState() == 2))) {
                 var_r31_277 = 1;
             }
-            if ((var_r31_277 == 0) && (KDSound_IsChronoSoundWarpEnabled() == 0)) {
+            if ((var_r31_277 == 0) && ((u8) KDSound_IsChronoSoundWarpEnabled() == 0)) {
                 var_r29_275 = 0;
             }
             KDSound_PauseMusic(0U, var_r29_275);
@@ -202,17 +202,16 @@ s32 PauseMenu_Update() {
 }
 
 void PauseMenu_Reset(const char *arg0) {
-    s32 spC;
-    s32 sp8;
+    UIMessage msg;
     KDSynkerPlayer3 *temp_r3_410;
-    u8 var_r31_407;
+    bool var_r31_407;
     void *temp_r30_409;
 
     UIControls_Reset();
     if ((UISystem *) pSystem != NULL) {
-        sp8 = 1;
-        spC = 0;
-        pSystem->Message((UIMessage *) &sp8);
+        msg.unk0 = 1;
+        msg.unk4 = 0;
+        pSystem->Message(&msg);
         if (arg0 == NULL) {
             if (((s32) M2C_FIELD(GameData::gameData, s32 *, 0x164) > 0) && ((u32) (((u8) GameData::gameData[0x18A] >> 7U) & 1) == 1)) {
                 pSystem->PushScreen("main");
@@ -234,7 +233,7 @@ void PauseMenu_Reset(const char *arg0) {
     var_r31_407 = 0;
     temp_r30_409 = M2C_FIELD(&gb, void **, 0xC);
     temp_r3_410 = M2C_FIELD(temp_r30_409, KDSynkerPlayer3 **, 0x78);
-    if (((temp_r3_410 != NULL) && (temp_r3_410->IsPlaying() != 0)) || (((s32) M2C_FIELD(temp_r30_409, s32 *, 0x74) == 2) && (((KDStateMachine<CutsceneSystem> *) (((u8 *) temp_r30_409) + 0x24))->GetState() == 2))) {
+    if (((temp_r3_410 != NULL) && ((u8) temp_r3_410->IsPlaying() != 0)) || (((s32) M2C_FIELD(temp_r30_409, s32 *, 0x74) == 2) && (((KDStateMachine<CutsceneSystem> *) (((u8 *) temp_r30_409) + 0x24))->GetState() == 2))) {
         var_r31_407 = 1;
     }
     KDSound_PauseMusic(1U, var_r31_407);
@@ -294,64 +293,52 @@ void PauseMenu_Init() {
     var_r30_521->Init();
     pSystem = checked_cast<NoisySystem *, UIObject>(var_r30_521);
     var_r4_547 = &UIObjectDescriptor::list;
-loop_6:
-    temp_r3_554 = var_r4_547->unk0;
-    if (temp_r3_554 == NULL) {
+    while (var_r4_547->unk0 != NULL && var_r4_547->unk0 != (MCLoadCheckScreen *) PauseMainScreen::descriptor) {
+        var_r4_547 = (UIObjectDescriptor *) ((s8 *) var_r4_547->unk0 + 0x10);
+    }
+    if (var_r4_547->unk0 == NULL) {
         var_r4_547->unk0 = (MCLoadCheckScreen *) PauseMainScreen::descriptor;
         M2C_FIELD(PauseMainScreen::descriptor, s32 *, 0x10) = 0;
-    } else if (temp_r3_554 != (MCLoadCheckScreen *) PauseMainScreen::descriptor) {
-        var_r4_547 = (UIObjectDescriptor *) ((s8 *) temp_r3_554 + 0x10);
-        goto loop_6;
     }
     var_r4_564 = &UIObjectDescriptor::list;
-loop_11:
-    temp_r3_572 = var_r4_564->unk0;
-    if (temp_r3_572 == NULL) {
+    while (var_r4_564->unk0 != NULL && var_r4_564->unk0 != (MCLoadCheckScreen *) ExitConfirmScreen::descriptor) {
+        var_r4_564 = (UIObjectDescriptor *) ((s8 *) var_r4_564->unk0 + 0x10);
+    }
+    if (var_r4_564->unk0 == NULL) {
         var_r4_564->unk0 = (MCLoadCheckScreen *) ExitConfirmScreen::descriptor;
         M2C_FIELD(ExitConfirmScreen::descriptor, s32 *, 0x10) = 0;
-    } else if (temp_r3_572 != (MCLoadCheckScreen *) ExitConfirmScreen::descriptor) {
-        var_r4_564 = (UIObjectDescriptor *) ((s8 *) temp_r3_572 + 0x10);
-        goto loop_11;
     }
     var_r4_582 = &UIObjectDescriptor::list;
-loop_16:
-    temp_r3_590 = var_r4_582->unk0;
-    if (temp_r3_590 == NULL) {
+    while (var_r4_582->unk0 != NULL && var_r4_582->unk0 != (MCLoadCheckScreen *) LevelSelectButtons::descriptor) {
+        var_r4_582 = (UIObjectDescriptor *) ((s8 *) var_r4_582->unk0 + 0x10);
+    }
+    if (var_r4_582->unk0 == NULL) {
         var_r4_582->unk0 = (MCLoadCheckScreen *) LevelSelectButtons::descriptor;
         M2C_FIELD(LevelSelectButtons::descriptor, s32 *, 0x10) = 0;
-    } else if (temp_r3_590 != (MCLoadCheckScreen *) LevelSelectButtons::descriptor) {
-        var_r4_582 = (UIObjectDescriptor *) ((s8 *) temp_r3_590 + 0x10);
-        goto loop_16;
     }
     var_r4_600 = &UIObjectDescriptor::list;
-loop_21:
-    temp_r3_608 = var_r4_600->unk0;
-    if (temp_r3_608 == NULL) {
+    while (var_r4_600->unk0 != NULL && var_r4_600->unk0 != (MCLoadCheckScreen *) LevelSelectScreen::descriptor) {
+        var_r4_600 = (UIObjectDescriptor *) ((s8 *) var_r4_600->unk0 + 0x10);
+    }
+    if (var_r4_600->unk0 == NULL) {
         var_r4_600->unk0 = (MCLoadCheckScreen *) LevelSelectScreen::descriptor;
         M2C_FIELD(LevelSelectScreen::descriptor, s32 *, 0x10) = 0;
-    } else if (temp_r3_608 != (MCLoadCheckScreen *) LevelSelectScreen::descriptor) {
-        var_r4_600 = (UIObjectDescriptor *) ((s8 *) temp_r3_608 + 0x10);
-        goto loop_21;
     }
     var_r4_618 = &UIObjectDescriptor::list;
-loop_26:
-    temp_r3_626 = var_r4_618->unk0;
-    if (temp_r3_626 == NULL) {
+    while (var_r4_618->unk0 != NULL && var_r4_618->unk0 != (MCLoadCheckScreen *) OptionsScreen::descriptor) {
+        var_r4_618 = (UIObjectDescriptor *) ((s8 *) var_r4_618->unk0 + 0x10);
+    }
+    if (var_r4_618->unk0 == NULL) {
         var_r4_618->unk0 = (MCLoadCheckScreen *) OptionsScreen::descriptor;
         M2C_FIELD(OptionsScreen::descriptor, s32 *, 0x10) = 0;
-    } else if (temp_r3_626 != (MCLoadCheckScreen *) OptionsScreen::descriptor) {
-        var_r4_618 = (UIObjectDescriptor *) ((s8 *) temp_r3_626 + 0x10);
-        goto loop_26;
     }
     var_r4_636 = &UIObjectDescriptor::list;
-loop_31:
-    temp_r3_644 = var_r4_636->unk0;
-    if (temp_r3_644 == NULL) {
+    while (var_r4_636->unk0 != NULL && var_r4_636->unk0 != (MCLoadCheckScreen *) LevelUpScreen::descriptor) {
+        var_r4_636 = (UIObjectDescriptor *) ((s8 *) var_r4_636->unk0 + 0x10);
+    }
+    if (var_r4_636->unk0 == NULL) {
         var_r4_636->unk0 = (MCLoadCheckScreen *) LevelUpScreen::descriptor;
         M2C_FIELD(LevelUpScreen::descriptor, s32 *, 0x10) = 0;
-    } else if (temp_r3_644 != (MCLoadCheckScreen *) LevelUpScreen::descriptor) {
-        var_r4_636 = (UIObjectDescriptor *) ((s8 *) temp_r3_644 + 0x10);
-        goto loop_31;
     }
     UITools_RegisterAll();
     if (((UIObject *) pSystem)->Load("pause.ui", NULL) != 0) {
