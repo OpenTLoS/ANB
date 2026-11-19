@@ -57,222 +57,110 @@
 
 extern s32 GS_PLACEHOLDER;
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 u8 FuryEventCameraMsg::IsSenderBehindWall(EventCamera *arg0) {
-    MKCollisionResult spF0;
-    f64 spE8;
-    f64 spE0;
-    f64 spD8;
-    f64 spD0;
-    f64 spC8;                                       /* compiler-managed */
-    f64 spC0;                                       /* compiler-managed */
-    f64 spB8;
-    f64 spB0;
-    f64 spA8;
-    f64 spA0;
-    MKVector3 sp90;
-    f64 sp88;
-    f64 sp80;
-    MKVector3 sp70;
-    f64 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f32 sp48;
-    f64 sp40;
-    f32 sp38;
-    f64 sp30;
-    f32 sp28;
-    f64 sp20;
-    f32 sp18;
-    f64 sp10;
-    f32 sp8;
-    f32 temp_f2_185;
-    f32 var_f4_126;
-    f32 var_f5_59;
-    f64 *var_r4_200;
-    f64 temp_f0_188;
-    f64 temp_f0_198;
-    f64 temp_f1_33;
-    f64 temp_f1_65;
-    f64 temp_f1_71;
-    f64 temp_f1_75;
-    s32 temp_r31_147;
-    s32 temp_r3_94;
-    s32 var_r0_104;
-    s32 var_r29_133;
-    void *temp_r3_31;
+    MKVector3 start;
+    MKVector3 pos;
+    MKVector3 dir;
+    MKVector3 cur;
+    MKVector3 to;
+    MKCollisionResult hit;
+    void *cam;
+    f32 len2;
+    f32 len;
+    f32 inv;
+    s32 n;
+    s32 i;
+    f64 rs;
 
-    if ((void *) this->unk4 != NULL) {
-        sp90 = arg0->GetSourceStart();
-        temp_r3_31 = M2C_FIELD(this->unk4, void **, 8);
-        temp_f1_33 = M2C_FIELD(temp_r3_31, f64 *, 0x30);
-        spE0 = M2C_BITWISE(f64, sp90);
-        spD0 = temp_f1_33;
-        spE8 = (f64) sp90.unk8;
-        spD8 = M2C_FIELD(temp_r3_31, f64 *, 0x38);
-        sp40 = temp_f1_33 - spE0;
-        spC0 = sp40;
-        sp48 = (f32) spD8 - (f32) spE8;
-        spC8 = (f64) sp48;
-        var_f5_59 = ((f32) spC8 * (f32) spC8) + (((f32) spC0 * (f32) spC0) + ((*(f32 *) ((u8 *) &spB8 + 0xc)) * (*(f32 *) ((u8 *) &spB8 + 0xc))));
-        if (var_f5_59 > 0.000001f) {
-            if (var_f5_59 > 0.0f) {
-                temp_f1_65 = __frsqrte(var_f5_59);
-                temp_f1_71 = 0.5 * temp_f1_65 * -(((f64) var_f5_59 * (temp_f1_65 * temp_f1_65)) - 3.0);
-                temp_f1_75 = 0.5 * temp_f1_71 * -(((f64) var_f5_59 * (temp_f1_71 * temp_f1_71)) - 3.0);
-                var_f5_59 = (f32) ((f64) var_f5_59 * (0.5 * temp_f1_75 * -(((f64) var_f5_59 * (temp_f1_75 * temp_f1_75)) - 3.0)));
-            } else if (var_f5_59 < M2C_BITWISE(f32, 0.0)) {
-                var_f5_59 = __float_nan;
+    if (this->unk4 != NULL) {
+        start = arg0->GetSourceStart();
+        cam = M2C_FIELD(this->unk4, void **, 8);
+        pos = M2C_FIELD(cam, MKVector3 *, 0x30);
+        dir.unk0 = pos.unk0 - start.unk0;
+        dir.unk4 = pos.unk4 - start.unk4;
+        dir.unk8 = pos.unk8 - start.unk8;
+        len2 = (dir.unk8 * dir.unk8) + ((dir.unk0 * dir.unk0) + (dir.unk4 * dir.unk4));
+        if (len2 > 0.000001f) {
+            rs = __frsqrte(len2);
+            rs = 0.5 * rs * -(((f64) len2 * (rs * rs)) - 3.0);
+            rs = 0.5 * rs * -(((f64) len2 * (rs * rs)) - 3.0);
+            rs = 0.5 * rs * -(((f64) len2 * (rs * rs)) - 3.0);
+            len = (f32) ((f64) len2 * (0.5 * rs * -(((f64) len2 * (rs * rs)) - 3.0)));
+            inv = 1.0f / len;
+        } else {
+            inv = 0.0f;
+            len = 0.0f;
+        }
+        n = (s32) (len / 500.0f) + 1;
+        dir.unk0 *= inv;
+        dir.unk4 *= inv;
+        dir.unk8 *= inv;
+        for (i = 1; i <= n; i++) {
+            cur = start + (dir * (500.0f * (f32) (i - 1)));
+            if (i == n) {
+                to = pos;
             } else {
-                sp8 = var_f5_59;
-                temp_r3_94 = M2C_BITWISE(s32, sp8) & 0x7F800000;
-                switch (temp_r3_94) {               /* irregular */
-                case 0x7F800000:
-                    if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
-                        var_r0_104 = 1;
-                    } else {
-                        var_r0_104 = 2;
-                    }
-                    break;
-                case 0x0:
-                    if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
-                        var_r0_104 = 5;
-                    } else {
-                        var_r0_104 = 3;
-                    }
-                    break;
-                default:
-                    var_r0_104 = 4;
-                    break;
-                }
-                if (var_r0_104 == 1) {
-                    var_f5_59 = __float_nan;
-                }
+                to = start + (dir * (500.0f * (f32) i));
             }
-            var_f4_126 = 1.0f / var_f5_59;
-        } else {
-            var_f4_126 = 0.0f;
-            var_f5_59 = 0.0f;
+            if (MKCollision_RayCollide(cur, to, &hit, (MKCollisionMode) 5, 0) != 0) {
+                return 1;
+            }
         }
-        var_r29_133 = 1;
-        spC0 = (f32) spC0 * var_f4_126;
-        temp_r31_147 = (s32) (var_f5_59 / 500.0f) + 1;
-        (*(f32 *) ((u8 *) &spB8 + 0xc)) *= var_f4_126;
-        spC8 = (f32) spC8 * var_f4_126;
-loop_28:
-        if (var_r29_133 > temp_r31_147) {
-            goto block_29;
-        }
-        sp70 = ((MKVector3 *) &spC0)->operator*(500.0f * (f32) (var_r29_133 - 1));
-        sp30 = spE0 + M2C_BITWISE(f64, sp70);
-        sp80 = sp30;
-        sp38 = (f32) spE8 + sp70.unk8;
-        spB0 = sp30;
-        sp88 = (f64) sp38;
-        spB8 = (f64) sp38;
-        if (var_r29_133 != temp_r31_147) {
-            temp_f2_185 = 500.0f * (f32) var_r29_133;
-            temp_f0_188 = (f64) spC0 * (f64) temp_f2_185;
-            sp20 = temp_f0_188;
-            sp60 = temp_f0_188;
-            sp28 = spC8 * temp_f2_185;
-            sp68 = (f64) sp28;
-            temp_f0_198 = spE0 + temp_f0_188;
-            sp10 = temp_f0_198;
-            var_r4_200 = &sp50;
-            sp50 = temp_f0_198;
-            sp18 = (f32) spE8 + (f32) sp68;
-            sp58 = (f64) sp18;
-        } else {
-            var_r4_200 = &spD0;
-        }
-        spA0 = M2C_FIELD(var_r4_200, f64 *, 0);
-        spA8 = M2C_FIELD(var_r4_200, f64 *, 8);
-        if (MKCollision_RayCollide(*((MKVector3 *) &spB0), *((MKVector3 *) &spA0), &spF0, (MKCollisionMode) 5, 0) != 0) {
-            return 1U;
-        }
-        var_r29_133 += 1;
-        goto loop_28;
+        return 0;
     }
-block_29:
-    return 0U;
+    return 0;
 }
-#endif
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 s32 FuryEventCameraMsg::AddCamera(EventCamera *arg0) {
-    f64 sp80;
-    f64 sp78;
-    MKVector3 sp68;
-    f64 sp60;
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    MKVector3 sp38;
-    f64 sp30;
-    f64 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
-    f64 temp_f0_297;
-    s32 temp_r0_280;
-    s32 var_ctr_328;
-    s32 var_r30_325;
-    s32 var_r3_327;
-    s32 var_r6_326;
-    void *temp_r3_357;
-    void *temp_r5_289;
-    void *temp_r5_345;
+    MKVector3 start;
+    MKVector3 pos;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 dist;
+    f32 *dists;
+    EventCamera **cams;
+    s32 best;
+    s32 k;
+    void *cam;
 
     if (IsSenderBehindWall(arg0) == 0) {
-        temp_r0_280 = this->unk58;
-        if (temp_r0_280 < 0xA) {
-            M2C_FIELD((this + (temp_r0_280 * 4)), EventCamera **, 8) = arg0;
-            temp_r5_289 = M2C_FIELD(this->unk4, void **, 8);
-            sp58 = M2C_FIELD(temp_r5_289, f64 *, 0x30);
-            sp60 = M2C_FIELD(temp_r5_289, f64 *, 0x38);
-            sp68 = arg0->GetSourceStart();
-            temp_f0_297 = M2C_BITWISE(f64, sp68) - sp58;
-            sp18 = temp_f0_297;
-            sp78 = temp_f0_297;
-            sp20 = sp68.unk8 - (f32) sp60;
-            sp80 = (f64) sp20;
-            M2C_FIELD((this + (this->unk58 * 4)), f32 *, 0x30) = (f32) (((f32) sp80 * (f32) sp80) + (((f32) sp78 * (f32) sp78) + ((*(f32 *) ((u8 *) &sp78 + 0x4)) * (*(f32 *) ((u8 *) &sp78 + 0x4)))));
+        if (this->unk58 < 0xA) {
+            M2C_FIELD((this + (this->unk58 * 4)), EventCamera **, 8) = arg0;
+            cam = M2C_FIELD(this->unk4, void **, 8);
+            pos = M2C_FIELD(cam, MKVector3 *, 0x30);
+            start = arg0->GetSourceStart();
+            dx = start.unk0 - pos.unk0;
+            dy = start.unk4 - pos.unk4;
+            dz = start.unk8 - pos.unk8;
+            dist = (dx * dx) + (dy * dy) + (dz * dz);
+            M2C_FIELD((this + (this->unk58 * 4)), f32 *, 0x30) = dist;
             this->unk58 += 1;
             return 1;
         }
-        var_r30_325 = 0;
-        var_r6_326 = 1;
-        var_r3_327 = 4;
-        var_ctr_328 = 9;
-        do {
-            if (*(this + (var_r3_327 + 0x30)) > *(this + ((var_r30_325 * 4) + 0x30))) {
-                var_r30_325 = var_r6_326;
+        best = 0;
+        dists = (f32 *) ((s8 *) this + 0x30);
+        for (k = 1; k <= 9; k++) {
+            if (dists[k] > dists[best]) {
+                best = k;
             }
-            var_r6_326 += 1;
-            var_r3_327 += 4;
-            var_ctr_328 -= 1;
-        } while (var_ctr_328 != 0);
-        temp_r5_345 = M2C_FIELD(this->unk4, void **, 8);
-        sp28 = M2C_FIELD(temp_r5_345, f64 *, 0x30);
-        sp30 = M2C_FIELD(temp_r5_345, f64 *, 0x38);
-        sp38 = arg0->GetSourceStart();
-        sp8 = M2C_BITWISE(f64, sp38) - sp28;
-        temp_r3_357 = this + (var_r30_325 * 4);
-        sp48 = sp8;
-        sp10 = sp38.unk8 - (f32) sp30;
-        sp50 = (f64) sp10;
-        if ((((f32) sp50 * (f32) sp50) + (((f32) sp48 * (f32) sp48) + ((*(f32 *) ((u8 *) &sp48 + 0x4)) * (*(f32 *) ((u8 *) &sp48 + 0x4))))) < M2C_FIELD(temp_r3_357, f32 *, 0x30)) {
-            M2C_FIELD(temp_r3_357, EventCamera **, 8) = arg0;
+        }
+        cam = M2C_FIELD(this->unk4, void **, 8);
+        pos = M2C_FIELD(cam, MKVector3 *, 0x30);
+        start = arg0->GetSourceStart();
+        dx = start.unk0 - pos.unk0;
+        dy = start.unk4 - pos.unk4;
+        dz = start.unk8 - pos.unk8;
+        dist = (dx * dx) + (dy * dy) + (dz * dz);
+        cams = (EventCamera **) ((s8 *) this + 8);
+        if (dist < dists[best]) {
+            cams[best] = arg0;
             return 1;
         }
         return 0;
     }
     return 0;
 }
-#endif
 
 void GetNearestEventCameraMsg::Test(MKProp *arg0, const MKVector3 &arg1) {
     f32 temp_f1_410;
