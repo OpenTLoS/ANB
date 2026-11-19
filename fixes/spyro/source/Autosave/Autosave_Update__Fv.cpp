@@ -65,7 +65,8 @@ void Autosave_Update() {
                 Autosave_Error();
                 return;
             }
-            temp_r7_341 = (u8 *) autosaveCard + ((autosaveFile * 0xC0) + 0xC0);
+            temp_r7_341 = (u8 *) ((autosaveFile * 0xC0) + 0xC0);
+            temp_r7_341 = (u8 *) autosaveCard + (s32) temp_r7_341;
             autosaveTimeStamp.unk0 = M2C_FIELD(temp_r7_341, s32 *, 0);
             autosaveTimeStamp.unk4 = M2C_FIELD(temp_r7_341, s32 *, 4);
             autosaveTimeStamp.unk8 = M2C_FIELD(temp_r7_341, s32 *, 8);
