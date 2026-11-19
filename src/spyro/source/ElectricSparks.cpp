@@ -87,192 +87,113 @@ void ElectricSparks::Deinit() {
     MKProp::Deinit();
 }
 
-#if 0 // DRAFT: illegal implicit conversion from 'void' to 'void *'
 void ElectricSparks::Draw() {
     Matrix sp60;
-    f32 sp50;
-    f32 sp4C;
-    f32 sp48;
-    f64 sp40;                                       /* compiler-managed */
-    f64 sp38;                                       /* compiler-managed */
-    f64 sp30;
-    f64 sp28;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
-    f32 sp10;
-    f32 temp_f24_291;
-    f32 temp_f25_290;
-    f32 temp_f2_285;
-    f32 var_f3_249;
-    f32 var_f4_182;
-    f32 var_f4_255;
-    f64 temp_f1_188;
-    f64 temp_f1_194;
-    f64 temp_f1_198;
-    s32 temp_r3_217;
-    s32 var_r0_227;
+    f32 dir[3];
+    f32 up[3];
+    f32 scl[3];
+    f32 lenSq;
+    f32 len;
+    f32 inv;
+    f64 guess;
+    f32 stretch;
+    f32 scaleZ;
+    f32 scaleXY;
+    void **var_r31;
     void *temp_r3_304;
-    void *temp_r3_334;
-    void *temp_r6_279;
-    void *var_r31_163;
 
-    var_r31_163 = this->unk4C;
-loop_31:
-    if (var_r31_163 != NULL) {
-        temp_r3_334 = *var_r31_163;
-        if (temp_r3_334 != NULL) {
-            sp38 = M2C_FIELD(temp_r3_334, f64 *, 0x10);
-            sp40 = M2C_FIELD(temp_r3_334, f64 *, 0x18);
-            var_f4_182 = ((f32) sp40 * (f32) sp40) + (((f32) sp38 * (f32) sp38) + ((*(f32 *) ((u8 *) &sp30 + 0xc)) * (*(f32 *) ((u8 *) &sp30 + 0xc))));
-            if (var_f4_182 > 0.000001f) {
-                if (var_f4_182 > 0.0f) {
-                    temp_f1_188 = __frsqrte(var_f4_182);
-                    temp_f1_194 = 0.5 * temp_f1_188 * -(((f64) var_f4_182 * (temp_f1_188 * temp_f1_188)) - 3.0);
-                    temp_f1_198 = 0.5 * temp_f1_194 * -(((f64) var_f4_182 * (temp_f1_194 * temp_f1_194)) - 3.0);
-                    var_f4_182 = (f32) ((f64) var_f4_182 * (0.5 * temp_f1_198 * -(((f64) var_f4_182 * (temp_f1_198 * temp_f1_198)) - 3.0)));
-                } else if (var_f4_182 < M2C_BITWISE(f32, 0.0)) {
-                    var_f4_182 = __float_nan;
-                } else {
-                    sp10 = var_f4_182;
-                    temp_r3_217 = M2C_BITWISE(s32, sp10) & 0x7F800000;
-                    switch (temp_r3_217) {          /* irregular */
-                    case 0x7F800000:
-                        if (M2C_BITWISE(s32, sp10) & 0x7FFFFF) {
-                            var_r0_227 = 1;
-                        } else {
-                            var_r0_227 = 2;
-                        }
-                        break;
-                    case 0x0:
-                        if (M2C_BITWISE(s32, sp10) & 0x7FFFFF) {
-                            var_r0_227 = 5;
-                        } else {
-                            var_r0_227 = 3;
-                        }
-                        break;
-                    default:
-                        var_r0_227 = 4;
-                        break;
-                    }
-                    if (var_r0_227 == 1) {
-                        var_f4_182 = __float_nan;
-                    }
-                }
-                var_f3_249 = 1.0f / var_f4_182;
-            } else {
-                var_f3_249 = 0.0f;
-                var_f4_182 = 0.0f;
-            }
-            var_f4_255 = var_f4_182 / 1500.0f;
-            sp38 = (f32) sp38 * var_f3_249;
-            (*(f32 *) ((u8 *) &sp30 + 0xc)) *= var_f3_249;
-            sp40 = (f32) sp40 * var_f3_249;
-            if (var_f4_255 < 200.0f) {
-
-            } else {
-                var_f4_255 = 200.0f;
-            }
-            if (var_f4_255 > 0.0f) {
-
-            } else {
-                var_f4_255 = 0.0f;
-            }
-            temp_r6_279 = *var_r31_163;
-            temp_f2_285 = M2C_FIELD(temp_r6_279, f32 *, 0x30);
-            sp48 = 0.0f;
-            sp4C = 1.0f;
-            sp50 = 0.0f;
-            temp_f25_290 = temp_f2_285 * (0.01f + var_f4_255);
-            temp_f24_291 = temp_f2_285 * (M2C_FIELD(temp_r6_279, f32 *, 0x34) / 0.35f);
-            KDMath_BuildMatrixFromFwd(&sp60, *((MKVector3 *) &sp38), (MKVector3 *) &sp48);
-            sp20 = temp_f25_290;
-            sp18 = temp_f24_291;
-            sp1C = temp_f24_291;
-            sp30 = (f64) sp20;
-            sp28 = (f64) sp18;
-            sp60.Scale3x3(&sp60, *((MKVector3 *) &sp28));
-            temp_r3_304 = *var_r31_163;
-            sp60.unk30 = M2C_FIELD(temp_r3_304, f32 *, 0);
-            sp60.unk34 = M2C_FIELD(temp_r3_304, f32 *, 4);
-            sp60.unk38 = M2C_FIELD(temp_r3_304, f32 *, 8);
-            sp60.unk3C = 1.0f;
-            if ((u8) M2C_FIELD(temp_r3_304, u8 *, 0x38) == 0) {
-                MKModel_SetWorldMatrix(this->unk54, sp60);
-                MKModel_Draw(this->unk54, NULL);
-            } else {
-                MKModel_SetWorldMatrix(this->unk58, sp60);
-                MKModel_Draw(this->unk58, NULL);
-            }
-            var_r31_163 += 4;
-            goto loop_31;
+    var_r31 = (void **) this->unk4C;
+    while (var_r31 != NULL && *var_r31 != NULL) {
+        dir[0] = M2C_FIELD(*var_r31, f32 *, 0x10);
+        dir[1] = M2C_FIELD(*var_r31, f32 *, 0x14);
+        dir[2] = M2C_FIELD(*var_r31, f32 *, 0x18);
+        lenSq = (dir[2] * dir[2]) + ((dir[0] * dir[0]) + (dir[1] * dir[1]));
+        if (lenSq > 0.000001f) {
+            guess = __frsqrte((double) lenSq);
+            guess = 0.5 * guess * -(((double) lenSq * (guess * guess)) - 3.0);
+            guess = 0.5 * guess * -(((double) lenSq * (guess * guess)) - 3.0);
+            guess = 0.5 * guess * -(((double) lenSq * (guess * guess)) - 3.0);
+            len = (f32) ((double) lenSq * guess);
+            inv = 1.0f / len;
+        } else {
+            inv = 0.0f;
+            len = 0.0f;
         }
+        dir[0] = dir[0] * inv;
+        dir[1] = dir[1] * inv;
+        dir[2] = dir[2] * inv;
+        stretch = len / 1500.0f;
+        if (stretch >= 200.0f) {
+            stretch = 200.0f;
+        }
+        if (stretch <= 0.0f) {
+            stretch = 0.0f;
+        }
+        up[0] = 0.0f;
+        up[1] = 1.0f;
+        up[2] = 0.0f;
+        scaleZ = M2C_FIELD(*var_r31, f32 *, 0x30) * (0.01f + stretch);
+        scaleXY = M2C_FIELD(*var_r31, f32 *, 0x30) * (M2C_FIELD(*var_r31, f32 *, 0x34) / 0.35f);
+        KDMath_BuildMatrixFromFwd(&sp60, *((MKVector3 *) dir), (MKVector3 *) up);
+        scl[0] = scaleXY;
+        scl[1] = scaleXY;
+        scl[2] = scaleZ;
+        sp60.Scale3x3(&sp60, *((MKVector3 *) scl));
+        temp_r3_304 = *var_r31;
+        sp60.unk30 = M2C_FIELD(temp_r3_304, f32 *, 0x0);
+        sp60.unk34 = M2C_FIELD(temp_r3_304, f32 *, 0x4);
+        sp60.unk38 = M2C_FIELD(temp_r3_304, f32 *, 0x8);
+        sp60.unk3C = 1.0f;
+        if (M2C_FIELD(temp_r3_304, u8 *, 0x38) == 0) {
+            MKModel_SetWorldMatrix(this->unk54, sp60);
+            MKModel_Draw(this->unk54, NULL);
+        } else {
+            MKModel_SetWorldMatrix(this->unk58, sp60);
+            MKModel_Draw(this->unk58, NULL);
+        }
+        var_r31 += 1;
     }
 }
-#endif
 
-#if 0 // DRAFT: illegal implicit conversion from 'void' to 'void *'
 void ElectricSparks::Update() {
-    f64 sp40;
-    f64 sp38;
-    f64 sp30;
-    f64 sp28;
-    f32 sp20;
-    f64 sp18;
-    f32 sp10;
-    f64 sp8;
-    f32 var_f0_373;
-    f64 temp_f0_411;
-    f64 temp_f0_422;
-    void *temp_r4_391;
+    void **var_r6;
+    void **temp_r4;
     void *temp_r4_439;
-    void *temp_r5_394;
-    void *var_r6_367;
+    void *temp_r5;
+    f32 life;
+    f32 dvx;
+    f32 dvy;
+    f32 dvz;
 
-    var_r6_367 = this->unk4C;
-loop_11:
-    if (var_r6_367 != NULL) {
-        temp_r4_439 = *var_r6_367;
-        if (temp_r4_439 != NULL) {
-            var_f0_373 = M2C_FIELD(temp_r4_439, f32 *, 0x34) - gUpdateTimeDelta;
-            if (var_f0_373 < 0.35f) {
-
-            } else {
-                var_f0_373 = 0.35f;
-            }
-            if (var_f0_373 > 0.0f) {
-
-            } else {
-                var_f0_373 = 0.0f;
-            }
-            M2C_FIELD(temp_r4_439, f32 *, 0x34) = var_f0_373;
-            if (M2C_FIELD(temp_r4_439, f32 *, 0x34) == 0.0f) {
-                temp_r4_391 = this->unk4C;
-                this->unk4C = ((u8 *) temp_r4_391) + 4;
-                temp_r5_394 = *temp_r4_391;
-                *temp_r4_391 = (void *) *var_r6_367;
-                *var_r6_367 = temp_r5_394;
-            } else {
-                M2C_FIELD(temp_r4_439, f32 *, 0x14) = (f32) ((2.0f * (-980.0f * gUpdateTimeDelta)) + M2C_FIELD(temp_r4_439, f32 *, 0x14));
-                temp_f0_411 = M2C_FIELD(temp_r4_439, f64 *, 0x10) * (f64) gUpdateTimeDelta;
-                sp18 = temp_f0_411;
-                sp28 = temp_f0_411;
-                sp20 = M2C_FIELD(temp_r4_439, f32 *, 0x18) * gUpdateTimeDelta;
-                sp30 = (f64) sp20;
-                temp_f0_422 = M2C_FIELD(temp_r4_439, f64 *, 0) + temp_f0_411;
-                sp8 = temp_f0_422;
-                M2C_FIELD(temp_r4_439, f64 *, 0) = temp_f0_422;
-                sp38 = temp_f0_422;
-                sp10 = M2C_FIELD(temp_r4_439, f32 *, 8) + (f32) sp30;
-                sp40 = (f64) sp10;
-                M2C_FIELD(temp_r4_439, f32 *, 8) = (f64) sp10;
-            }
-            var_r6_367 += 4;
-            goto loop_11;
+    var_r6 = (void **) this->unk4C;
+    while (var_r6 != NULL && *var_r6 != NULL) {
+        temp_r4_439 = *var_r6;
+        life = M2C_FIELD(temp_r4_439, f32 *, 0x34) - gUpdateTimeDelta;
+        if (life >= 0.35f) {
+            life = 0.35f;
         }
+        if (life <= 0.0f) {
+            life = 0.0f;
+        }
+        M2C_FIELD(temp_r4_439, f32 *, 0x34) = life;
+        if (M2C_FIELD(temp_r4_439, f32 *, 0x34) == 0.0f) {
+            temp_r4 = (void **) this->unk4C;
+            this->unk4C = (void *) (temp_r4 + 1);
+            temp_r5 = *temp_r4;
+            *temp_r4 = *var_r6;
+            *var_r6 = temp_r5;
+        } else {
+            M2C_FIELD(temp_r4_439, f32 *, 0x14) = (2.0f * (-980.0f * gUpdateTimeDelta)) + M2C_FIELD(temp_r4_439, f32 *, 0x14);
+            dvx = M2C_FIELD(temp_r4_439, f32 *, 0x10) * gUpdateTimeDelta;
+            dvy = M2C_FIELD(temp_r4_439, f32 *, 0x14) * gUpdateTimeDelta;
+            dvz = M2C_FIELD(temp_r4_439, f32 *, 0x18) * gUpdateTimeDelta;
+            M2C_FIELD(temp_r4_439, f32 *, 0x0) = M2C_FIELD(temp_r4_439, f32 *, 0x0) + dvx;
+            M2C_FIELD(temp_r4_439, f32 *, 0x4) = M2C_FIELD(temp_r4_439, f32 *, 0x4) + dvy;
+            M2C_FIELD(temp_r4_439, f32 *, 0x8) = M2C_FIELD(temp_r4_439, f32 *, 0x8) + dvz;
+        }
+        var_r6 += 1;
     }
 }
-#endif
 
 void ElectricSparks::Init() {
     s32 var_ctr_476;
