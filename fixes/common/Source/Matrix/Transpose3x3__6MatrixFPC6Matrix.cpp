@@ -1,5 +1,5 @@
 void Matrix::Transpose3x3(const Matrix *arg0) {
-    Matrix tmp;
+    Matrix tmp __attribute__((aligned(16)));
     s32 *d;
     const s32 *q;
     s32 i;

@@ -138,10 +138,10 @@ void Matrix::RotatePitch(const Matrix *arg0, float arg1) {
 }
 
 void Matrix::Translate(const Matrix *arg0, const MKVector4 &arg1) {
-    s32 *d;
-    const s32 *q;
-    s32 i;
     s32 w;
+    const s32 *q;
+    s32 *d;
+    s32 i;
 
     d = (s32 *) this - 1;
     q = (const s32 *) arg0 - 1;
@@ -436,7 +436,7 @@ void Matrix::InverseSimple(const Matrix *arg0) {
 }
 
 void Matrix::Transpose3x3(const Matrix *arg0) {
-    Matrix tmp;
+    Matrix tmp __attribute__((aligned(16)));
     s32 *d;
     const s32 *q;
     s32 i;
@@ -586,11 +586,11 @@ void Matrix::SetLookAt(const MKVector3 &arg0, const MKVector3 &arg1) {
 extern "C" double atan2(double, double);
 MKVector3 Matrix::GetRotationRPY(void) const {
     MKVector3 result;
-    Matrix sp20;
-    s32 *d;
-    const s32 *q;
-    s32 i;
+    Matrix sp20 __attribute__((aligned(16)));
     s32 w;
+    const s32 *q;
+    s32 *d;
+    s32 i;
     f32 sp10;
     f32 sp14;
     f32 sp18;
@@ -619,11 +619,11 @@ MKVector3 Matrix::GetRotationRPY(void) const {
 
 MKVector3 Matrix::GetRotationPRY(void) const {
     MKVector3 result;
-    Matrix sp20;
-    s32 *d;
-    const s32 *q;
-    s32 i;
+    Matrix sp20 __attribute__((aligned(16)));
     s32 w;
+    const s32 *q;
+    s32 *d;
+    s32 i;
     f32 sp10;
     f32 sp14;
     f32 sp18;
@@ -675,11 +675,11 @@ yaw:
 
 MKVector3 Matrix::GetRotationPYR(void) const {
     MKVector3 result;
-    Matrix sp20;
-    s32 *d;
-    const s32 *q;
-    s32 i;
+    Matrix sp20 __attribute__((aligned(16)));
     s32 w;
+    const s32 *q;
+    s32 *d;
+    s32 i;
     f32 sp10;
     f32 sp14;
     f32 sp18;

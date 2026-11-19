@@ -1,8 +1,8 @@
 void Matrix::Translate(const Matrix *arg0, const MKVector4 &arg1) {
-    s32 *d;
-    const s32 *q;
-    s32 i;
     s32 w;
+    const s32 *q;
+    s32 *d;
+    s32 i;
 
     d = (s32 *) this - 1;
     q = (const s32 *) arg0 - 1;
