@@ -108,63 +108,58 @@ void MKMaterial_SetFogPlanes(float arg0, float arg1) {
     }
 }
 
-#if 0 // DRAFT: pointer/array required
 f32 MKMaterial_SetVertex4F(int arg0, float arg1, float arg2, float arg3, float arg4) {
-    f32 temp_f0_182;
-    s32 temp_r3_169;
+    f32 temp_f0;
+    f32 temp_f1;
     s32 var_r3_0;
-    s8 temp_r3_202;
-    s8 temp_r3_235;
 
     var_r3_0 = arg0;
-    if (var_r3_0 != 2) {
-        if (var_r3_0 < 2) {
-            if (var_r3_0 != 0) {
-                if (var_r3_0 < 0) {
-                    return M2C_BITWISE(f32, var_r3_0);
-                }
-                if ((u8) MKPrimitive_bAlphaModulate != 0) {
-                    temp_f0_182 = 255.0f * arg4;
-                    M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xF) = -1;
-                    temp_r3_202 = (s8) (M2C_FIELD(&MKPrimitive_colorModulate, f32 *, 4) * (arg2 * temp_f0_182));
-                    M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xC) = (s8) (M2C_FIELD(&MKPrimitive_colorModulate, f32 *, 0) * (arg1 * temp_f0_182));
-                    M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xD) = temp_r3_202;
-                    M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xE) = (s8) (M2C_FIELD(&MKPrimitive_colorModulate, f32 *, 8) * (arg3 * temp_f0_182));
-                    return M2C_BITWISE(f32, temp_r3_202);
-                }
-                temp_r3_235 = (s8) (255.0f * (arg3 * M2C_FIELD(&MKPrimitive_colorModulate, f32 *, 8)));
-                M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xC) = (s8) (255.0f * (arg1 * M2C_FIELD(&MKPrimitive_colorModulate, f32 *, 0)));
-                M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xD) = (s8) (255.0f * (arg2 * M2C_FIELD(&MKPrimitive_colorModulate, f32 *, 4)));
-                M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xE) = temp_r3_235;
-                M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xF) = (s8) (255.0f * (arg4 * M2C_FIELD(&MKPrimitive_colorModulate, f32 *, 0xC)));
-                return M2C_BITWISE(f32, temp_r3_235);
-            }
-            *(f32 *)0xCC008000 = arg1;
-            *(f32 *)0xCC008000 = arg2;
-            *(f32 *)0xCC008000 = arg3;
-            *(0xCC010000 - 0x8000) = (f64) M2C_FIELD(&MKPrimitive_CurrentVertex, f64 *, 0);
-            M2C_FIELD(((f32 *)0xCC010000 - 0x8000), f64 *, 4) = (f64) M2C_FIELD(&MKPrimitive_CurrentVertex, f32 *, 8);
-            *(f32 *)0xCC008000 = (s8) ((s32) ((u8) M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xC) * M2C_FIELD(&MKPrimitive_BaseColor, u8 *, 0)) >> 7);
-            *(f32 *)0xCC008000 = (s8) ((s32) ((u8) M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xD) * M2C_FIELD(&MKPrimitive_BaseColor, u8 *, 1)) >> 7);
-            *(f32 *)0xCC008000 = (s8) ((s32) ((u8) M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xE) * M2C_FIELD(&MKPrimitive_BaseColor, u8 *, 2)) >> 7);
-            temp_r3_169 = (s32) ((u8) M2C_FIELD(&MKPrimitive_CurrentVertex, s8 *, 0xF) * M2C_FIELD(&MKPrimitive_BaseColor, u8 *, 3)) >> 7;
-            *(f32 *)0xCC008000 = (s8) temp_r3_169;
-            *(0xCC010000 - 0x8000) = (f64) M2C_FIELD(&MKPrimitive_CurrentVertex, f64 *, 0x10);
-            return M2C_BITWISE(f32, temp_r3_169);
-        }
-        if (var_r3_0 < 4) {
-            var_r3_0 = (s32) &MKPrimitive_CurrentVertex;
-            M2C_FIELD((s32) &MKPrimitive_CurrentVertex, f32 *, 0x10) = arg1;
-            M2C_FIELD((s32) &MKPrimitive_CurrentVertex, f32 *, 0x14) = arg2;
-        }
-        return M2C_BITWISE(f32, var_r3_0);
+    if (var_r3_0 == 2) {
+        M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 0) = arg1;
+        M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 4) = arg2;
+        M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 8) = arg3;
+        return arg1;
     }
-    M2C_FIELD(&MKPrimitive_CurrentVertex, f64 *, 0) = arg1;
-    M2C_FIELD(&MKPrimitive_CurrentVertex, f32 *, 4) = arg2;
-    M2C_FIELD(&MKPrimitive_CurrentVertex, f32 *, 8) = arg3;
-    return M2C_BITWISE(f32, &MKPrimitive_CurrentVertex);
+    if (var_r3_0 < 2) {
+        if (var_r3_0 == 0) {
+            *(f32 *) 0xCC008000 = arg1;
+            *(f32 *) 0xCC008000 = arg2;
+            *(f32 *) 0xCC008000 = arg3;
+            *(f32 *) 0xCC008000 = M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 0);
+            *(f32 *) 0xCC008000 = M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 4);
+            temp_f1 = M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 8);
+            *(f32 *) 0xCC008000 = temp_f1;
+            *(u8 *) 0xCC008000 = (u8) ((M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xC) * M2C_FIELD(&MKPrimitive_BaseColor, u8 *, 0)) >> 7);
+            *(u8 *) 0xCC008000 = (u8) ((M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xD) * M2C_FIELD(&MKPrimitive_BaseColor, u8 *, 1)) >> 7);
+            *(u8 *) 0xCC008000 = (u8) ((M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xE) * M2C_FIELD(&MKPrimitive_BaseColor, u8 *, 2)) >> 7);
+            *(u8 *) 0xCC008000 = (u8) ((M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xF) * M2C_FIELD(&MKPrimitive_BaseColor, u8 *, 3)) >> 7);
+            *(f32 *) 0xCC008000 = M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 0x10);
+            *(f32 *) 0xCC008000 = M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 0x14);
+            return temp_f1;
+        }
+        if (var_r3_0 < 0) {
+            return arg1;
+        }
+        if (MKPrimitive_bAlphaModulate != 0) {
+            temp_f0 = 255.0f * arg4;
+            M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xF) = 0xFF;
+            M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xC) = (u8) (M2C_FIELD(MKPrimitive_colorModulate, f32 *, 0) * (arg1 * temp_f0));
+            M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xD) = (u8) (M2C_FIELD(MKPrimitive_colorModulate, f32 *, 4) * (arg2 * temp_f0));
+            M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xE) = (u8) (M2C_FIELD(MKPrimitive_colorModulate, f32 *, 8) * (arg3 * temp_f0));
+            return arg1;
+        }
+        M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xC) = (u8) (255.0f * (arg1 * M2C_FIELD(MKPrimitive_colorModulate, f32 *, 0)));
+        M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xD) = (u8) (255.0f * (arg2 * M2C_FIELD(MKPrimitive_colorModulate, f32 *, 4)));
+        M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xE) = (u8) (255.0f * (arg3 * M2C_FIELD(MKPrimitive_colorModulate, f32 *, 8)));
+        M2C_FIELD(MKPrimitive_CurrentVertex, u8 *, 0xF) = (u8) (255.0f * (arg4 * M2C_FIELD(MKPrimitive_colorModulate, f32 *, 0xC)));
+        return arg1;
+    }
+    if (var_r3_0 < 4) {
+        M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 0x10) = arg1;
+        M2C_FIELD(MKPrimitive_CurrentVertex, f32 *, 0x14) = arg2;
+    }
+    return arg1;
 }
-#endif
 
 void MKMaterial_GetVertexComponentHandleFromType(VERTEX_COMPONENT arg0) {
 
@@ -427,8 +422,8 @@ void MKMaterial_RenderImmediateBegin(unsigned int arg0, unsigned int arg1) {
     }
 }
 
-#if 0 // DRAFT: undefined identifier 'sp14'
-s32 MKMaterial_BeginInternal() {
+s32 MKMaterial_BeginInternal(void) {
+    f32 sp14[4][4];
     f32 sp10;
     f32 spC;
     f32 sp8;
@@ -436,8 +431,9 @@ s32 MKMaterial_BeginInternal() {
     f32 *temp_r3_1230;
     f32 temp_f1_1235;
     f32 temp_f3_1232;
-    void *temp_r30_1314;
+    f32 *temp_r30_1314;
     void *temp_r3_1349;
+    f32 *(*getViewport)(void);
 
     if ((s8) init_468 == 0) {
         oldCounter_467 = 0;
@@ -447,7 +443,8 @@ s32 MKMaterial_BeginInternal() {
         oldCounter_467 = MKView_SettingsCounter;
         MKView_GetProjection(&sp8, &spC, &sp10);
         if (spC != 0.0f) {
-            C_MTXPerspective((f32 (*)[4]) &sp14[0], 57.29578f * sp8, MKView_GetAspectRatio(), spC, sp10);
+            f32 fovy = 57.29578f * sp8;
+            C_MTXPerspective((f32 (*)[4]) &sp14[0], fovy, MKView_GetAspectRatio(), spC, sp10);
             GXSetProjection((f32 (*)[4]) &sp14[0], GX_PERSPECTIVE);
         } else {
             temp_r3_1230 = MKView_GetOrthoRect();
@@ -472,9 +469,9 @@ s32 MKMaterial_BeginInternal() {
             GXSetViewport(0.0f, 400.0f, (f32) temp_r31_1249->unk24, (f32) temp_r31_1249->unk28, 0.0f, 1.0f);
             GXSetScissor(0U, 0x190U, (u32) temp_r31_1249->unk24, (u32) temp_r31_1249->unk28);
         } else {
-            MKView_GetViewport();
-            temp_r30_1314 = M2C_ERROR(/* Read from unset register $r3 */);
-            GXSetViewport(*M2C_ERROR(/* Read from unset register $r3 */), M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), f32 *, 4), M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), f32 *, 8), M2C_FIELD(M2C_ERROR(/* Read from unset register $r3 */), f32 *, 0xC), 0.0f, 1.0f);
+            getViewport = (f32 *(*)(void)) MKView_GetViewport;
+            temp_r30_1314 = getViewport();
+            GXSetViewport(M2C_FIELD(temp_r30_1314, f32 *, 0), M2C_FIELD(temp_r30_1314, f32 *, 4), M2C_FIELD(temp_r30_1314, f32 *, 8), M2C_FIELD(temp_r30_1314, f32 *, 0xC), 0.0f, 1.0f);
             GXSetScissor((u32) (u16) (s32) M2C_FIELD(temp_r30_1314, f32 *, 0), (u32) (u16) (s32) M2C_FIELD(temp_r30_1314, f32 *, 4), (u32) (u16) (s32) M2C_FIELD(temp_r30_1314, f32 *, 8), (u32) (u16) (s32) M2C_FIELD(temp_r30_1314, f32 *, 0xC));
         }
         pOldRenderTarget_475 = temp_r31_1249;
@@ -485,7 +482,6 @@ s32 MKMaterial_BeginInternal() {
     }
     return 0;
 }
-#endif
 
 s32 MKMaterial_Begin() {
     void *temp_r4_1377;
