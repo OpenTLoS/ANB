@@ -393,46 +393,24 @@ void Matrix::Multiply3x3(const Matrix *arg0, const Matrix *arg1) {
     this->unk2C = 0.0f;
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'Matrix *' to 'float'
 f32 Matrix::Multiply(const Matrix *arg0, const Matrix *arg1) {
-    f32 temp_f12_872;
-    f32 temp_f1_856;
-    f32 temp_f3_864;
-    f32 temp_f5_868;
-    f32 temp_f7_866;
-    f32 temp_f9_858;
-    f64 temp_f0_847;
-    f64 temp_f10_852;
-    f64 temp_f2_849;
-    f64 temp_f4_854;
-    f64 temp_f6_850;
-    f64 temp_f8_848;
-    f64 temp_f8_861;
+    const f32 *ea = (const f32 *) arg0;
+    const f32 *eb = (const f32 *) arg1;
+    f32 *out = (f32 *) this;
+    s32 i;
+    s32 j;
+    f32 sum;
 
-    temp_f0_847 = M2C_FIELD(arg0, f64 *, 0);
-    temp_f8_848 = M2C_FIELD(arg1, f64 *, 0);
-    temp_f2_849 = M2C_FIELD(arg0, f64 *, 0x10);
-    temp_f6_850 = M2C_FIELD(arg0, f64 *, 0x30);
-    temp_f10_852 = M2C_FIELD(arg1, f64 *, 0x10);
-    temp_f4_854 = M2C_FIELD(arg0, f64 *, 0x20);
-    temp_f1_856 = arg0->unk8;
-    temp_f9_858 = arg1->unk8;
-    temp_f8_861 = M2C_FIELD(arg1, f64 *, 0x20);
-    temp_f3_864 = arg0->unk18;
-    temp_f7_866 = arg0->unk38;
-    temp_f5_868 = arg0->unk28;
-    M2C_FIELD(this, f64 *, 0) = (f64) ((temp_f8_861 * (f64) temp_f1_856) + ((temp_f10_852 * temp_f0_847) + (temp_f8_848 * temp_f0_847)));
-    temp_f12_872 = arg1->unk28;
-    M2C_FIELD(this, f64 *, 0x10) = (f64) ((temp_f8_861 * (f64) temp_f3_864) + ((temp_f10_852 * temp_f2_849) + (temp_f8_848 * temp_f2_849)));
-    M2C_FIELD(this, f64 *, 0x20) = (f64) ((temp_f8_861 * (f64) temp_f5_868) + ((temp_f10_852 * temp_f4_854) + (temp_f8_848 * temp_f4_854)));
-    M2C_FIELD(this, f64 *, 0x30) = (f64) ((temp_f8_861 * (f64) temp_f7_866) + ((temp_f10_852 * temp_f6_850) + (temp_f8_848 * temp_f6_850)) + M2C_FIELD(arg1, f64 *, 0x30));
-    M2C_FIELD(this, f64 *, 8) = (f64) (((f64) temp_f1_856 * (f64) temp_f12_872) + (2.0 * (temp_f0_847 * (f64) temp_f9_858)));
-    M2C_FIELD(this, f64 *, 0x18) = (f64) (((f64) temp_f3_864 * (f64) temp_f12_872) + (2.0 * (temp_f2_849 * (f64) temp_f9_858)));
-    M2C_FIELD(this, f64 *, 0x28) = (f64) (((f64) temp_f5_868 * (f64) temp_f12_872) + (2.0 * (temp_f4_854 * (f64) temp_f9_858)));
-    M2C_FIELD(this, f64 *, 0x38) = (f64) (((f64) temp_f7_866 * (f64) temp_f12_872) + (2.0 * (temp_f6_850 * (f64) temp_f9_858)) + M2C_FIELD(arg1, f64 *, 0x38));
-    return M2C_BITWISE(f32, this);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            sum = (ea[4 * i] * eb[j]) + (ea[4 * i + 1] * eb[4 + j]) + (ea[4 * i + 2] * eb[8 + j]);
+            if (i == 3) {
+                sum += eb[12 + j];
+            }
+            out[4 * i + j] = sum;
+        }
+    }
 }
-#endif
 
 void Matrix::InverseSimple(const Matrix *arg0) {
     Matrix sp10;
@@ -822,213 +800,45 @@ void Matrix::SetRotationPitch(float arg0) {
     this->unk2C = 0.0f;
 }
 
-#if 0 // DRAFT: identifier 'Matrix::NormaliseScale()' redeclared was declared as: 'MKVector3 ()' now declared as: 'void ()'
-void Matrix::NormaliseScale() {
+MKVector3 Matrix::NormaliseScale() {
     MKVector3 result;
-    MKVector3 *sret = &result;
-    f32 sp30;
-    f32 sp2C;
-    f32 sp28;
-    f64 sp20;                                       /* compiler-managed */
-    f64 sp18;                                       /* compiler-managed */
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
-    f32 temp_f1_1727;
-    f32 temp_f1_1825;
-    f32 temp_f2_1725;
-    f32 temp_f2_1823;
-    f32 temp_f3_1729;
-    f32 temp_f3_1827;
-    f32 temp_f3_1925;
-    f32 temp_f4_1923;
-    f32 temp_f5_1921;
-    f32 var_f3_1717;
-    f32 var_f4_1728;
-    f32 var_f5_1650;
-    f32 var_f5_1750;
-    f32 var_f6_1826;
-    f32 var_f7_1848;
-    f64 temp_f1_1656;
-    f64 temp_f1_1662;
-    f64 temp_f1_1666;
-    f64 temp_f1_1755;
-    f64 temp_f1_1761;
-    f64 temp_f1_1765;
-    f64 temp_f1_1853;
-    f64 temp_f1_1859;
-    f64 temp_f1_1863;
-    s32 temp_r5_1685;
-    s32 temp_r5_1784;
-    s32 temp_r5_1882;
-    s32 var_r0_1695;
-    s32 var_r0_1794;
-    s32 var_r0_1892;
+    f32 *m = (f32 *) this;
+    f32 lens[3];
+    f32 len;
+    f32 inv;
+    f32 *row;
+    f64 est;
+    f64 est1;
+    f64 est2;
+    f64 est3;
+    s32 i;
 
-    sp18 = M2C_FIELD(this, f64 *, 0);
-    sp20 = M2C_FIELD(this, f64 *, 8);
-    var_f5_1650 = ((f32) sp20 * (f32) sp20) + (((f32) sp18 * (f32) sp18) + ((*(f32 *) ((u8 *) &sp10 + 0xc)) * (*(f32 *) ((u8 *) &sp10 + 0xc))));
-    if (var_f5_1650 > 0.000001f) {
-        if (var_f5_1650 > 0.0f) {
-            temp_f1_1656 = __frsqrte(var_f5_1650);
-            temp_f1_1662 = 0.5 * temp_f1_1656 * -(((f64) var_f5_1650 * (temp_f1_1656 * temp_f1_1656)) - 3.0);
-            temp_f1_1666 = 0.5 * temp_f1_1662 * -(((f64) var_f5_1650 * (temp_f1_1662 * temp_f1_1662)) - 3.0);
-            var_f5_1650 = (f32) ((f64) var_f5_1650 * (0.5 * temp_f1_1666 * -(((f64) var_f5_1650 * (temp_f1_1666 * temp_f1_1666)) - 3.0)));
-        } else if (var_f5_1650 < M2C_BITWISE(f32, 0.0)) {
-            var_f5_1650 = __float_nan;
+    for (i = 0; i < 3; i++) {
+        row = m + (4 * i);
+        len = (row[2] * row[2]) + ((row[0] * row[0]) + (row[1] * row[1]));
+        if (len > 0.000001f) {
+            est = __frsqrte((f64) len);
+            est1 = 0.5 * est * -(((f64) len * (est * est)) - 3.0);
+            est2 = 0.5 * est1 * -(((f64) len * (est1 * est1)) - 3.0);
+            est3 = 0.5 * est2 * -(((f64) len * (est2 * est2)) - 3.0);
+            len = (f32) ((f64) len * est3);
+            inv = 1.0f / len;
         } else {
-            sp10 = var_f5_1650;
-            temp_r5_1685 = M2C_BITWISE(s32, sp10) & 0x7F800000;
-            switch (temp_r5_1685) {                 /* switch 1; irregular */
-            case 0x7F800000:                        /* switch 1 */
-                if (M2C_BITWISE(s32, sp10) & 0x7FFFFF) {
-                    var_r0_1695 = 1;
-                } else {
-                    var_r0_1695 = 2;
-                }
-                break;
-            case 0x0:                               /* switch 1 */
-                if (M2C_BITWISE(s32, sp10) & 0x7FFFFF) {
-                    var_r0_1695 = 5;
-                } else {
-                    var_r0_1695 = 3;
-                }
-                break;
-            default:                                /* switch 1 */
-                var_r0_1695 = 4;
-                break;
-            }
-            if (var_r0_1695 == 1) {
-                var_f5_1650 = __float_nan;
-            }
+            len = 0.0f;
+            inv = 0.0f;
         }
-        var_f3_1717 = 1.0f / var_f5_1650;
-    } else {
-        var_f3_1717 = 0.0f;
-        var_f5_1650 = 0.0f;
+        row[0] = row[0] * inv;
+        row[1] = row[1] * inv;
+        row[2] = row[2] * inv;
+        row[3] = 0.0f;
+        lens[i] = len;
     }
-    temp_f2_1725 = (f32) sp18 * var_f3_1717;
-    temp_f1_1727 = (*(f32 *) ((u8 *) &sp10 + 0xc)) * var_f3_1717;
-    var_f4_1728 = 0.0f;
-    temp_f3_1729 = (f32) sp20 * var_f3_1717;
-    this->unk0 = temp_f2_1725;
-    this->unk4 = temp_f1_1727;
-    this->unk8 = temp_f3_1729;
-    this->unkC = 0.0f;
-    sp18 = temp_f2_1725;
-    (*(f32 *) ((u8 *) &sp10 + 0xc)) = temp_f1_1727;
-    sp18 = M2C_FIELD(this, f64 *, 0x10);
-    sp20 = temp_f3_1729;
-    sp20 = M2C_FIELD(this, f64 *, 0x18);
-    sp28 = var_f5_1650;
-    var_f5_1750 = ((f32) sp20 * (f32) sp20) + (((f32) sp18 * (f32) sp18) + ((*(f32 *) ((u8 *) &sp10 + 0xc)) * (*(f32 *) ((u8 *) &sp10 + 0xc))));
-    if (var_f5_1750 > 0.000001f) {
-        if (var_f5_1750 > 0.0f) {
-            temp_f1_1755 = __frsqrte(var_f5_1750);
-            temp_f1_1761 = 0.5 * temp_f1_1755 * -(((f64) var_f5_1750 * (temp_f1_1755 * temp_f1_1755)) - 3.0);
-            temp_f1_1765 = 0.5 * temp_f1_1761 * -(((f64) var_f5_1750 * (temp_f1_1761 * temp_f1_1761)) - 3.0);
-            var_f5_1750 = (f32) ((f64) var_f5_1750 * (0.5 * temp_f1_1765 * -(((f64) var_f5_1750 * (temp_f1_1765 * temp_f1_1765)) - 3.0)));
-        } else if (var_f5_1750 < M2C_BITWISE(f32, 0.0)) {
-            var_f5_1750 = __float_nan;
-        } else {
-            spC = var_f5_1750;
-            temp_r5_1784 = M2C_BITWISE(s32, spC) & 0x7F800000;
-            switch (temp_r5_1784) {                 /* switch 2; irregular */
-            case 0x7F800000:                        /* switch 2 */
-                if (M2C_BITWISE(s32, spC) & 0x7FFFFF) {
-                    var_r0_1794 = 1;
-                } else {
-                    var_r0_1794 = 2;
-                }
-                break;
-            case 0x0:                               /* switch 2 */
-                if (M2C_BITWISE(s32, spC) & 0x7FFFFF) {
-                    var_r0_1794 = 5;
-                } else {
-                    var_r0_1794 = 3;
-                }
-                break;
-            default:                                /* switch 2 */
-                var_r0_1794 = 4;
-                break;
-            }
-            if (var_r0_1794 == 1) {
-                var_f5_1750 = __float_nan;
-            }
-        }
-        var_f4_1728 = 1.0f / var_f5_1750;
-    } else {
-        var_f5_1750 = 0.0f;
-    }
-    temp_f2_1823 = (f32) sp18 * var_f4_1728;
-    temp_f1_1825 = (*(f32 *) ((u8 *) &sp10 + 0xc)) * var_f4_1728;
-    var_f6_1826 = 0.0f;
-    temp_f3_1827 = (f32) sp20 * var_f4_1728;
-    this->unk10 = temp_f2_1823;
-    this->unk14 = temp_f1_1825;
-    this->unk18 = temp_f3_1827;
-    this->unk1C = 0.0f;
-    sp18 = temp_f2_1823;
-    (*(f32 *) ((u8 *) &sp10 + 0xc)) = temp_f1_1825;
-    sp18 = M2C_FIELD(this, f64 *, 0x20);
-    sp20 = temp_f3_1827;
-    sp20 = M2C_FIELD(this, f64 *, 0x28);
-    sp2C = var_f5_1750;
-    var_f7_1848 = ((f32) sp20 * (f32) sp20) + (((f32) sp18 * (f32) sp18) + ((*(f32 *) ((u8 *) &sp10 + 0xc)) * (*(f32 *) ((u8 *) &sp10 + 0xc))));
-    if (var_f7_1848 > 0.000001f) {
-        if (var_f7_1848 > 0.0f) {
-            temp_f1_1853 = __frsqrte(var_f7_1848);
-            temp_f1_1859 = 0.5 * temp_f1_1853 * -(((f64) var_f7_1848 * (temp_f1_1853 * temp_f1_1853)) - 3.0);
-            temp_f1_1863 = 0.5 * temp_f1_1859 * -(((f64) var_f7_1848 * (temp_f1_1859 * temp_f1_1859)) - 3.0);
-            var_f7_1848 = (f32) ((f64) var_f7_1848 * (0.5 * temp_f1_1863 * -(((f64) var_f7_1848 * (temp_f1_1863 * temp_f1_1863)) - 3.0)));
-        } else if (var_f7_1848 < M2C_BITWISE(f32, 0.0)) {
-            var_f7_1848 = __float_nan;
-        } else {
-            sp8 = var_f7_1848;
-            temp_r5_1882 = M2C_BITWISE(s32, sp8) & 0x7F800000;
-            switch (temp_r5_1882) {                 /* switch 3; irregular */
-            case 0x7F800000:                        /* switch 3 */
-                if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
-                    var_r0_1892 = 1;
-                } else {
-                    var_r0_1892 = 2;
-                }
-                break;
-            case 0x0:                               /* switch 3 */
-                if (M2C_BITWISE(s32, sp8) & 0x7FFFFF) {
-                    var_r0_1892 = 5;
-                } else {
-                    var_r0_1892 = 3;
-                }
-                break;
-            default:                                /* switch 3 */
-                var_r0_1892 = 4;
-                break;
-            }
-            if (var_r0_1892 == 1) {
-                var_f7_1848 = __float_nan;
-            }
-        }
-        var_f6_1826 = 1.0f / var_f7_1848;
-    } else {
-        var_f7_1848 = 0.0f;
-    }
-    temp_f5_1921 = (f32) sp18 * var_f6_1826;
-    temp_f4_1923 = (*(f32 *) ((u8 *) &sp10 + 0xc)) * var_f6_1826;
-    sp30 = var_f7_1848;
-    temp_f3_1925 = (f32) sp20 * var_f6_1826;
-    this->unk20 = temp_f5_1921;
-    this->unk24 = temp_f4_1923;
-    this->unk28 = temp_f3_1925;
-    this->unk2C = 0.0f;
-    M2C_FIELD(sret, f64 *, 0) = (f64) sp28;
-    sp18 = temp_f5_1921;
-    (*(f32 *) ((u8 *) &sp10 + 0xc)) = temp_f4_1923;
-    sp20 = temp_f3_1925;
-    M2C_FIELD(sret, f64 *, 8) = (f64) sp30;
+
+    result.unk0 = lens[0];
+    result.unk4 = lens[1];
+    result.unk8 = lens[2];
     return result;
 }
-#endif
 
 void Matrix::SetRotationToNone() {
     this->unkC = 0.0f;
