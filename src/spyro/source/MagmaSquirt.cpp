@@ -115,192 +115,115 @@ void MagmaSquirt::Draw() {
 
 }
 
-#if 0 // DRAFT: illegal explicit conversion from 'MKVector3' to 'double'
 void *MagmaSquirt::Update() {
-    f64 sp140;
-    f64 sp138;
     MKVector3 sp128;
-    f64 sp120;
-    f64 sp118;
-    f64 sp110;
-    f64 sp108;
-    f64 sp100;
-    f64 spF8;
-    f64 spF0;
-    f64 spE8;
+    MKVector3 sp138;
+    MKVector3 sp118;
+    MKVector3 spC8;
+    MKVector3 spA8;
     MKVector3 spD8;
-    f64 spD0;
-    f64 spC8;
-    f64 spC0;
-    f64 spB8;
-    f64 spB0;
-    f64 spA8;
-    f64 spA0;
-    f64 sp98;
-    f32 sp90;
-    f32 sp8C;
-    f32 sp88;
-    f32 sp80;
-    f32 sp7C;
-    f32 sp78;
-    f32 sp70;
-    f64 sp68;
-    f32 sp60;
-    f32 sp5C;
-    f32 sp58;
-    f32 sp50;
-    f64 sp48;
-    f32 sp40;
-    f64 sp38;
-    f32 sp30;
-    f64 sp28;
-    f32 sp20;
-    f32 sp1C;
-    f32 sp18;
+    MKVector3 sp18;
+    MKVector3 sp38;
+    MKVector3 sp108;
+    ManagedLight *light;
+    MKVector3 *src;
     f32 sp14;
-    f32 sp10;
-    s32 spC;
-    s32 sp8;
-    MKVector3 *temp_r3_423;
-    MKVector3 *temp_r4_213;
-    MKVector3 *temp_r5_216;
-    ManagedLight *temp_r3_440;
-    ManagedLight *temp_r4_420;
-    f32 temp_f1_439;
-    f32 var_f3_367;
-    f32 var_f4_300;
-    f64 temp_f0_279;
-    f64 temp_f0_387;
-    f64 temp_f0_399;
-    f64 temp_f1_306;
-    f64 temp_f1_312;
-    f64 temp_f1_316;
-    s32 temp_r3_335;
-    s32 var_r0_345;
-    void *temp_r3_442;
-    void *temp_r4_428;
+    f32 sum;
+    f32 len;
+    f32 inv;
+    f32 rnd;
+    f64 y;
+    s32 bits;
+    s32 expo;
+    s32 cls;
 
     Projectile::Update();
-    if ((u8) this->unk15C != 0) {
-        temp_r4_213 = this->unk154;
-        if (temp_r4_213 != NULL) {
-            temp_r5_216 = this->unk158;
-            if (temp_r5_216 != NULL) {
-                sp128 = Tools_CalculateVelocity(*temp_r4_213, *temp_r5_216, 2000.0f, -1500.0f);
-                sp88 = 0.5f;
-                sp8C = 0.5f;
-                sp90 = 1.5f;
-                *(MKVector3 *) &sp138 = sp128;
-                sp118 = (f64) sp88;
-                sp120 = (f64) sp90;
-                sp8 = this->unk164;
-                spC = this->unk168;
-                this->unk150->Emit(lit_664, *this->unk154, *((MKVector3 *) &sp138), *((MKVector3 *) &sp118), 3.0f, this->unk158->unk4, 1U, &this->unk170, M2C_ERROR(/* Unable to find stack arg 0x0 in block */), M2C_ERROR(/* Unable to find stack arg 0x4 in block */));
-                sp78 = -1.0f;
-                sp7C = -1.0f;
-                sp80 = -1.0f;
-                spB8 = (f64) sp78;
-                spC0 = (f64) sp80;
-                sp68 = spB8 * 5.139208556e-315;
-                sp60 = 1.0f;
-                sp58 = 1.0f;
-                sp5C = 1.0f;
-                sp70 = (f32) spC0 * 0.125f;
-                sp98 = (f64) sp58;
-                spC8 = sp68;
-                spD0 = (f64) sp70;
-                spA0 = (f64) sp60;
-                temp_f0_279 = sp98 * 5.139208556e-315;
-                sp48 = temp_f0_279;
-                spA8 = temp_f0_279;
-                sp50 = (f32) spA0 * 0.125f;
-                spB0 = (f64) sp50;
-                spD8 = KDRand_Vector(*((MKVector3 *) &spC8), *((MKVector3 *) &spA8));
-                var_f4_300 = ((f32) sp140 * (f32) sp140) + (((f32) sp138 * (f32) sp138) + ((*(f32 *) ((u8 *) &sp138 + 0x4)) * (*(f32 *) ((u8 *) &sp138 + 0x4))));
-                if (var_f4_300 > 1e-12f) {
-                    if (var_f4_300 > 0.0f) {
-                        temp_f1_306 = __frsqrte(var_f4_300);
-                        temp_f1_312 = 0.5 * temp_f1_306 * -(((f64) var_f4_300 * (temp_f1_306 * temp_f1_306)) - 3.0);
-                        temp_f1_316 = 0.5 * temp_f1_312 * -(((f64) var_f4_300 * (temp_f1_312 * temp_f1_312)) - 3.0);
-                        var_f4_300 = (f32) ((f64) var_f4_300 * (0.5 * temp_f1_316 * -(((f64) var_f4_300 * (temp_f1_316 * temp_f1_316)) - 3.0)));
-                    } else if (var_f4_300 < M2C_BITWISE(f32, 0.0)) {
-                        var_f4_300 = __float_nan;
+    if (this->unk15C != 0) {
+        if (this->unk154 != NULL) {
+            if (this->unk158 != NULL) {
+                sp128 = Tools_CalculateVelocity(*this->unk154, *this->unk158, 2000.0f, -1500.0f);
+                sp138 = sp128;
+                sp118.unk0 = 0.5f;
+                sp118.unk4 = 0.5f;
+                sp118.unk8 = 1.5f;
+                this->unk150->Emit(lit_664, *this->unk154, sp138, sp118, 3.0f, this->unk158->unk4, true, &this->unk170, this->unk164, this->unk168);
+
+                spC8.unk0 = -0.125f;
+                spC8.unk4 = -0.125f;
+                spC8.unk8 = -0.125f;
+                spA8.unk0 = 0.125f;
+                spA8.unk4 = 0.125f;
+                spA8.unk8 = 0.125f;
+                spD8 = KDRand_Vector(spC8, spA8);
+
+                sum = (sp138.unk8 * sp138.unk8) + ((sp138.unk0 * sp138.unk0) + (sp138.unk4 * sp138.unk4));
+                if (sum > 1e-12f) {
+                    if (sum > 0.0f) {
+                        y = __frsqrte(sum);
+                        y = 0.5 * y * -(((f64) sum * (y * y)) - 3.0);
+                        y = 0.5 * y * -(((f64) sum * (y * y)) - 3.0);
+                        y = 0.5 * y * -(((f64) sum * (y * y)) - 3.0);
+                        len = (f32) ((f64) sum * y);
+                    } else if (sum < 0.0f) {
+                        len = __float_nan;
                     } else {
-                        sp10 = var_f4_300;
-                        temp_r3_335 = M2C_BITWISE(s32, sp10) & 0x7F800000;
-                        switch (temp_r3_335) {      /* irregular */
-                        case 0x7F800000:
-                            if (M2C_BITWISE(s32, sp10) & 0x7FFFFF) {
-                                var_r0_345 = 1;
-                            } else {
-                                var_r0_345 = 2;
-                            }
-                            break;
-                        case 0x0:
-                            if (M2C_BITWISE(s32, sp10) & 0x7FFFFF) {
-                                var_r0_345 = 5;
-                            } else {
-                                var_r0_345 = 3;
-                            }
-                            break;
-                        default:
-                            var_r0_345 = 4;
-                            break;
+                        len = sum;
+                        bits = *(s32 *) &sum;
+                        expo = bits & 0x7F800000;
+                        if (expo == 0x7F800000) {
+                            cls = (bits & 0x7FFFFF) ? 1 : 2;
+                        } else if (expo == 0) {
+                            cls = (bits & 0x7FFFFF) ? 5 : 3;
+                        } else {
+                            cls = 4;
                         }
-                        if (var_r0_345 == 1) {
-                            var_f4_300 = __float_nan;
+                        if (cls == 1) {
+                            len = __float_nan;
                         }
                     }
-                    var_f3_367 = 1.0f / var_f4_300;
+                    inv = 1.0f / len;
                 } else {
-                    var_f3_367 = 0.0f;
+                    inv = 0.0f;
                 }
-                sp18 = (f32) sp138 * var_f3_367;
-                sp1C = (*(f32 *) ((u8 *) &sp138 + 0x4)) * var_f3_367;
-                sp20 = (f32) sp140 * var_f3_367;
-                spE8 = (f64) sp18;
-                spF0 = (f64) sp20;
-                temp_f0_387 = (f64) sp18 + M2C_BITWISE(f64, spD8);
-                sp38 = temp_f0_387;
-                spF8 = temp_f0_387;
-                sp40 = (f32) spF0 + spD8.unk8;
-                sp100 = (f64) sp40;
-                temp_f0_399 = temp_f0_387 * 5.65176949e-315;
-                sp28 = temp_f0_399;
-                sp108 = temp_f0_399;
-                sp30 = (f32) sp100 * 700.0f;
-                sp110 = (f64) sp30;
+
+                sp18.unk0 = sp138.unk0 * inv;
+                sp18.unk4 = sp138.unk4 * inv;
+                sp18.unk8 = sp138.unk8 * inv;
+                sp38.unk0 = sp18.unk0 + spD8.unk0;
+                sp38.unk4 = sp18.unk4 + spD8.unk4;
+                sp38.unk8 = sp18.unk8 + spD8.unk8;
+                sp108.unk0 = sp38.unk0 * 700.0f;
+                sp108.unk4 = sp38.unk4 * 700.0f;
+                sp108.unk8 = sp38.unk8 * 700.0f;
+
                 sp14 = MKRand_Float((int *) &gViewSeed, 5.0f, 7.0f);
-                ((CrashFirePS *) (M2C_FIELD(&gb, CrashFirePS **, 0x68)))->Emit(*this->unk154, *((MKVector3 *) &sp108), sp14);
-                temp_r4_420 = this->unk160;
-                if (temp_r4_420 != NULL) {
-                    temp_r3_423 = this->unk154;
-                    temp_r4_420->unk10 = M2C_FIELD(temp_r3_423, f64 *, 0);
-                    temp_r4_420->unk18 = M2C_FIELD(temp_r3_423, f64 *, 8);
-                    temp_r4_428 = temp_r4_420->unk3C;
-                    if (temp_r4_428 != NULL) {
-                        M2C_FIELD(temp_r4_428, f64 *, 0x10) = (f64) M2C_FIELD(temp_r3_423, f64 *, 0);
-                        M2C_FIELD(temp_r4_428, f64 *, 0x18) = (f64) M2C_FIELD(temp_r3_423, f64 *, 8);
+                ((CrashFirePS *) (M2C_FIELD(&gb, CrashFirePS **, 0x68)))->Emit(*this->unk154, sp108, sp14);
+
+                light = this->unk160;
+                if (light != NULL) {
+                    src = this->unk154;
+                    light->unk10 = M2C_FIELD(src, f64 *, 0);
+                    light->unk18 = M2C_FIELD(src, f64 *, 8);
+                    if (light->unk3C != NULL) {
+                        M2C_FIELD(light->unk3C, f64 *, 0x10) = M2C_FIELD(src, f64 *, 0);
+                        M2C_FIELD(light->unk3C, f64 *, 0x18) = M2C_FIELD(src, f64 *, 8);
                     }
-                    temp_f1_439 = MKRand_Float((int *) &gViewSeed, 500.0f, 600.0f);
-                    temp_r3_440 = this->unk160;
-                    temp_r3_440->unk38 = temp_f1_439;
-                    temp_r3_442 = temp_r3_440->unk3C;
-                    if (temp_r3_442 != NULL) {
-                        M2C_FIELD(temp_r3_442, f32 *, 0x20) = temp_f1_439;
-                        M2C_FIELD(temp_r3_442, f32 *, 0x24) = (f32) (temp_f1_439 * temp_f1_439);
-                        M2C_FIELD(temp_r3_442, f32 *, 0x28) = (f32) (1.0f / temp_f1_439);
-                        M2C_FIELD(temp_r3_442, f32 *, 0x2C) = (f32) (1.0f / M2C_FIELD(temp_r3_442, f32 *, 0x24));
+
+                    rnd = MKRand_Float((int *) &gViewSeed, 500.0f, 600.0f);
+                    light->unk38 = rnd;
+                    if (light->unk3C != NULL) {
+                        M2C_FIELD(light->unk3C, f32 *, 0x20) = rnd;
+                        M2C_FIELD(light->unk3C, f32 *, 0x24) = rnd * rnd;
+                        M2C_FIELD(light->unk3C, f32 *, 0x28) = 1.0f / rnd;
+                        M2C_FIELD(light->unk3C, f32 *, 0x2C) = 1.0f / M2C_FIELD(light->unk3C, f32 *, 0x24);
                     }
                 }
             }
         }
     }
 }
-#endif
 
-#if 0 // DRAFT: identifier 'MagmaSquirt::Resolve()' redeclared was declared as: 'float ()' now declared as: 'void ()'
-void MagmaSquirt::Resolve() {
+f32 MagmaSquirt::Resolve() {
     f64 sp60;
     f64 sp58;
     f64 sp50;
@@ -342,7 +265,6 @@ void MagmaSquirt::Resolve() {
         ((LightManager *) (M2C_FIELD(&gb, LightManager **, 0x80)))->EnableLight(temp_r4_511, 0U);
     }
 }
-#endif
 
 s32 MagmaSquirt::LoadDone() {
     Projectile::LoadDone();
