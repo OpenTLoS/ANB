@@ -6,6 +6,8 @@ Usage:
   fixblock.py check <stem> <mangled> [--install]
   fixblock.py match <stem> <mangled>           objdiff match of the installed function
                                                (left: original, right: ours)
+  fixblock.py diff <stem> <mangled>            match, then each differing row as
+                                               `index kind | original | ours`
 
 A fix lives at fixes/<stem>/<mangled>.cpp: the whole C++ definition of one
 function. cxxconv.py --fixes emits it in place of the generated draft, so it
@@ -118,7 +120,7 @@ def check(stem: str, mangled: str, install: bool) -> int:
     return 0
 
 
-def match(stem: str, mangled: str) -> int:
+def match(stem: str, mangled: str, show: bool = False) -> int:
     """Compile src/<stem>.cpp and print objdiff's match for one function.
 
     Compiles into a temp object rather than through ninja, so parallel
@@ -142,13 +144,28 @@ def match(stem: str, mangled: str) -> int:
         for s in side.get(name, {}).get("symbols", []):
             if s.get("name") == mangled:
                 print(f"{name}: size {s.get('size')} match {s.get('match_percent', 0):.2f}%")
+    if show:
+        rows = {}
+        for name in ("left", "right"):
+            for s in side.get(name, {}).get("symbols", []):
+                if s.get("name") == mangled:
+                    rows[name] = s.get("instructions", [])
+        left, right = rows.get("left", []), rows.get("right", [])
+        for i in range(max(len(left), len(right))):
+            a = left[i] if i < len(left) else {}
+            b = right[i] if i < len(right) else {}
+            kind = a.get("diff_kind") or b.get("diff_kind")
+            if kind:
+                fa = (a.get("instruction") or {}).get("formatted", "-")
+                fb = (b.get("instruction") or {}).get("formatted", "-")
+                print(f"{i:4} {kind.replace('DIFF_', '')} | {fa} | {fb}")
     return 0
 
 
 def main() -> int:
     args = sys.argv[1:]
-    if len(args) == 3 and args[0] == "match":
-        return match(args[1], args[2])
+    if len(args) == 3 and args[0] in ("match", "diff"):
+        return match(args[1], args[2], args[0] == "diff")
     if len(args) == 2 and args[0] == "list":
         lines, pairs = mapped(args[1])
         for s, (i, j, msg) in pairs:
