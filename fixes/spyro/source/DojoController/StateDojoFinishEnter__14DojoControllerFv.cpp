@@ -1,5 +1,5 @@
 void DojoController::StateDojoFinishEnter() {
-    if (PhrasePlayer_IsAnyEventPlaying() == 0) {
+    if ((u8) PhrasePlayer_IsAnyEventPlaying() == 0) {
         this->unk7F0 = 1;
         this->unk39C = M2C_FIELD(&gb, f32 *, 0x30C) + 2.0f;
         switch ((s32) M2C_FIELD(GameData::gameData, s32 *, 0x18C)) { /* irregular */
