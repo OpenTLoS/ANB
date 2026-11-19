@@ -6,11 +6,7 @@ void TrainChaseSpawnPool::Destroy(Enemy *arg0) {
     Enemy **temp_r4_83;
 
     var_r31_59 = this->unk0;
-    while (var_r31_59 != NULL) {
-        temp_r3_93 = *var_r31_59;
-        if (temp_r3_93 == NULL) {
-            return;
-        }
+    while (var_r31_59 != NULL && (temp_r3_93 = *var_r31_59) != NULL) {
         if (*temp_r3_93 == arg0) {
             sp8[1] = 0;
             sp8[0] = 0x15F;

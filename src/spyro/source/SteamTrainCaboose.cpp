@@ -110,11 +110,7 @@ void TrainChaseSpawnPool::Destroy(Enemy *arg0) {
     Enemy **temp_r4_83;
 
     var_r31_59 = this->unk0;
-    while (var_r31_59 != NULL) {
-        temp_r3_93 = *var_r31_59;
-        if (temp_r3_93 == NULL) {
-            return;
-        }
+    while (var_r31_59 != NULL && (temp_r3_93 = *var_r31_59) != NULL) {
         if (*temp_r3_93 == arg0) {
             sp8[1] = 0;
             sp8[0] = 0x15F;
@@ -171,25 +167,18 @@ void TrainChaseSpawnPool::Deinit() {
     var_r4_168 = this->unk0;
     var_r31_169 = var_r4_168;
     var_r3_170 = var_r4_168;
-loop_3:
-    temp_r0_178 = M2C_FIELD(var_r3_170, u32 *, -4);
-    var_r3_170 -= 1;
-    if (temp_r0_178 != 0U) {
+    while ((var_r3_170 -= 1, temp_r0_178 = *(u32 *) var_r3_170) != 0U) {
         temp_r0_173 = *var_r3_170;
         if ((u32) temp_r0_173 < (u32) var_r31_169) {
             var_r31_169 = (Enemy ***) temp_r0_173;
         }
-        goto loop_3;
     }
     if ((void *) var_r3_170 != (void *) &gEmptyPtrListDL) {
-loop_9:
-        temp_r0_192 = *var_r4_168;
-        if (temp_r0_192 != NULL) {
+        while ((temp_r0_192 = *var_r4_168) != NULL) {
             if ((u32) temp_r0_192 < (u32) var_r31_169) {
                 var_r31_169 = (Enemy ***) temp_r0_192;
             }
             var_r4_168 += 1;
-            goto loop_9;
         }
         if (MKHeap::Current() != NULL) {
             ((MKHeap *) (MKHeap::Current()))->Free(var_r31_169, NULL, 0);
@@ -933,8 +922,8 @@ void SteamTrainCaboose::Init() {
 void SteamTrainCabooseDescriptor::LoadDone() {
     GamePropDescriptor::LoadDone();
     M2C_FIELD(this, void **, 0xE4) = ((MKAnimScript *) this->unk34)->GetAnim("idle");
-    this->unkE8 = (long) (((MKAnimScript *) this->unk34)->GetAnim("idle"));
-    this->unkEC = (long) (((MKAnimScript *) this->unk34)->GetAnim("flinch"));
-    this->unkF0 = (long) (((MKAnimScript *) this->unk34)->GetAnim("crash"));
-    this->unkF4 = (long) (checked_cast<Explosion3 *, MKProp>(gMK->CreateProp("Explosion3")));
+    M2C_FIELD(this, long *, 0xE8) = (long) (((MKAnimScript *) this->unk34)->GetAnim("idle"));
+    M2C_FIELD(this, long *, 0xEC) = (long) (((MKAnimScript *) this->unk34)->GetAnim("flinch"));
+    M2C_FIELD(this, long *, 0xF0) = (long) (((MKAnimScript *) this->unk34)->GetAnim("crash"));
+    M2C_FIELD(this, long *, 0xF4) = (long) (checked_cast<Explosion3 *, MKProp>(gMK->CreateProp("Explosion3")));
 }
