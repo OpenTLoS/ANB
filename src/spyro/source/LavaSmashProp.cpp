@@ -384,28 +384,25 @@ void LavaSmashProp::Message(MKMessage *arg0) {
 }
 
 void LavaSmashProp::Update() {
-    f32 sp1C;
-    f32 sp18;
-    f32 sp14;
-    f32 sp10;
+    f32 sp[4];
     f32 temp_f1_612;
     LavaSmashPropDescriptor *desc;
     LavaSmashPropDescriptor *desc2;
 
     Shatterable::Update();
     desc = checked_cast<LavaSmashPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    if (desc->unk17C != 0) {
+    if (M2C_FIELD(desc, s32 *, 0x17C) != 0) {
         desc2 = checked_cast<LavaSmashPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-        ((KDSoundFader *) &this->unk1A8)->Update(desc2->unk17C, 1, this->unk1D0, (MKProp *) this, NULL, 0U, -1, 1);
+        ((KDSoundFader *) &this->unk1A8)->Update(M2C_FIELD(desc2, s32 *, 0x17C), 1, *(bool *) &this->unk1D0, (MKProp *) this, NULL, 0U, -1, 1);
     }
     if (M2C_FIELD(this, s32 *, 0x17C) == 3) {
         this->unk1FC += gUpdateTimeDelta;
         temp_f1_612 = 0.5f * (this->unk204 * (1.0f + _table_sinf(0.5f * (6.2831855f * (f32) fmod(this->unk1FC, 2.0)))));
-        sp10 = M2C_FIELD(this, f32 *, 0x108) + temp_f1_612;
-        sp14 = M2C_FIELD(this, f32 *, 0x10C) - temp_f1_612;
-        sp18 = M2C_FIELD(this, f32 *, 0x110) - temp_f1_612;
-        sp1C = M2C_FIELD(this, f32 *, 0x114);
-        MKModel_SetColor(this->unk4, *((MKVector4 *) &sp10));
+        sp[0] = M2C_FIELD(this, f32 *, 0x108) + temp_f1_612;
+        sp[1] = M2C_FIELD(this, f32 *, 0x10C) - temp_f1_612;
+        sp[2] = M2C_FIELD(this, f32 *, 0x110) - temp_f1_612;
+        sp[3] = M2C_FIELD(this, f32 *, 0x114);
+        MKModel_SetColor(this->unk4, *((MKVector4 *) sp));
     }
 }
 
@@ -416,7 +413,7 @@ void LavaSmashProp::Resolve() {
     Shatterable::Resolve();
     desc = checked_cast<LavaSmashPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
     fade = checked_cast<LavaSmashPropDescriptor *, MKPropDescriptor>((MKPropDescriptor *) this->unk0);
-    ((KDSoundFader *) &this->unk1A8)->Init(fade->unk180, desc->unk184);
+    ((KDSoundFader *) &this->unk1A8)->Init(M2C_FIELD(fade, f32 *, 0x180), M2C_FIELD(desc, f32 *, 0x184));
     this->unk1D0 = 0;
 }
 
@@ -429,12 +426,16 @@ void LavaSmashProp::Reset() {
 
 void LavaSmashProp::LoadDone() {
     Shatterable::LoadDone();
-    M2C_FIELD(this, f64 *, 0x1E8) = (f64) M2C_FIELD(&MKProp::loadInfo, f64 *, 0x40);
-    M2C_FIELD(this, f64 *, 0x1F0) = (f64) M2C_FIELD(&MKProp::loadInfo, f64 *, 0x48);
+    f64 a = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x40);
+    f64 b = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x48);
+    M2C_FIELD(this, f64 *, 0x1F0) = b;
+    M2C_FIELD(this, f64 *, 0x1E8) = a;
     this->unk1D8 = M2C_FIELD(this, f64 *, 0x1E8);
-    M2C_FIELD(this, f64 *, 0x1E0) = (f64) M2C_FIELD(this, f64 *, 0x1F0);
-    M2C_FIELD(this, f64 *, 0x108) = (f64) M2C_FIELD(&MKProp::loadInfo, f64 *, 0x70);
-    M2C_FIELD(this, f64 *, 0x110) = (f64) M2C_FIELD(&MKProp::loadInfo, f64 *, 0x78);
+    M2C_FIELD(this, f64 *, 0x1E0) = M2C_FIELD(this, f64 *, 0x1F0);
+    f64 c = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x70);
+    f64 d = M2C_FIELD(&MKProp::loadInfo, f64 *, 0x78);
+    M2C_FIELD(this, f64 *, 0x110) = d;
+    M2C_FIELD(this, f64 *, 0x108) = c;
     this->unk204 = 1.0f - M2C_FIELD(this, f32 *, 0x108);
 }
 
@@ -454,17 +455,17 @@ void LavaSmashProp::Init() {
 
 void LavaSmashPropDescriptor::LoadDone() {
     ShatterableDescriptor::LoadDone();
-    M2C_FIELD(this, f32 *, 0x16C) *= 100.0f;
-    this->unk170 *= 100.0f;
-    this->unk174 *= 100.0f;
-    this->unk178 *= 100.0f;
+    M2C_FIELD(this, f32 *, 0x16C) = 100.0f * M2C_FIELD(this, f32 *, 0x16C);
+    M2C_FIELD(this, f32 *, 0x170) = 100.0f * M2C_FIELD(this, f32 *, 0x170);
+    M2C_FIELD(this, f32 *, 0x174) = 100.0f * M2C_FIELD(this, f32 *, 0x174);
+    M2C_FIELD(this, f32 *, 0x178) = 100.0f * M2C_FIELD(this, f32 *, 0x178);
 }
 
 s32 LavaSmashPropDescriptor::LoadLine(MKIniLine *arg0) {
     s32 var_r31_796;
 
     var_r31_796 = 0;
-    if ((ShatterableDescriptor::LoadLine(arg0) != 0) || (arg0->LoadFloat("burnRadius", &M2C_FIELD(this, f32 *, 0x16C), 0) != 0) || (arg0->LoadFloat("lavaBubbleYOffset", &this->unk170, 0) != 0) || (arg0->LoadFloat("sinkSpeed", &this->unk178, 0) != 0) || (arg0->LoadFloat("sinkDepth", &this->unk174, 0) != 0) || (arg0->LoadFloat("LavaSoundFadeIn", &this->unk180, 0) != 0) || (arg0->LoadFloat("LavaSoundFadeOut", &this->unk184, 0) != 0) || (KDSound_LoadLine(arg0, "LavaBubbleSound", (int *) &this->unk17C) != 0)) {
+    if (((u8) ShatterableDescriptor::LoadLine(arg0) != 0) || ((u8) arg0->LoadFloat("burnRadius", &M2C_FIELD(this, f32 *, 0x16C), 0) != 0) || ((u8) arg0->LoadFloat("lavaBubbleYOffset", &M2C_FIELD(this, f32 *, 0x170), 0) != 0) || ((u8) arg0->LoadFloat("sinkSpeed", &M2C_FIELD(this, f32 *, 0x178), 0) != 0) || ((u8) arg0->LoadFloat("sinkDepth", &M2C_FIELD(this, f32 *, 0x174), 0) != 0) || ((u8) arg0->LoadFloat("LavaSoundFadeIn", &M2C_FIELD(this, f32 *, 0x180), 0) != 0) || ((u8) arg0->LoadFloat("LavaSoundFadeOut", &M2C_FIELD(this, f32 *, 0x184), 0) != 0) || ((u8) KDSound_LoadLine(arg0, "LavaBubbleSound", (int *) &M2C_FIELD(this, s32 *, 0x17C)) != 0)) {
         var_r31_796 = 1;
     }
     return var_r31_796;
@@ -473,10 +474,10 @@ s32 LavaSmashPropDescriptor::LoadLine(MKIniLine *arg0) {
 void LavaSmashPropDescriptor::Init() {
     ShatterableDescriptor::Init();
     M2C_FIELD(this, f32 *, 0x16C) = 0.0f;
-    this->unk170 = 0.0f;
-    this->unk174 = 0.0f;
-    this->unk178 = 0.02f;
-    this->unk180 = 0.25f;
-    this->unk184 = 0.25f;
-    this->unk17C = GS_PLACEHOLDER;
+    M2C_FIELD(this, f32 *, 0x170) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x174) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x178) = 0.02f;
+    M2C_FIELD(this, f32 *, 0x180) = 0.25f;
+    M2C_FIELD(this, f32 *, 0x184) = 0.25f;
+    M2C_FIELD(this, s32 *, 0x17C) = GS_PLACEHOLDER;
 }

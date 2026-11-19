@@ -1,10 +1,10 @@
 void LavaSmashPropDescriptor::Init() {
     ShatterableDescriptor::Init();
     M2C_FIELD(this, f32 *, 0x16C) = 0.0f;
-    this->unk170 = 0.0f;
-    this->unk174 = 0.0f;
-    this->unk178 = 0.02f;
-    this->unk180 = 0.25f;
-    this->unk184 = 0.25f;
-    this->unk17C = GS_PLACEHOLDER;
+    M2C_FIELD(this, f32 *, 0x170) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x174) = 0.0f;
+    M2C_FIELD(this, f32 *, 0x178) = 0.02f;
+    M2C_FIELD(this, f32 *, 0x180) = 0.25f;
+    M2C_FIELD(this, f32 *, 0x184) = 0.25f;
+    M2C_FIELD(this, s32 *, 0x17C) = GS_PLACEHOLDER;
 }
