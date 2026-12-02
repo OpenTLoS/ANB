@@ -1,9 +1,8 @@
-# OpenTLOS
+# ANB
 
-An attempt to decompile both "The Legend of Spyro" entries:
+Part of [OpenTLoS](https://github.com/OpenTLoS). An attempt to decompile "The Legend of Spyro: A New Beginning" (GameCube, G6SE7D), which contains debug symbols inside itself.
 
-- A New Beginning (contains debug symbols inside itself)
-- The Eternal Night
+The Eternal Night lives in [OpenTLoS/TEN](https://github.com/OpenTLoS/TEN), and Dawn of the Dragon in [OpenTLoS/DotD](https://github.com/OpenTLoS/DotD).
 
 ## How It Will Be Done
 
@@ -15,7 +14,6 @@ User also had a repo where they tried to mod ANB's elemental powers to TEN on a 
 
 xsyetopz/GodHand repo is a good example. You **must not** re-invent the wheel. Any external tooling, even from the supposed game code, must not be decompiled unless it *literally* does not exist anywhere on the internet, and archives. No giant monolithic structures either. Try to follow the game's idiomatic debug-symbol-based locations as close as possible.
 
-We got two discs:
+Disc:
 
 - `/Users/krystian/CodeProjects/xsyetopz/OpenTLOS/discs/Legend of Spyro, The - A New Beginning (USA).rvz` (CONTAINS DEBUG SYMBOLS EMBEDDED!)
-- `/Users/krystian/CodeProjects/xsyetopz/OpenTLOS/discs/Legend of Spyro, The - The Eternal Night (USA).rvz`

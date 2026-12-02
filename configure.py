@@ -30,7 +30,6 @@ from tools.project import (
 DEFAULT_VERSION = 0
 VERSIONS = [
     "G6SE7D",  # 0: The Legend of Spyro: A New Beginning (GameCube, USA)
-    "RO7E7D",  # 1: The Legend of Spyro: The Eternal Night (Wii, USA)
 ]
 
 parser = argparse.ArgumentParser()

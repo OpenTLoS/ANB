@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Serve the live ANB/TEN progress treemap and refresh it when the tree changes.
+"""Serve the live ANB progress treemap and refresh it when the tree changes.
 
 Usage: python3 tools/live/server.py [--port 8765] [--interval 5]
 
 Open http://127.0.0.1:8765/ . The page polls progress.json every 3 s and flashes
 newly matched or newly named functions. A watcher thread stats sources, the
-per-version matching lists and the TEN symbol map every INTERVAL seconds; only
+matching list every INTERVAL seconds; only
 after a change it reconfigures, rebuilds and checks the ANB DOL, regenerates the
 objdiff report, and rewrites build/live/progress.json. A failing step (the tree
 caught mid-edit by a concurrent session) keeps the last good data and retries on
@@ -49,7 +49,7 @@ def snapshot() -> dict[str, float]:
     """mtimes of every input whose change can alter the progress data."""
     files = [*ROOT.joinpath("src").rglob("*.c*"), *ROOT.joinpath("src").rglob("*.h"),
              *ROOT.joinpath("include").rglob("*.h"), *ROOT.joinpath("config").rglob("matching.txt"),
-             *ROOT.joinpath("config").rglob("anb_map.tsv"), *ROOT.joinpath("config/libs").glob("*.py")]
+             *ROOT.joinpath("config/libs").glob("*.py")]
     snap = {}
     for f in files:
         try:
